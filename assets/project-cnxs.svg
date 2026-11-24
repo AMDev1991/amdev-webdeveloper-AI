@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Vista previa del proyecto CNXS v2">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e31837"/><stop offset="1" stop-color="#ff4d6d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="690" cy="60" r="150" fill="#e31837" opacity=".10"/>
+  <rect x="32" y="28" width="736" height="52" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <circle cx="58" cy="54" r="7" fill="url(#red)"/>
+  <text x="78" y="61" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="20" font-weight="700">CNXS v2</text>
+  <text x="650" y="61" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="13">PANEL</text>
+  <rect x="32" y="98" width="160" height="320" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <rect x="52" y="124" width="120" height="10" rx="5" fill="#ffffff26"/>
+  <rect x="52" y="156" width="92" height="10" rx="5" fill="url(#red)" opacity=".8"/>
+  <rect x="52" y="188" width="110" height="10" rx="5" fill="#ffffff1a"/>
+  <rect x="52" y="220" width="78" height="10" rx="5" fill="#ffffff1a"/>
+  <rect x="212" y="98" width="556" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="240" y="138" fill="url(#red)" font-family="Montserrat,Arial,sans-serif" font-size="16" font-weight="700">PANEL MULTIEMPRESA</text>
+  <rect x="240" y="160" width="120" height="8" rx="4" fill="#ffffff26"/>
+  <rect x="376" y="160" width="86" height="8" rx="4" fill="#ffffff14"/>
+  <rect x="240" y="190" width="500" height="1" fill="#ffffff14"/>
+  <rect x="240" y="214" width="180" height="10" rx="5" fill="url(#red)" opacity=".85"/>
+  <rect x="440" y="214" width="120" height="10" rx="5" fill="#ffffff26"/>
+  <rect x="580" y="214" width="160" height="10" rx="5" fill="#ffffff1a"/>
+  <rect x="212" y="268" width="270" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <rect x="498" y="268" width="270" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="240" y="308" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">PHP + MySQL</text>
+  <text x="526" y="308" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">MULTIEMPRESA</text>
+  <path d="M240 390 L290 360 L340 375 L390 330 L440 345" fill="none" stroke="url(#red)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M526 390 L576 350 L626 370 L676 328 L736 342" fill="none" stroke="#ffffff33" stroke-width="4" stroke-linecap="round"/>
+</svg>

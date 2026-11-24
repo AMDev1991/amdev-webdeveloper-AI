@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Vista previa del proyecto GASO">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141414"/><stop offset="1" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="red2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e31837"/><stop offset="1" stop-color="#ff4d6d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <circle cx="120" cy="400" r="170" fill="#e31837" opacity=".08"/>
+  <rect x="32" y="28" width="736" height="52" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <circle cx="58" cy="54" r="7" fill="url(#red2)"/>
+  <text x="78" y="61" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="20" font-weight="700">GASO</text>
+  <text x="632" y="61" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="13">GESTIÓN</text>
+  <rect x="32" y="98" width="736" height="320" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <path d="M80 360 C160 300 190 350 260 280 S380 250 440 190 S580 180 720 120" fill="none" stroke="#ffffff12" stroke-width="2"/>
+  <path d="M80 390 C180 340 220 380 300 320 S430 300 500 240 S640 230 740 170" fill="none" stroke="#ffffff0d" stroke-width="2"/>
+  <g>
+    <circle cx="220" cy="250" r="18" fill="url(#red2)" opacity=".22"/>
+    <circle cx="220" cy="250" r="7" fill="url(#red2)"/>
+    <circle cx="410" cy="300" r="18" fill="url(#red2)" opacity=".22"/>
+    <circle cx="410" cy="300" r="7" fill="url(#red2)"/>
+    <circle cx="590" cy="190" r="18" fill="url(#red2)" opacity=".22"/>
+    <circle cx="590" cy="190" r="7" fill="url(#red2)"/>
+  </g>
+  <text x="70" y="150" fill="url(#red2)" font-family="Montserrat,Arial,sans-serif" font-size="16" font-weight="700">COMBUSTIBLE MULTIEMPRESA</text>
+  <text x="70" y="180" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="13">Control de inventario y trazabilidad</text>
+  <rect x="70" y="210" width="190" height="54" rx="8" fill="#ffffff0a" stroke="#ffffff1a"/>
+  <text x="88" y="242" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">PHP · SQL · MAPA</text>
+</svg>
