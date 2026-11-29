@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de HTML | amdev</title>
+    <meta name="description" content="Guía de referencia de HTML: estructura del documento, elementos semánticos, atributos, formularios y accesibilidad, con ejemplos y enlaces oficiales.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso de HTML | amdev">
+    <meta property="og:description" content="Aprende HTML con una guía de referencia basada en MDN y WHATWG.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/html.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "HTML: estructura y semántica web",
+      "description": "Guía de referencia de HTML con ejemplos y enlaces a documentación oficial.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/html.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <span>HTML</span></p>
+                <h1 data-en="HTML <span>guide</span>" data-es="Guía de <span>HTML</span>">Guía de <span>HTML</span></h1>
+                <p class="lead" data-en="The vocabulary of the web: structure content with elements that browsers, search engines and assistive technologies can understand." data-es="El vocabulario de la web: estructura el contenido con elementos que navegadores, buscadores y tecnologías de asistencia puedan entender.">
+                    El vocabulario de la web: estructura el contenido con elementos que navegadores, buscadores y tecnologías de asistencia puedan entender.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Level: beginner" data-es="Nivel: inicial">Nivel: inicial</span>
+                    <span data-en="~45 min" data-es="~45 min">~45 min</span>
+                    <span data-en="Prerequisite: none" data-es="Prerrequisito: ninguno">Prerrequisito: ninguno</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start guide" data-es="Empezar guía">Empezar guía</a>
+                    <a class="btn btn-outline" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" data-en="Official docs" data-es="Documentación oficial">Documentación oficial</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. What is HTML?" data-es="1. ¿Qué es HTML?">1. ¿Qué es HTML?</a></li>
+                    <li><a href="#estructura" data-en="2. Document structure" data-es="2. Estructura de un documento">2. Estructura de un documento</a></li>
+                    <li><a href="#elementos" data-en="3. Elements and attributes" data-es="3. Elementos y atributos">3. Elementos y atributos</a></li>
+                    <li><a href="#formularios" data-en="4. Forms" data-es="4. Formularios">4. Formularios</a></li>
+                    <li><a href="#accesibilidad" data-en="5. Accessibility" data-es="5. Accesibilidad">5. Accesibilidad</a></li>
+                    <li><a href="#referencia" data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</a></li>
+                    <li><a href="#errores" data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</a></li>
+                    <li><a href="#recursos" data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. What is HTML?" data-es="1. ¿Qué es HTML?">1. ¿Qué es HTML?</h2>
+                    <p class="i18n-es">HTML (<em>HyperText Markup Language</em>) es el lenguaje de marcado que describe la estructura de una página web. No es un lenguaje de programación: define <strong>qué es</strong> cada parte del contenido —un título, un párrafo, una imagen, un enlace— para que el navegador pueda representarlo.</p>
+                    <p class="i18n-en" hidden>HTML (HyperText Markup Language) is the markup language that describes the structure of a web page. It is not a programming language: it defines <strong>what</strong> each piece of content is —a heading, a paragraph, an image, a link— so the browser can render it.</p>
+                    <p class="i18n-es">Un elemento se compone de una etiqueta de apertura, contenido y una etiqueta de cierre. Los atributos añaden información dentro de la etiqueta de apertura.</p>
+                    <p class="i18n-en" hidden>An element consists of an opening tag, content and a closing tag. Attributes add information inside the opening tag.</p>
+<pre><code>&lt;etiqueta atributo="valor"&gt;contenido&lt;/etiqueta&gt;
+&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;Enlace&lt;/a&gt;</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Idea clave:</strong> el navegador convierte esas etiquetas en el DOM (Document Object Model), el árbol de objetos que luego pueden leer CSS y JavaScript.</p>
+                        <p class="i18n-en" hidden><strong>Key idea:</strong> the browser turns those tags into the DOM (Document Object Model), the tree of objects that CSS and JavaScript can then read.</p>
+                    </div>
+                </section>
+
+                <section id="estructura">
+                    <h2 data-en="2. Document structure" data-es="2. Estructura de un documento">2. Estructura de un documento</h2>
+                    <p class="i18n-es">Todo documento HTML debería empezar con el doctype y declarar el idioma. Este esqueleto es un punto de partida seguro para cualquier página:</p>
+                    <p class="i18n-en" hidden>Every HTML document should begin with the doctype and declare the language. This skeleton is the safe starting point for any page:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Mi primera página | amdev&lt;/title&gt;
+  &lt;meta name="description" content="Descripción breve para buscadores y redes sociales."&gt;
+  &lt;link rel="icon" href="favicon.ico"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola, mundo&lt;/h1&gt;
+  &lt;p&gt;Contenido principal de la página.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    <ul>
+                        <li class="i18n-es"><code>&lt;!DOCTYPE html&gt;</code>: activa el modo estándar de representación.</li>
+                        <li class="i18n-en" hidden><code>&lt;!DOCTYPE html&gt;</code>: switches on standards rendering mode.</li>
+                        <li class="i18n-es"><code>lang</code>: declara el idioma del documento; ayuda a lectores de pantalla y traductores.</li>
+                        <li class="i18n-en" hidden><code>lang</code>: declares the document language; it helps screen readers and translators.</li>
+                        <li class="i18n-es"><code>charset="UTF-8"</code>: permite escribir acentos y símbolos sin problemas.</li>
+                        <li class="i18n-en" hidden><code>charset="UTF-8"</code>: allows accents and symbols without encoding issues.</li>
+                        <li class="i18n-es"><code>viewport</code>: hace que la página se adapte al ancho del móvil.</li>
+                        <li class="i18n-en" hidden><code>viewport</code>: makes the page adapt to the mobile screen width.</li>
+                        <li class="i18n-es"><code>&lt;title&gt;</code> y <code>description</code>: lo que ven los buscadores y las pestañas del navegador.</li>
+                        <li class="i18n-en" hidden><code>&lt;title&gt;</code> and <code>description</code>: what search engines and browser tabs show.</li>
+                    </ul>
+                </section>
+
+                <section id="elementos">
+                    <h2 data-en="3. Elements and attributes" data-es="3. Elementos y atributos">3. Elementos y atributos</h2>
+                    <p class="i18n-es">Hay elementos de contenido (<code>&lt;p&gt;</code>, <code>&lt;article&gt;</code>) y elementos vacíos que no tienen etiqueta de cierre (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>). Escribe los atributos entre comillas dobles.</p>
+                    <p class="i18n-en" hidden>There are content elements (<code>&lt;p&gt;</code>, <code>&lt;article&gt;</code>) and void elements with no closing tag (<code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>). Write attribute values in double quotes.</p>
+
+                    <h3 data-en="Global attributes you will use every day" data-es="Atributos globales que usarás a diario">Atributos globales que usarás a diario</h3>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Attribute" data-es="Atributo">Atributo</th><th data-en="Use" data-es="Uso">Uso</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>id</code></td><td data-en="Unique identifier; also an anchor for links" data-es="Identificador único; también sirve como ancla de enlaces">Identificador único; también sirve como ancla de enlaces</td></tr>
+                                <tr><td><code>class</code></td><td data-en="Reusable label for CSS and JavaScript" data-es="Etiqueta reutilizable para CSS y JavaScript">Etiqueta reutilizable para CSS y JavaScript</td></tr>
+                                <tr><td><code>data-*</code></td><td data-en="Your own data, readable from JavaScript" data-es="Datos propios, legibles desde JavaScript">Datos propios, legibles desde JavaScript</td></tr>
+                                <tr><td><code>aria-*</code></td><td data-en="Extra information for assistive technologies" data-es="Información extra para tecnologías de asistencia">Información extra para tecnologías de asistencia</td></tr>
+                                <tr><td><code>hidden</code></td><td data-en="Hides the element from the page" data-es="Oculta el elemento de la página">Oculta el elemento de la página</td></tr>
+                                <tr><td><code>title</code></td><td data-en="Advisory text shown on hover" data-es="Texto informativo al pasar el ratón">Texto informativo al pasar el ratón</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Atributo</th><th>Uso</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>id</code></td><td>Unique identifier; also an anchor for links</td></tr>
+                                <tr><td><code>class</code></td><td>Reusable label for CSS and JavaScript</td></tr>
+                                <tr><td><code>data-*</code></td><td>Your own data, readable from JavaScript</td></tr>
+                                <tr><td><code>aria-*</code></td><td>Extra information for assistive technologies</td></tr>
+                                <tr><td><code>hidden</code></td><td>Hides the element from the page</td></tr>
+                                <tr><td><code>title</code></td><td>Advisory text shown on hover</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 data-en="Semantic elements" data-es="Elementos semánticos">Elementos semánticos</h3>
+                    <p class="i18n-es">Elegir la etiqueta correcta comunica el propósito del contenido sin necesidad de clases extra.</p>
+                    <p class="i18n-en" hidden>Choosing the right tag communicates the purpose of the content without extra classes.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Element" data-es="Elemento">Elemento</th><th data-en="Purpose" data-es="Para qué sirve">Para qué sirve</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>&lt;header&gt;</code></td><td data-en="Introductory content for the page or a section" data-es="Contenido introductorio de la página o de una sección">Contenido introductorio de la página o de una sección</td></tr>
+                                <tr><td><code>&lt;nav&gt;</code></td><td data-en="Block of navigation links" data-es="Bloque de enlaces de navegación">Bloque de enlaces de navegación</td></tr>
+                                <tr><td><code>&lt;main&gt;</code></td><td data-en="Main content; only one per page" data-es="Contenido principal; solo uno por página">Contenido principal; solo uno por página</td></tr>
+                                <tr><td><code>&lt;article&gt;</code></td><td data-en="Self-contained content, reusable on its own" data-es="Contenido independiente, reutilizable por sí solo">Contenido independiente, reutilizable por sí solo</td></tr>
+                                <tr><td><code>&lt;section&gt;</code></td><td data-en="Thematic grouping, normally with a heading" data-es="Agrupación temática, normalmente con un encabezado">Agrupación temática, normalmente con un encabezado</td></tr>
+                                <tr><td><code>&lt;aside&gt;</code></td><td data-en="Complementary content such as a sidebar" data-es="Contenido complementario, como una barra lateral">Contenido complementario, como una barra lateral</td></tr>
+                                <tr><td><code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code></td><td data-en="Image or diagram with its caption" data-es="Imagen o diagrama con su pie">Imagen o diagrama con su pie</td></tr>
+                                <tr><td><code>&lt;time&gt;</code></td><td data-en="Date or time, optionally with datetime" data-es="Fecha u hora, opcionalmente con datetime">Fecha u hora, opcionalmente con datetime</td></tr>
+                                <tr><td><code>&lt;footer&gt;</code></td><td data-en="Closing content for the page or a section" data-es="Contenido de cierre de la página o de una sección">Contenido de cierre de la página o de una sección</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Element</th><th>Purpose</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>&lt;header&gt;</code></td><td>Introductory content for the page or a section</td></tr>
+                                <tr><td><code>&lt;nav&gt;</code></td><td>Block of navigation links</td></tr>
+                                <tr><td><code>&lt;main&gt;</code></td><td>Main content; only one per page</td></tr>
+                                <tr><td><code>&lt;article&gt;</code></td><td>Self-contained content, reusable on its own</td></tr>
+                                <tr><td><code>&lt;section&gt;</code></td><td>Thematic grouping, normally with a heading</td></tr>
+                                <tr><td><code>&lt;aside&gt;</code></td><td>Complementary content such as a sidebar</td></tr>
+                                <tr><td><code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code></td><td>Image or diagram with its caption</td></tr>
+                                <tr><td><code>&lt;time&gt;</code></td><td>Date or time, optionally with datetime</td></tr>
+                                <tr><td><code>&lt;footer&gt;</code></td><td>Closing content for the page or a section</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="formularios">
+                    <h2 data-en="4. Forms" data-es="4. Formularios">4. Formularios</h2>
+                    <p class="i18n-es">Un formulario envía datos al servidor. Cada control necesita un <code>name</code> (la clave del dato) y una etiqueta asociada mediante <code>for</code> + <code>id</code>.</p>
+                    <p class="i18n-en" hidden>A form sends data to the server. Every control needs a <code>name</code> (the data key) and a label associated through <code>for</code> + <code>id</code>.</p>
+<pre><code>&lt;form action="/contacto" method="post"&gt;
+  &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+  &lt;input id="nombre" name="nombre" type="text" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+
+  &lt;label for="tema"&gt;Tema&lt;/label&gt;
+  &lt;select id="tema" name="tema"&gt;
+    &lt;option value="web"&gt;Web&lt;/option&gt;
+    &lt;option value="ia"&gt;IA&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Importante:</strong> HTML solo envía y valida de forma básica. El servidor debe validar y escapar todos los datos recibidos antes de guardarlos o mostrarlos.</p>
+                        <p class="i18n-en" hidden><strong>Important:</strong> HTML only sends data and performs basic validation. The server must validate and escape every value it receives before storing or printing it.</p>
+                    </div>
+                </section>
+
+                <section id="accesibilidad">
+                    <h2 data-en="5. Accessibility" data-es="5. Accesibilidad">5. Accesibilidad</h2>
+                    <ul>
+                        <li class="i18n-es">Escribe un <code>alt</code> útil en las imágenes informativas y <code>alt=""</code> en las decorativas.</li>
+                        <li class="i18n-en" hidden>Write useful <code>alt</code> text for informative images and <code>alt=""</code> for decorative ones.</li>
+                        <li class="i18n-es">Usa los encabezados en orden: un <code>&lt;h1&gt;</code> por página y después <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>…</li>
+                        <li class="i18n-en" hidden>Use headings in order: one <code>&lt;h1&gt;</code> per page, then <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code>…</li>
+                        <li class="i18n-es">Asocia cada control de formulario con su <code>&lt;label&gt;</code>.</li>
+                        <li class="i18n-en" hidden>Associate every form control with its <code>&lt;label&gt;</code>.</li>
+                        <li class="i18n-es">No construyas botones con <code>&lt;div&gt;</code>: usa <code>&lt;button&gt;</code> o <code>&lt;a&gt;</code> según la acción.</li>
+                        <li class="i18n-en" hidden>Do not build buttons with <code>&lt;div&gt;</code>: use <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> depending on the action.</li>
+                        <li class="i18n-es">Indica el idioma con <code>lang</code> y cambia los atributos <code>aria-*</code> cuando el estado de un componente cambia.</li>
+                        <li class="i18n-en" hidden>Declare the language with <code>lang</code> and update <code>aria-*</code> attributes when a component's state changes.</li>
+                    </ul>
+                </section>
+
+                <section id="referencia">
+                    <h2 data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Tag" data-es="Etiqueta">Etiqueta</th><th data-en="Use" data-es="Uso">Uso</th><th data-en="Note" data-es="Nota">Nota</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>&lt;h1&gt;…&lt;h6&gt;</code></td><td data-en="Headings" data-es="Encabezados">Encabezados</td><td data-en="One h1 per page, no level jumps" data-es="Un h1 por página, sin saltos de nivel">Un h1 por página, sin saltos de nivel</td></tr>
+                                <tr><td><code>&lt;a href&gt;</code></td><td data-en="Links" data-es="Enlaces">Enlaces</td><td data-en="Add rel=&quot;noopener&quot; with target=&quot;_blank&quot;" data-es="Añade rel=&quot;noopener&quot; con target=&quot;_blank&quot;">Añade rel="noopener" con target="_blank"</td></tr>
+                                <tr><td><code>&lt;img src alt&gt;</code></td><td data-en="Images" data-es="Imágenes">Imágenes</td><td data-en="alt is required; add width and height" data-es="alt es obligatorio; añade width y height">alt es obligatorio; añade width y height</td></tr>
+                                <tr><td><code>&lt;ul&gt; / &lt;ol&gt;</code></td><td data-en="Lists" data-es="Listas">Listas</td><td data-en="Items use li" data-es="Cada elemento usa li">Cada elemento usa li</td></tr>
+                                <tr><td><code>&lt;table&gt;</code></td><td data-en="Tabular data" data-es="Datos tabulares">Datos tabulares</td><td data-en="Use th, thead and scope" data-es="Usa th, thead y scope">Usa th, thead y scope</td></tr>
+                                <tr><td><code>&lt;form&gt;</code></td><td data-en="User input" data-es="Entrada de datos">Entrada de datos</td><td data-en="method is get or post" data-es="method es get o post">method es get o post</td></tr>
+                                <tr><td><code>&lt;button&gt;</code></td><td data-en="Actions" data-es="Acciones">Acciones</td><td data-en="Default type inside a form is submit" data-es="Dentro de un form, por defecto es submit">Dentro de un form, por defecto es submit</td></tr>
+                                <tr><td><code>&lt;script&gt;</code></td><td data-en="JavaScript" data-es="JavaScript">JavaScript</td><td data-en="Use defer or place it at the end of body" data-es="Usa defer o colócalo al final de body">Usa defer o colócalo al final de body</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Tag</th><th>Use</th><th>Note</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>&lt;h1&gt;…&lt;h6&gt;</code></td><td>Headings</td><td>One h1 per page, no level jumps</td></tr>
+                                <tr><td><code>&lt;a href&gt;</code></td><td>Links</td><td>Add rel="noopener" with target="_blank"</td></tr>
+                                <tr><td><code>&lt;img src alt&gt;</code></td><td>Images</td><td>alt is required; add width and height</td></tr>
+                                <tr><td><code>&lt;ul&gt; / &lt;ol&gt;</code></td><td>Lists</td><td>Items use li</td></tr>
+                                <tr><td><code>&lt;table&gt;</code></td><td>Tabular data</td><td>Use th, thead and scope</td></tr>
+                                <tr><td><code>&lt;form&gt;</code></td><td>User input</td><td>method is get or post</td></tr>
+                                <tr><td><code>&lt;button&gt;</code></td><td>Actions</td><td>Default type inside a form is submit</td></tr>
+                                <tr><td><code>&lt;script&gt;</code></td><td>JavaScript</td><td>Use defer or place it at the end of body</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Divitis:</strong> usar <code>&lt;div&gt;</code> para todo en lugar de etiquetas semánticas.</li>
+                        <li class="i18n-en" hidden><strong>Divitis:</strong> using <code>&lt;div&gt;</code> for everything instead of semantic tags.</li>
+                        <li class="i18n-es"><strong>Imágenes sin <code>alt</code>:</strong> rompe la accesibilidad y deja pasar errores de carga.</li>
+                        <li class="i18n-en" hidden><strong>Images without <code>alt</code>:</strong> breaks accessibility and hides loading errors.</li>
+                        <li class="i18n-es"><strong>Saltar de <code>&lt;h1&gt;</code> a <code>&lt;h3&gt;</code>:</strong> el esquema del documento queda incompleto.</li>
+                        <li class="i18n-en" hidden><strong>Jumping from <code>&lt;h1&gt;</code> to <code>&lt;h3&gt;</code>:</strong> the document outline becomes incomplete.</li>
+                        <li class="i18n-es"><strong>Anidar enlaces o botones dentro de otros interactivos:</strong> produce un HTML inválido.</li>
+                        <li class="i18n-en" hidden><strong>Nesting links or buttons inside other interactive elements:</strong> produces invalid HTML.</li>
+                        <li class="i18n-es"><strong>Usar <code>&lt;br&gt;</code> para separar bloques:</strong> para eso existe el espaciado con CSS.</li>
+                        <li class="i18n-en" hidden><strong>Using <code>&lt;br&gt;</code> to separate blocks:</strong> that is what CSS spacing is for.</li>
+                        <li class="i18n-es"><strong>Controles sin <code>name</code>:</strong> el servidor nunca recibe ese valor.</li>
+                        <li class="i18n-en" hidden><strong>Controls without <code>name</code>:</strong> the server never receives that value.</li>
+                    </ul>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="MDN · HTML reference" data-es="MDN · Referencia HTML">MDN · Referencia HTML</strong>
+                            <span data-en="Elements, attributes and browser support" data-es="Elementos, atributos y compatibilidad">Elementos, atributos y compatibilidad</span>
+                        </a>
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Structuring_content" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="MDN · Structuring content" data-es="MDN · Estructurar el contenido">MDN · Estructurar el contenido</strong>
+                            <span data-en="Free course on HTML fundamentals" data-es="Curso gratuito de fundamentos HTML">Curso gratuito de fundamentos HTML</span>
+                        </a>
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Forms" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="MDN · Web forms" data-es="MDN · Formularios web">MDN · Formularios web</strong>
+                            <span data-en="Controls, validation and sending data" data-es="Controles, validación y envío de datos">Controles, validación y envío de datos</span>
+                        </a>
+                        <a class="resource-link" href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer">
+                            <strong>WHATWG · HTML Standard</strong>
+                            <span data-en="The living specification that browsers implement" data-es="La especificación viva que implementan los navegadores">La especificación viva que implementan los navegadores</span>
+                        </a>
+                        <a class="resource-link" href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="W3C · Markup validator" data-es="W3C · Validador de marcado">W3C · Validador de marcado</strong>
+                            <span data-en="Check your page for HTML errors" data-es="Comprueba tu página en busca de errores HTML">Comprueba tu página en busca de errores HTML</span>
+                        </a>
+                    </div>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Práctica:</strong> crea una página con <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, un <code>&lt;article&gt;</code> y <code>&lt;footer&gt;</code>; añade un formulario de contacto y pásalo por el validador.</p>
+                        <p class="i18n-en" hidden><strong>Practice:</strong> build a page with <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, an <code>&lt;article&gt;</code> and <code>&lt;footer&gt;</code>; add a contact form and run it through the validator.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="index.html" data-en="← All courses" data-es="← Todos los cursos">← Todos los cursos</a>
+            <a class="pager-next" href="css.html" data-en="Next: CSS →" data-es="Siguiente: CSS →">Siguiente: CSS →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

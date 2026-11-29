@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos | amdev · Guías de referencia</title>
+    <meta name="description" content="Guías de referencia gratuitas de HTML, CSS, JavaScript, PHP y React, basadas en documentación oficial y con ejemplos prácticos.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cursos | amdev">
+    <meta property="og:description" content="Guías de referencia de HTML, CSS, JavaScript, PHP y React con ejemplos y enlaces oficiales.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <span data-en="Courses" data-es="Cursos">Cursos</span></p>
+                <h1 data-en="Free <span>Courses</span>" data-es="Cursos <span>gratuitos</span>">Cursos <span>gratuitos</span></h1>
+                <p class="lead" data-en="Reference guides to learn web development from the fundamentals: five technologies, official sources and practical examples." data-es="Guías de referencia para aprender desarrollo web desde los fundamentos: cinco tecnologías, fuentes oficiales y ejemplos prácticos.">
+                    Guías de referencia para aprender desarrollo web desde los fundamentos: cinco tecnologías, fuentes oficiales y ejemplos prácticos.
+                </p>
+                <div class="course-meta">
+                    <span data-en="5 guides" data-es="5 guías">5 guías</span>
+                    <span data-en="Spanish / English" data-es="Español / Inglés">Español / Inglés</span>
+                    <span data-en="Based on official docs" data-es="Basadas en documentación oficial">Basadas en documentación oficial</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="course-index">
+            <div class="container">
+                <div class="callout tip">
+                    <p class="i18n-es"><strong>Cómo usar estas guías:</strong> cada curso es una referencia rápida, no un texto infinito. Empieza por «Fundamentos», copia los ejemplos y abre los enlaces de «Recursos oficiales» cuando quieras profundizar.</p>
+                    <p class="i18n-en" hidden><strong>How to use these guides:</strong> each course is a quick reference, not an endless textbook. Start with “Fundamentals”, try the examples and open the links in “Official resources” to go deeper.</p>
+                </div>
+
+                <div class="course-card-grid">
+                    <article class="course-card">
+                        <span class="course-card-tag">01 · HTML</span>
+                        <h3 data-en="Structure and semantics" data-es="Estructura y semántica">Estructura y semántica</h3>
+                        <p data-en="Document structure, semantic elements, attributes, forms and accessible images." data-es="Estructura del documento, elementos semánticos, atributos, formularios e imágenes accesibles.">
+                            Estructura del documento, elementos semánticos, atributos, formularios e imágenes accesibles.
+                        </p>
+                        <div class="course-meta">
+                            <span data-en="Beginner" data-es="Nivel inicial">Nivel inicial</span>
+                            <span data-en="~45 min" data-es="~45 min">~45 min</span>
+                        </div>
+                        <a class="btn" href="html.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">02 · CSS</span>
+                        <h3 data-en="Design and layout" data-es="Diseño y maquetación">Diseño y maquetación</h3>
+                        <p data-en="Cascade, specificity, box model, flexbox, grid, units and custom properties." data-es="Cascada, especificidad, modelo de caja, flexbox, grid, unidades y variables personalizadas.">
+                            Cascada, especificidad, modelo de caja, flexbox, grid, unidades y variables personalizadas.
+                        </p>
+                        <div class="course-meta">
+                            <span data-en="Beginner" data-es="Nivel inicial">Nivel inicial</span>
+                            <span data-en="~60 min" data-es="~60 min">~60 min</span>
+                        </div>
+                        <a class="btn" href="css.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">03 · JavaScript</span>
+                        <h3 data-en="Logic and interactivity" data-es="Lógica e interactividad">Lógica e interactividad</h3>
+                        <p data-en="Values, functions, arrays, DOM, events, promises and fetch with real examples." data-es="Valores, funciones, arrays, DOM, eventos, promesas y fetch con ejemplos reales.">
+                            Valores, funciones, arrays, DOM, eventos, promesas y fetch con ejemplos reales.
+                        </p>
+                        <div class="course-meta">
+                            <span data-en="Intermediate" data-es="Nivel intermedio">Nivel intermedio</span>
+                            <span data-en="~75 min" data-es="~75 min">~75 min</span>
+                        </div>
+                        <a class="btn" href="javascript.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">04 · PHP</span>
+                        <h3 data-en="Backend and forms" data-es="Backend y formularios">Backend y formularios</h3>
+                        <p data-en="Syntax, arrays, superglobals, output escaping and prepared queries with PDO." data-es="Sintaxis, arrays, superglobals, escapes de salida y consultas preparadas con PDO.">
+                            Sintaxis, arrays, superglobals, escapes de salida y consultas preparadas con PDO.
+                        </p>
+                        <div class="course-meta">
+                            <span data-en="Intermediate" data-es="Nivel intermedio">Nivel intermedio</span>
+                            <span data-en="~75 min" data-es="~75 min">~75 min</span>
+                        </div>
+                        <a class="btn" href="php.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">05 · React</span>
+                        <h3 data-en="Component interfaces" data-es="Interfaces con componentes">Interfaces con componentes</h3>
+                        <p data-en="JSX, props, state, events, effects and the hooks you will use every day." data-es="JSX, props, estado, eventos, efectos y los hooks que usarás a diario.">
+                            JSX, props, estado, eventos, efectos y los hooks que usarás a diario.
+                        </p>
+                        <div class="course-meta">
+                            <span data-en="Intermediate" data-es="Nivel intermedio">Nivel intermedio</span>
+                            <span data-en="~70 min" data-es="~70 min">~70 min</span>
+                        </div>
+                        <a class="btn" href="react.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+                </div>
+
+                <div class="tech-strip">
+                    <p class="tech-label" data-en="Official sources used" data-es="Fuentes oficiales consultadas">Fuentes oficiales consultadas</p>
+                    <div class="tech-tags">
+                        <a href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+                        <a href="https://html.spec.whatwg.org/multipage/" target="_blank" rel="noopener noreferrer">WHATWG HTML</a>
+                        <a href="https://www.w3.org/TR/css/" target="_blank" rel="noopener noreferrer">W3C CSS</a>
+                        <a href="https://tc39.es/ecma262/" target="_blank" rel="noopener noreferrer">ECMAScript</a>
+                        <a href="https://www.php.net/manual/es/" target="_blank" rel="noopener noreferrer">PHP.net</a>
+                        <a href="https://react.dev/reference/react" target="_blank" rel="noopener noreferrer">React</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

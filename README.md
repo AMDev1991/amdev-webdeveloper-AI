@@ -12,7 +12,7 @@
 
 Soy Alex M. Mesa, Desarrollador Web especializado en Inteligencia Artificial. Creo soluciones digitales inteligentes y de alto rendimiento para tu negocio.
 
-[Ver proyectos](#portafolio) · [Contactarme](#contacto) · [Sitio en vivo](https://amdev1991.github.io/amdev-webdeveloper-AI/)
+[Ver proyectos](#portafolio) · [Cursos](cursos/index.html) · [Contactarme](#contacto) · [Sitio en vivo](https://amdev1991.github.io/amdev-webdeveloper-AI/)
 
 ---
 
@@ -37,6 +37,22 @@ Soy Alex M. Mesa, Desarrollador Web especializado en Inteligencia Artificial. Cr
 | [Node AI](assets/project-node-ai.svg) | Node.js · API de IA · Automatización |
 | [Web ISDE](assets/project-isde.svg) | Portal institucional · Optimizado para SEO |
 | [Suite Enero](assets/project-suite.svg) | Preventa · Fichas y propuestas |
+
+---
+
+## Cursos
+
+Guías de referencia gratuitas y bilingües (ES/EN), basadas en documentación oficial, con ejemplos, tablas rápidas y errores comunes:
+
+| Curso | Contenido |
+| --- | --- |
+| [HTML](cursos/html.html) | Estructura del documento, elementos semánticos, atributos, formularios y accesibilidad. |
+| [CSS](cursos/css.html) | Cascada, selectores, modelo de caja, flexbox, grid, unidades y variables. |
+| [JavaScript](cursos/javascript.html) | Valores, funciones, arrays, DOM, eventos, promesas y `fetch`. |
+| [PHP](cursos/php.html) | Sintaxis, superglobals, formularios, escapes de salida y consultas con PDO. |
+| [React](cursos/react.html) | JSX, componentes, props, estado, eventos, efectos y hooks. |
+
+Fuentes: [MDN Web Docs](https://developer.mozilla.org/es/), [WHATWG](https://html.spec.whatwg.org/multipage/), [W3C](https://www.w3.org/TR/css/), [ECMAScript (TC39)](https://tc39.es/ecma262/), [PHP.net](https://www.php.net/manual/es/) y [React](https://react.dev/reference/react).
 
 ---
 
@@ -71,7 +87,11 @@ Cuéntame qué necesitas: una web, una integración con IA o automatizar proceso
 ```text
 amdev/
 ├── index.html
+├── cursos/
+│   ├── index.html
+│   └── html.html / css.html / javascript.html / php.html / react.html
 ├── assets/
+│   ├── site.css / site.js
 │   ├── hero.jpg / hero.webp
 │   ├── ico.jpg / ico.webp
 │   ├── project-*.svg
@@ -104,5 +124,6 @@ Pages publica automáticamente desde `main` / `(root)`. Para actualizar el sitio
 - `hero` e `icono` convertidos a WebP con respaldo JPG.
 - SEO básico: description, Open Graph, favicon y datos estructurados `Person`.
 - Accesibilidad: skip link, `focus-visible`, `aria-pressed`, `aria-expanded` y etiquetas en imágenes.
+- Pestaña «Cursos» en el menú, con cinco guías de referencia en `cursos/` y selector ES/EN compartido.
 
 </details>

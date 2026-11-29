@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de PHP | amdev</title>
+    <meta name="description" content="Guía de referencia de PHP: sintaxis, arrays, superglobals, formularios, PDO y buenas prácticas con enlaces al manual oficial.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso de PHP | amdev">
+    <meta property="og:description" content="Aprende PHP moderno con ejemplos de formularios, PDO y seguridad basados en el manual oficial.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/php.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "PHP: backend y formularios",
+      "description": "Guía de referencia de PHP con ejemplos y enlaces al manual oficial.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/php.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <span>PHP</span></p>
+                <h1 data-en="PHP <span>guide</span>" data-es="Guía de <span>PHP</span>">Guía de <span>PHP</span></h1>
+                <p class="lead" data-en="Server-side PHP: request handling, forms, escaping output and safe database access with PDO." data-es="PHP en el servidor: ciclo de petición, formularios, escapes de salida y acceso seguro a bases de datos con PDO.">
+                    PHP en el servidor: ciclo de petición, formularios, escapes de salida y acceso seguro a bases de datos con PDO.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Level: intermediate" data-es="Nivel: intermedio">Nivel: intermedio</span>
+                    <span data-en="~75 min" data-es="~75 min">~75 min</span>
+                    <span data-en="Prerequisite: HTML and HTTP basics" data-es="Prerrequisito: HTML y HTTP básicos">Prerrequisito: HTML y HTTP básicos</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start guide" data-es="Empezar guía">Empezar guía</a>
+                    <a class="btn btn-outline" href="https://www.php.net/manual/es/" target="_blank" rel="noopener noreferrer" data-en="Official manual" data-es="Manual oficial">Manual oficial</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. What is PHP?" data-es="1. ¿Qué es PHP?">1. ¿Qué es PHP?</a></li>
+                    <li><a href="#sintaxis" data-en="2. Syntax and arrays" data-es="2. Sintaxis y arrays">2. Sintaxis y arrays</a></li>
+                    <li><a href="#peticion" data-en="3. Requests and forms" data-es="3. Peticiones y formularios">3. Peticiones y formularios</a></li>
+                    <li><a href="#bd" data-en="4. Databases with PDO" data-es="4. Bases de datos con PDO">4. Bases de datos con PDO</a></li>
+                    <li><a href="#proyecto" data-en="5. Project structure" data-es="5. Estructura de un proyecto">5. Estructura de un proyecto</a></li>
+                    <li><a href="#referencia" data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</a></li>
+                    <li><a href="#errores" data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</a></li>
+                    <li><a href="#recursos" data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. What is PHP?" data-es="1. ¿Qué es PHP?">1. ¿Qué es PHP?</h2>
+                    <p class="i18n-es">PHP es un lenguaje de programación de servidor: el servidor ejecuta el código y envía al navegador solo el HTML resultante. Cada petición empieza desde cero: php lee la petición, ejecuta el script y responde.</p>
+                    <p class="i18n-en" hidden>PHP is a server-side programming language: the server runs the code and sends only the resulting HTML to the browser. Every request starts fresh: PHP reads the request, runs the script and responds.</p>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+$nombre = "amdev";
+echo "Hola, " . $nombre;
+</code></pre>
+                    <p class="i18n-es">Las etiquetas <code>&lt;?php … ?&gt;</code> delimitan el código PHP. Todo lo que quede fuera se envía tal cual al navegador. <code>declare(strict_types=1)</code> activa la comparación estricta de tipos en las llamadas a funciones.</p>
+                    <p class="i18n-en" hidden>The <code>&lt;?php … ?&gt;</code> tags delimit PHP code. Anything outside them is sent to the browser as-is. <code>declare(strict_types=1)</code> enables strict type checks in function calls.</p>
+                </section>
+
+                <section id="sintaxis">
+                    <h2 data-en="2. Syntax and arrays" data-es="2. Sintaxis y arrays">2. Sintaxis y arrays</h2>
+                    <p class="i18n-es">Las variables empiezan con <code>$</code>. Los tipos escalares son <code>string</code>, <code>int</code>, <code>float</code> y <code>bool</code>; también existen <code>array</code>, <code>null</code> y tipos compuestos como <code>object</code>.</p>
+                    <p class="i18n-en" hidden>Variables start with <code>$</code>. Scalar types are <code>string</code>, <code>int</code>, <code>float</code> and <code>bool</code>; there are also <code>array</code>, <code>null</code> and compound types such as <code>object</code>.</p>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+$edad = 30;
+$activo = true;
+
+$colores = ["rojo", "verde", "azul"];
+$persona = [
+    "nombre" =&gt; "Alex",
+    "rol" =&gt; "Developer",
+];
+
+echo $colores[0];
+echo $persona["nombre"];
+echo $persona["telefono"] ?? "no indicado";
+
+function saludar(string $nombre): string {
+    return "Hola, {$nombre}";
+}
+
+echo saludar("amdev");</code></pre>
+                    <p class="i18n-es"><code>??</code> devuelve el valor de la derecha si la clave no existe o es <code>null</code>. El operador <code>match</code> es una alternativa concisa a <code>switch</code> cuando comparas un valor con igualdad estricta.</p>
+                    <p class="i18n-en" hidden><code>??</code> returns the right-hand value when the key is missing or <code>null</code>. The <code>match</code> expression is a concise alternative to <code>switch</code> for strict equality comparisons.</p>
+                </section>
+
+                <section id="peticion">
+                    <h2 data-en="3. Requests and forms" data-es="3. Peticiones y formularios">3. Peticiones y formularios</h2>
+                    <p class="i18n-es">PHP expone la petición mediante superglobals: <code>$_GET</code> para la URL, <code>$_POST</code> para el cuerpo de un formulario y <code>$_SERVER</code> para datos del servidor y del método HTTP.</p>
+                    <p class="i18n-en" hidden>PHP exposes the request through superglobals: <code>$_GET</code> for the URL, <code>$_POST</code> for a form body and <code>$_SERVER</code> for server and HTTP method information.</p>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+$nombre = trim((string) filter_input(INPUT_POST, "nombre"));
+$email  = filter_input(INPUT_POST, "email", FILTER_VALIDATE_EMAIL);
+
+if ($_SERVER["REQUEST_METHOD"] === "POST" &amp;&amp; $email !== false) {
+    echo "&lt;p&gt;Gracias, " . htmlspecialchars($nombre, ENT_QUOTES, "UTF-8") . "&lt;/p&gt;";
+} else {
+    echo "&lt;p&gt;Revisa el formulario.&lt;/p&gt;";
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Regla de oro:</strong> valida la entrada y escapa la salida. <code>htmlspecialchars()</code> con <code>ENT_QUOTES</code> y <code>UTF-8</code> evita que un dato se interprete como HTML.</p>
+                        <p class="i18n-en" hidden><strong>Golden rule:</strong> validate input and escape output. <code>htmlspecialchars()</code> with <code>ENT_QUOTES</code> and <code>UTF-8</code> stops data from being interpreted as HTML.</p>
+                    </div>
+                    <p class="i18n-es">Para formularios que cambian estado, añade además un token CSRF y comprueba el método HTTP en el servidor.</p>
+                    <p class="i18n-en" hidden>For forms that change state, also add a CSRF token and check the HTTP method on the server.</p>
+                </section>
+
+                <section id="bd">
+                    <h2 data-en="4. Databases with PDO" data-es="4. Bases de datos con PDO">4. Bases de datos con PDO</h2>
+                    <p class="i18n-es">PDO es la capa de abstracción incluida en PHP. Las <strong>consultas preparadas</strong> separan la SQL de los valores y son la forma habitual de evitar inyección SQL.</p>
+                    <p class="i18n-en" hidden>PDO is PHP's database abstraction layer. <strong>Prepared statements</strong> keep SQL separate from values and are the standard way to prevent SQL injection.</p>
+<pre><code>&lt;?php
+declare(strict_types=1);
+
+$dsn = "mysql:host=127.0.0.1;dbname=amdev;charset=utf8mb4";
+$pdo = new PDO($dsn, getenv("DB_USER"), getenv("DB_PASS"), [
+    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+]);
+
+$stmt = $pdo-&gt;prepare("SELECT id, nombre FROM usuarios WHERE email = :email");
+$stmt-&gt;execute(["email" =&gt; $email]);
+
+foreach ($stmt-&gt;fetchAll() as $usuario) {
+    echo htmlspecialchars($usuario["nombre"], ENT_QUOTES, "UTF-8") . "&lt;br&gt;";
+}</code></pre>
+                    <p class="i18n-es">Guarda las credenciales en variables de entorno, nunca en un archivo publicado. Completa los campos permitidos explícitamente en el <code>SELECT</code> en lugar de usar <code>SELECT *</code>.</p>
+                    <p class="i18n-en" hidden>Keep credentials in environment variables, never in a published file. List the columns you need explicitly in the <code>SELECT</code> instead of using <code>SELECT *</code>.</p>
+                </section>
+
+                <section id="proyecto">
+                    <h2 data-en="5. Project structure" data-es="5. Estructura de un proyecto">5. Estructura de un proyecto</h2>
+                    <p class="i18n-es">Un proyecto pequeño puede funcionar con <code>include</code> o <code>require</code>; cuando crece, conviene usar Composer para la autoloading de clases y seguir los estándares PSR de PHP-FIG.</p>
+                    <p class="i18n-en" hidden>A small project can rely on <code>include</code> or <code>require</code>; as it grows, use Composer for class autoloading and follow the PSR standards from PHP-FIG.</p>
+<pre><code>proyecto/
+├── public/          # document root: index.php, assets
+├── src/              # clases y lógica de negocio
+├── config/           # configuración (fuera del document root)
+├── vendor/           # dependencias de Composer
+└── composer.json</code></pre>
+<pre><code>&lt;?php
+require __DIR__ . "/../vendor/autoload.php";
+
+use Amdev\Contacto\Formulario;
+
+$formulario = new Formulario($_POST);</code></pre>
+                    <p class="i18n-es"><code>require</code> detiene la ejecución si el archivo no existe; <code>include</code> solo avisa. PSR-12 define el estilo de código y PSR-4 el mapeo de namespaces a carpetas.</p>
+                    <p class="i18n-en" hidden><code>require</code> stops execution if the file is missing; <code>include</code> only warns. PSR-12 defines code style and PSR-4 maps namespaces to directories.</p>
+                </section>
+
+                <section id="referencia">
+                    <h2 data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Name" data-es="Nombre">Nombre</th><th data-en="Use" data-es="Uso">Uso</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>$_GET</code></td><td data-en="Query string parameters" data-es="Parámetros de la URL">Parámetros de la URL</td></tr>
+                                <tr><td><code>$_POST</code></td><td data-en="Form data sent with POST" data-es="Datos de formulario enviados por POST">Datos de formulario enviados por POST</td></tr>
+                                <tr><td><code>$_SERVER</code></td><td data-en="Method, headers and paths" data-es="Método, cabeceras y rutas">Método, cabeceras y rutas</td></tr>
+                                <tr><td><code>htmlspecialchars()</code></td><td data-en="Escape output before printing" data-es="Escapar la salida antes de imprimir">Escapar la salida antes de imprimir</td></tr>
+                                <tr><td><code>filter_input()</code></td><td data-en="Read and filter request data" data-es="Leer y filtrar datos de la petición">Leer y filtrar datos de la petición</td></tr>
+                                <tr><td><code>PDO::prepare()</code></td><td data-en="Prepared SQL statement" data-es="Sentencia SQL preparada">Sentencia SQL preparada</td></tr>
+                                <tr><td><code>require / include</code></td><td data-en="Load another PHP file" data-es="Cargar otro archivo PHP">Cargar otro archivo PHP</td></tr>
+                                <tr><td><code>?? / ?:</code></td><td data-en="Default value for null / falsy" data-es="Valor por defecto para null / falso">Valor por defecto para null / falso</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Name</th><th>Use</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>$_GET</code></td><td>Query string parameters</td></tr>
+                                <tr><td><code>$_POST</code></td><td>Form data sent with POST</td></tr>
+                                <tr><td><code>$_SERVER</code></td><td>Method, headers and paths</td></tr>
+                                <tr><td><code>htmlspecialchars()</code></td><td>Escape output before printing</td></tr>
+                                <tr><td><code>filter_input()</code></td><td>Read and filter request data</td></tr>
+                                <tr><td><code>PDO::prepare()</code></td><td>Prepared SQL statement</td></tr>
+                                <tr><td><code>require / include</code></td><td>Load another PHP file</td></tr>
+                                <tr><td><code>?? / ?:</code></td><td>Default value for null / falsy</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Imprimir datos sin escapar:</strong> abre la puerta a XSS.</li>
+                        <li class="i18n-en" hidden><strong>Printing unescaped data:</strong> opens the door to XSS.</li>
+                        <li class="i18n-es"><strong>Concatenar valores en SQL:</strong> usa siempre consultas preparadas.</li>
+                        <li class="i18n-en" hidden><strong>Concatenating values into SQL:</strong> always use prepared statements.</li>
+                        <li class="i18n-es"><strong>Usar <code>$_REQUEST</code>:</strong> mezcla GET y POST; elige la fuente explícitamente.</li>
+                        <li class="i18n-en" hidden><strong>Using <code>$_REQUEST</code>:</strong> it mixes GET and POST; choose the source explicitly.</li>
+                        <li class="i18n-es"><strong>Dejar <code>display_errors</code> activo en producción:</strong> filtra rutas y credenciales.</li>
+                        <li class="i18n-en" hidden><strong>Leaving <code>display_errors</code> on in production:</strong> it leaks paths and credentials.</li>
+                        <li class="i18n-es"><strong>Confiar en el nombre de un archivo subido:</strong> valida tipo, tamaño y guarda con un nombre propio.</li>
+                        <li class="i18n-en" hidden><strong>Trusting an uploaded file's name:</strong> validate type and size and store it under your own name.</li>
+                        <li class="i18n-es"><strong>Mezclar HTML y lógica en el mismo archivo sin orden:</strong> separa plantillas, controladores y datos.</li>
+                        <li class="i18n-en" hidden><strong>Mixing HTML and logic in one disorganized file:</strong> separate templates, controllers and data.</li>
+                    </ul>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://www.php.net/manual/es/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="PHP · Official manual" data-es="PHP · Manual oficial">PHP · Manual oficial</strong>
+                            <span data-en="Functions, language reference and examples" data-es="Funciones, referencia del lenguaje y ejemplos">Funciones, referencia del lenguaje y ejemplos</span>
+                        </a>
+                        <a class="resource-link" href="https://www.php.net/manual/es/tutorial.php" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="PHP · Tutorial" data-es="PHP · Tutorial">PHP · Tutorial</strong>
+                            <span data-en="Start from the official step-by-step guide" data-es="Empieza con la guía oficial paso a paso">Empieza con la guía oficial paso a paso</span>
+                        </a>
+                        <a class="resource-link" href="https://www.php.net/manual/es/pdo.prepare.php" target="_blank" rel="noopener noreferrer">
+                            <strong>PHP · PDO::prepare</strong>
+                            <span data-en="Prepared statements reference" data-es="Referencia de consultas preparadas">Referencia de consultas preparadas</span>
+                        </a>
+                        <a class="resource-link" href="https://www.php.net/manual/es/function.htmlspecialchars.php" target="_blank" rel="noopener noreferrer">
+                            <strong>PHP · htmlspecialchars</strong>
+                            <span data-en="Output escaping reference" data-es="Referencia de escapes de salida">Referencia de escapes de salida</span>
+                        </a>
+                        <a class="resource-link" href="https://www.php-fig.org/psr/" target="_blank" rel="noopener noreferrer">
+                            <strong>PHP-FIG · PSR standards</strong>
+                            <span data-en="Community standards for autoloading and code style" data-es="Estándares de la comunidad para autoloading y estilo">Estándares de la comunidad para autoloading y estilo</span>
+                        </a>
+                    </div>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Práctica:</strong> crea un formulario de contacto que valide el email, muestre los datos escapados y guarde el mensaje con una consulta preparada.</p>
+                        <p class="i18n-en" hidden><strong>Practice:</strong> build a contact form that validates the email, prints escaped data and stores the message with a prepared statement.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="javascript.html" data-en="← Previous: JavaScript" data-es="← Anterior: JavaScript">← Anterior: JavaScript</a>
+            <a class="pager-next" href="react.html" data-en="Next: React →" data-es="Siguiente: React →">Siguiente: React →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

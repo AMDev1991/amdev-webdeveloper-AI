@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de React | amdev</title>
+    <meta name="description" content="Guía de referencia de React: JSX, componentes, props, estado, eventos, efectos y hooks, con ejemplos de la documentación oficial.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso de React | amdev">
+    <meta property="og:description" content="Aprende React con ejemplos de componentes, estado y hooks basados en la documentación oficial.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/react.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "React: interfaces con componentes",
+      "description": "Guía de referencia de React con ejemplos y enlaces a la documentación oficial.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/react.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <span>React</span></p>
+                <h1 data-en="React <span>guide</span>" data-es="Guía de <span>React</span>">Guía de <span>React</span></h1>
+                <p class="lead" data-en="Build interfaces from small components: JSX, props, state, events and the hooks you will use every day." data-es="Construye interfaces a partir de pequeños componentes: JSX, props, estado, eventos y los hooks que usarás a diario.">
+                    Construye interfaces a partir de pequeños componentes: JSX, props, estado, eventos y los hooks que usarás a diario.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Level: intermediate" data-es="Nivel: intermedio">Nivel: intermedio</span>
+                    <span data-en="~70 min" data-es="~70 min">~70 min</span>
+                    <span data-en="Prerequisite: modern JavaScript" data-es="Prerrequisito: JavaScript moderno">Prerrequisito: JavaScript moderno</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start guide" data-es="Empezar guía">Empezar guía</a>
+                    <a class="btn btn-outline" href="https://react.dev/learn" target="_blank" rel="noopener noreferrer" data-en="Official docs" data-es="Documentación oficial">Documentación oficial</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. What is React?" data-es="1. ¿Qué es React?">1. ¿Qué es React?</a></li>
+                    <li><a href="#jsx" data-en="2. JSX rules" data-es="2. Reglas de JSX">2. Reglas de JSX</a></li>
+                    <li><a href="#props" data-en="3. Components and props" data-es="3. Componentes y props">3. Componentes y props</a></li>
+                    <li><a href="#estado" data-en="4. State and events" data-es="4. Estado y eventos">4. Estado y eventos</a></li>
+                    <li><a href="#efectos" data-en="5. Effects and data" data-es="5. Efectos y datos">5. Efectos y datos</a></li>
+                    <li><a href="#hooks" data-en="6. Hook reference" data-es="6. Referencia de hooks">6. Referencia de hooks</a></li>
+                    <li><a href="#errores" data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</a></li>
+                    <li><a href="#recursos" data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. What is React?" data-es="1. ¿Qué es React?">1. ¿Qué es React?</h2>
+                    <p class="i18n-es">React es una biblioteca de JavaScript para construir interfaces de usuario. Describe la interfaz como <strong>componentes</strong> que devuelven HTML, y React actualiza el DOM cuando cambian los datos.</p>
+                    <p class="i18n-en" hidden>React is a JavaScript library for building user interfaces. You describe the UI as <strong>components</strong> that return markup, and React updates the DOM when data changes.</p>
+<pre><code>import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(&lt;App /&gt;);</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Antes de empezar:</strong> JSX y los imports necesitan un proyecto con herramientas de construcción. La guía oficial explica cómo crear uno; los ejemplos de abajo se escriben dentro de archivos <code>.jsx</code>.</p>
+                        <p class="i18n-en" hidden><strong>Before you start:</strong> JSX and imports need a project with a build tool. The official guide explains how to create one; the examples below live in <code>.jsx</code> files.</p>
+                    </div>
+                </section>
+
+                <section id="jsx">
+                    <h2 data-en="2. JSX rules" data-es="2. Reglas de JSX">2. Reglas de JSX</h2>
+                    <p class="i18n-es">JSX es una sintaxis similar a HTML dentro de JavaScript. Un componente devuelve un único elemento raíz (o un <code>Fragment</code>), usa <code>className</code> en lugar de <code>class</code> y propiedades en <code>camelCase</code> como <code>onClick</code>.</p>
+                    <p class="i18n-en" hidden>JSX is an HTML-like syntax inside JavaScript. A component returns a single root element (or a <code>Fragment</code>), uses <code>className</code> instead of <code>class</code>, and camelCase props such as <code>onClick</code>.</p>
+<pre><code>export default function Tarjeta() {
+  const anio = new Date().getFullYear();
+
+  return (
+    &lt;article className="tarjeta"&gt;
+      &lt;h2&gt;amdev&lt;/h2&gt;
+      &lt;p&gt;Web Developer + IA · {anio}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+                    <p class="i18n-es">Las llaves <code>{ }</code> introducen expresiones de JavaScript. Si necesitas varios hermanos sin añadir un div, envuélvelos con <code>&lt;&gt; … &lt;/&gt;</code>.</p>
+                    <p class="i18n-en" hidden>Braces <code>{ }</code> introduce JavaScript expressions. If you need several siblings without adding a div, wrap them with <code>&lt;&gt; … &lt;/&gt;</code>.</p>
+                </section>
+
+                <section id="props">
+                    <h2 data-en="3. Components and props" data-es="3. Componentes y props">3. Componentes y props</h2>
+                    <p class="i18n-es">Una prop es un dato que el componente padre pasa al hijo. Las props son de solo lectura: el hijo nunca debe modificarlas.</p>
+                    <p class="i18n-en" hidden>A prop is data passed from a parent component to a child. Props are read-only: a child must never modify them.</p>
+<pre><code>function Boton({ etiqueta, onClick }) {
+  return &lt;button type="button" onClick={onClick}&gt;{etiqueta}&lt;/button&gt;;
+}
+
+function Panel({ children }) {
+  return &lt;section className="panel"&gt;{children}&lt;/section&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;Panel&gt;
+      &lt;Boton etiqueta="Ver guía" onClick={() =&gt; alert("Listo")} /&gt;
+    &lt;/Panel&gt;
+  );
+}</code></pre>
+                    <p class="i18n-es"><code>children</code> es la prop especial que contiene lo que escribes entre la apertura y el cierre del componente.</p>
+                    <p class="i18n-en" hidden><code>children</code> is the special prop containing whatever you write between a component's opening and closing tags.</p>
+                </section>
+
+                <section id="estado">
+                    <h2 data-en="4. State and events" data-es="4. Estado y eventos">4. Estado y eventos</h2>
+                    <p class="i18n-es">El estado es memoria local de un componente. Se crea con <code>useState</code> y se actualiza con su función setter. React vuelve a renderizar cuando el estado cambia.</p>
+                    <p class="i18n-en" hidden>State is a component's local memory. It is created with <code>useState</code> and changed through its setter function. React re-renders when state changes.</p>
+<pre><code>import { useState } from "react";
+
+export default function Contador() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;button onClick={() =&gt; setCount(c =&gt; c + 1)}&gt;
+      Clics: {count}
+    &lt;/button&gt;
+  );
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>No mutues el estado:</strong> <code>items.push(x)</code> no provoca un renderizado. Crea un array nuevo: <code>setItems([...items, x])</code>. La forma funcional <code>c =&gt; c + 1</code> evita valores obsoletos cuando hay varias actualizaciones seguidas.</p>
+                        <p class="i18n-en" hidden><strong>Do not mutate state:</strong> <code>items.push(x)</code> will not trigger a render. Create a new array: <code>setItems([...items, x])</code>. The functional form <code>c =&gt; c + 1</code> avoids stale values with consecutive updates.</p>
+                    </div>
+                    <p class="i18n-es">Los formularios controlados guardan el valor del input en estado y usan <code>onChange</code> para sincronizarlo.</p>
+                    <p class="i18n-en" hidden>Controlled forms keep the input value in state and use <code>onChange</code> to synchronize it.</p>
+<pre><code>const [nombre, setNombre] = useState("");
+
+&lt;input
+  value={nombre}
+  onChange={event =&gt; setNombre(event.target.value)}
+/&gt;</code></pre>
+                </section>
+
+                <section id="efectos">
+                    <h2 data-en="5. Effects and data" data-es="5. Efectos y datos">5. Efectos y datos</h2>
+                    <p class="i18n-es"><code>useEffect</code> sincroniza el componente con algo externo: una petición, un temporizador o una suscripción. Devuelve una función de limpieza para cancelar lo que empezó.</p>
+                    <p class="i18n-en" hidden><code>useEffect</code> synchronizes a component with something external: a request, a timer or a subscription. Return a cleanup function to cancel what you started.</p>
+<pre><code>import { useEffect, useState } from "react";
+
+export default function Usuarios() {
+  const [usuarios, setUsuarios] = useState([]);
+  const [error, setError] = useState(null);
+
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+
+    async function cargar() {
+      try {
+        const response = await fetch("/api/usuarios", { signal: controller.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        setUsuarios(await response.json());
+      } catch (err) {
+        if (err.name !== "AbortError") setError("No se pudo cargar");
+      }
+    }
+
+    cargar();
+    return () =&gt; controller.abort();
+  }, []);
+
+  if (error) return &lt;p&gt;{error}&lt;/p&gt;;
+
+  return &lt;ul&gt;{usuarios.map(u =&gt; &lt;li key={u.id}&gt;{u.nombre}&lt;/li&gt;)}&lt;/ul&gt;;
+}</code></pre>
+                    <p class="i18n-es">El array de dependencias <code>[]</code> indica que el efecto se ejecute una vez al montar. Si usas una variable dentro del efecto, inclúyela en ese array.</p>
+                    <p class="i18n-en" hidden>The <code>[]</code> dependency array means the effect runs once on mount. If you use a variable inside the effect, include it in that array.</p>
+                </section>
+
+                <section id="hooks">
+                    <h2 data-en="6. Hook reference" data-es="6. Referencia de hooks">6. Referencia de hooks</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Hook" data-es="Hook">Hook</th><th data-en="Use it for" data-es="Para qué usarlo">Para qué usarlo</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>useState</code></td><td data-en="Local state that triggers a re-render" data-es="Estado local que provoca un nuevo renderizado">Estado local que provoca un nuevo renderizado</td></tr>
+                                <tr><td><code>useEffect</code></td><td data-en="Synchronize with external systems" data-es="Sincronizar con sistemas externos">Sincronizar con sistemas externos</td></tr>
+                                <tr><td><code>useRef</code></td><td data-en="A mutable value that does not re-render; DOM refs" data-es="Un valor mutable que no renderiza; referencias al DOM">Un valor mutable que no renderiza; referencias al DOM</td></tr>
+                                <tr><td><code>useMemo</code></td><td data-en="Cache an expensive calculation" data-es="Memorizar un cálculo costoso">Memorizar un cálculo costoso</td></tr>
+                                <tr><td><code>useCallback</code></td><td data-en="Keep a function identity stable" data-es="Mantener estable la identidad de una función">Mantener estable la identidad de una función</td></tr>
+                                <tr><td><code>useContext</code></td><td data-en="Read a value provided by a context" data-es="Leer un valor aportado por un contexto">Leer un valor aportado por un contexto</td></tr>
+                                <tr><td><code>useReducer</code></td><td data-en="Complex state transitions in one reducer" data-es="Transiciones de estado complejas en un reducer">Transiciones de estado complejas en un reducer</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Hook</th><th>Use it for</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>useState</code></td><td>Local state that triggers a re-render</td></tr>
+                                <tr><td><code>useEffect</code></td><td>Synchronize with external systems</td></tr>
+                                <tr><td><code>useRef</code></td><td>A mutable value that does not re-render; DOM refs</td></tr>
+                                <tr><td><code>useMemo</code></td><td>Cache an expensive calculation</td></tr>
+                                <tr><td><code>useCallback</code></td><td>Keep a function identity stable</td></tr>
+                                <tr><td><code>useContext</code></td><td>Read a value provided by a context</td></tr>
+                                <tr><td><code>useReducer</code></td><td>Complex state transitions in one reducer</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">Los hooks se llaman en el nivel superior del componente, nunca dentro de condicionales o bucles.</p>
+                    <p class="i18n-en" hidden>Hooks are called at the top level of a component, never inside conditionals or loops.</p>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Mutar el estado:</strong> usa siempre el setter con un valor nuevo.</li>
+                        <li class="i18n-en" hidden><strong>Mutating state:</strong> always use the setter with a new value.</li>
+                        <li class="i18n-es"><strong>Usar el índice como <code>key</code>:</strong> provoca errores al reordenar listas; usa un id estable.</li>
+                        <li class="i18n-en" hidden><strong>Using the index as <code>key</code>:</strong> it breaks when lists are reordered; use a stable id.</li>
+                        <li class="i18n-es"><strong>Efectos sin limpieza:</strong> cancela temporizadores, peticiones y suscripciones.</li>
+                        <li class="i18n-en" hidden><strong>Effects without cleanup:</strong> cancel timers, requests and subscriptions.</li>
+                        <li class="i18n-es"><strong>LLamar hooks dentro de <code>if</code>:</strong> altera el orden entre renderizados.</li>
+                        <li class="i18n-en" hidden><strong>Calling hooks inside <code>if</code>:</strong> it changes their order between renders.</li>
+                        <li class="i18n-es"><strong>Usar <code>class</code> en JSX:</strong> la propiedad correcta es <code>className</code>.</li>
+                        <li class="i18n-en" hidden><strong>Using <code>class</code> in JSX:</strong> the correct prop is <code>className</code>.</li>
+                        <li class="i18n-es"><strong>Añadir estado para todo:</strong> si algo se puede calcular a partir de props o estado existente, calúlalo en el renderizado.</li>
+                        <li class="i18n-en" hidden><strong>Adding state for everything:</strong> if something can be derived from props or existing state, compute it during render.</li>
+                    </ul>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="React · Learn" data-es="React · Aprender">React · Aprender</strong>
+                            <span data-en="The official interactive course" data-es="El curso oficial interactivo">El curso oficial interactivo</span>
+                        </a>
+                        <a class="resource-link" href="https://es.react.dev/learn" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="React · Learn in Spanish" data-es="React · Aprender en español">React · Aprender en español</strong>
+                            <span data-en="Official documentation in Spanish" data-es="Documentación oficial en español">Documentación oficial en español</span>
+                        </a>
+                        <a class="resource-link" href="https://react.dev/reference/react" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="React · API reference" data-es="React · Referencia de la API">React · Referencia de la API</strong>
+                            <span data-en="Components, hooks and APIs" data-es="Componentes, hooks y APIs">Componentes, hooks y APIs</span>
+                        </a>
+                        <a class="resource-link" href="https://es.react.dev/reference/react/useState" target="_blank" rel="noopener noreferrer">
+                            <strong>React · useState</strong>
+                            <span data-en="State hook reference in Spanish" data-es="Referencia del hook useState en español">Referencia del hook useState en español</span>
+                        </a>
+                        <a class="resource-link" href="https://es.react.dev/reference/react/useEffect" target="_blank" rel="noopener noreferrer">
+                            <strong>React · useEffect</strong>
+                            <span data-en="Effect hook reference in Spanish" data-es="Referencia del hook useEffect en español">Referencia del hook useEffect en español</span>
+                        </a>
+                    </div>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Práctica:</strong> crea un componente de lista de tareas con <code>useState</code>, un input controlado y claves estables; después mueve la carga inicial a <code>useEffect</code>.</p>
+                        <p class="i18n-en" hidden><strong>Practice:</strong> build a to-do list component with <code>useState</code>, a controlled input and stable keys; then move the initial load into <code>useEffect</code>.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="php.html" data-en="← Previous: PHP" data-es="← Anterior: PHP">← Anterior: PHP</a>
+            <a class="pager-next" href="index.html" data-en="All courses →" data-es="Todos los cursos →">Todos los cursos →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

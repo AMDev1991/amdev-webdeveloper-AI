@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de CSS | amdev</title>
+    <meta name="description" content="Guía de referencia de CSS: cascada, selectores, modelo de caja, flexbox, grid, unidades, variables y consultas de medios.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso de CSS | amdev">
+    <meta property="og:description" content="Aprende CSS con ejemplos prácticos y enlaces a la documentación de MDN y W3C.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/css.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "CSS: diseño y maquetación web",
+      "description": "Guía de referencia de CSS con ejemplos y enlaces a documentación oficial.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/css.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <span>CSS</span></p>
+                <h1 data-en="CSS <span>guide</span>" data-es="Guía de <span>CSS</span>">Guía de <span>CSS</span></h1>
+                <p class="lead" data-en="Cascading Style Sheets: the rules that turn HTML structure into a designed, responsive interface." data-es="Cascading Style Sheets: las reglas que convierten la estructura HTML en una interfaz diseñada y adaptable.">
+                    Cascading Style Sheets: las reglas que convierten la estructura HTML en una interfaz diseñada y adaptable.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Level: beginner" data-es="Nivel: inicial">Nivel: inicial</span>
+                    <span data-en="~60 min" data-es="~60 min">~60 min</span>
+                    <span data-en="Prerequisite: basic HTML" data-es="Prerrequisito: HTML básico">Prerrequisito: HTML básico</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start guide" data-es="Empezar guía">Empezar guía</a>
+                    <a class="btn btn-outline" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" data-en="Official docs" data-es="Documentación oficial">Documentación oficial</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. How CSS works" data-es="1. Cómo funciona CSS">1. Cómo funciona CSS</a></li>
+                    <li><a href="#selectores" data-en="2. Selectors and cascade" data-es="2. Selectores y cascada">2. Selectores y cascada</a></li>
+                    <li><a href="#caja" data-en="3. The box model" data-es="3. El modelo de caja">3. El modelo de caja</a></li>
+                    <li><a href="#layout" data-en="4. Flexbox and grid" data-es="4. Flexbox y grid">4. Flexbox y grid</a></li>
+                    <li><a href="#unidades" data-en="5. Units, variables and media" data-es="5. Unidades, variables y media">5. Unidades, variables y media</a></li>
+                    <li><a href="#referencia" data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</a></li>
+                    <li><a href="#errores" data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</a></li>
+                    <li><a href="#recursos" data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. How CSS works" data-es="1. Cómo funciona CSS">1. Cómo funciona CSS</h2>
+                    <p class="i18n-es">CSS aplica estilos a los elementos del DOM mediante reglas. Cada regla tiene un <strong>selector</strong> y un bloque de <strong>declaraciones</strong> escritas como <code>propiedad: valor;</code>.</p>
+                    <p class="i18n-en" hidden>CSS applies styles to DOM elements through rules. Each rule has a <strong>selector</strong> and a block of <strong>declarations</strong> written as <code>property: value;</code>.</p>
+<pre><code>.tarjeta {
+  color: #ffffff;
+  background: #121212;
+  border-radius: 8px;
+}
+
+&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>La C en CSS:</strong> cuando dos reglas afectan al mismo elemento, gana la más específica; si empatan, gana la que aparece más tarde en el código.</p>
+                        <p class="i18n-en" hidden><strong>The C in CSS:</strong> when two rules target the same element, the more specific one wins; if they tie, the one later in the source wins.</p>
+                    </div>
+                </section>
+
+                <section id="selectores">
+                    <h2 data-en="2. Selectors and cascade" data-es="2. Selectores y cascada">2. Selectores y cascada</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Selector" data-es="Selector">Selector</th><th data-en="Matches" data-es="Selecciona">Selecciona</th><th data-en="Specificity" data-es="Especificidad">Especificidad</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>p</code></td><td data-en="All paragraph elements" data-es="Todos los párrafos">Todos los párrafos</td><td data-en="Lowest" data-es="La más baja">La más baja</td></tr>
+                                <tr><td><code>.card</code></td><td data-en="Elements with the .card class" data-es="Elementos con la clase .card">Elementos con la clase .card</td><td data-en="Medium" data-es="Media">Media</td></tr>
+                                <tr><td><code>#main</code></td><td data-en="Element with that id" data-es="Elemento con ese id">Elemento con ese id</td><td data-en="High" data-es="Alta">Alta</td></tr>
+                                <tr><td><code>input[type="email"]</code></td><td data-en="Attribute value" data-es="Valor de atributo">Valor de atributo</td><td data-en="Like a class" data-es="Como una clase">Como una clase</td></tr>
+                                <tr><td><code>a:hover</code></td><td data-en="Pseudo-class (state)" data-es="Pseudoclase (estado)">Pseudoclase (estado)</td><td data-en="Like a class" data-es="Como una clase">Como una clase</td></tr>
+                                <tr><td><code>p::first-line</code></td><td data-en="Pseudo-element (part of an element)" data-es="Pseudoelemento (parte de un elemento)">Pseudoelemento (parte de un elemento)</td><td data-en="Like an element" data-es="Como un elemento">Como un elemento</td></tr>
+                                <tr><td><code>.nav a</code></td><td data-en="Descendant combinator" data-es="Combinador de descendiente">Combinador de descendiente</td><td data-en="Sum of both" data-es="Suma de ambos">Suma de ambos</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Selector</th><th>Matches</th><th>Specificity</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>p</code></td><td>All paragraph elements</td><td>Lowest</td></tr>
+                                <tr><td><code>.card</code></td><td>Elements with class <code>card</code></td><td>Medium</td></tr>
+                                <tr><td><code>#main</code></td><td>Element with that id</td><td>High</td></tr>
+                                <tr><td><code>input[type="email"]</code></td><td>Attribute value</td><td>Like a class</td></tr>
+                                <tr><td><code>a:hover</code></td><td>Pseudo-class (state)</td><td>Like a class</td></tr>
+                                <tr><td><code>p::first-line</code></td><td>Pseudo-element (part of an element)</td><td>Like an element</td></tr>
+                                <tr><td><code>.nav a</code></td><td>Descendant combinator</td><td>Sum of both</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">La cascada decide qué valor se aplica teniendo en cuenta <strong>importancia, especificidad y orden</strong>. Los estilos en línea y <code>!important</code> tienen prioridad, pero abusar de ellos dificulta el mantenimiento.</p>
+                    <p class="i18n-en" hidden>The cascade decides which value applies based on <strong>importance, specificity and source order</strong>. Inline styles and <code>!important</code> take priority, but overusing them makes maintenance harder.</p>
+                </section>
+
+                <section id="caja">
+                    <h2 data-en="3. The box model" data-es="3. El modelo de caja">3. El modelo de caja</h2>
+                    <p class="i18n-es">Cada elemento es una caja con contenido, <code>padding</code>, <code>border</code> y <code>margin</code>. Por defecto, <code>width</code> afecta solo al contenido; con <code>box-sizing: border-box</code> incluye padding y borde, que es lo habitual.</p>
+                    <p class="i18n-en" hidden>Every element is a box with content, <code>padding</code>, <code>border</code> and <code>margin</code>. By default, <code>width</code> applies to the content only; with <code>box-sizing: border-box</code> it includes padding and border, which is usually what you want.</p>
+<pre><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+  border: 1px solid #333;
+  margin: 0 auto 16px;
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Ojo con <code>margin collapse</code>:</strong> los márgenes verticales de bloques hermanos pueden unirse. Para espaciar elementos, <code>gap</code> en flex/grid suele ser más predecible.</p>
+                        <p class="i18n-en" hidden><strong>Watch out for <code>margin collapse</code>:</strong> vertical margins of sibling blocks can merge. For spacing items, <code>gap</code> in flex/grid is usually more predictable.</p>
+                    </div>
+                </section>
+
+                <section id="layout">
+                    <h2 data-en="4. Flexbox and grid" data-es="4. Flexbox y grid">4. Flexbox y grid</h2>
+                    <p class="i18n-es"><strong>Flexbox</strong> distribuye espacio en una dimensión (fila o columna). <strong>Grid</strong> controla dos dimensiones a la vez: filas y columnas. No son excluyentes: es normal usar grid para la página y flex para los componentes.</p>
+                    <p class="i18n-en" hidden><strong>Flexbox</strong> distributes space along one dimension (row or column). <strong>Grid</strong> controls two dimensions at once: rows and columns. They are not exclusive: using grid for the page and flex for components is common.</p>
+
+                    <h3 data-en="Flexbox example" data-es="Ejemplo con Flexbox">Ejemplo con Flexbox</h3>
+<pre><code>.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.toolbar .spacer { flex: 1; }</code></pre>
+
+                    <h3 data-en="Grid example" data-es="Ejemplo con Grid">Ejemplo con Grid</h3>
+<pre><code>.layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+}</code></pre>
+
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Property" data-es="Propiedad">Propiedad</th><th data-en="Used for" data-es="Para qué se usa">Para qué se usa</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>display: flex</code></td><td data-en="One-dimensional layout" data-es="Maquetación en una dimensión">Maquetación en una dimensión</td></tr>
+                                <tr><td><code>gap</code></td><td data-en="Space between items in flex or grid" data-es="Espacio entre elementos en flex o grid">Espacio entre elementos en flex o grid</td></tr>
+                                <tr><td><code>justify-content</code></td><td data-en="Alignment along the main axis" data-es="Alineación en el eje principal">Alineación en el eje principal</td></tr>
+                                <tr><td><code>align-items</code></td><td data-en="Alignment along the cross axis" data-es="Alineación en el eje transversal">Alineación en el eje transversal</td></tr>
+                                <tr><td><code>flex: 1</code></td><td data-en="Let an item grow into free space" data-es="Permitir que un elemento ocupe el espacio libre">Permitir que un elemento ocupe el espacio libre</td></tr>
+                                <tr><td><code>grid-template-columns</code></td><td data-en="Define the column track sizes" data-es="Define los tamaños de las columnas">Define los tamaños de las columnas</td></tr>
+                                <tr><td><code>minmax(0, 1fr)</code></td><td data-en="Flexible column that can shrink without overflowing" data-es="Columna flexible que puede encogerse sin desbordar">Columna flexible que puede encogerse sin desbordar</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Property</th><th>Used for</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>display: flex</code></td><td>One-dimensional layout</td></tr>
+                                <tr><td><code>gap</code></td><td>Space between items in flex or grid</td></tr>
+                                <tr><td><code>justify-content</code></td><td>Alignment along the main axis</td></tr>
+                                <tr><td><code>align-items</code></td><td>Alignment along the cross axis</td></tr>
+                                <tr><td><code>flex: 1</code></td><td>Let an item grow into free space</td></tr>
+                                <tr><td><code>grid-template-columns</code></td><td>Define the column track sizes</td></tr>
+                                <tr><td><code>minmax(0, 1fr)</code></td><td>Flexible column that can shrink without overflowing</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="unidades">
+                    <h2 data-en="5. Units, variables and media" data-es="5. Unidades, variables y media">5. Unidades, variables y media</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Unit" data-es="Unidad">Unidad</th><th data-en="Meaning" data-es="Significado">Significado</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>px</code></td><td data-en="Fixed pixels; good for borders" data-es="Píxeles fijos; útil para bordes">Píxeles fijos; útil para bordes</td></tr>
+                                <tr><td><code>rem</code></td><td data-en="Multiple of the root font size" data-es="Múltiplo del tamaño de letra raíz">Múltiplo del tamaño de letra raíz</td></tr>
+                                <tr><td><code>em</code></td><td data-en="Multiple of the parent font size" data-es="Múltiplo del tamaño de letra del padre">Múltiplo del tamaño de letra del padre</td></tr>
+                                <tr><td><code>%</code></td><td data-en="Relative to the containing block" data-es="Relativo al bloque contenedor">Relativo al bloque contenedor</td></tr>
+                                <tr><td><code>vw / vh</code></td><td data-en="Percentage of viewport width / height" data-es="Porcentaje del ancho / alto de la ventana">Porcentaje del ancho / alto de la ventana</td></tr>
+                                <tr><td><code>clamp()</code></td><td data-en="Value between a minimum and maximum" data-es="Valor entre un mínimo y un máximo">Valor entre un mínimo y un máximo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Unit</th><th>Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>px</code></td><td>Fixed pixels; good for borders</td></tr>
+                                <tr><td><code>rem</code></td><td>Multiple of the root font size</td></tr>
+                                <tr><td><code>em</code></td><td>Multiple of the parent font size</td></tr>
+                                <tr><td><code>%</code></td><td>Relative to the containing block</td></tr>
+                                <tr><td><code>vw / vh</code></td><td>Percentage of viewport width / height</td></tr>
+                                <tr><td><code>clamp()</code></td><td>Value between a minimum and maximum</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>:root {
+  --accent: #e31837;
+  --radius: 8px;
+}
+
+.title {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  color: var(--accent);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 600px) {
+  .title { text-align: center; }
+}</code></pre>
+                    <p class="i18n-es">Las consultas de medios aplican reglas según el ancho, la orientación o preferencias del usuario, como <code>prefers-reduced-motion</code>.</p>
+                    <p class="i18n-en" hidden>Media queries apply rules based on width, orientation or user preferences such as <code>prefers-reduced-motion</code>.</p>
+                </section>
+
+                <section id="referencia">
+                    <h2 data-en="6. Quick reference" data-es="6. Referencia rápida">6. Referencia rápida</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th data-en="Property" data-es="Propiedad">Propiedad</th><th data-en="Controls" data-es="Controla">Controla</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>color / background</code></td><td data-en="Text and background colors" data-es="Color de texto y fondo">Color de texto y fondo</td></tr>
+                                <tr><td><code>font-size / font-weight</code></td><td data-en="Typography" data-es="Tipografía">Tipografía</td></tr>
+                                <tr><td><code>padding / margin</code></td><td data-en="Inner and outer spacing" data-es="Espaciado interno y externo">Espaciado interno y externo</td></tr>
+                                <tr><td><code>display</code></td><td data-en="How an element participates in layout" data-es="Cómo participa un elemento en el layout">Cómo participa un elemento en el layout</td></tr>
+                                <tr><td><code>position</code></td><td data-en="static, relative, absolute, fixed, sticky" data-es="static, relative, absolute, fixed, sticky">static, relative, absolute, fixed, sticky</td></tr>
+                                <tr><td><code>overflow</code></td><td data-en="What happens when content does not fit" data-es="Qué ocurre cuando el contenido no cabe">Qué ocurre cuando el contenido no cabe</td></tr>
+                                <tr><td><code>transition</code></td><td data-en="Animated change between states" data-es="Cambio animado entre estados">Cambio animado entre estados</td></tr>
+                                <tr><td><code>z-index</code></td><td data-en="Stacking order of positioned elements" data-es="Orden de apilamiento de elementos posicionados">Orden de apilamiento de elementos posicionados</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Property</th><th>Controls</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>color / background</code></td><td>Text and background colors</td></tr>
+                                <tr><td><code>font-size / font-weight</code></td><td>Typography</td></tr>
+                                <tr><td><code>padding / margin</code></td><td>Inner and outer spacing</td></tr>
+                                <tr><td><code>display</code></td><td>How an element participates in layout</td></tr>
+                                <tr><td><code>position</code></td><td>static, relative, absolute, fixed, sticky</td></tr>
+                                <tr><td><code>overflow</code></td><td>What happens when content does not fit</td></tr>
+                                <tr><td><code>transition</code></td><td>Animated change between states</td></tr>
+                                <tr><td><code>z-index</code></td><td>Stacking order of positioned elements</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="7. Common mistakes" data-es="7. Errores comunes">7. Errores comunes</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Usar solo <code>px</code>:</strong> el texto no se adapta a las preferencias de tamaño del usuario.</li>
+                        <li class="i18n-en" hidden><strong>Using only <code>px</code>:</strong> text ignores the user's font size preferences.</li>
+                        <li class="i18n-es"><strong>Guerra de especificidad:</strong> añadir <code>!important</code> una y otra vez en lugar de ordenar bien las reglas.</li>
+                        <li class="i18n-en" hidden><strong>Specificity wars:</strong> adding <code>!important</code> repeatedly instead of organizing rules properly.</li>
+                        <li class="i18n-es"><strong>Olvidar <code>box-sizing</code>:</strong> un elemento con <code>width: 100%</code> y padding puede desbordar.</li>
+                        <li class="i18n-en" hidden><strong>Forgetting <code>box-sizing</code>:</strong> an element with <code>width: 100%</code> plus padding can overflow.</li>
+                        <li class="i18n-es"><strong>Maquetar con posiciones absolutas:</strong> se rompe al cambiar el contenido o el viewport.</li>
+                        <li class="i18n-en" hidden><strong>Layout built with absolute positioning:</strong> it breaks when content or viewport changes.</li>
+                        <li class="i18n-es"><strong>Diseñar solo para escritorio:</strong> empieza por móvil y añade reglas con <code>min-width</code>.</li>
+                        <li class="i18n-en" hidden><strong>Designing only for desktop:</strong> start with mobile and add rules using <code>min-width</code>.</li>
+                    </ul>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="8. Official resources" data-es="8. Recursos oficiales">8. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="MDN · CSS reference" data-es="MDN · Referencia CSS">MDN · Referencia CSS</strong>
+                            <span data-en="Properties, values and support tables" data-es="Propiedades, valores y tablas de compatibilidad">Propiedades, valores y tablas de compatibilidad</span>
+                        </a>
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Styling_basics" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="MDN · Styling basics" data-es="MDN · Fundamentos de estilos">MDN · Fundamentos de estilos</strong>
+                            <span data-en="Step-by-step CSS course" data-es="Curso de CSS paso a paso">Curso de CSS paso a paso</span>
+                        </a>
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_flexible_box_layout" target="_blank" rel="noopener noreferrer">
+                            <strong>MDN · Flexbox</strong>
+                            <span data-en="Flexible box layout guide" data-es="Guía de maquetación flexible">Guía de maquetación flexible</span>
+                        </a>
+                        <a class="resource-link" href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_grid_layout" target="_blank" rel="noopener noreferrer">
+                            <strong>MDN · Grid</strong>
+                            <span data-en="Grid layout guide" data-es="Guía de maquetación en rejilla">Guía de maquetación en rejilla</span>
+                        </a>
+                        <a class="resource-link" href="https://www.w3.org/TR/css/" target="_blank" rel="noopener noreferrer">
+                            <strong>W3C · CSS specifications</strong>
+                            <span data-en="Official standards for CSS modules" data-es="Estándares oficiales de los módulos CSS">Estándares oficiales de los módulos CSS</span>
+                        </a>
+                    </div>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Práctica:</strong> reproduce la barra de navegación de esta web con flexbox y luego convierte el área de contenido en un grid de dos columnas que colapse en móvil.</p>
+                        <p class="i18n-en" hidden><strong>Practice:</strong> recreate this site's navigation bar with flexbox, then turn the content area into a two-column grid that collapses on mobile.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="html.html" data-en="← Previous: HTML" data-es="← Anterior: HTML">← Anterior: HTML</a>
+            <a class="pager-next" href="javascript.html" data-en="Next: JavaScript →" data-es="Siguiente: JavaScript →">Siguiente: JavaScript →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>
