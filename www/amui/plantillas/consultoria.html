@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Web de consultoría sencilla hecha con AMUI.">
+  <title>Consultoría Nexo · AMUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">n<span>x</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#metodo">Método</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent">Consultoría independiente</span>
+          <h1>Orden, foco y <span>resultados medibles</span></h1>
+          <p class="hero-lead">Ayudo a equipos pequeños a tomar mejores decisiones en producto, datos y proceso. Sin informes infinitos.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#contacto">Reservar una sesión</a>
+            <a class="btn btn-outline" href="#metodo">Ver el método</a>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><strong>15</strong><span>Años de experiencia</span></div>
+          <div class="stat"><strong>90%</strong><span>Clientes que repiten</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-title"><h2>Áreas de <span>trabajo</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><div class="card-icon">◉</div><h3 class="card-title">Estrategia de producto</h3><p class="card-text">Priorización, roadmap y métricas que de verdad importan.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">▤</div><h3 class="card-title">Procesos</h3><p class="card-text">Flujos más simples y menos reuniones improductivas.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">◇</div><h3 class="card-title">Datos</h3><p class="card-text">Paneles claros para decidir con información, no con corazonadas.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodo">
+      <div class="container">
+        <div class="section-title"><h2>Un método <span>corto</span></h2></div>
+        <div class="grid grid-3">
+          <div class="step"><span class="badge badge-accent">01</span><h3 class="card-title mt-4">Escuchar</h3><p class="card-text">Dos sesiones para entender el contexto y el objetivo.</p></div>
+          <div class="step"><span class="badge badge-accent">02</span><h3 class="card-title mt-4">Proponer</h3><p class="card-text">Un plan concreto con plazos, costes y riesgos.</p></div>
+          <div class="step"><span class="badge badge-accent">03</span><h3 class="card-title mt-4">Acompañar</h3><p class="card-text">Seguimiento semanal hasta que el cambio se mantiene solo.</p></div>
+        </div>
+        <div class="callout mt-6">
+          <strong>Trabajo por bloques de cuatro semanas</strong>
+          <p>Sin contratos largos ni sorpresas. Al final de cada bloque decides si continuamos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="opiniones">
+      <div class="container">
+        <div class="section-title"><h2>Lo que dicen <span>los clientes</span></h2></div>
+        <div class="grid grid-3">
+          <blockquote class="card"><div class="card-body"><p class="card-text">«En un mes teníamos un roadmap que todo el equipo entendía.»</p><cite class="small muted">CEO · SaaS B2B</cite></div></blockquote>
+          <blockquote class="card"><div class="card-body"><p class="card-text">«Por fin unos paneles que se leen en treinta segundos.»</p><cite class="small muted">Directora de operaciones</cite></div></blockquote>
+          <blockquote class="card"><div class="card-body"><p class="card-text">«Directo, claro y sin humo. Repetiremos el próximo trimestre.»</p><cite class="small muted">Fundadora · Agencia</cite></div></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-title"><h2>Hablemos de tu <span>reto</span></h2></div>
+        <form class="card" style="max-width:36rem">
+          <div class="card-body">
+            <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" placeholder="tu@email.com" required></div>
+            <div class="field"><label for="reto">¿Qué quieres resolver?</label><textarea class="textarea" id="reto" rows="4"></textarea></div>
+            <button class="btn btn-primary btn-block" type="submit">Solicitar sesión</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Consultoría Nexo · Hecho con AMUI</p>
+      <p><a href="index.html">Más plantillas</a></p>
+    </div>
+  </footer>
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

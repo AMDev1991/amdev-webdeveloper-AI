@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Referencia rápida de Python | amdev · Módulo para niños</title>
+    <meta name="description" content="Hoja de referencia de Python para niños: tipos de datos, operadores, colecciones, estructuras de control, flujo de datos, funciones, clases y excepciones.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Referencia rápida de Python | amdev">
+    <meta property="og:description" content="Tipos, operadores, estructuras de control, flujo de datos, funciones, clases y errores de Python en una sola guía.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-referencia.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Referencia rápida de Python",
+      "description": "Cheat sheet of Python data types, operators, control structures, data flow, functions, classes and exceptions.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-referencia.html",
+      "inLanguage": ["es", "en"],
+      "audience": { "@type": "Audience", "audienceType": "Kids and beginners" },
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html#kids" data-en="Kids module" data-es="Módulo para niños">Módulo para niños</a> / <span>Python</span></p>
+                <h1 data-en="Python <span>quick reference</span>" data-es="Referencia rápida de <span>Python</span>">Referencia rápida de <span>Python</span></h1>
+                <p class="lead" data-en="A one-page cheat sheet: data types, operators, collections, control structures, data flow, functions, classes and errors." data-es="Una hoja de consulta: tipos de datos, operadores, colecciones, estructuras de control, flujo de datos, funciones, clases y errores.">
+                    Una hoja de consulta: tipos de datos, operadores, colecciones, estructuras de control, flujo de datos, funciones, clases y errores.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Kids module · 03" data-es="Módulo infantil · 03">Módulo infantil · 03</span>
+                    <span data-en="~40 min" data-es="~40 min">~40 min</span>
+                    <span data-en="Use it while you practise" data-es="Para usar mientras practicas">Para usar mientras practicas</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#tipos" data-en="Open reference" data-es="Abrir referencia">Abrir referencia</a>
+                    <a class="btn btn-outline" href="python-tutorial.html" data-en="Back to tutorial" data-es="Volver al tutorial">Volver al tutorial</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#tipos" data-en="1. Data types" data-es="1. Tipos de datos">1. Tipos de datos</a></li>
+                    <li><a href="#variables" data-en="2. Variables and conversions" data-es="2. Variables y conversiones">2. Variables y conversiones</a></li>
+                    <li><a href="#operadores" data-en="3. Operators" data-es="3. Operadores">3. Operadores</a></li>
+                    <li><a href="#colecciones" data-en="4. Strings and collections" data-es="4. Cadenas y colecciones">4. Cadenas y colecciones</a></li>
+                    <li><a href="#control" data-en="5. Control structures" data-es="5. Estructuras de control">5. Estructuras de control</a></li>
+                    <li><a href="#flujo" data-en="6. Data flow" data-es="6. Flujo de datos">6. Flujo de datos</a></li>
+                    <li><a href="#funciones" data-en="7. Functions and scope" data-es="7. Funciones y alcance">7. Funciones y alcance</a></li>
+                    <li><a href="#clases" data-en="8. Classes and objects" data-es="8. Clases y objetos">8. Clases y objetos</a></li>
+                    <li><a href="#errores" data-en="9. Errors and exceptions" data-es="9. Errores y excepciones">9. Errores y excepciones</a></li>
+                    <li><a href="#recursos" data-en="10. Official resources" data-es="10. Recursos oficiales">10. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="tipos">
+                    <h2 data-en="1. Data types" data-es="1. Tipos de datos">1. Tipos de datos</h2>
+                    <p class="i18n-es">Python decide el tipo según el valor. Puedes comprobarlo con <code>type(valor)</code>.</p>
+                    <p class="i18n-en" hidden>Python infers the type from the value. You can check it with <code>type(value)</code>.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Para qué sirve</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>int</code></td><td><code>42</code></td><td>Números enteros.</td></tr>
+                                <tr><td><code>float</code></td><td><code>3.14</code></td><td>Números decimales.</td></tr>
+                                <tr><td><code>str</code></td><td><code>"hola"</code></td><td>Texto.</td></tr>
+                                <tr><td><code>bool</code></td><td><code>True</code> / <code>False</code></td><td>Verdadero o falso.</td></tr>
+                                <tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>Colección ordenada y cambiante.</td></tr>
+                                <tr><td><code>tuple</code></td><td><code>(1, 2)</code></td><td>Colección ordenada que no se cambia.</td></tr>
+                                <tr><td><code>dict</code></td><td><code>{"nombre": "Alex"}</code></td><td>Pares clave → valor.</td></tr>
+                                <tr><td><code>set</code></td><td><code>{1, 2}</code></td><td>Valores únicos sin orden.</td></tr>
+                                <tr><td><code>NoneType</code></td><td><code>None</code></td><td>Ausencia de valor.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Type</th><th>Example</th><th>Use it for</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>int</code></td><td><code>42</code></td><td>Whole numbers.</td></tr>
+                                <tr><td><code>float</code></td><td><code>3.14</code></td><td>Decimal numbers.</td></tr>
+                                <tr><td><code>str</code></td><td><code>"hello"</code></td><td>Text.</td></tr>
+                                <tr><td><code>bool</code></td><td><code>True</code> / <code>False</code></td><td>True or false.</td></tr>
+                                <tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>Ordered, changeable collection.</td></tr>
+                                <tr><td><code>tuple</code></td><td><code>(1, 2)</code></td><td>Ordered collection that does not change.</td></tr>
+                                <tr><td><code>dict</code></td><td><code>{"name": "Alex"}</code></td><td>Key → value pairs.</td></tr>
+                                <tr><td><code>set</code></td><td><code>{1, 2}</code></td><td>Unique values, no order.</td></tr>
+                                <tr><td><code>NoneType</code></td><td><code>None</code></td><td>No value.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="variables">
+                    <h2 data-en="2. Variables and conversions" data-es="2. Variables y conversiones">2. Variables y conversiones</h2>
+                    <ul>
+                        <li class="i18n-es">Los nombres usan letras, números y guion bajo; no pueden empezar por un número.</li>
+                        <li class="i18n-en" hidden>Names use letters, numbers and underscores; they cannot start with a number.</li>
+                        <li class="i18n-es">Se escribe <code>nombre = valor</code>. El significado de <code>=</code> es «guarda este valor».</li>
+                        <li class="i18n-en" hidden>You write <code>name = value</code>. The <code>=</code> means “store this value”.</li>
+                        <li class="i18n-es">Por convenio, las constantes van en MAYÚSCULAS: <code>PRECIO = 5</code>.</li>
+                        <li class="i18n-en" hidden>By convention, constants are UPPERCASE: <code>PRICE = 5</code>.</li>
+                        <li class="i18n-es"><code>input()</code> devuelve texto; convierte con <code>int()</code>, <code>float()</code> o <code>str()</code>.</li>
+                        <li class="i18n-en" hidden><code>input()</code> returns text; convert with <code>int()</code>, <code>float()</code> or <code>str()</code>.</li>
+                    </ul>
+<pre><code>nombre = "Alex"
+contador = 0
+a, b = 5, 10
+
+entero = int("42")
+decimal = float("3.5")
+texto = str(entero)
+
+print(type(entero), type(decimal), type(texto))</code></pre>
+                </section>
+
+                <section id="operadores">
+                    <h2 data-en="3. Operators" data-es="3. Operadores">3. Operadores</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Grupo</th><th>Operadores</th><th>Ejemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Aritméticos</td><td><code>+ - * / // % **</code></td><td><code>7 // 2</code> → 3</td></tr>
+                                <tr><td>Comparación</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>5 &gt; 3</code> → True</td></tr>
+                                <tr><td>Lógicos</td><td><code>and or not</code></td><td><code>5 &gt; 3 and 2 &lt; 4</code></td></tr>
+                                <tr><td>Pertenencia</td><td><code>in</code>, <code>not in</code></td><td><code>"a" in "casa"</code></td></tr>
+                                <tr><td>Identidad</td><td><code>is</code>, <code>is not</code></td><td><code>x is None</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Group</th><th>Operators</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td>Arithmetic</td><td><code>+ - * / // % **</code></td><td><code>7 // 2</code> → 3</td></tr>
+                                <tr><td>Comparison</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>5 &gt; 3</code> → True</td></tr>
+                                <tr><td>Logical</td><td><code>and or not</code></td><td><code>5 &gt; 3 and 2 &lt; 4</code></td></tr>
+                                <tr><td>Membership</td><td><code>in</code>, <code>not in</code></td><td><code>"a" in "house"</code></td></tr>
+                                <tr><td>Identity</td><td><code>is</code>, <code>is not</code></td><td><code>x is None</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>print(7 // 2)              # 3, división entera
+print(7 % 2)               # 1, resto
+print(2 ** 3)              # 8, potencia
+print(5 &gt; 3 and 2 &lt; 4)   # True</code></pre>
+                </section>
+
+                <section id="colecciones">
+                    <h2 data-en="4. Strings and collections" data-es="4. Cadenas y colecciones">4. Cadenas y colecciones</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Acción</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+                            <tbody>
+                                <tr><td>Mayúsculas</td><td><code>"hola".upper()</code></td><td><code>"HOLA"</code></td></tr>
+                                <tr><td>Quitar espacios</td><td><code>" hola ".strip()</code></td><td><code>"hola"</code></td></tr>
+                                <tr><td>Reemplazar</td><td><code>"casa".replace("a", "e")</code></td><td><code>"cese"</code></td></tr>
+                                <tr><td>Dividir</td><td><code>"a,b".split(",")</code></td><td><code>["a", "b"]</code></td></tr>
+                                <tr><td>Añadir a lista</td><td><code>frutas.append("pera")</code></td><td>Modifica la lista.</td></tr>
+                                <tr><td>Leer diccionario</td><td><code>persona.get("edad", 0)</code></td><td>Valor por defecto si falta.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Action</th><th>Example</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr><td>Uppercase</td><td><code>"hello".upper()</code></td><td><code>"HELLO"</code></td></tr>
+                                <tr><td>Trim spaces</td><td><code>" hello ".strip()</code></td><td><code>"hello"</code></td></tr>
+                                <tr><td>Replace</td><td><code>"house".replace("o", "i")</code></td><td><code>"hause"</code></td></tr>
+                                <tr><td>Split</td><td><code>"a,b".split(",")</code></td><td><code>["a", "b"]</code></td></tr>
+                                <tr><td>Add to list</td><td><code>fruits.append("pear")</code></td><td>Changes the list.</td></tr>
+                                <tr><td>Read dictionary</td><td><code>person.get("age", 0)</code></td><td>Default value if missing.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>frutas = ["manzana", "pera"]
+frutas.append("banana")
+
+print(frutas[0])       # manzana
+print(frutas[-1])      # banana
+print(len(frutas))     # 3
+
+persona = {"nombre": "Alex", "edad": 12}
+print(persona["nombre"])
+print(persona.get("telefono", "no indicado"))</code></pre>
+                    <p class="i18n-es">Los índices empiezan en 0; <code>[-1]</code> es el último elemento. Las claves del diccionario deben ser únicas.</p>
+                    <p class="i18n-en" hidden>Indexes start at 0; <code>[-1]</code> is the last item. Dictionary keys must be unique.</p>
+                </section>
+
+                <section id="control">
+                    <h2 data-en="5. Control structures" data-es="5. Estructuras de control">5. Estructuras de control</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Estructura</th><th>Sintaxis</th><th>Cuándo usarla</th></tr></thead>
+                            <tbody>
+                                <tr><td>Selección</td><td><code>if ... elif ... else</code></td><td>Una decisión con varias opciones.</td></tr>
+                                <tr><td>Repetición conocida</td><td><code>for x in ...</code></td><td>Recorrer una lista o un rango.</td></tr>
+                                <tr><td>Repetición condicional</td><td><code>while condición</code></td><td>No sabes cuántas vueltas hará.</td></tr>
+                                <tr><td>Saltar iteración</td><td><code>continue</code></td><td>Ir a la siguiente vuelta.</td></tr>
+                                <tr><td>Salir del bucle</td><td><code>break</code></td><td>Terminar antes de tiempo.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Structure</th><th>Syntax</th><th>When to use it</th></tr></thead>
+                            <tbody>
+                                <tr><td>Selection</td><td><code>if ... elif ... else</code></td><td>A decision with several options.</td></tr>
+                                <tr><td>Known repetition</td><td><code>for x in ...</code></td><td>Go through a list or range.</td></tr>
+                                <tr><td>Conditional repetition</td><td><code>while condition</code></td><td>You do not know how many turns it will take.</td></tr>
+                                <tr><td>Skip iteration</td><td><code>continue</code></td><td>Go to the next turn.</td></tr>
+                                <tr><td>Exit loop</td><td><code>break</code></td><td>Finish early.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>for i in range(3):        # 0, 1, 2
+    if i == 1:
+        continue
+    print(i)
+
+n = 5
+while n &gt; 1:
+    print(n)
+    n -= 1</code></pre>
+                    <p class="i18n-es"><code>range(3)</code> genera 0, 1 y 2. <code>range(1, 6)</code> genera del 1 al 5; el final no se incluye.</p>
+                    <p class="i18n-en" hidden><code>range(3)</code> produces 0, 1 and 2. <code>range(1, 6)</code> produces 1 to 5; the end is not included.</p>
+                </section>
+
+                <section id="flujo">
+                    <h2 data-en="6. Data flow" data-es="6. Flujo de datos">6. Flujo de datos</h2>
+                    <p class="i18n-es">El flujo de datos describe por dónde viaja la información: entra, se valida, se procesa y sale. Pensar en este orden ayuda a encontrar fallos.</p>
+                    <p class="i18n-en" hidden>Data flow describes where information travels: it enters, is validated, is processed and exits. Thinking in this order helps you find bugs.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Fase</th><th>Herramientas</th><th>Ejemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Entrada</td><td><code>input()</code>, archivos, parámetros</td><td><code>texto = input("Nombre: ")</code></td></tr>
+                                <tr><td>Validación</td><td><code>isdigit()</code>, rangos, <code>try/except</code></td><td><code>if texto.isdigit():</code></td></tr>
+                                <tr><td>Proceso</td><td>Variables, funciones, colecciones</td><td><code>total ← suma / 3</code></td></tr>
+                                <tr><td>Salida</td><td><code>print()</code>, <code>return</code>, archivos</td><td><code>print(f"Total: {total}")</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Stage</th><th>Tools</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td>Input</td><td><code>input()</code>, files, parameters</td><td><code>text = input("Name: ")</code></td></tr>
+                                <tr><td>Validation</td><td><code>isdigit()</code>, ranges, <code>try/except</code></td><td><code>if text.isdigit():</code></td></tr>
+                                <tr><td>Process</td><td>Variables, functions, collections</td><td><code>total ← total / 3</code></td></tr>
+                                <tr><td>Output</td><td><code>print()</code>, <code>return</code>, files</td><td><code>print(f"Total: {total}")</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">Ejemplo: leer una lista desde un archivo y guardar un resumen. <code>with</code> cierra el archivo automáticamente.</p>
+                    <p class="i18n-en" hidden>Example: read a list from a file and save a summary. <code>with</code> closes the file automatically.</p>
+<pre><code>with open("notas.txt", "r", encoding="utf-8") as archivo:
+    notas = [linea.strip() for linea in archivo]
+
+print(notas)
+
+with open("resumen.txt", "w", encoding="utf-8") as archivo:
+    archivo.write(f"Total de notas: {len(notas)}\n")</code></pre>
+                    <p class="i18n-es">Para intercambiar datos estructurados, el módulo oficial <code>json</code> convierte entre objetos Python y texto JSON.</p>
+                    <p class="i18n-en" hidden>To exchange structured data, the official <code>json</code> module converts between Python objects and JSON text.</p>
+<pre><code>import json
+
+datos = {"nombre": "Alex", "edad": 12}
+texto = json.dumps(datos, ensure_ascii=False)
+print(texto)</code></pre>
+                </section>
+
+                <section id="funciones">
+                    <h2 data-en="7. Functions and scope" data-es="7. Funciones y alcance">7. Funciones y alcance</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Concepto</th><th>Sintaxis</th><th>Nota</th></tr></thead>
+                            <tbody>
+                                <tr><td>Definir</td><td><code>def nombre(par):</code></td><td>El bloque va sangrado.</td></tr>
+                                <tr><td>Devolver</td><td><code>return valor</code></td><td>Termina la función.</td></tr>
+                                <tr><td>Parámetro por defecto</td><td><code>def f(x=1):</code></td><td>Se usa si no se envía el valor.</td></tr>
+                                <tr><td>Ámbito local</td><td>Variables dentro de la función</td><td>No existen fuera.</td></tr>
+                                <tr><td>Ámbito global</td><td>Variables fuera de la función</td><td>Mejor evitar cambiarlas.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Concept</th><th>Syntax</th><th>Note</th></tr></thead>
+                            <tbody>
+                                <tr><td>Define</td><td><code>def name(param):</code></td><td>The block is indented.</td></tr>
+                                <tr><td>Return</td><td><code>return value</code></td><td>Ends the function.</td></tr>
+                                <tr><td>Default parameter</td><td><code>def f(x=1):</code></td><td>Used when no value is sent.</td></tr>
+                                <tr><td>Local scope</td><td>Variables inside the function</td><td>They do not exist outside.</td></tr>
+                                <tr><td>Global scope</td><td>Variables outside the function</td><td>Better not to change them.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>def saludar(nombre: str, emoji: str = "👋") -&gt; str:
+    return f"Hola, {nombre} {emoji}"
+
+print(saludar("Alex"))
+print(saludar("amdev", "🚀"))</code></pre>
+                </section>
+
+                <section id="clases">
+                    <h2 data-en="8. Classes and objects" data-es="8. Clases y objetos">8. Clases y objetos</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Palabra</th><th>Significado</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>class</code></td><td>Define el molde.</td></tr>
+                                <tr><td><code>__init__</code></td><td>Prepara un objeto nuevo.</td></tr>
+                                <tr><td><code>self</code></td><td>El objeto actual.</td></tr>
+                                <tr><td><code>self.x</code></td><td>Un atributo del objeto.</td></tr>
+                                <tr><td><code>def mover()</code></td><td>Un método (acción).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Keyword</th><th>Meaning</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>class</code></td><td>Defines the blueprint.</td></tr>
+                                <tr><td><code>__init__</code></td><td>Sets up a new object.</td></tr>
+                                <tr><td><code>self</code></td><td>The current object.</td></tr>
+                                <tr><td><code>self.x</code></td><td>An attribute of the object.</td></tr>
+                                <tr><td><code>def move()</code></td><td>A method (action).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>class Punto:
+    def __init__(self, x: int, y: int) -&gt; None:
+        self.x = x
+        self.y = y
+
+    def mover(self, dx: int, dy: int) -&gt; None:
+        self.x += dx
+        self.y += dy
+
+
+p = Punto(1, 2)
+p.mover(3, 4)
+print(p.x, p.y)   # 4 6</code></pre>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="9. Errors and exceptions" data-es="9. Errores y excepciones">9. Errores y excepciones</h2>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Error</th><th>Causa habitual</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>SyntaxError</code></td><td>Falta un <code>:</code> o hay sangría incorrecta.</td></tr>
+                                <tr><td><code>NameError</code></td><td>Usas un nombre que no existe.</td></tr>
+                                <tr><td><code>TypeError</code></td><td>La operación no vale para ese tipo.</td></tr>
+                                <tr><td><code>ValueError</code></td><td>La conversión falla: <code>int("hola")</code>.</td></tr>
+                                <tr><td><code>IndexError</code></td><td>El índice está fuera de la lista.</td></tr>
+                                <tr><td><code>KeyError</code></td><td>La clave no está en el diccionario.</td></tr>
+                                <tr><td><code>ZeroDivisionError</code></td><td>División entre cero.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Error</th><th>Common cause</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>SyntaxError</code></td><td>Missing <code>:</code> or wrong indentation.</td></tr>
+                                <tr><td><code>NameError</code></td><td>You use a name that does not exist.</td></tr>
+                                <tr><td><code>TypeError</code></td><td>The operation does not work for that type.</td></tr>
+                                <tr><td><code>ValueError</code></td><td>Conversion fails: <code>int("hello")</code>.</td></tr>
+                                <tr><td><code>IndexError</code></td><td>The index is outside the list.</td></tr>
+                                <tr><td><code>KeyError</code></td><td>The key is missing from the dictionary.</td></tr>
+                                <tr><td><code>ZeroDivisionError</code></td><td>Division by zero.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+<pre><code>try:
+    edad = int(input("Edad: "))
+except ValueError:
+    print("Necesito un número entero")
+else:
+    print(f"Edad guardada: {edad}")
+finally:
+    print("Fin del programa")</code></pre>
+                    <p class="i18n-es"><code>try</code> prueba el código, <code>except</code> atrapa el error, <code>else</code> se ejecuta si no hubo error y <code>finally</code> siempre se ejecuta.</p>
+                    <p class="i18n-en" hidden><code>try</code> tests the code, <code>except</code> catches the error, <code>else</code> runs when there was no error and <code>finally</code> always runs.</p>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="10. Official resources" data-es="10. Recursos oficiales">10. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/stdtypes.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Standard types" data-es="Python · Tipos estándar">Python · Tipos estándar</strong>
+                            <span data-en="Official reference for str, list, dict, set and more" data-es="Referencia oficial de str, list, dict, set y más">Referencia oficial de str, list, dict, set y más</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Control flow" data-es="Python · Estructuras de control">Python · Estructuras de control</strong>
+                            <span data-en="Conditions, loops, functions and modules" data-es="Condiciones, bucles, funciones y módulos">Condiciones, bucles, funciones y módulos</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/reference/compound_stmts.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Compound statements" data-es="Python · Sentencias compuestas">Python · Sentencias compuestas</strong>
+                            <span data-en="Exact syntax for if, for, while, try and with" data-es="Sintaxis exacta de if, for, while, try y with">Sintaxis exacta de if, for, while, try y with</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Classes" data-es="Python · Clases">Python · Clases</strong>
+                            <span data-en="Objects, attributes, methods and inheritance" data-es="Objetos, atributos, métodos y herencia">Objetos, atributos, métodos y herencia</span>
+                        </a>
+                        <a class="resource-link" href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer">
+                            <strong>PEP 8</strong>
+                            <span data-en="Official style guide for readable Python" data-es="Guía de estilo oficial para un Python legible">Guía de estilo oficial para un Python legible</span>
+                        </a>
+                    </div>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Cómo usarla:</strong> busca el tema por el menú de la derecha, copia el ejemplo y cámbialo con tus propios datos. Si algo falla, mira la tabla de errores antes de pedir ayuda.</p>
+                        <p class="i18n-en" hidden><strong>How to use it:</strong> find the topic in the sidebar, copy the example and change it with your own data. If something breaks, check the error table before asking for help.</p>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="python-tutorial.html" data-en="← Previous: Python tutorial" data-es="← Anterior: Tutorial de Python">← Anterior: Tutorial de Python</a>
+            <a class="pager-next" href="index.html#kids" data-en="All courses →" data-es="Todos los cursos →">Todos los cursos →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio sencillo para freelancer hecho con AMUI.">
+  <title>Marina Ruiz · Freelance | AMUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">m<span>r</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">Disponible para nuevos proyectos</span>
+          <h1>Diseño y código para <span>negocios que crecen</span></h1>
+          <p class="hero-lead">Soy Marina, freelance especializada en sitios rápidos, accesibles y fáciles de mantener.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#contacto">Hablemos</a>
+            <a class="btn btn-outline" href="#proyectos">Ver trabajos</a>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><strong>+40</strong><span>Proyectos entregados</span></div>
+          <div class="stat"><strong>8 años</strong><span>De experiencia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-title"><h2>Lo que <span>hago</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><div class="card-icon">💻</div><h3 class="card-title">Web a medida</h3><p class="card-text">HTML, CSS y JavaScript limpio. Sin frameworks innecesarios.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">✍️</div><h3 class="card-title">Contenido y SEO</h3><p class="card-text">Textos claros y estructura para posicionar desde el día uno.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">⚡</div><h3 class="card-title">Optimización</h3><p class="card-text">Velocidad, Core Web Vitals y accesibilidad básica.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="container">
+        <div class="section-title"><h2>Trabajos <span>recientes</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><span class="badge">2026</span><h3 class="card-title">wdevAI</h3><p class="card-text">IDE web con IA y vista previa en vivo.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge">2025</span><h3 class="card-title">GASO</h3><p class="card-text">Inventario, mapas y reportes internos.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge">2025</span><h3 class="card-title">finora</h3><p class="card-text">Portal financiero en dos idiomas.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-title"><h2>Escribeme <span>sin compromiso</span></h2></div>
+        <form class="card" style="max-width:36rem">
+          <div class="card-body">
+            <div class="field"><label for="nombre">Nombre</label><input class="input" id="nombre" placeholder="Tu nombre" required></div>
+            <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" placeholder="tu@email.com" required></div>
+            <div class="field"><label for="mensaje">Cuéntame tu proyecto</label><textarea class="textarea" id="mensaje" rows="4"></textarea></div>
+            <button class="btn btn-primary btn-block" type="submit">Enviar mensaje</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Marina Ruiz · Hecho con AMUI</p>
+      <p><a href="index.html">Más plantillas</a></p>
+    </div>
+  </footer>
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

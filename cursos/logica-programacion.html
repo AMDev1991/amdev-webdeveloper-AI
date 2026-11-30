@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lógica de programación | amdev · Módulo para niños</title>
+    <meta name="description" content="Guía infantil de lógica de programación: algoritmos, programación estructurada, pseudocódigo y diagramas de flujo con ejemplos y ejercicios.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lógica de programación | amdev">
+    <meta property="og:description" content="Aprende algoritmos, pseudocódigo y diagramas de flujo con ejemplos estructurados y ejercicios resueltos.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/logica-programacion.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Lógica de programación para niños",
+      "description": "Algoritmos, programación estructurada, pseudocódigo y diagramas de flujo con ejemplos y ejercicios.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/logica-programacion.html",
+      "inLanguage": ["es", "en"],
+      "audience": { "@type": "Audience", "audienceType": "Kids and beginners" },
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html#kids" data-en="Kids module" data-es="Módulo para niños">Módulo para niños</a> / <span>Lógica</span></p>
+                <h1 data-en="Programming <span>logic</span>" data-es="Lógica de <span>programación</span>">Lógica de <span>programación</span></h1>
+                <p class="lead" data-en="Before writing code, learn to describe steps clearly. Algorithms, structured programming, pseudocode and flowcharts with examples you can copy." data-es="Antes de escribir código, aprende a describir pasos con claridad. Algoritmos, programación estructurada, pseudocódigo y diagramas de flujo con ejemplos que puedes copiar.">
+                    Antes de escribir código, aprende a describir pasos con claridad. Algoritmos, programación estructurada, pseudocódigo y diagramas de flujo con ejemplos que puedes copiar.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Kids module · 01" data-es="Módulo infantil · 01">Módulo infantil · 01</span>
+                    <span data-en="~50 min" data-es="~50 min">~50 min</span>
+                    <span data-en="No prior experience needed" data-es="Sin experiencia previa">Sin experiencia previa</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start guide" data-es="Empezar guía">Empezar guía</a>
+                    <a class="btn btn-outline" href="python-tutorial.html" data-en="Continue with Python" data-es="Continuar con Python">Continuar con Python</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. What is an algorithm?" data-es="1. ¿Qué es un algoritmo?">1. ¿Qué es un algoritmo?</a></li>
+                    <li><a href="#estructurada" data-en="2. Structured programming" data-es="2. Programación estructurada">2. Programación estructurada</a></li>
+                    <li><a href="#pseudocodigo" data-en="3. Pseudocode" data-es="3. Pseudocódigo">3. Pseudocódigo</a></li>
+                    <li><a href="#diagramas" data-en="4. Flowcharts" data-es="4. Diagramas de flujo">4. Diagramas de flujo</a></li>
+                    <li><a href="#ejercicios" data-en="5. Solved exercises" data-es="5. Ejercicios resueltos">5. Ejercicios resueltos</a></li>
+                    <li><a href="#errores" data-en="6. Common mistakes" data-es="6. Errores comunes">6. Errores comunes</a></li>
+                    <li><a href="#recursos" data-en="7. Official resources" data-es="7. Recursos oficiales">7. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. What is an algorithm?" data-es="1. ¿Qué es un algoritmo?">1. ¿Qué es un algoritmo?</h2>
+                    <p class="i18n-es">Un algoritmo es una receta: una lista de pasos claros para resolver un problema. Si la receta dice «remezcla» sin decir cuánto ni cómo, alguien puede hacerla mal. En programación pasa lo mismo: cada paso debe ser preciso y terminar.</p>
+                    <p class="i18n-en" hidden>An algorithm is a recipe: a clear list of steps to solve a problem. If a recipe says “stir” without saying how much or how, someone may get it wrong. Programming is the same: every step must be precise and finish.</p>
+<pre class="i18n-es"><code>Algoritmo Saludar
+    Escribir "¿Cómo te llamas?"
+    Leer nombre
+    Escribir "Hola, " + nombre
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm Greet
+    Print "What is your name?"
+    Read name
+    Print "Hello, " + name
+EndAlgorithm</code></pre>
+                    <p class="i18n-es">Ese algoritmo tiene tres pasos en orden: preguntar, leer la respuesta y mostrar el saludo. A ese orden se le llama <strong>secuencia</strong>.</p>
+                    <p class="i18n-en" hidden>That algorithm has three steps in order: ask, read the answer and print the greeting. That order is called <strong>sequence</strong>.</p>
+                </section>
+
+                <section id="estructurada">
+                    <h2 data-en="2. Structured programming" data-es="2. Programación estructurada">2. Programación estructurada</h2>
+                    <p class="i18n-es">La programación estructurada usa solo tres formas de organizar pasos: secuencia, selección y repetición. Combinándolas se puede resolver cualquier problema, sin saltos desordenados de un lugar a otro.</p>
+                    <p class="i18n-en" hidden>Structured programming uses only three ways to organize steps: sequence, selection and repetition. Combining them can solve any problem, without messy jumps from one place to another.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Estructura</th><th>Cuándo usarla</th><th>Forma en pseudocódigo</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Secuencia</strong></td><td>Los pasos van uno detrás de otro.</td><td><code>paso 1</code> / <code>paso 2</code></td></tr>
+                                <tr><td><strong>Selección</strong></td><td>Hay que elegir entre dos caminos.</td><td><code>Si ... Entonces ... Sino ... FinSi</code></td></tr>
+                                <tr><td><strong>Repetición</strong></td><td>Hay que hacer algo varias veces.</td><td><code>Mientras ... Hacer ... FinMientras</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Structure</th><th>When to use it</th><th>Pseudocode form</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Sequence</strong></td><td>Steps run one after another.</td><td><code>step 1</code> / <code>step 2</code></td></tr>
+                                <tr><td><strong>Selection</strong></td><td>You must choose between two paths.</td><td><code>If ... Then ... Else ... EndIf</code></td></tr>
+                                <tr><td><strong>Repetition</strong></td><td>Something must happen several times.</td><td><code>While ... Do ... EndWhile</code></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">Ejemplo de selección: saber si un número es par o impar.</p>
+                    <p class="i18n-en" hidden>Selection example: finding out whether a number is even or odd.</p>
+<pre class="i18n-es"><code>Algoritmo EsPar
+    Escribir "Escribe un número:"
+    Leer numero
+    Si numero mod 2 = 0 Entonces
+        Escribir "Es par"
+    Sino
+        Escribir "Es impar"
+    FinSi
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm IsEven
+    Print "Type a number:"
+    Read number
+    If number mod 2 = 0 Then
+        Print "It is even"
+    Else
+        Print "It is odd"
+    EndIf
+EndAlgorithm</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Regla de oro:</strong> cada bloque tiene una entrada y una salida. Usa sangría para ver qué pasos están dentro de un <code>Si</code> o de un <code>Mientras</code>.</p>
+                        <p class="i18n-en" hidden><strong>Golden rule:</strong> every block has one entry and one exit. Use indentation to see which steps live inside an <code>If</code> or a <code>While</code>.</p>
+                    </div>
+                </section>
+
+                <section id="pseudocodigo">
+                    <h2 data-en="3. Pseudocode" data-es="3. Pseudocódigo">3. Pseudocódigo</h2>
+                    <p class="i18n-es">El pseudocódigo no es un lenguaje real: es una forma de escribir el algoritmo con palabras entendibles antes de pasar a Python o a cualquier otro lenguaje.</p>
+                    <p class="i18n-en" hidden>Pseudocode is not a real language: it is a way to write the algorithm in plain words before moving to Python or any other language.</p>
+                    <ul>
+                        <li class="i18n-es">Una instrucción por línea y nombres claros: <code>total</code> mejor que <code>x</code>.</li>
+                        <li class="i18n-en" hidden>One instruction per line and clear names: <code>total</code> instead of <code>x</code>.</li>
+                        <li class="i18n-es">Usa <code>Leer</code> para entradas y <code>Escribir</code> para salidas.</li>
+                        <li class="i18n-en" hidden>Use <code>Read</code> for inputs and <code>Print</code> for outputs.</li>
+                        <li class="i18n-es">Cierra los bloques con <code>FinSi</code>, <code>FinPara</code> o <code>FinMientras</code>.</li>
+                        <li class="i18n-en" hidden>Close blocks with <code>EndIf</code>, <code>EndFor</code> or <code>EndWhile</code>.</li>
+                        <li class="i18n-es">La flecha <code>←</code> significa «guardar este valor».</li>
+                        <li class="i18n-en" hidden>The arrow <code>←</code> means “store this value”.</li>
+                    </ul>
+                    <p class="i18n-es">Ejemplo con repetición: sumar cinco números que introduce el usuario.</p>
+                    <p class="i18n-en" hidden>Repetition example: adding five numbers entered by the user.</p>
+<pre class="i18n-es"><code>Algoritmo SumarCinco
+    total ← 0
+    Para i Desde 1 Hasta 5 Hacer
+        Escribir "Número ", i, ":"
+        Leer numero
+        total ← total + numero
+    FinPara
+    Escribir "Total: ", total
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm AddFive
+    total ← 0
+    For i From 1 To 5 Do
+        Print "Number ", i, ":"
+        Read number
+        total ← total + number
+    EndFor
+    Print "Total: ", total
+EndAlgorithm</code></pre>
+                    <p class="i18n-es">Fíjate en la sangría: las tres líneas dentro de <code>Para</code> se repiten; la última <code>Escribir</code> se ejecuta solo una vez, al terminar el bucle.</p>
+                    <p class="i18n-en" hidden>Notice the indentation: the three lines inside <code>For</code> repeat; the final <code>Print</code> runs only once, after the loop ends.</p>
+                </section>
+
+                <section id="diagramas">
+                    <h2 data-en="4. Flowcharts" data-es="4. Diagramas de flujo">4. Diagramas de flujo</h2>
+                    <p class="i18n-es">Un diagrama de flujo dibuja el algoritmo. Las formas tienen significado: sirven para ver el camino antes de escribir código.</p>
+                    <p class="i18n-en" hidden>A flowchart draws the algorithm. Each shape has a meaning: it helps you see the path before writing code.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Forma</th><th>Significado</th><th>Ejemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Óvalo</td><td>Inicio o fin.</td><td><code>Inicio</code></td></tr>
+                                <tr><td>Paralelogramo</td><td>Entrada o salida de datos.</td><td><code>Leer nombre</code></td></tr>
+                                <tr><td>Rectángulo</td><td>Un proceso o cálculo.</td><td><code>total ← total + 1</code></td></tr>
+                                <tr><td>Rombo</td><td>Una decisión con sí o no.</td><td><code>¿Es par?</code></td></tr>
+                                <tr><td>Flecha</td><td>Hacia el siguiente paso.</td><td>→</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Shape</th><th>Meaning</th><th>Example</th></tr></thead>
+                            <tbody>
+                                <tr><td>Oval</td><td>Start or end.</td><td><code>Start</code></td></tr>
+                                <tr><td>Parallelogram</td><td>Data input or output.</td><td><code>Read name</code></td></tr>
+                                <tr><td>Rectangle</td><td>A process or calculation.</td><td><code>total ← total + 1</code></td></tr>
+                                <tr><td>Diamond</td><td>A yes-or-no decision.</td><td><code>Is it even?</code></td></tr>
+                                <tr><td>Arrow</td><td>Go to the next step.</td><td>→</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 data-en="Example 1: sequence" data-es="Ejemplo 1: secuencia">Ejemplo 1: secuencia</h3>
+                    <div class="flowchart i18n-es">
+                        <svg viewBox="0 0 640 150" role="img" aria-labelledby="flow-seq-es-title">
+                            <title id="flow-seq-es-title">Diagrama de flujo del algoritmo Saludar</title>
+                            <ellipse class="flow-shape" cx="70" cy="75" rx="45" ry="24"></ellipse>
+                            <text x="70" y="80">Inicio</text>
+                            <line class="flow-arrow" x1="115" y1="75" x2="157" y2="75"></line>
+                            <polygon class="flow-head" points="153,71 161,75 153,79"></polygon>
+                            <rect class="flow-shape" x="163" y="45" width="120" height="60" rx="6"></rect>
+                            <text x="223" y="80">Leer nombre</text>
+                            <line class="flow-arrow" x1="283" y1="75" x2="317" y2="75"></line>
+                            <polygon class="flow-head" points="313,71 321,75 313,79"></polygon>
+                            <rect class="flow-shape" x="323" y="45" width="140" height="60" rx="6"></rect>
+                            <text x="393" y="72">Escribir Hola,</text>
+                            <text x="393" y="94">nombre</text>
+                            <line class="flow-arrow" x1="463" y1="75" x2="499" y2="75"></line>
+                            <polygon class="flow-head" points="495,71 503,75 495,79"></polygon>
+                            <ellipse class="flow-shape" cx="550" cy="75" rx="45" ry="24"></ellipse>
+                            <text x="550" y="80">Fin</text>
+                        </svg>
+                    </div>
+                    <div class="flowchart i18n-en" hidden>
+                        <svg viewBox="0 0 640 150" role="img" aria-labelledby="flow-seq-en-title">
+                            <title id="flow-seq-en-title">Flowchart for the Greet algorithm</title>
+                            <ellipse class="flow-shape" cx="70" cy="75" rx="45" ry="24"></ellipse>
+                            <text x="70" y="80">Start</text>
+                            <line class="flow-arrow" x1="115" y1="75" x2="157" y2="75"></line>
+                            <polygon class="flow-head" points="153,71 161,75 153,79"></polygon>
+                            <rect class="flow-shape" x="163" y="45" width="120" height="60" rx="6"></rect>
+                            <text x="223" y="80">Read name</text>
+                            <line class="flow-arrow" x1="283" y1="75" x2="317" y2="75"></line>
+                            <polygon class="flow-head" points="313,71 321,75 313,79"></polygon>
+                            <rect class="flow-shape" x="323" y="45" width="140" height="60" rx="6"></rect>
+                            <text x="393" y="72">Print Hello,</text>
+                            <text x="393" y="94">name</text>
+                            <line class="flow-arrow" x1="463" y1="75" x2="499" y2="75"></line>
+                            <polygon class="flow-head" points="495,71 503,75 495,79"></polygon>
+                            <ellipse class="flow-shape" cx="550" cy="75" rx="45" ry="24"></ellipse>
+                            <text x="550" y="80">End</text>
+                        </svg>
+                    </div>
+
+                    <h3 data-en="Example 2: decision and repetition" data-es="Ejemplo 2: decisión y repetición">Ejemplo 2: decisión y repetición</h3>
+                    <div class="flowchart i18n-es">
+                        <svg viewBox="0 0 760 260" role="img" aria-labelledby="flow-loop-es-title">
+                            <title id="flow-loop-es-title">Diagrama de flujo para escribir del 1 al 5</title>
+                            <ellipse class="flow-shape" cx="60" cy="80" rx="45" ry="22"></ellipse>
+                            <text x="60" y="85">Inicio</text>
+                            <line class="flow-arrow" x1="105" y1="80" x2="127" y2="80"></line>
+                            <polygon class="flow-head" points="123,76 131,80 123,84"></polygon>
+                            <rect class="flow-shape" x="133" y="56" width="90" height="48" rx="6"></rect>
+                            <text x="178" y="86">i ← 1</text>
+                            <line class="flow-arrow" x1="223" y1="80" x2="257" y2="80"></line>
+                            <polygon class="flow-head" points="253,76 261,80 253,84"></polygon>
+                            <polygon class="flow-decision" points="330,40 400,80 330,120 260,80"></polygon>
+                            <text x="330" y="77">i ≤ 5?</text>
+                            <text x="330" y="97">Sí / No</text>
+                            <line class="flow-arrow" x1="400" y1="80" x2="427" y2="80"></line>
+                            <polygon class="flow-head" points="423,76 431,80 423,84"></polygon>
+                            <text x="414" y="68">Sí</text>
+                            <rect class="flow-shape" x="433" y="56" width="110" height="48" rx="6"></rect>
+                            <text x="488" y="86">Escribir i</text>
+                            <line class="flow-arrow" x1="543" y1="80" x2="567" y2="80"></line>
+                            <polygon class="flow-head" points="563,76 571,80 563,84"></polygon>
+                            <rect class="flow-shape" x="573" y="56" width="110" height="48" rx="6"></rect>
+                            <text x="628" y="86">i ← i + 1</text>
+                            <polyline class="flow-arrow" points="683,80 720,80 720,10 330,10 330,37"></polyline>
+                            <polygon class="flow-head" points="326,32 330,40 334,32"></polygon>
+                            <text x="525" y="28">volver a preguntar</text>
+                            <line class="flow-arrow" x1="330" y1="120" x2="330" y2="185"></line>
+                            <polygon class="flow-head" points="326,181 330,189 334,181"></polygon>
+                            <text x="350" y="140">No</text>
+                            <ellipse class="flow-shape" cx="330" cy="215" rx="45" ry="24"></ellipse>
+                            <text x="330" y="220">Fin</text>
+                        </svg>
+                    </div>
+                    <div class="flowchart i18n-en" hidden>
+                        <svg viewBox="0 0 760 260" role="img" aria-labelledby="flow-loop-en-title">
+                            <title id="flow-loop-en-title">Flowchart for printing numbers 1 to 5</title>
+                            <ellipse class="flow-shape" cx="60" cy="80" rx="45" ry="22"></ellipse>
+                            <text x="60" y="85">Start</text>
+                            <line class="flow-arrow" x1="105" y1="80" x2="127" y2="80"></line>
+                            <polygon class="flow-head" points="123,76 131,80 123,84"></polygon>
+                            <rect class="flow-shape" x="133" y="56" width="90" height="48" rx="6"></rect>
+                            <text x="178" y="86">i ← 1</text>
+                            <line class="flow-arrow" x1="223" y1="80" x2="257" y2="80"></line>
+                            <polygon class="flow-head" points="253,76 261,80 253,84"></polygon>
+                            <polygon class="flow-decision" points="330,40 400,80 330,120 260,80"></polygon>
+                            <text x="330" y="77">i ≤ 5?</text>
+                            <text x="330" y="97">Yes / No</text>
+                            <line class="flow-arrow" x1="400" y1="80" x2="427" y2="80"></line>
+                            <polygon class="flow-head" points="423,76 431,80 423,84"></polygon>
+                            <text x="414" y="68">Yes</text>
+                            <rect class="flow-shape" x="433" y="56" width="110" height="48" rx="6"></rect>
+                            <text x="488" y="86">Print i</text>
+                            <line class="flow-arrow" x1="543" y1="80" x2="567" y2="80"></line>
+                            <polygon class="flow-head" points="563,76 571,80 563,84"></polygon>
+                            <rect class="flow-shape" x="573" y="56" width="110" height="48" rx="6"></rect>
+                            <text x="628" y="86">i ← i + 1</text>
+                            <polyline class="flow-arrow" points="683,80 720,80 720,10 330,10 330,37"></polyline>
+                            <polygon class="flow-head" points="326,32 330,40 334,32"></polygon>
+                            <text x="525" y="28">ask again</text>
+                            <line class="flow-arrow" x1="330" y1="120" x2="330" y2="185"></line>
+                            <polygon class="flow-head" points="326,181 330,189 334,181"></polygon>
+                            <text x="350" y="140">No</text>
+                            <ellipse class="flow-shape" cx="330" cy="215" rx="45" ry="24"></ellipse>
+                            <text x="330" y="220">End</text>
+                        </svg>
+                    </div>
+                    <p class="i18n-es">El rombo pregunta, el camino «Sí» imprime y aumenta <code>i</code>, y la flecha vuelve a preguntar. Cuando la respuesta es «No», el algoritmo termina.</p>
+                    <p class="i18n-en" hidden>The diamond asks, the “Yes” path prints and increases <code>i</code>, and the arrow goes back to ask again. When the answer is “No”, the algorithm ends.</p>
+                </section>
+
+                <section id="ejercicios">
+                    <h2 data-en="5. Solved exercises" data-es="5. Ejercicios resueltos">5. Ejercicios resueltos</h2>
+                    <p class="i18n-es">Intenta escribir cada solución antes de mirarla. Recuerda: primero piensa los pasos, luego escribe el pseudocódigo.</p>
+                    <p class="i18n-en" hidden>Try to write each solution before looking at it. Remember: think through the steps first, then write the pseudocode.</p>
+
+                    <h3 data-en="Exercise 1: the larger number" data-es="Ejercicio 1: el mayor de dos números">Ejercicio 1: el mayor de dos números</h3>
+                    <p class="i18n-es">Pide dos números y muestra el mayor (o un mensaje si son iguales).</p>
+                    <p class="i18n-en" hidden>Ask for two numbers and print the larger one (or a message if they are equal).</p>
+<pre class="i18n-es"><code>Algoritmo MayorDeDos
+    Leer a, b
+    Si a &gt; b Entonces
+        Escribir "El mayor es ", a
+    Sino Si b &gt; a Entonces
+        Escribir "El mayor es ", b
+    Sino
+        Escribir "Son iguales"
+    FinSi
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm LargerOfTwo
+    Read a, b
+    If a &gt; b Then
+        Print "The larger is ", a
+    Else If b &gt; a Then
+        Print "The larger is ", b
+    Else
+        Print "They are equal"
+    EndIf
+EndAlgorithm</code></pre>
+
+                    <h3 data-en="Exercise 2: count to 10" data-es="Ejercicio 2: contar hasta 10">Ejercicio 2: contar hasta 10</h3>
+                    <p class="i18n-es">Muestra los números del 1 al 10 usando una repetición.</p>
+                    <p class="i18n-en" hidden>Print the numbers from 1 to 10 using a loop.</p>
+<pre class="i18n-es"><code>Algoritmo ContarHastaDiez
+    Para i Desde 1 Hasta 10 Hacer
+        Escribir i
+    FinPara
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm CountToTen
+    For i From 1 To 10 Do
+        Print i
+    EndFor
+EndAlgorithm</code></pre>
+
+                    <h3 data-en="Exercise 3: average of three grades" data-es="Ejercicio 3: promedio de tres notas">Ejercicio 3: promedio de tres notas</h3>
+                    <p class="i18n-es">Pide tres notas, súmalas y muestra el promedio. Usa variables con nombres claros.</p>
+                    <p class="i18n-en" hidden>Ask for three grades, add them and print the average. Use variables with clear names.</p>
+<pre class="i18n-es"><code>Algoritmo PromedioTresNotas
+    Leer nota1, nota2, nota3
+    suma ← nota1 + nota2 + nota3
+    promedio ← suma / 3
+    Escribir "Promedio: ", promedio
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm AverageOfThreeGrades
+    Read grade1, grade2, grade3
+    total ← grade1 + grade2 + grade3
+    average ← total / 3
+    Print "Average: ", average
+EndAlgorithm</code></pre>
+                </section>
+
+                <section id="errores">
+                    <h2 data-en="6. Common mistakes" data-es="6. Errores comunes">6. Errores comunes</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Pasos vagos:</strong> «hacerlo bien» no es una instrucción; escribe qué se debe hacer.</li>
+                        <li class="i18n-en" hidden><strong>Vague steps:</strong> “do it well” is not an instruction; write down what to do.</li>
+                        <li class="i18n-es"><strong>Olvidar cerrar un bloque:</strong> si abres <code>Si</code> o <code>Mientras</code>, cierra con <code>FinSi</code> o <code>FinMientras</code>.</li>
+                        <li class="i18n-en" hidden><strong>Forgetting to close a block:</strong> if you open an <code>If</code> or a <code>While</code>, close it with <code>EndIf</code> or <code>EndWhile</code>.</li>
+                        <li class="i18n-es"><strong>Bucles que no terminan:</strong> comprueba que la variable cambia dentro de la repetición.</li>
+                        <li class="i18n-en" hidden><strong>Loops that never end:</strong> check that the variable changes inside the loop.</li>
+                        <li class="i18n-es"><strong>Saltar entre pasos:</strong> la programación estructurada evita los saltos arbitrarios; usa las tres estructuras.</li>
+                        <li class="i18n-en" hidden><strong>Jumping between steps:</strong> structured programming avoids arbitrary jumps; use the three structures.</li>
+                        <li class="i18n-es"><strong>No probar con casos raros:</strong> prueba cero, números negativos y valores iguales.</li>
+                        <li class="i18n-en" hidden><strong>Not testing edge cases:</strong> try zero, negative numbers and equal values.</li>
+                    </ul>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Práctica:</strong> dibuja en papel el diagrama de flujo de cómo preparas tu desayuno. Después conviértelo en pseudocódigo y compruébalo con un compañero.</p>
+                        <p class="i18n-en" hidden><strong>Practice:</strong> draw on paper the flowchart for how you prepare breakfast. Then turn it into pseudocode and check it with a classmate.</p>
+                    </div>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="7. Official resources" data-es="7. Recursos oficiales">7. Recursos oficiales</h2>
+                    <p class="i18n-es">El pseudocódigo y los diagramas son una herramienta de diseño; estas fuentes oficiales muestran las mismas ideas ya escritas en Python.</p>
+                    <p class="i18n-en" hidden>Pseudocode and flowcharts are design tools; these official sources show the same ideas already written in Python.</p>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Introduction" data-es="Python · Introducción">Python · Introducción</strong>
+                            <span data-en="Official tutorial: values, variables and first steps" data-es="Tutorial oficial: valores, variables y primeros pasos">Tutorial oficial: valores, variables y primeros pasos</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Control flow" data-es="Python · Estructuras de control">Python · Estructuras de control</strong>
+                            <span data-en="Conditions, loops and functions in the official docs" data-es="Condiciones, bucles y funciones en la documentación oficial">Condiciones, bucles y funciones en la documentación oficial</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/reference/compound_stmts.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Compound statements" data-es="Python · Sentencias compuestas">Python · Sentencias compuestas</strong>
+                            <span data-en="Precise reference for blocks and indentation" data-es="Referencia precisa de bloques y sangría">Referencia precisa de bloques y sangría</span>
+                        </a>
+                        <a class="resource-link" href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Getting started" data-es="Python · Primeros pasos">Python · Primeros pasos</strong>
+                            <span data-en="Official guide to install Python and run your first program" data-es="Guía oficial para instalar Python y ejecutar tu primer programa">Guía oficial para instalar Python y ejecutar tu primer programa</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="index.html#kids" data-en="← All courses" data-es="← Todos los cursos">← Todos los cursos</a>
+            <a class="pager-next" href="python-tutorial.html" data-en="Next: Python tutorial →" data-es="Siguiente: Tutorial de Python →">Siguiente: Tutorial de Python →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

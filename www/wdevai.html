@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="wdevAI by amdev: IDE web con editor, vista previa en vivo, consola y asistente IA. Gratis para usar; licencia Pro de pago único por USD 9.">
+  <meta name="theme-color" content="#050505">
+  <title>wdevAI by amdev — IDE web para construir con IA</title>
+  <link rel="canonical" href="https://amdev1991.github.io/amdev-webdeveloper-AI/www/wdevai.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="wdevAI by amdev">
+  <meta property="og:title" content="wdevAI by amdev — Web Development + IA en el navegador">
+  <meta property="og:description" content="Editor, vista previa, consola, frameworks locales y asistente IA. Sin instalación y sin build.">
+  <meta property="og:url" content="https://amdev1991.github.io/amdev-webdeveloper-AI/www/wdevai.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="amui/amui.css">
+  <link rel="stylesheet" href="amui/amui-components.css">
+  <link rel="stylesheet" href="amui/amui-data.css">
+  <link rel="stylesheet" href="amui/amui-interactive.css">
+  <link rel="stylesheet" href="amui/amui-store.css">
+
+  <style>
+    .mock-ide { display: grid; gap: .5rem; padding: var(--am-4); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-bg); }
+    .mock-ide .mock-bar em { margin-inline-start: auto; font-size: .72rem; color: var(--am-muted); font-style: normal; }
+    .mock-ide pre { margin: 0; padding: var(--am-3); border-radius: var(--am-radius-sm); background: var(--am-surface); color: var(--am-accent-2); font-size: .78rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Volver al portal GASO">amde<span>v</span> <small class="muted">/ wdevAI</small></a>
+
+      <nav class="nav-links" id="menu" aria-label="Navegación de portales">
+        <a href="index.html">GASO</a>
+        <a href="#inicio" aria-current="page">wdevAI</a>
+        <a href="finora.html">Finora</a>
+        <a href="amui.html">AMUI</a>
+        <a href="wdevai/index.html">Abrir IDE</a>
+        <a href="../suit/index.html">Presentaciones</a>
+        <a href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-ticker" aria-label="Novedades de la suite amdev">
+    <span class="promo-ticker-label">Nuevo</span>
+    <div class="promo-ticker-viewport">
+      <div class="promo-ticker-track">
+        <span class="promo-ticker-item"><strong>Licencia Pro</strong> · USD 9 de pago único → <a href="#precios">ver precio</a></span>
+        <span class="promo-ticker-item"><strong>35 interactivos de AMUI</strong> integrados en el IDE → <a href="#caracteristicas">ver detalles</a></span>
+        <span class="promo-ticker-item"><strong>Seis plantillas</strong> AMUI, React ×2, Vue, Alpine y HTMX → <a href="#plantillas">ver plantillas</a></span>
+        <span class="promo-ticker-item"><strong>Finora</strong> · POS offline-first para MIPYMES → <a href="finora.html">ver portal</a></span>
+        <span class="promo-ticker-item"><strong>Licencia Pro</strong> · USD 9 de pago único → <a href="#precios">ver precio</a></span>
+        <span class="promo-ticker-item"><strong>35 interactivos de AMUI</strong> integrados en el IDE → <a href="#caracteristicas">ver detalles</a></span>
+        <span class="promo-ticker-item"><strong>Seis plantillas</strong> AMUI, React ×2, Vue, Alpine y HTMX → <a href="#plantillas">ver plantillas</a></span>
+        <span class="promo-ticker-item"><strong>Finora</strong> · POS offline-first para MIPYMES → <a href="finora.html">ver portal</a></span>
+      </div>
+    </div>
+    <button class="btn-close promo-ticker-close" type="button" data-am-promo-close aria-label="Cerrar anuncio"></button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">HTML · CSS · JS · IA · sin build</span>
+          <h1>Construye sitios en el navegador con <span>wdevAI</span></h1>
+          <p class="hero-lead">
+            Editor de código, vista previa en vivo, consola con errores y asistente IA en una sola ventana.
+            Todo funciona en tu navegador: sin Node, sin npm y sin instalación.
+          </p>
+          <p class="small muted">
+            La edición actual es <strong>gratis</strong>. La <strong>licencia Pro</strong> tendrá un coste único de
+            <strong>USD 9</strong> cuando se active la tienda.
+          </p>
+          <div class="cluster">
+            <a class="btn btn-primary btn-lg" href="wdevai/index.html">Abrir IDE gratis ↗</a>
+            <a class="btn btn-outline btn-lg" href="#precios">Ver licencia Pro</a>
+            <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones ↗</a>
+          </div>
+        </div>
+        <div class="mock-ide" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><em>wdevAI · app.jsx</em></div>
+          <pre>// Panel con React + AMUI
+const KPI = ({ label, value }) =&gt; (
+  &lt;div className="stat"&gt;
+    &lt;strong&gt;{value}&lt;/strong&gt;
+    &lt;span&gt;{label}&lt;/span&gt;
+  &lt;/div&gt;
+);</pre>
+          <div class="grid grid-2">
+            <div class="stat"><strong>6</strong><span>plantillas listas</span></div>
+            <div class="stat"><strong>35</strong><span>interactivos AMUI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="caracteristicas">
+      <div class="container">
+        <div class="section-title"><h2>Todo lo que incluye <span>wdevAI</span></h2></div>
+        <p class="section-intro">Un IDE propio, sin dependencias críticas y con las librerías servidas desde el repositorio. Nada se carga desde CDN en ejecución.</p>
+        <div class="grid grid-3">
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📁</div><h3 class="card-title">Explorador de archivos</h3><p class="card-text">Crea, renombra y elimina archivos virtuales; importa o exporta el proyecto en JSON.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">✍️</div><h3 class="card-title">Editor con CodeMirror</h3><p class="card-text">Resaltado HTML/CSS/JS, números de línea, cierre de corchetes y autoguardado local.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">▶️</div><h3 class="card-title">Vista previa en vivo</h3><p class="card-text">iframe con srcdoc, recarga automática y modos escritorio, tablet y móvil.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🖥️</div><h3 class="card-title">Consola real</h3><p class="card-text">Captura console.log, warn, error y stack traces del iframe aislado.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🧩</div><h3 class="card-title">Extensiones propias</h3><p class="card-text">Autocompletado con clases del proyecto, verificación HTML/CSS/JS y navegación a incidencias.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🤖</div><h3 class="card-title">Asistente IA</h3><p class="card-text">Modo demo local sin clave, o API compatible con OpenAI desde tu navegador.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📦</div><h3 class="card-title">Frameworks locales</h3><p class="card-text">React, Vue, Alpine, HTMX, Tailwind, Bootstrap y jQuery sin CDN.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🗄️</div><h3 class="card-title">Backend simulado</h3><p class="card-text">API REST local, SQLite embebido e IndexedDB dentro de la vista previa.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🎨</div><h3 class="card-title">AMUI integrado</h3><p class="card-text">Base, componentes, datos, 35 interactivos, tienda y versión lite.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plantillas">
+      <div class="container">
+        <div class="section-title"><h2>Empieza con una <span>plantilla</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><span class="badge badge-accent">1</span><h3 class="card-title">AMUI · Landing</h3><p class="card-text">Base + interactivo. Punto de partida para sitios de venta.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge badge-accent">2</span><h3 class="card-title">React · Dashboard</h3><p class="card-text">Métricas y tareas con useState, estilo amdev.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge badge-accent">3</span><h3 class="card-title">React · Catálogo</h3><p class="card-text">Búsqueda, filtro y carrito.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge">4</span><h3 class="card-title">Vue 3 · Catálogo</h3><p class="card-text">Directivas y computed sin build.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge">5</span><h3 class="card-title">Alpine · Panel UI</h3><p class="card-text">x-data, x-for y x-show sobre AMUI.</p></div></article>
+          <article class="card"><div class="card-body"><span class="badge">6</span><h3 class="card-title">HTMX · API local</h3><p class="card-text">Rutas /api/ui/items que devuelven HTML.</p></div></article>
+        </div>
+        <div class="callout callout-info mt-6">
+          <strong>Descarga de HTML único</strong>
+          <p>Trabaja, pulsa «Descargar HTML único» y obtén <code>wdevai-site.html</code> con todo el CSS y JS incrustado. Un solo archivo listo para subir a cualquier hosting estático.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-title"><h2>Precios <span>wdevAI</span></h2></div>
+        <p class="section-intro">Pago único. Sin suscripción. La edición gratuita se mantiene como escaparate y herramienta de captación.</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="price-name">Edición gratuita</span>
+            <div class="price-amount"><strong>0</strong><span>USD</span></div>
+            <p>El IDE completo para usar hoy, con atribución a amdev.</p>
+            <ul class="pack-list">
+              <li>Editor + vista previa + consola</li>
+              <li>Asistente en modo demo</li>
+              <li>Seis plantillas base</li>
+              <li>AMUI base e interactivo</li>
+              <li>Descarga de HTML único</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="wdevai/index.html">Usar gratis ↗</a>
+          </article>
+
+          <article class="price-card is-featured">
+            <span class="price-card-flag">Acceso anticipado</span>
+            <span class="price-name">Licencia Pro</span>
+            <div class="price-amount"><strong>9</strong><span>USD</span></div>
+            <p class="small muted">Pago único · activación próxima</p>
+            <ul class="pack-list">
+              <li>Todo lo de la edición gratuita</li>
+              <li>Plantillas Pro ampliadas</li>
+              <li>Exportación y proyectos guardados</li>
+              <li>Actualizaciones durante 12 meses</li>
+              <li>Soporte por email</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="mailto:alexmmesa2008@gmail.com?subject=Acceso%20anticipado%20wdevAI%20Pro">Solicitar Pro</a>
+          </article>
+        </div>
+        <p class="small muted mt-4">
+          La licencia Pro se habilita cuando se publique la tienda. Hasta entonces, escríbeme y te aviso;
+          los proyectos creados con la edición gratuita se conservan.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="acceso">
+      <div class="container">
+        <div class="section-title"><h2>Ruta de <span>acceso</span></h2></div>
+        <ol class="route">
+          <li class="route-step done"><span class="route-dot">1</span><div><strong>Abre el IDE</strong><small>Sin instalación</small></div></li>
+          <li class="route-step active"><span class="route-dot">2</span><div><strong>Elige plantilla</strong><small>AMUI, React, Vue…</small></div></li>
+          <li class="route-step"><span class="route-dot">3</span><div><strong>Edita y ejecuta</strong><small>Vista previa + consola</small></div></li>
+          <li class="route-step"><span class="route-dot">4</span><div><strong>Descarga</strong><small>HTML único o licencia Pro</small></div></li>
+        </ol>
+        <div class="cluster mt-6">
+          <a class="btn btn-primary" href="wdevai/index.html">Abrir IDE gratis ↗</a>
+          <a class="btn btn-outline" href="mailto:alexmmesa2008@gmail.com?subject=Consultar%20wdevAI%20Pro">Consultar Pro</a>
+          <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones</a>
+          <a class="btn btn-ghost" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portales">
+      <div class="container">
+        <div class="section-title"><h2>El ecosistema <span>amdev</span></h2></div>
+        <div class="grid grid-4">
+          <a class="card" href="index.html"><div class="card-body"><span class="badge">Flotas</span><h3 class="card-title">GASO</h3><p class="card-text">Combustible bajo control.</p></div></a>
+          <a class="card" href="wdevai.html"><div class="card-body"><span class="badge badge-accent">Estás aquí</span><h3 class="card-title">wdevAI</h3><p class="card-text">IDE con IA.</p></div></a>
+          <a class="card" href="finora.html"><div class="card-body"><span class="badge">Offline-first</span><h3 class="card-title">Finora</h3><p class="card-text">POS y finanzas.</p></div></a>
+          <a class="card" href="amui.html"><div class="card-body"><span class="badge">CSS</span><h3 class="card-title">AMUI</h3><p class="card-text">Componentes sin build.</p></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="stack">
+        <p><strong>wdevAI by amdev</strong> — Web Development + IA en el navegador.</p>
+        <p class="small muted">Desarrollado por <strong>Alejandro Moreno Mesa (amdev)</strong> · <a href="tel:+5354601850">+5354601850</a> · <a href="mailto:alexmmesa2008@gmail.com">alexmmesa2008@gmail.com</a></p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-ghost btn-sm" href="../index.html">Web amdev</a>
+        <a class="btn btn-ghost btn-sm" href="../suit/index.html">Presentaciones</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="amui/amui.js"></script>
+  <script src="amui/amui-store.js"></script>
+</body>
+</html>

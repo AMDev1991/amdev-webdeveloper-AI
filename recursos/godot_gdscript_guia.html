@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<title>GODOT 4 // GDSCRIPT — GUÍA RÁPIDA DE LÓGICA E INGENIERÍA</title>
+<style>
+  :root{
+    --bg:#050505;
+    --bg2:#050505;
+    --panel:#121212;
+    --panel2:#121212;
+    --line:#262626;
+    --line2:#332026;
+    --green:#e31837;
+    --cyan:#ff4d6d;
+    --magenta:#ff4d6d;
+    --amber:#f59e0b;
+    --red:#ff4d6d;
+    --godot:#ff8fa3;
+    --violet:#ff6b83;
+    --txt:#d4d4d4;
+    --dim:#8a8a8a;
+    --mono:"JetBrains Mono","Fira Code","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--txt);font-family:var(--mono);
+    font-size:14px;line-height:1.65;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background-image:
+      linear-gradient(rgba(255,77,109,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,77,109,.05) 1px,transparent 1px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.18));
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:999;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.14) 3px,rgba(0,0,0,0) 4px);
+    opacity:.45;
+  }
+  .glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.12;pointer-events:none}
+  .glow.g{width:560px;height:560px;top:-180px;left:-140px;background:var(--green)}
+  .glow.c{width:560px;height:560px;bottom:-220px;right:-140px;background:var(--cyan)}
+  .glow.v{width:420px;height:420px;top:38%;left:48%;background:var(--violet);opacity:.06}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 18px 90px}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:12px 14px;border:1px solid var(--line);border-bottom:none;
+    background:#0d0d0d;border-radius:10px 10px 0 0;
+  }
+  .dots{display:flex;gap:8px}
+  .dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px currentColor}
+  .dot.r{background:#ff4d6d;color:#ff4d6d}
+  .dot.y{background:#f59e0b;color:#f59e0b}
+  .dot.g{background:#22c55e;color:#22c55e}
+  .topbar .title{color:var(--dim);font-size:12px;letter-spacing:.5px}
+  .topbar .title b{color:var(--cyan);font-weight:600}
+  .topbar .status{margin-left:auto;color:var(--green);font-size:11px;letter-spacing:1.5px}
+  .topbar .status::before{content:"● ";animation:blink 1.2s steps(1) infinite}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    border:1px solid var(--line);border-top:none;
+    background:linear-gradient(160deg,rgba(227,24,55,.05),rgba(255,77,109,.03) 55%,rgba(227,24,55,.025));
+    padding:44px 28px 34px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"GODOT.GD";position:absolute;right:18px;top:14px;
+    font-size:11px;letter-spacing:3px;color:rgba(255,77,109,.18);
+  }
+  .hero::after{
+    content:"{ }";position:absolute;right:22px;bottom:-10px;
+    font-size:140px;font-weight:800;color:rgba(227,24,55,.04);pointer-events:none;line-height:1;
+  }
+  .kicker{color:var(--magenta);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+  .glitch{
+    position:relative;display:inline-block;
+    font-size:clamp(28px,6.2vw,62px);line-height:1.05;font-weight:800;
+    color:var(--green);text-shadow:0 0 18px rgba(227,24,55,.18);letter-spacing:-1.4px;
+  }
+  .glitch::before,.glitch::after{
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  }
+  .glitch::before{color:var(--cyan);clip-path:inset(0 0 62% 0);animation:gl1 3.2s infinite linear alternate-reverse}
+  .glitch::after{color:var(--magenta);clip-path:inset(58% 0 0 0);animation:gl2 2.6s infinite linear alternate-reverse}
+  .hero-sub{max-width:880px;margin:18px 0 0;color:var(--dim);font-size:13px}
+  .hero-sub em{color:var(--cyan);font-style:normal}
+  .hero-sub strong{color:var(--amber);font-weight:600}
+  .bootline{margin-top:22px;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line2);
+    color:var(--txt);font-size:11px;letter-spacing:1px;background:rgba(255,77,109,.03);
+  }
+  .pill .dotmini{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+  /* ---------- LAYOUT ---------- */
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:26px;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}}
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{position:sticky;top:14px;border:1px solid var(--line);background:var(--panel);padding:16px}
+  .sidebar h3{font-size:11px;letter-spacing:3px;color:var(--magenta);margin-bottom:14px}
+  .searchbox{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#050505;padding:8px 10px;margin-bottom:14px}
+  .searchbox span{color:var(--green);font-size:12px}
+  .searchbox input{
+    flex:1;min-width:0;background:transparent;border:none;outline:none;
+    color:var(--txt);font-family:var(--mono);font-size:12px;
+  }
+  .searchbox input::placeholder{color:#4a4a4a}
+  #filter-status{font-size:10px;color:var(--amber);min-height:14px;margin:-8px 0 10px}
+  .navlist{list-style:none;display:flex;flex-direction:column;gap:4px;max-height:64vh;overflow-y:auto;padding-right:4px}
+  .navlist a{
+    display:block;padding:8px 10px;border:1px solid transparent;color:var(--dim);font-size:12px;
+    transition:.18s;text-decoration:none;
+  }
+  .navlist a:hover,.navlist a.cur{
+    border-color:var(--line2);color:var(--cyan);background:rgba(255,77,109,.04);text-decoration:none;
+  }
+  .navlist a.cur{border-left:2px solid var(--green);color:var(--green)}
+  .navlist a .n{color:var(--magenta);margin-right:8px}
+  .side-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
+  .side-note b{color:var(--amber);font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  .content{min-width:0}
+  section.block{margin-bottom:44px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head .num{color:var(--magenta);font-size:12px;letter-spacing:2px}
+  .sec-head h2{font-size:18px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+  .card{border:1px solid var(--line);background:var(--panel);margin-bottom:16px;position:relative}
+  .card::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .card-h{
+    padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,77,109,.03);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .card-h .tag{color:var(--magenta);font-size:10px;letter-spacing:2px}
+  .card-h h3{font-size:13px;color:var(--txt);font-weight:600}
+  .card-h .badge{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);padding:3px 8px;letter-spacing:1px}
+  .card-b{padding:16px}
+  .card-b p{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+  .card-b p:last-child{margin-bottom:0}
+  .card-b strong{color:var(--amber);font-weight:600}
+  .card-b em{color:var(--cyan);font-style:normal}
+  .card-b code.inl{color:var(--godot);font-size:12px;background:rgba(255,77,109,.08);padding:1px 5px;border:1px solid rgba(255,77,109,.2)}
+
+  .list{list-style:none;padding-left:0;margin:10px 0}
+  .list li{padding:6px 0 6px 18px;position:relative;color:var(--txt);font-size:12.5px;border-bottom:1px dashed rgba(18,18,18,.6)}
+  .list li:last-child{border-bottom:none}
+  .list li::before{content:">";position:absolute;left:2px;color:var(--green)}
+  .list li b{color:var(--amber);font-weight:600}
+
+  /* ---------- CÓDIGO ---------- */
+  .codewrap{position:relative;border:1px solid #262626;background:#050505;margin:12px 0}
+  .copy{
+    position:absolute;right:8px;top:8px;z-index:3;
+    background:#1a1a1a;border:1px solid var(--line);color:var(--dim);
+    font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:4px 9px;cursor:pointer;
+  }
+  .copy:hover{color:var(--green);border-color:var(--green)}
+  .copy.done{color:#04120a;background:var(--green);border-color:var(--green)}
+  pre{margin:0;padding:14px 14px 14px 0;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.75}
+  .line{display:block;padding-left:54px;position:relative;white-space:pre}
+  .line::before{
+    content:attr(data-n);position:absolute;left:0;width:42px;text-align:right;
+    color:#3a3a3a;user-select:none;border-right:1px solid #262626;padding-right:10px;
+  }
+  .t-str{color:#e6e6e6}.t-com{color:#666666;font-style:italic}.t-num{color:#f59e0b}
+  .t-kw{color:var(--magenta)}.t-fn{color:var(--cyan)}.t-ann{color:#f59e0b}.t-type{color:#ff8fa3}
+
+  .note{border-left:2px solid var(--amber);background:rgba(245,158,11,.05);padding:10px 13px;margin-top:12px;font-size:12px;color:#c9a26a}
+  .note.ok{border-color:var(--green);background:rgba(227,24,55,.04);color:#d4d4d4}
+  .note.danger{border-color:var(--red);background:rgba(255,77,109,.06);color:#ffb3c1}
+  .note.gd{border-color:var(--godot);background:rgba(255,77,109,.06);color:#d4d4d4}
+
+  /* ---------- TABLE ---------- */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid #262626;vertical-align:top}
+  thead th{background:#121212;color:var(--cyan);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+  tbody tr:hover{background:rgba(255,77,109,.035)}
+  tbody td:first-child{color:var(--green);font-weight:600;white-space:nowrap}
+  td code{color:var(--amber);font-size:11.5px}
+  td.bad{color:#ffb3c1}td.good{color:#d4d4d4}
+
+  /* ---------- MINI PROYECTO ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .step{border:1px solid var(--line);background:var(--panel2);padding:16px;position:relative}
+  .step::after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 18px 18px 0;border-color:transparent var(--line) transparent transparent}
+  .step .stag{color:var(--magenta);font-size:10px;letter-spacing:2px}
+  .step h4{color:var(--green);font-size:14px;margin:8px 0 10px}
+  .step ul{list-style:none;padding:0}
+  .step li{font-size:12px;color:var(--txt);padding:4px 0 4px 14px;position:relative}
+  .step li::before{content:"-";position:absolute;left:2px;color:var(--cyan)}
+
+  /* ---------- FOOTER / TOP ---------- */
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+  footer b{color:var(--green);font-weight:600}
+  #top{
+    position:fixed;right:18px;bottom:18px;z-index:1000;width:38px;height:38px;
+    border:1px solid var(--line2);background:#121212;color:var(--green);
+    font-family:var(--mono);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s;
+  }
+  #top.show{opacity:1;pointer-events:auto}
+  #top:hover{border-color:var(--green);box-shadow:0 0 14px rgba(227,24,55,.18)}
+
+  /* ---------- ANIM ---------- */
+  @keyframes blink{50%{opacity:.2}}
+  @keyframes gl1{0%,92%{transform:translate(0)}94%{transform:translate(-3px,1px)}96%{transform:translate(3px,-1px)}100%{transform:translate(0)}}
+  @keyframes gl2{0%,90%{transform:translate(0)}93%{transform:translate(3px,-1px)}97%{transform:translate(-3px,1px)}100%{transform:translate(0)}}
+
+  @media(max-width:600px){
+    .wrap{padding:12px 10px 70px}
+    .hero{padding:30px 18px}
+    .hero::after{display:none}
+    .line{padding-left:44px}
+    .line::before{width:34px;padding-right:8px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* =========================================================
+     AMDEV · tema unificado para las guías de Recursos
+     Paleta y tipografía tomadas de amdev-webdeveloper-AI.
+     Efectos "terminal" reducidos a detalles sutiles: rejilla
+     tenue, líneas de escaneo muy suaves y un punto de estado.
+     ========================================================= */
+  :root{
+    --bg-dark:#050505;
+    --bg-card:#121212;
+    --bg-panel:#1a1a1a;
+    --bg-code:#0d0d0d;
+    --text-light:#ffffff;
+    --text-body:#d4d4d4;
+    --text-muted:#a0a0a0;
+    --accent-red:#e31837;
+    --accent-pink:#ff4d6d;
+    --accent-link:#ff6b83;
+    --accent-code:#ff8fa3;
+    --border-color:rgba(255,255,255,.1);
+    --font-main:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --danger:#ff4d6d;
+  }
+
+  html{scroll-padding-top:80px}
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg-dark)!important;
+    color:var(--text-body)!important;
+    font-family:var(--font-main)!important;
+    font-size:14px!important;
+    line-height:1.6!important;
+  }
+  body::before{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+    background-image:
+      linear-gradient(rgba(227,24,55,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(227,24,55,.035) 1px,transparent 1px)!important;
+    background-size:42px 42px!important;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    opacity:1!important;
+  }
+  body::after{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:9000!important;pointer-events:none!important;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px)!important;
+    opacity:.14!important;
+    mix-blend-mode:normal!important;
+  }
+  .glow{opacity:.05!important;filter:blur(100px)!important}
+  .glow.a,.glow.g{background:var(--accent-red)!important}
+  .glow.b,.glow.c,.glow.m,.glow.v{background:var(--accent-pink)!important}
+  #matrix,#boot{display:none!important}
+  ::selection{background:var(--accent-red)!important;color:#fff!important}
+
+  a{color:var(--accent-link)!important;text-decoration:none!important}
+  a:hover{color:var(--text-light)!important;text-decoration:none!important}
+  button,input,select,textarea{font-family:var(--font-main)!important}
+  pre,code,kbd,.line,.code,.comment,.prompt-pre,.out,.diagram,.bootline,.termbar .path,.topbar .title,.brand,.tag,.pill,.badge{font-family:var(--font-code)!important}
+
+  h1,h2,h3,h4,.brand,.kicker,.sec-head h2,.section-title{
+    font-family:var(--font-main)!important;font-weight:900!important;letter-spacing:-.4px!important;
+  }
+  h1{text-transform:uppercase!important;font-size:clamp(1.5rem,3.4vw,2.2rem)!important}
+  .hero h1,.course-hero h1{font-size:clamp(1.8rem,5vw,3rem)!important}
+  h2,.sec-head h2{text-transform:uppercase!important;font-size:1.25rem!important}
+  h2::before{content:"# "!important;color:var(--accent-red)!important}
+  .kicker,.eyebrow,.detail .badge,.role-card .group{color:var(--accent-red)!important;letter-spacing:2px!important}
+
+  /* El efecto glitch se sustituye por el degradado de amdev: sin parpadeos */
+  .glitch{
+    background:linear-gradient(135deg,var(--accent-red) 0%,var(--accent-pink) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:transparent!important;
+    text-shadow:none!important;
+  }
+  .glitch::before,.glitch::after{display:none!important;animation:none!important;content:none!important}
+
+  /* Tarjetas, paneles y terminales: superficies limpias, sin neón */
+  .card,.term,.mini,.codewrap,.table-wrap,.table-scroll,.side-box,.side-note,
+  .stat,.titem,.res,.detail,.modal-win,.prompt-pre,.out,.diagram,.quiz-opt,.result,
+  .step,.week,.fact,.role-card,.level,.opt,.panel{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+  .card::before{display:none!important}
+  .card-h,.term .bar,.modal-head,.mini-h,.termbar,.topbar,.side-box,.side-note{
+    background:var(--bg-panel)!important;
+    border-color:var(--border-color)!important;
+    box-shadow:none!important;
+  }
+  .termbar,.topbar{border-radius:10px 10px 0 0!important}
+  .card-h .tag,.card-h .badge,.mini-h,.card-h h3{color:var(--text-muted)!important}
+  .card-b p,.card-b strong,.card-b em,.card-b code.inl,.fact p,.fact p b,
+  .role-card .sum,.role-body ul,.tree li,.path,.check label{color:var(--text-body)!important}
+
+  .card:hover,.term:hover,.role-card:hover,.res:hover,.opt:hover,.level:hover,.mini:hover,
+  .resource-link:hover,.chart-card:hover,.phase:hover{
+    border-color:rgba(227,24,55,.45)!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+    transform:translateY(-2px)!important;
+  }
+
+  /* Resaltado de código sobrio, en tonos rojo/blanco/gris */
+  .t-str{color:#e6e6e6!important}
+  .t-com,.comment{color:#8a8a8a!important;font-style:italic!important}
+  .t-num{color:var(--warn)!important}
+  .t-kw,.t-att,.t-ann,.t-tag,.prompt-pre .k{color:var(--accent-code)!important}
+  .t-fn,.t-api,.code{color:var(--accent-link)!important}
+  .t-pp,.t-type{color:#c9c9c9!important}
+  .diagram,.diagram .c,.hook b{color:var(--accent-red)!important}
+  .diagram .d{color:var(--text-muted)!important}
+  .hook{border-left-color:var(--accent-red)!important;background:rgba(227,24,55,.04)!important}
+  .hook.cy{border-left-color:var(--accent-pink)!important;background:rgba(255,77,109,.04)!important}
+  tbody td:first-child{color:var(--text-light)!important;font-weight:700!important}
+  code{background:rgba(227,24,55,.09)!important;border-color:var(--border-color)!important;color:var(--accent-code)!important}
+  pre code,code.block,td code,.line code{background:none!important;border:0!important;color:inherit!important}
+  .line::before{color:#5a5a5a!important;border-right-color:var(--border-color)!important}
+
+  /* Avisos y notas: mismos colores que los callouts de amdev */
+  .note,.note.info{
+    background:rgba(227,24,55,.07)!important;color:var(--text-body)!important;
+    border:0!important;border-left:4px solid rgba(227,24,55,.65)!important;border-radius:0 8px 8px 0!important;
+  }
+  .note.danger,.danger{
+    background:rgba(227,24,55,.1)!important;color:#ffb3c1!important;
+    border:1px solid rgba(227,24,55,.45)!important;border-left:4px solid var(--accent-red)!important;
+  }
+  .note.ok,.note.tip,.note.gd,.note.cs{
+    background:rgba(34,197,94,.06)!important;color:var(--text-body)!important;
+    border-left-color:#22c55e!important;
+  }
+  .note.danger p:last-child,.note p:last-child{margin-bottom:0}
+
+  /* Pestañas y botones: interacción discreta */
+  .tab,.btn,.filter,.chip,.segmented button,.chk,.icon-btn,.copy,.quiz-opt{
+    background:var(--bg-panel)!important;
+    color:var(--text-muted)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+  .tab.active,.btn.on,.filter.active,.segmented button.active,.chk.sel,.copy.done{
+    background:var(--accent-red)!important;
+    border-color:var(--accent-red)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+    font-weight:700!important;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-pink))!important;border-color:transparent!important;color:#fff!important}
+  .tab:hover,.btn:hover,.filter:hover,.chip:hover,.icon-btn:hover,.copy:hover,.chk:hover{
+    color:#fff!important;background:#2a1016!important;border-color:var(--accent-pink)!important;
+    box-shadow:none!important;text-shadow:none!important;transform:none!important;
+  }
+  .tab{font-family:var(--font-main)!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+
+  .sidebar,.navlist a,.navlist a.cur,.navlist a.active{
+    border-left-color:var(--border-color)!important;color:var(--text-muted)!important;
+  }
+  .navlist a:hover,.navlist a.cur,.navlist a.active{
+    color:var(--text-light)!important;border-left-color:var(--accent-red)!important;background:transparent!important;
+  }
+  .searchbox input,.search input,input[type=search],input[type=text],textarea,select,.out{
+    background:var(--bg-code)!important;border-color:var(--border-color)!important;color:var(--text-light)!important;
+    border-radius:6px!important;
+  }
+  input:focus,textarea:focus,select:focus,.search input:focus{
+    border-color:var(--accent-red)!important;box-shadow:none!important;outline:2px solid rgba(227,24,55,.35)!important;outline-offset:1px!important;
+  }
+  .eyebrow::before,.ladder::before,.phase::before,.bar i{
+    background:linear-gradient(90deg,var(--accent-red),var(--accent-pink))!important;
+  }
+  .eyebrow::before{background:var(--accent-red)!important}
+  .level::before,.phase::after{background:var(--dot,var(--accent-red))!important;box-shadow:0 0 0 3px rgba(227,24,55,.15)!important}
+  .result,.detail .quote,.tree details>summary:hover,.tree details>summary.sel,.level.active{
+    border-color:rgba(227,24,55,.45)!important;background:rgba(227,24,55,.06)!important;
+  }
+  .tree details>summary::before,.detail .badge,.bar-mini i,.hscore b,.pill.b{color:var(--accent-red)!important}
+  .pill.b{border-color:rgba(227,24,55,.4)!important}
+  .stars,.titem b,.pill.c{color:var(--accent-code)!important}
+  .bar-mini{background:#2a2a2a!important}
+  .bar-mini i{background:var(--accent-red)!important}
+  .bar-mini.c i{background:var(--accent-pink)!important}
+  .toast{background:var(--accent-red)!important;color:#fff!important;border-radius:6px!important}
+  kbd{color:var(--accent-code)!important;border-color:var(--border-color)!important}
+  footer{border-top-color:var(--border-color)!important;color:var(--text-muted)!important;background:transparent!important}
+  footer b{color:var(--accent-link)!important}
+
+  /* Tema claro opcional (mapa-programadores) con la misma paleta */
+  html[data-theme="light"]{
+    --bg:#f5f5f5;--bg2:#ededed;--card:#ffffff;--card-hover:#f7f7f7;
+    --border:rgba(0,0,0,.12);--text:#171717;--muted:#666666;
+    --accent:#e31837;--accent2:#ff4d6d;--ok:#15803d;--warn:#b45309;--danger:#e31837;
+    --shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+  html[data-theme="light"] body{background:#f5f5f5!important;color:#2b2b2b!important}
+  html[data-theme="light"] body::after{opacity:.05!important}
+  html[data-theme="light"] body::before{
+    background-image:linear-gradient(rgba(227,24,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(227,24,55,.04) 1px,transparent 1px)!important;
+  }
+  html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] .level,
+  html[data-theme="light"] .role-card,html[data-theme="light"] .opt,html[data-theme="light"] .result,
+  html[data-theme="light"] .promo,html[data-theme="light"] table{
+    background:#ffffff!important;border-color:rgba(0,0,0,.12)!important;
+  }
+  html[data-theme="light"] a{color:#c21835!important}
+  html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#171717!important}
+  html[data-theme="light"] .muted,html[data-theme="light"] .card-b p,html[data-theme="light"] .role-card .sum{color:#666!important}
+  html[data-theme="light"] .tab.active,html[data-theme="light"] .btn.on,html[data-theme="light"] .filter.active{
+    background:#e31837!important;color:#fff!important
+  }
+
+  /* Animaciones mínimas: todo se resuelve en <0.01ms salvo el pulso del estado */
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.18s!important;
+  }
+  @keyframes amdevPulse{0%,100%{opacity:1}50%{opacity:.42}}
+  .status::before,.topbar .status::before,.availability::before{
+    background:#22c55e!important;color:#22c55e!important;
+    box-shadow:0 0 8px rgba(34,197,94,.5)!important;
+    animation:amdevPulse 3s ease-in-out infinite!important;
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .status::before,.topbar .status::before,.availability::before{animation:none!important}
+    #matrix,#boot{display:none!important}
+  }
+
+
+  /* =========================================================
+     AMDEV · cabecera, navegación y footer de amdev-webdeveloper-AI
+     ========================================================= */
+  body{padding-top:76px!important}
+  body::after{z-index:90!important}
+
+  .amdev-skip{
+    position:absolute;left:-999px;top:10px;z-index:1002;
+    background:#ffffff;color:#000000;padding:10px 16px;border-radius:5px;
+    font-weight:700;font-family:var(--font-main);
+  }
+  .amdev-skip:focus{left:10px}
+  #amdev-content{display:block;scroll-margin-top:80px}
+
+  #amdev-header{
+    position:fixed;top:0;left:0;width:100%;padding:15px 0;
+    background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+    z-index:999!important;border-bottom:1px solid var(--border-color);
+  }
+  #amdev-header .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-header .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #amdev-header .logo-container{display:flex;align-items:center;gap:15px}
+  #amdev-header .avatar-header{
+    width:45px;height:45px;border-radius:50%;border:2px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 10px rgba(227,24,55,.5);
+  }
+  #amdev-header .logo-text{
+    font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:baseline;color:var(--text-light);
+  }
+  #amdev-header .logo-text span{color:var(--accent-red)}
+  #amdev-header .menu-toggle{
+    display:none;background:transparent;border:0;color:var(--text-light);
+    font-size:1.6rem;line-height:1;cursor:pointer;padding:6px;
+  }
+  #amdev-header nav ul{display:flex;gap:30px}
+  #amdev-header nav a{
+    font-family:var(--font-main);font-weight:600;font-size:.9rem;
+    text-transform:uppercase;letter-spacing:1px;color:var(--text-light);
+    transition:color .3s;
+  }
+  #amdev-header nav a:hover{color:var(--accent-red)}
+  #amdev-header .lang-switch{
+    display:flex;flex-shrink:0;background:rgba(0,0,0,.8);
+    border:1px solid var(--accent-red);border-radius:5px;overflow:hidden;backdrop-filter:blur(5px);
+  }
+  #amdev-header .lang-switch button{
+    background:transparent;color:var(--text-light);border:none;padding:8px 15px;
+    cursor:pointer;font-weight:700;font-family:var(--font-main);
+    transition:background .3s,color .3s;
+  }
+  #amdev-header .lang-switch button.active{background:var(--accent-red);color:#ffffff}
+  #amdev-header .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* El contenido de cada guía empieza por debajo de la cabecera fija */
+  nav{top:76px!important}
+  .toolbar{top:76px!important}
+  .sidebar{top:150px!important}
+  .detail{top:150px!important}
+  thead th{top:76px!important}
+
+  #amdev-footer{
+    display:block!important;margin-top:60px!important;padding:60px 0 30px!important;
+    background:#000000!important;border-top:1px solid var(--border-color)!important;
+    text-align:center!important;color:var(--text-muted)!important;
+    font-size:.9rem!important;justify-content:initial!important;flex-wrap:initial!important;
+  }
+  #amdev-footer .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-footer .footer-avatar-container{display:flex;justify-content:center;margin-bottom:30px}
+  #amdev-footer .avatar-footer{
+    width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 20px rgba(227,24,55,.4);
+  }
+  #amdev-footer .footer-logo{font-size:2rem;font-weight:900;margin-bottom:20px;color:var(--text-light)}
+  #amdev-footer .footer-logo span{color:var(--accent-red)}
+  #amdev-footer .footer-text{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
+  #amdev-footer .social-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:40px;
+  }
+  #amdev-footer .social-links a{color:var(--text-light);font-size:1rem;transition:color .3s}
+  #amdev-footer .social-links a:hover{color:var(--accent-red)}
+  #amdev-footer .copyright{color:#555;font-size:.8rem;border-top:1px solid #222;padding-top:20px}
+  #amdev-footer .amdev-resource-note{color:var(--text-muted);font-size:.78rem;margin-bottom:26px}
+
+  @media (max-width:900px){
+    #amdev-header .menu-toggle{display:block}
+    #amdev-header nav ul{
+      display:none;position:absolute;top:70px;right:20px;flex-direction:column;gap:18px;
+      background:#121212;padding:20px 26px;border:1px solid var(--border-color);
+      border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+    #amdev-header nav ul.open{display:flex}
+  }
+  @media (max-width:520px){
+    #amdev-header .logo-text{font-size:1.5rem}
+    #amdev-header .lang-switch button{padding:7px 11px;font-size:.8rem}
+    body{padding-top:70px!important}
+    nav,.toolbar{top:70px!important}
+  }
+
+</style>
+</head>
+<body>
+
+<a class="amdev-skip" href="#amdev-content" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+<header id="amdev-header">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+            </picture>
+            <div class="logo-text">amde<span>v</span></div>
+        </div>
+
+        <nav id="amdev-nav" aria-label="Navegación principal">
+            <ul id="amdev-nav-list">
+                <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+            <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" onclick="amdevSetLang('en')" id="amdev-btn-en" aria-label="English" aria-pressed="false">EN</button>
+            <button type="button" onclick="amdevSetLang('es')" id="amdev-btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+
+        <button class="menu-toggle" id="amdev-menu-toggle" type="button" aria-controls="amdev-nav-list" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+    </div>
+</header>
+<span id="amdev-content" tabindex="-1"></span>
+
+<div class="glow g"></div><div class="glow c"></div><div class="glow v"></div>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="title">root@godot-lab:~/<b>gdscript_guia</b>/index.html</div>
+    <div class="status">ENGINE READY</div>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">// misión: recordar la lógica y la ingeniería detrás de Godot</p>
+    <h1 class="glitch" data-text="GODOT 4 // GDSCRIPT">GODOT 4 // GDSCRIPT</h1>
+    <p class="hero-sub">
+      Guía rápida y práctica para tener a mano mientras haces cosas reales:
+      <em>nodos, escenas, señales, físicas, ciclo de vida</em> y <strong>patrones de arquitectura</strong>
+      en <em>GDScript 2.0</em>. Directo al grano, con código copiable y cero dependencias.
+    </p>
+    <div class="bootline">
+      <span class="pill"><span class="dotmini"></span> GODOT 4.x</span>
+      <span class="pill"><span class="dotmini"></span> GDSCRIPT</span>
+      <span class="pill"><span class="dotmini"></span> 2D</span>
+      <span class="pill"><span class="dotmini"></span> LÓGICA</span>
+      <span class="pill"><span class="dotmini"></span> SEÑALES</span>
+      <span class="pill"><span class="dotmini"></span> PATRONES</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>// NAVEGACIÓN</h3>
+      <div class="searchbox"><span>&gt;</span><input id="q" type="search" placeholder="filtrar guía..."></div>
+      <div id="filter-status"></div>
+      <ul class="navlist">
+        <li><a href="#inicio"><span class="n">00.</span>Inicio rápido</a></li>
+        <li><a href="#nodos"><span class="n">01.</span>Escenas y nodos</a></li>
+        <li><a href="#variables"><span class="n">02.</span>Variables y tipos</a></li>
+        <li><a href="#funciones"><span class="n">03.</span>Funciones</a></li>
+        <li><a href="#logica"><span class="n">04.</span>Lógica y flujo</a></li>
+        <li><a href="#ciclo"><span class="n">05.</span>Ciclo de vida</a></li>
+        <li><a href="#senales"><span class="n">06.</span>Señales</a></li>
+        <li><a href="#fisica"><span class="n">07.</span>Movimiento y física</a></li>
+        <li><a href="#ui"><span class="n">08.</span>Animación, UI y audio</a></li>
+        <li><a href="#arquitectura"><span class="n">09.</span>Arquitectura y patrones</a></li>
+        <li><a href="#recursos"><span class="n">10.</span>Recursos y guardado</a></li>
+        <li><a href="#errores"><span class="n">11.</span>Errores comunes</a></li>
+        <li><a href="#proyecto"><span class="n">12.</span>Mini-proyecto</a></li>
+        <li><a href="#cheatsheet"><span class="n">13.</span>Cheatsheet final</a></li>
+      </ul>
+      <div class="side-note">
+        <b>Regla de oro:</b> una escena = una responsabilidad.
+        Señales hacia arriba, referencias hacia abajo. Y siempre <b>prueba con F6</b>.
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- 00 -->
+      <section class="block" id="inicio">
+        <div class="sec-head"><span class="num">00</span><h2>Inicio rápido</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#BOOT</span><h3>Cómo usar esta guía</h3><span class="badge">START HERE</span></div>
+          <div class="card-b">
+            <p>Objetivo: <strong>tener el modelo mental correcto</strong> y volver a este archivo cada vez que olvides una sintaxis. No memorices: busca, copia, pega, adapta y ejecuta.</p>
+            <ul class="list">
+              <li><b>Herramienta:</b> Godot 4.x desde <em>godotengine.org</em>. Descomprime y abre el ejecutable, no necesita instalación.</li>
+              <li><b>Primer proyecto:</b> New Project → nombre → renderer <em>Compatibility</em> si vas justo de GPU.</li>
+              <li><b>Botón clave:</b> F5 ejecuta el proyecto, F6 ejecuta solo la escena abierta.</li>
+              <li><b>Input Map:</b> Project → Project Settings → Input Map. Crea acciones (<code class="inl">saltar</code>, <code class="inl">mover_izquierda</code>) y asírgales teclas. Nunca detectes teclas "a pelo" en el juego.</li>
+              <li><b>Regla de oro:</b> lee poco, escribe mucho. Cada concepto aquí tiene un mini-ejercicio al final.</li>
+            </ul>
+            <div class="note ok">Tip: usa el buscador de la izquierda. Escribe <strong>senal</strong>, <strong>velocity</strong> o <strong>export</strong> y la guía se filtra sola.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#KEYS</span><h3>Atajos que más usarás</h3><span class="badge">DEFAULT KEYMAP</span></div>
+          <div class="card-b">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Acción</th><th>Atajo</th><th>Para qué sirve</th></tr></thead>
+                <tbody>
+                  <tr><td>Ejecutar proyecto</td><td><code>F5</code></td><td>Arranca desde la escena principal.</td></tr>
+                  <tr><td>Ejecutar escena actual</td><td><code>F6</code></td><td>Prueba solo lo que tienes abierta. Úsalo siempre.</td></tr>
+                  <tr><td>Guardar</td><td><code>Ctrl+S</code></td><td>También guarda la escena activa.</td></tr>
+                  <tr><td>Deshacer / rehacer</td><td><code>Ctrl+Z</code> / <code>Ctrl+Y</code></td><td>En editor y script.</td></tr>
+                  <tr><td>Duplicar nodo</td><td><code>Ctrl+D</code></td><td>Clona el nodo seleccionado con sus hijos.</td></tr>
+                  <tr><td>Buscar en archivo</td><td><code>Ctrl+F</code></td><td>Búsqueda dentro del script.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">Son los atajos predeterminados. Puedes cambiarlos en <strong>Editor → Editor Settings → Shortcuts</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 -->
+      <section class="block" id="nodos">
+        <div class="sec-head"><span class="num">01</span><h2>Escenas y nodos</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#CORE</span><h3>El modelo mental de Godot</h3><span class="badge">TODO ES UN NODO</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><b>Nodo:</b> pieza con una responsabilidad (dibujar, colisionar, reproducir sonido, contar tiempo). Se comporta, no es solo datos.</li>
+              <li><b>Escena:</b> un subárbol de nodos guardado en <code class="inl">.tscn</code>. Es una plantilla: puedes instanciarla tantas veces como quieras.</li>
+              <li><b>Árbol de escenas:</b> el conjunto de nodos vivos en un momento dado. Todo ocurre ahí.</li>
+              <li><b>Script:</b> se engancha a un nodo y define <em>cómo se comporta</em> ese nodo. No sustituye al nodo.</li>
+              <li><b>Composición:</b> en vez de crear un nodo "EnemyVoladorQueDispara", junta <code class="inl">Sprite2D</code> + <code class="inl">CollisionShape2D</code> + <code class="inl">Area2D</code> + scripts pequeños.</li>
+            </ul>
+            <div class="codewrap plain"><button class="copy">COPIAR</button><pre><code>Main (Node2D)
+├── Jugador (CharacterBody2D)        ← escena Jugador.tscn
+│   ├── Sprite2D                     ← dibuja
+│   ├── CollisionShape2D             ← colisiona
+│   ├── AnimationPlayer              ← anima
+│   └── Camera2D                     ← sigue al jugador
+├── Moneda (Area2D) x 12             ← instancias de Moneda.tscn
+│   ├── Sprite2D
+│   └── CollisionShape2D
+└── HUD (CanvasLayer)                ← escena HUD.tscn
+    ├── Label
+    └── ProgressBar</code></pre></div>
+            <div class="note gd">Regla rápida: <strong>Node2D</strong> para cosas en 2D, <strong>Control</strong> para UI, <strong>Node</strong> para lógica pura, <strong>CanvasLayer</strong> para HUD que no se mueve con la cámara.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#PATHS</span><h3>Rutas y referencias a nodos</h3><span class="badge">$ VS get_node</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends CharacterBody2D
+
+@onready var sprite: Sprite2D = $Sprite2D          # atajo de get_node
+@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var hud: Control = get_node("../HUD")     # subir un nivel
+@onready var mundo: Node2D = get_parent()
+
+func _ready() -> void:
+    print(sprite.name)        # Sprite2D
+    print(mundo.get_child_count())</code></pre></div>
+            <div class="note danger">No llames a <code class="inl">get_node()</code> dentro de <code class="inl">_process()</code>. Guárdalo en <code class="inl">@onready</code> una sola vez: buscar en el árbol cada frame es caro y frágil.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#SPAWN</span><h3>Instanciar una escena en código</h3><span class="badge">preload + instantiate</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>const Bala = preload("res://bala.tscn")
+
+func disparar() -> void:
+    var bala = Bala.instantiate()
+    bala.global_position = global_position + Vector2.RIGHT * 24
+    bala.rotation = rotation
+    get_tree().current_scene.add_child(bala)   # añadirla al árbol</code></pre></div>
+            <div class="note">Un nodo <strong>no existe de verdad</strong> hasta que haces <code class="inl">add_child()</code>. Si no lo añades, no recibe <code class="inl">_ready()</code> ni física. Para destruirlo: <code class="inl">queue_free()</code> (seguro, al final del frame).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 -->
+      <section class="block" id="variables">
+        <div class="sec-head"><span class="num">02</span><h2>Variables y tipos</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#TYPES</span><h3>Declarar, inferir y exportar</h3><span class="badge">TIPADO ESTÁTICO</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends Node2D
+
+const GRAVEDAD := 980.0          # constante, no se puede reasignar
+var vida: int = 100             # tipo explícito
+var velocidad := 220.0          # := infiere el tipo (float)
+var nombre: String = "Héroe"
+var activo := true
+
+@export var speed: float = 220.0            # editable en el Inspector
+@export_range(100.0, 500.0, 10.0) var dash: float = 300.0
+@export_enum("Guerrero", "Mago", "Arquero") var clase: int = 0
+@onready var sprite: Sprite2D = $Sprite2D   # se resuelve en _ready
+
+var inventario: Array[String] = []          # array tipado
+var stats := {"vida": 100, "mana": 50}      # Dictionary
+
+func _ready() -> void:
+    print("Hola %s · vida %d" % [nombre, vida])
+    stats["mana"] -= 10</code></pre></div>
+            <ul class="list">
+              <li><b><code class="inl">var</code></b> = valor que cambia. <b><code class="inl">const</code></b> = valor fijo en tiempo de compilación.</li>
+              <li><b><code class="inl">:</code></b> = declarar tipo. <b><code class="inl">:=</code></b> = inferir tipo a partir del valor inicial.</li>
+              <li><b><code class="inl">@export</code></b> = el diseñador ajusta el valor desde el Inspector sin tocar código. Úsalo para balanceo.</li>
+              <li><b><code class="inl">@onready</code></b> = la asignación se ejecuta justo antes de <code class="inl">_ready()</code>, cuando los hijos ya existen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#DATA</span><h3>Tipos que más aparecen</h3><span class="badge">CHEAT</span></div>
+          <div class="card-b">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tipo</th><th>Ejemplo</th><th>Recordatorio</th></tr></thead>
+                <tbody>
+                  <tr><td>int / float</td><td><code>12</code> / <code>3.5</code></td><td>División entre ints da float en GDScript 2.0.</td></tr>
+                  <tr><td>String</td><td><code>"vida: %d"</code></td><td>Formatea con <code>%</code>: <code>%s</code> texto, <code>%d</code> entero, <code>%f</code> float.</td></tr>
+                  <tr><td>bool</td><td><code>true</code> / <code>false</code></td><td>Minúsculas. <code>not</code> niega.</td></tr>
+                  <tr><td>Vector2</td><td><code>Vector2(1, 0)</code></td><td><code>.normalized()</code> para no ir más rápido en diagonal. <code>Vector2.ZERO</code>, <code>.RIGHT</code>, <code>.UP</code>.</td></tr>
+                  <tr><td>Array</td><td><code>[1, 2, 3]</code></td><td><code>.append()</code>, <code>.size()</code>, <code>.erase()</code>, <code>.duplicate()</code>.</td></tr>
+                  <tr><td>Dictionary</td><td><code>{"vida": 100}</code></td><td><code>d["vida"]</code>, <code>d.get("vida", 0)</code>, <code>d.has("clave")</code>.</td></tr>
+                  <tr><td>Node</td><td><code>get_parent()</code></td><td>Tipo base de todo lo que vive en el árbol.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">En GDScript no hay <em>argumentos nombrados</em> como en Python. Para opciones claras, pasa un <strong>Dictionary</strong>: <code class="inl">configurar({"vida": 100, "clase": "mago"})</code>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 -->
+      <section class="block" id="funciones">
+        <div class="sec-head"><span class="num">03</span><h2>Funciones</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#FUNC</span><h3>Parámetros, retorno y valores por defecto</h3><span class="badge">func / return</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>func calcular_area(base: float, altura: float = 2.0) -> float:
+    return base * altura / 2.0
+
+func stats(numeros: Array[int]) -> Dictionary:
+    if numeros.is_empty():
+        return {"suma": 0, "promedio": 0.0}
+    var suma := 0
+    for n in numeros:
+        suma += n
+    return {"suma": suma, "promedio": float(suma) / numeros.size()}
+
+func _ready() -> void:
+    print(calcular_area(4.0))                 # 4
+    print(calcular_area(4.0, 3.0))            # 6
+    print(stats([10, 20, 30]))                # {suma:60, promedio:30}</code></pre></div>
+            <ul class="list">
+              <li><b><code class="inl">-&gt; void</code></b> = no devuelve nada. Si devuelve algo, indica el tipo: <code class="inl">-&gt; int</code>, <code class="inl">-&gt; Dictionary</code>.</li>
+              <li><b>Valor por defecto:</b> el parámetro con <code class="inl">=</code> va al final de la lista.</li>
+              <li><b>Devolver varias cosas:</b> usa un <code class="inl">Dictionary</code> o un <code class="inl">Array</code>. No existe tupla nativa.</li>
+              <li><b>Lambda:</b> <code class="inl">var doble := func(x: int) -&gt; int: return x * 2</code> y luego <code class="inl">doble.call(5)</code>.</li>
+            </ul>
+            <div class="note danger">Los <code class="inl">Array</code>, <code class="inl">Dictionary</code> y nodos se pasan por <strong>referencia</strong>. Si no quieres modificar el original: <code class="inl">var copia := lista.duplicate(true)</code> (el <code class="inl">true</code> es copia profunda).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="block" id="logica">
+        <div class="sec-head"><span class="num">04</span><h2>Lógica y control de flujo</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#LOGIC</span><h3>Condicionales, match y bucles</h3><span class="badge">PIENSA ANTES DE ESCRIBIR</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>enum Estado { QUIETO, CORRER, SALTAR, HERIDO }
+var estado: Estado = Estado.QUIETO
+var vidas := 3
+
+func evaluar() -> String:
+    if vidas &lt;= 0:
+        return "game over"
+    elif vidas == 1:
+        return "peligro"
+    else:
+        return "ok"
+
+func _physics_process(_delta: float) -> void:
+    match estado:
+        Estado.QUIETO:
+            pass
+        Estado.CORRER, Estado.SALTAR:
+            mover()
+        _:                      # default
+            estado = Estado.QUIETO
+
+func mover() -> void:
+    for i in range(3):          # 0, 1, 2
+        print("paso ", i)
+    while vidas &gt; 0:
+        vidas -= 1
+        break                   # corta el bucle</code></pre></div>
+            <ul class="list">
+              <li><b>Comparación:</b> <code class="inl">== != &gt; &lt; &gt;= &lt;=</code>. <b>Lógicos:</b> <code class="inl">and or not</code>. <b>Pertenencia:</b> <code class="inl">in</code>.</li>
+              <li><b>Tipo:</b> <code class="inl">if cuerpo is Jugador:</code> para comprobar clase antes de acceder a sus campos.</li>
+              <li><b>Ternario:</b> <code class="inl">var etiqueta := "VIVO" if vida &gt; 0 else "MUERTO"</code>.</li>
+              <li><b>Iterar diccionario:</b> <code class="inl">for clave in stats: print(clave, stats[clave])</code>.</li>
+              <li><b>Vectores:</b> compara con <code class="inl">a.is_equal_approx(b)</code> en vez de <code class="inl">==</code> por imprecisión de floats.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 -->
+      <section class="block" id="ciclo">
+        <div class="sec-head"><span class="num">05</span><h2>Ciclo de vida del nodo</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#LIFECYCLE</span><h3>Qué se ejecuta y cuándo</h3><span class="badge">INIT → TREE → FRAME</span></div>
+          <div class="card-b">
+            <div class="codewrap plain"><button class="copy">COPIAR</button><pre><code>instanciar nodo
+   ↓
+_init()          ya existe el objeto, TODAVÍA no está en el árbol
+   ↓
+_enter_tree()    entra al árbol (puedes ver hermanos, ojo con los hijos)
+   ↓
+_ready()         TODOS sus hijos están listos  ← aquí conectas señales
+   ↓
+_process(delta)         cada frame (variable, depende de FPS)
+_physics_process(delta) cada tick de física (fijo, 60 por defecto)
+_input(event)           eventos de entrada crudos, primero en recibir
+   ↓
+_exit_tree()     sale del árbol (limpieza)</code></pre></div>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends Node2D
+
+func _init() -> void:
+    print("1. init")            # no uses $ aquí
+
+func _enter_tree() -> void:
+    print("2. entro al árbol")
+
+func _ready() -> void:
+    print("3. listo")           # ✓ seguro usar $Sprite2D
+
+func _process(delta: float) -> void:
+    pass                        # UI, interpolaciones, parpadeos
+
+func _physics_process(delta: float) -> void:
+    pass                        # movimiento, colisiones, gravedad
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("pausa"):
+        get_tree().paused = not get_tree().paused</code></pre></div>
+            <div class="note gd"><strong>_process</strong> se llama tantas veces como FPS; <strong>_physics_process</strong> a intervalos fijos. Por eso el movimiento y la física van en <em>_physics_process</em>: así se comportan igual a 30 que a 144 FPS.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#TIME</span><h3>Esperar sin bloquear</h3><span class="badge">await</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>func morir() -> void:
+    set_physics_process(false)
+    await get_tree().create_timer(1.0).timeout
+    queue_free()
+
+func atacar() -> void:
+    await $AnimationPlayer.animation_finished
+    print("animación terminada")</code></pre></div>
+            <div class="note">Nunca uses un bucle <code class="inl">while</code> para esperar tiempo: congela el juego. Usa <code class="inl">await</code> con un <code class="inl">Timer</code>, una señal o un <code class="inl">Tween</code>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 -->
+      <section class="block" id="senales">
+        <div class="sec-head"><span class="num">06</span><h2>Señales y comunicación</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#SIGNALS</span><h3>El sistema de eventos de Godot</h3><span class="badge">DESACOPLAMIENTO</span></div>
+          <div class="card-b">
+            <p>Una señal es un <strong>aviso</strong>: "algo pasó, por si a alguien le importa". Quien emite no necesita conocer a quien escucha. Es la herramienta número uno para no acoplar escenas.</p>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># Jugador.gd
+signal vida_cambiada(actual: int, maxima: int)
+signal murio
+
+var vida := 100
+var vida_maxima := 100
+
+func recibir_dano(cantidad: int) -> void:
+    vida = maxi(0, vida - cantidad)
+    vida_cambiada.emit(vida, vida_maxima)   # Godot 4: .emit()
+    if vida == 0:
+        murio.emit()</code></pre></div>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># HUD.gd
+@onready var barra: ProgressBar = $ProgressBar
+
+func _ready() -> void:
+    var jugador := get_node("../Jugador")
+    jugador.vida_cambiada.connect(_on_vida_cambiada)
+    jugador.murio.connect(_on_jugador_murio)
+
+func _on_vida_cambiada(actual: int, maxima: int) -> void:
+    barra.value = float(actual) / maxima * 100.0
+
+func _on_jugador_murio() -> void:
+    print("mostrar pantalla de derrota")</code></pre></div>
+            <div class="note danger">Sintaxis Godot 4: <code class="inl">mi_senal.connect(_mi_metodo)</code>. La forma antigua de Godot 3 <code class="inl">connect("nombre", self, "metodo")</code> ya no se usa.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#CHOICE</span><h3>¿Señal, referencia directa, grupo o autoload?</h3><span class="badge">DECIDIR RÁPIDO</span></div>
+          <div class="card-b">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Necesito...</th><th>Usa</th><th>Ejemplo</th></tr></thead>
+                <tbody>
+                  <tr><td>Avisar de algo sin conocer al receptor</td><td><code>signal</code></td><td><code>moneda.recogida.emit(10)</code></td></tr>
+                  <tr><td>Decir a un hijo qué hacer</td><td>Referencia directa</td><td><code>$HUD.mostrar("Punto!")</code></td></tr>
+                  <tr><td>Afectar a muchos nodos sin lista</td><td>Grupos</td><td><code>get_tree().get_nodes_in_group("enemigos")</code></td></tr>
+                  <tr><td>Datos globales (puntos, vidas)</td><td>Autoload</td><td><code>GameManager.puntos += 1</code></td></tr>
+                  <tr><td>Esperar a que algo ocurra</td><td><code>await señal</code></td><td><code>await anim.animation_finished</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note ok"><strong>Call down, signal up:</strong> los padres llaman a los hijos directamente; los hijos avisan a los padres con señales. Esa sola regla evita el 80% del código espagueti.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 -->
+      <section class="block" id="fisica">
+        <div class="sec-head"><span class="num">07</span><h2>Movimiento y física</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#CHARBODY</span><h3>CharacterBody2D: el jugador</h3><span class="badge">move_and_slide()</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends CharacterBody2D
+
+@export var speed := 250.0
+@export var jump_force := -420.0
+@export var gravity := 1200.0
+
+func _physics_process(delta: float) -> void:
+    var dir := Input.get_axis("mover_izquierda", "mover_derecha")
+    velocity.x = dir * speed                       # eje X
+
+    if not is_on_floor():
+        velocity.y += gravity * delta              # Y crece hacia abajo
+
+    if is_on_floor() and Input.is_action_just_pressed("saltar"):
+        velocity.y = jump_force                    # negativo = saltar
+
+    move_and_slide()                               # ⚠️ imprescindible</code></pre></div>
+            <ul class="list">
+              <li><b>velocity</b> es la velocidad deseada; <b>move_and_slide()</b> la aplica, resuelve colisiones y actualiza <code class="inl">is_on_floor()</code>.</li>
+              <li><b>Input.get_axis()</b> devuelve -1, 0 o 1. Al usarlo solo en el eje X evitas el problema de la diagonal; si sumas dos ejes con Vector2, aplica <code class="inl">.normalized()</code>.</li>
+              <li><b>always on top:</b> pon la gravedad en <code class="inl">delta</code>, la velocidad horizontal no (es por segundo).</li>
+            </ul>
+            <div class="note danger">Olvidar <code class="inl">move_and_slide()</code> es el error clásico: el personaje no se mueve aunque <code class="inl">velocity</code> cambie. También revisa que tengas un <code class="inl">CollisionShape2D</code> con forma asignada.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#AREA</span><h3>Area2D: monedas, zonas y disparos</h3><span class="badge">detectar sin empujar</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends Area2D
+
+signal recogida(valor: int)
+
+@export var valor := 10
+
+func _ready() -> void:
+    body_entered.connect(_on_body_entered)
+
+func _on_body_entered(cuerpo: Node2D) -> void:
+    if cuerpo.is_in_group("jugador"):
+        recogida.emit(valor)
+        queue_free()</code></pre></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nodo</th><th>Cuándo usarlo</th><th>Señal típica</th></tr></thead>
+                <tbody>
+                  <tr><td>CharacterBody2D</td><td>Jugadores y enemigos controlados por código.</td><td><code>move_and_slide()</code></td></tr>
+                  <tr><td>RigidBody2D</td><td>Objetos con física real: cajas, pelotas, explosiones.</td><td><code>body_entered</code></td></tr>
+                  <tr><td>StaticBody2D</td><td>Suelo, paredes, plataformas que no se mueven.</td><td>—</td></tr>
+                  <tr><td>Area2D</td><td>Detectar sin colisionar físicamente: monedas, triggers.</td><td><code>body_entered</code>, <code>area_entered</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note">En el Inspector de cada nodo físico ajusta <strong>Collision Layer</strong> (en qué capa está) y <strong>Collision Mask</strong> (a qué capas detecta). Ejemplo: jugador capa 1 / máscara 2; monedas capa 2 / máscara 1.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 -->
+      <section class="block" id="ui">
+        <div class="sec-head"><span class="num">08</span><h2>Animación, UI y audio</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#FEEDBACK</span><h3>Darle vida al juego</h3><span class="badge">AnimationPlayer + Tween</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var cam: Camera2D = $Camera2D
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
+
+func _process(_delta: float) -> void:
+    var corriendo := velocity.length() &gt; 10.0
+    anim.play("correr" if corriendo else "quieto")
+
+    # cámara suave siguiendo al jugador
+    cam.global_position = cam.global_position.lerp(global_position, 0.1)
+
+func recoger_moneda() -> void:
+    audio.play()
+
+func al_morir() -> void:
+    var tween := create_tween()
+    tween.tween_property(self, "modulate:a", 0.0, 0.4)   # transparencia
+    await tween.finished
+    queue_free()</code></pre></div>
+            <ul class="list">
+              <li><b>AnimationPlayer:</b> animaciones por tiempo (frames de sprite, escalas, posiciones). Se controlan con <code class="inl">play("nombre")</code>.</li>
+              <li><b>Tween:</b> interpola una propiedad en código. Ideal para fundidos, rebotes y movimientos de UI.</li>
+              <li><b>Control + CanvasLayer:</b> para HUD. Usa <em>anchors</em> y <em>containers</em> (VBoxContainer, HBoxContainer) en vez de posiciones fijas.</li>
+              <li><b>AudioStreamPlayer:</b> suena un <code class="inl">.wav/.ogg</code>. Para música usa otro nodo y configura buses en <em>Audio</em>.</li>
+            </ul>
+            <div class="note gd">El HUD casi siempre va en un <strong>CanvasLayer</strong> hermano del jugador, no hijo suyo. Así no se mueve con la cámara ni muere cuando el jugador se destruye.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 -->
+      <section class="block" id="arquitectura">
+        <div class="sec-head"><span class="num">09</span><h2>Arquitectura y patrones</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#DESIGN</span><h3>Principios que mantienen el proyecto sano</h3><span class="badge">INGENIERÍA</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><b>Una escena, una responsabilidad.</b> Si tu script supera las ~200 líneas, probablemente deberías separarlo.</li>
+              <li><b>Composición antes que herencia.</b> Muchas scripts pequeños en nodos hijos &gt; una jerarquía de 5 niveles de clases.</li>
+              <li><b>Call down, signal up.</b> Padre → hijo por referencia; hijo → padre por señal.</li>
+              <li><b>No uses rutas mágicas.</b> Evita <code class="inl">get_node("../../../HUD")</code>: usa <code class="inl">@onready</code>, grupos o autoload.</li>
+              <li><b>Datos separados de comportamiento.</b> Los <code class="inl">Resource</code> guardan configuración; los scripts deciden qué hacer con ella.</li>
+              <li><b>@export para el balanceo.</b> Velocidades, daños y colores deben ser ajustables desde el Inspector.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#AUTOLOAD</span><h3>Singletons: GameManager y EventBus</h3><span class="badge">Project Settings → Autoload</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># GameManager.gd  (marcado como Autoload)
+extends Node
+
+var vidas := 3
+var puntos := 0
+
+func sumar_puntos(cantidad: int) -> void:
+    puntos += cantidad
+
+func reiniciar() -> void:
+    vidas = 3
+    puntos = 0
+    get_tree().reload_current_scene()</code></pre></div>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># desde cualquier script
+GameManager.sumar_puntos(10)
+print(GameManager.puntos)</code></pre></div>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># EventBus.gd  (otro Autoload solo para señales globales)
+extends Node
+
+signal moneda_recogida(valor: int)
+signal jugador_murio
+signal nivel_completado
+
+# uso: EventBus.moneda_recogida.emit(10)
+#      EventBus.moneda_recogida.connect(_on_moneda)</code></pre></div>
+            <div class="note danger">Un autoload es global <strong>para toda la ejecución</strong>. No pongas ahí referencias a nodos de una escena concreta: se quedarán colgadas al recargar. Úsalos para estado y eventos, no para todo.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#FSM</span><h3>Máquina de estados simple</h3><span class="badge">enum + match</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>extends CharacterBody2D
+
+enum Estado { QUIETO, CORRER, SALTAR, HERIDO }
+var estado: Estado = Estado.QUIETO
+
+func cambiar_estado(nuevo: Estado) -> void:
+    if estado == nuevo:
+        return
+    estado = nuevo
+    match estado:
+        Estado.HERIDO:
+            $AnimationPlayer.play("herido")
+            set_physics_process(false)
+        Estado.CORRER:
+            set_physics_process(true)
+
+func _physics_process(delta: float) -> void:
+    match estado:
+        Estado.QUIETO, Estado.CORRER:
+            velocity.x = Input.get_axis("izq", "der") * 250.0
+        Estado.SALTAR:
+            velocity.y += 1200.0 * delta
+    move_and_slide()</code></pre></div>
+            <div class="note ok">Esta es la versión mínima. Cuando crezca, extrae cada estado a su propio nodo/script con una señal <code class="inl">transicion_solicitada</code>. El patrón sigue siendo el mismo.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section class="block" id="recursos">
+        <div class="sec-head"><span class="num">10</span><h2>Recursos y guardado</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#RESOURCE</span><h3>Datos como archivos .tres</h3><span class="badge">class_name + @export</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># ItemData.gd
+class_name ItemData
+extends Resource
+
+@export var nombre: String = "Poción"
+@export var valor: int = 10
+@export var icono: Texture2D
+@export var descripcion: String = ""</code></pre></div>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code># En el nodo que lo usa
+@export var datos: ItemData
+
+func usar() -> void:
+    if datos == null:
+        return
+    print("Usas ", datos.nombre, " (+", datos.valor, ")")</code></pre></div>
+            <p>Crea el recurso en el Inspector: clic derecho en la propiedad <em>datos</em> → <strong>New Resource</strong> → <code class="inl">ItemData</code> → guárdalo como <code class="inl">res://data/pocion.tres</code>. Ahora diez enemigos pueden compartir la misma definición.</p>
+            <div class="note gd"><code class="inl">res://</code> = archivos del proyecto (solo lectura en builds exportados). <code class="inl">user://</code> = carpeta de datos del usuario, ahí sí puedes escribir partidas guardadas.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#SAVE</span><h3>Guardar y cargar con JSON</h3><span class="badge">FileAccess</span></div>
+          <div class="card-b">
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code>const RUTA := "user://save.json"
+
+func guardar_partida() -> void:
+    var datos := {
+        "nivel": 3,
+        "puntos": GameManager.puntos,
+        "vidas": GameManager.vidas
+    }
+    var archivo := FileAccess.open(RUTA, FileAccess.WRITE)
+    archivo.store_string(JSON.stringify(datos))
+
+func cargar_partida() -> Dictionary:
+    if not FileAccess.file_exists(RUTA):
+        return {}
+    var archivo := FileAccess.open(RUTA, FileAccess.READ)
+    var texto := archivo.get_as_text()
+    var datos = JSON.parse_string(texto)
+    return datos if (datos is Dictionary) else {}</code></pre></div>
+            <div class="note">JSON solo maneja números, strings, bools, arrays y diccionarios. Para guardar un <code class="inl">Vector2</code> conviértelo antes: <code class="inl">{"x": pos.x, "y": pos.y}</code>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section class="block" id="errores">
+        <div class="sec-head"><span class="num">11</span><h2>Errores comunes</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#TRAMPAS</span><h3>Síntoma → causa → solución</h3><span class="badge">DEBUG RÁPIDO</span></div>
+          <div class="card-b">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Solución</th></tr></thead>
+                <tbody>
+                  <tr><td>El jugador no se mueve</td><td>Falta <code>move_and_slide()</code> o el CollisionShape no tiene forma</td><td class="good">Llama a move_and_slide() y asigna una forma</td></tr>
+                  <tr><td>"Identifier $Sprite2D not declared"</td><td>Ruta equivocada o nodo renombrado</td><td class="good">Revisa el nombre exacto y usa @onready</td></tr>
+                  <tr><td>Señal no responde</td><td>Conectaste en Godot 3 o el emisor no existe aún</td><td class="good">signal.connect(_metodo) dentro de _ready()</td></tr>
+                  <tr><td>Diagonal más rápida</td><td>Sumaste Vector2 sin normalizar</td><td class="good">.normalized() o Input.get_axis()</td></tr>
+                  <tr><td>El personaje tiembla en el suelo</td><td>Gravedad aplicada en _process</td><td class="good">Física siempre en _physics_process</td></tr>
+                  <tr><td>Se pierde una moneda al recogerla</td><td>Llamaste a queue_free() antes de emitir</td><td class="good">Emite primero, libera después</td></tr>
+                  <tr><td>El HUD desaparece al morir</td><td>HUD es hijo del jugador</td><td class="good">Ponlo en un CanvasLayer hermano</td></tr>
+                  <tr><td>Cambia una lista y afecta a otra</td><td>Arrays/Dicts se pasan por referencia</td><td class="good">lista.duplicate(true)</td></tr>
+                  <tr><td>Error "Invalid call. Nonexistent function"</td><td>Tipo distinto al esperado</td><td class="good">Comprueba con <code>is</code> antes de llamar</td></tr>
+                  <tr><td>El juego va a distintas velocidades</td><td>Movimiento sin delta en _process</td><td class="good">Multiplica por delta o usa física</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note ok"><strong>Debug rápido:</strong> <code class="inl">print()</code> para valores, <code class="inl">push_warning()</code> para avisos, <code class="inl">assert(condicion)</code> para verificar supuestos y el panel <em>Remote</em> del editor para inspeccionar el árbol mientras corre.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 -->
+      <section class="block" id="proyecto">
+        <div class="sec-head"><span class="num">12</span><h2>Mini-proyecto guiado</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#BUILD</span><h3>"Recoge monedas" en 4 pasos</h3><span class="badge">60 MIN</span></div>
+          <div class="card-b">
+            <p>Un proyecto diminuto que toca <strong>todos los conceptos anteriores</strong>. Hazlo sin copiar la guía la segunda vez.</p>
+            <div class="steps">
+              <article class="step">
+                <div class="stag">PASO 01</div>
+                <h4>Jugador que se mueve</h4>
+                <ul>
+                  <li>Escena con CharacterBody2D + CollisionShape2D + Sprite2D.</li>
+                  <li>Script con velocity, gravedad y move_and_slide().</li>
+                  <li>Input Map: izq/der/saltar.</li>
+                  <li>Prueba con F6.</li>
+                </ul>
+              </article>
+              <article class="step">
+                <div class="stag">PASO 02</div>
+                <h4>Monedas Areas</h4>
+                <ul>
+                  <li>Escena Moneda.tscn con Area2D.</li>
+                  <li>Señal recogida(valor).</li>
+                  <li>body_entered → is_in_group("jugador").</li>
+                  <li>Instancia 8 monedas en el nivel.</li>
+                </ul>
+              </article>
+              <article class="step">
+                <div class="stag">PASO 03</div>
+                <h4>HUD con señales</h4>
+                <ul>
+                  <li>CanvasLayer + Label + ProgressBar.</li>
+                  <li>Conecta EventBus.moneda_recogida.</li>
+                  <li>Actualiza puntos y barra de vida.</li>
+                  <li>Sin referencias cruzadas raras.</li>
+                </ul>
+              </article>
+              <article class="step">
+                <div class="stag">PASO 04</div>
+                <h4>Estado y reinicio</h4>
+                <ul>
+                  <li>GameManager con puntos y vidas.</li>
+                  <li>Enemigo que quita vida al tocar.</li>
+                  <li>Pantalla de derrota con await.</li>
+                  <li>Guarda puntos en user://save.json.</li>
+                </ul>
+              </article>
+            </div>
+            <div class="note gd">Cuando lo termines, cámbiale el tema: haz que las monedas den puntos distintos con un <code class="inl">Resource</code> y que el jugador tenga 3 estados (quieto, correr, herido). Ya estás haciendo ingeniería de verdad.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 -->
+      <section class="block" id="cheatsheet">
+        <div class="sec-head"><span class="num">13</span><h2>Cheatsheet final</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#QUICKREF</span><h3>Necesito... → escribo...</h3><span class="badge">PRINT Y PEGA</span></div>
+          <div class="card-b">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Quiero...</th><th>Código</th><th>Nota</th></tr></thead>
+                <tbody>
+                  <tr><td>Extender un nodo</td><td><code>extends Node2D</code></td><td>Primera línea del script.</td></tr>
+                  <tr><td>Nombre global de clase</td><td><code>class_name Enemigo</code></td><td>Va antes de extends.</td></tr>
+                  <tr><td>Variable editable</td><td><code>@export var speed := 200.0</code></td><td>Aparece en Inspector.</td></tr>
+                  <tr><td>Hijo en _ready</td><td><code>@onready var s := $Sprite2D</code></td><td>Se resuelve automáticamente.</td></tr>
+                  <tr><td>Declarar señal</td><td><code>signal murio</code></td><td>Opcional con parámetros.</td></tr>
+                  <tr><td>Emitir señal</td><td><code>murio.emit()</code></td><td>Sintaxis Godot 4.</td></tr>
+                  <tr><td>Escuchar señal</td><td><code>x.murio.connect(_on_murio)</code></td><td>Dentro de _ready().</td></tr>
+                  <tr><td>Mover personaje</td><td><code>velocity.x = dir * speed; move_and_slide()</code></td><td>En _physics_process.</td></tr>
+                  <tr><td>Saber si está en suelo</td><td><code>is_on_floor()</code></td><td>Tras move_and_slide().</td></tr>
+                  <tr><td>Leer input</td><td><code>Input.is_action_pressed("saltar")</code></td><td>Acción del Input Map.</td></tr>
+                  <tr><td>Eje -1/0/1</td><td><code>Input.get_axis("izq", "der")</code></td><td>Ideal para movimiento.</td></tr>
+                  <tr><td>Esperar 1 segundo</td><td><code>await get_tree().create_timer(1.0).timeout</code></td><td>No bloquea.</td></tr>
+                  <tr><td>Instanciar escena</td><td><code>preload("res://x.tscn").instantiate()</code></td><td>Luego add_child().</td></tr>
+                  <tr><td>Destruir nodo</td><td><code>queue_free()</code></td><td>Seguro al final del frame.</td></tr>
+                  <tr><td>Buscar por grupo</td><td><code>get_tree().get_nodes_in_group("enemigos")</code></td><td>Devuelve Array.</td></tr>
+                  <tr><td>Recargar escena</td><td><code>get_tree().reload_current_scene()</code></td><td>Desde GameManager.</td></tr>
+                  <tr><td>Imprimir / avisar / error</td><td><code>print()</code> · <code>push_warning()</code> · <code>push_error()</code></td><td>Aparecen en Output.</td></tr>
+                  <tr><td>Interpolar propiedad</td><td><code>create_tween().tween_property(self, "modulate:a", 0, 0.4)</code></td><td>Para fundidos.</td></tr>
+                  <tr><td>Número aleatorio</td><td><code>randi_range(1, 6)</code> / <code>randf_range(0.0, 1.0)</code></td><td>Sin randomize() en Godot 4.</td></tr>
+                  <tr><td>Comprobar tipo</td><td><code>if cuerpo is Jugador:</code></td><td>Antes de acceder a sus campos.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="note ok">Si solo te llevas una frase de toda la guía: <strong>una escena = una responsabilidad, una señal = un aviso, y la física va en _physics_process</strong>. El resto se busca aquí.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="amdev-footer">
+    <div class="container">
+        <div class="footer-avatar-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer-logo">amde<span>v</span></div>
+        <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+
+        <div class="amdev-resource-note"><span>// fin del archivo · <b>14/14 módulos cargados</b></span>
+        <span>resaltado + copia + filtro 100% locales · sin dependencias · funciona offline</span></div>
+
+        <div class="copyright">
+            <p data-en="&copy; <span id='amdev-year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='amdev-year'>2024</span> amdev. Todos los derechos reservados.">&copy; <span id="amdev-year">2024</span> amdev. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+
+    </main>
+  </div>
+</div>
+
+<button id="top" aria-label="Volver arriba">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  var KW = "extends class_name func return var const enum signal if elif else for while in match break continue pass and or not true false null self void int float bool String Array Dictionary Node Node2D Control Node2D CharacterBody2D RigidBody2D StaticBody2D Area2D Sprite2D CollisionShape2D AnimationPlayer AudioStreamPlayer Camera2D CanvasLayer ProgressBar Label Timer Resource Input FileAccess JSON Tween";
+
+  function esc(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function highlighter(){
+    var kws = KW.split(/\s+/).filter(function(w,i,a){ return a.indexOf(w) === i; });
+    return new RegExp(
+      "(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*')"
+      + "|(#[^\\n]*)"
+      + "|(@[A-Za-z_]\\w*)"
+      + "|(\\b\\d+(?:\\.\\d+)?\\b)"
+      + "|(\\b(?:" + kws.join("|") + ")\\b)"
+      + "|(\\b[A-Z][A-Za-z0-9_]*\\b)"
+      + "|(\\b[A-Za-z_]\\w*(?=\\s*\\())",
+      "g"
+    );
+  }
+
+  function replacer(m, str, com, ann, num, kw, typ, fn){
+    if (str) return '<span class="t-str">' + esc(m) + '</span>';
+    if (com) return '<span class="t-com">' + esc(m) + '</span>';
+    if (ann) return '<span class="t-ann">' + esc(m) + '</span>';
+    if (num) return '<span class="t-num">' + esc(m) + '</span>';
+    if (kw)  return '<span class="t-kw">' + esc(m) + '</span>';
+    if (typ) return '<span class="t-type">' + esc(m) + '</span>';
+    if (fn)  return '<span class="t-fn">' + esc(m) + '</span>';
+    return esc(m);
+  }
+
+  function paint(code){
+    var raw = code.textContent.replace(/^\n+|\n+$/g, "");
+    code.dataset.raw = raw;
+    var plain = code.parentElement.classList.contains("plain");
+    var re = plain ? null : highlighter();
+    code.innerHTML = raw.split("\n").map(function(line, i){
+      var out = re ? line.replace(re, replacer) : esc(line);
+      return '<span class="line" data-n="' + (i + 1) + '">' + (out || " ") + '</span>';
+    }).join("");
+  }
+
+  document.querySelectorAll("pre > code").forEach(paint);
+
+  // copiar
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.parentElement.querySelector("code");
+      var text = code.dataset.raw || code.textContent;
+      var done = function(){
+        btn.textContent = "COPIADO ✓";
+        btn.classList.add("done");
+        setTimeout(function(){
+          btn.textContent = "COPIAR";
+          btn.classList.remove("done");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // filtro de la sidebar
+  var q = document.getElementById("q");
+  var status = document.getElementById("filter-status");
+  q.addEventListener("input", function(){
+    var term = q.value.trim().toLowerCase();
+    var vis = 0;
+    document.querySelectorAll("section.block").forEach(function(s){
+      var hit = !term || s.textContent.toLowerCase().indexOf(term) !== -1;
+      s.hidden = !hit;
+      if (hit) vis++;
+    });
+    status.textContent = term ? (vis + " sección(es)") : "";
+  });
+
+  // resaltar sección activa
+  var links = Array.prototype.slice.call(document.querySelectorAll(".navlist a"));
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          links.forEach(function(a){
+            a.classList.toggle("cur", a.getAttribute("href") === "#" + e.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-8% 0px -82% 0px" });
+    document.querySelectorAll("section.block").forEach(function(s){ obs.observe(s); });
+  }
+
+  // volver arriba
+  var top = document.getElementById("top");
+  window.addEventListener("scroll", function(){
+    top.classList.toggle("show", window.scrollY > 500);
+  }, { passive: true });
+  top.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+<script>
+/* Cabecera/footer de amdev: idioma, año y menú móvil (sin dependencias) */
+(function () {
+    var btnEn = document.getElementById('amdev-btn-en');
+    var btnEs = document.getElementById('amdev-btn-es');
+
+    function updateYear() {
+        document.querySelectorAll('#amdev-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    }
+
+    window.amdevSetLang = function (lang, save) {
+        document.documentElement.lang = lang;
+        if (btnEn && btnEs) {
+            btnEn.classList.toggle('active', lang === 'en');
+            btnEs.classList.toggle('active', lang === 'es');
+            btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+            btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        }
+        document.querySelectorAll('.amdev-skip[data-en], #amdev-header [data-en], #amdev-footer [data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+        });
+        updateYear();
+        if (save !== false) {
+            try { localStorage.setItem('amdev-lang', lang); } catch (e) {}
+        }
+    };
+
+    var saved = 'es';
+    try { saved = localStorage.getItem('amdev-lang') || 'es'; } catch (e) {}
+    window.amdevSetLang(saved, false);
+
+    var menuBtn = document.getElementById('amdev-menu-toggle');
+    var navList = document.getElementById('amdev-nav-list');
+    if (menuBtn && navList) {
+        function closeMenu() {
+            navList.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function () {
+            var open = navList.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        navList.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

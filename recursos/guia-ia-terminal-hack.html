@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<title>// IA_TERMINAL :: GUÍA DEFINITIVA [BACKEND + CYBER]</title>
+<meta name="description" content="Ranking de agentes IA de terminal con harness, lenguajes, terminales y prompts para backend y ciberseguridad.">
+<style>
+:root{
+  --bg:#050505; --panel:#121212; --panel2:#121212; --line:#262626;
+  --neon:#e31837; --cyan:#ff4d6d; --amber:#f59e0b; --red:#ff4d6d;
+  --txt:#ffffff; --dim:#8a8a8a; --glow:0 0 12px rgba(227,24,55,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font:14px/1.65 "JetBrains Mono","Fira Code",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0,rgba(0,0,0,.16) 1px,transparent 1px,transparent 3px);
+  opacity:.45;mix-blend-mode:multiply;
+}
+#matrix{position:fixed;inset:0;z-index:-1;opacity:.24;pointer-events:none}
+::selection{background:var(--neon);color:#000000}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline;text-shadow:0 0 8px var(--cyan)}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+
+/* ---------- boot ---------- */
+#boot{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#boot .b{width:min(620px,90vw)}
+#boot pre{color:var(--neon);text-shadow:var(--glow);margin:0;font-size:13px;white-space:pre-wrap}
+#boot .cursor{display:inline-block;width:9px;height:16px;background:var(--neon);animation:blink 1s steps(1) infinite;vertical-align:-3px}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- header ---------- */
+header{padding:38px 0 18px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border:1px solid var(--line);background:rgba(5,5,5,.8);padding:9px 14px;border-radius:6px}
+.brand{color:var(--neon);font-weight:700;letter-spacing:.1em;text-shadow:var(--glow)}
+.brand .x{color:var(--dim)}
+.status{color:var(--dim);font-size:11px}
+.status b{color:var(--neon)}
+.hero{margin-top:26px;border:1px solid var(--line);border-radius:8px;background:
+  linear-gradient(135deg,rgba(227,24,55,.06),transparent 45%),var(--panel);padding:26px 24px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--neon),var(--cyan),transparent)}
+h1{font-size:clamp(1.6rem,4.6vw,3rem);margin:0;letter-spacing:-.04em;color:#ffffff;line-height:1.15}
+.glitch{position:relative;color:var(--neon);text-shadow:var(--glow)}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden;opacity:.7}
+.glitch::before{color:var(--cyan);animation:g1 3.2s infinite steps(2)}
+.glitch::after{color:var(--red);animation:g2 2.7s infinite steps(2)}
+@keyframes g1{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:none}93%{clip-path:inset(10% 0 70% 0);transform:translateX(-3px)}96%{clip-path:inset(60% 0 20% 0);transform:translateX(2px)}}
+@keyframes g2{0%,90%,100%{clip-path:inset(100% 0 0 0);transform:none}91%{clip-path:inset(40% 0 40% 0);transform:translateX(3px)}95%{clip-path:inset(80% 0 5% 0);transform:translateX(-2px)}}
+.hero p{color:var(--dim);max-width:820px;margin:14px 0 0}
+.hero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.badge{border:1px solid var(--line);padding:4px 9px;border-radius:3px;font-size:11px;color:var(--dim);background:#050505}
+.badge b{color:var(--cyan)}
+.legend{color:var(--amber);font-size:11px;margin-top:12px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:100;background:rgba(5,5,5,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;gap:2px;overflow:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{border:0;border-bottom:2px solid transparent;background:none;color:var(--dim);padding:12px 13px;
+  font:inherit;font-size:12px;cursor:pointer;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--txt);background:rgba(227,24,55,.05)}
+.tab.active{color:var(--neon);border-color:var(--neon);text-shadow:var(--glow)}
+
+/* ---------- structure ---------- */
+main{padding:22px 0 80px}
+.view{display:none;animation:in .25s ease}
+.view.active{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.sec{margin:8px 0 18px}
+h2{font-size:1.4rem;color:#ffffff;margin:0 0 6px;letter-spacing:-.02em}
+h2::before{content:"# ";color:var(--neon)}
+h3{font-size:1rem;color:var(--cyan);margin:0 0 8px}
+p{margin:6px 0}
+.muted{color:var(--dim)}
+.term{border:1px solid var(--line);border-radius:7px;background:var(--panel);overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.term .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--panel2);border-bottom:1px solid var(--line);font-size:11px;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot:nth-child(1){background:var(--red)}.dot:nth-child(2){background:var(--amber)}.dot:nth-child(3){background:var(--neon)}
+.term .body{padding:18px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit}
+.code{color:var(--neon);text-shadow:0 0 7px rgba(227,24,55,.18)}
+.comment{color:var(--dim)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
+[hidden]{display:none!important}
+
+.btn{border:1px solid var(--line);background:#0d0d0d;color:var(--txt);padding:8px 12px;border-radius:4px;
+  font:inherit;font-size:11px;cursor:pointer;transition:.15s;text-transform:uppercase;letter-spacing:.06em}
+.btn:hover{border-color:var(--neon);color:var(--neon);box-shadow:var(--glow)}
+.btn.on{background:var(--neon);color:#000000;border-color:var(--neon);font-weight:700}
+.btn.cy{border-color:#3a1a22;color:var(--cyan)}
+.btn.cy:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(255,77,109,.18)}
+input[type=search],input[type=text],textarea,select{
+  width:100%;background:#050505;border:1px solid var(--line);color:var(--txt);font:inherit;font-size:12px;
+  padding:9px 11px;border-radius:4px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--neon);box-shadow:var(--glow)}
+textarea{resize:vertical;min-height:80px}
+label{font-size:11px;color:var(--dim);display:block;margin:10px 0 4px;text-transform:uppercase;letter-spacing:.08em}
+.searchbar{position:relative;margin-bottom:12px}
+.searchbar span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--neon)}
+.searchbar input{padding-left:32px}
+
+/* ---------- ranking table ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;min-width:900px;background:var(--panel);font-size:12px}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--neon);font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;user-select:none;background:#121212;position:sticky;top:0}
+th:hover{color:var(--cyan)}
+tbody tr:hover{background:rgba(227,24,55,.05)}
+td .rk{color:var(--amber);font-weight:700}
+.stars{color:var(--cyan)}
+.score{display:inline-block;min-width:62px}
+.bar-mini{display:inline-block;width:38px;height:5px;background:#0d0d0d;vertical-align:middle;margin-left:5px;border-radius:3px;overflow:hidden}
+.bar-mini i{display:block;height:100%;background:var(--neon)}
+.bar-mini.c i{background:var(--cyan)}
+.pill{font-size:10px;padding:2px 6px;border:1px solid var(--line);border-radius:3px;color:var(--dim);white-space:nowrap}
+.pill.b{color:var(--neon);border-color:#5c1e2b}.pill.c{color:var(--cyan);border-color:#3a1a22}
+
+/* ---------- agent cards ---------- */
+.card{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:16px;position:relative;transition:.18s;display:flex;flex-direction:column;gap:9px}
+.card:hover{border-color:#7f1d2e;box-shadow:0 0 22px rgba(227,24,55,.08);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card h3{color:#ffffff;font-size:1.05rem;margin:0}
+.card .rank{color:var(--amber);font-size:11px}
+.card .desc{color:var(--dim);font-size:11.5px;min-height:38px}
+.kv{display:flex;gap:7px;font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:8px;flex-wrap:wrap}
+.kv b{color:var(--txt);font-weight:400}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:10px;color:var(--cyan);border:1px solid #3a1a22;padding:2px 6px;border-radius:3px;background:#041014}
+.tag.lang{color:var(--amber);border-color:#6b4a12;background:#0d0d0d}
+.card .actions{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.hscore{font-size:10px;color:var(--dim)}
+.hscore b{color:var(--neon)}
+
+/* ---------- harness diagram ---------- */
+.diagram{color:var(--neon);font-size:12px;line-height:1.5;overflow:auto}
+.diagram .c{color:var(--cyan)}
+.diagram .d{color:var(--dim)}
+.hook{display:flex;gap:8px;align-items:flex-start;border-left:2px solid var(--neon);padding:6px 10px;background:rgba(227,24,55,.04);margin:8px 0;font-size:12px}
+.hook.cy{border-color:var(--cyan);background:rgba(255,77,109,.04)}
+
+/* ---------- prompts modal ---------- */
+#modal{position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#modal.open{display:flex}
+.modal-win{width:min(860px,100%);max-height:88vh;overflow:auto;border:1px solid var(--neon);border-radius:8px;background:var(--panel);box-shadow:0 0 50px rgba(227,24,55,.16)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.modal-head b{color:var(--neon)}
+.modal-body{padding:16px}
+.ptabs{display:flex;gap:6px;margin-bottom:12px}
+.prompt-pre{background:#050505;border:1px solid var(--line);border-left:3px solid var(--neon);padding:14px;border-radius:4px;color:var(--txt);font-size:12px;line-height:1.7;max-height:48vh;overflow:auto}
+.prompt-pre.cy{border-left-color:var(--cyan)}
+.prompt-pre .k{color:var(--neon);font-weight:700}
+.prompt-pre.cy .k{color:var(--cyan)}
+
+/* ---------- builder ---------- */
+.out{background:#050505;border:1px solid var(--neon);padding:14px;border-radius:4px;color:var(--neon);font-size:12px;white-space:pre-wrap;min-height:120px}
+.checks{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chk{border:1px solid var(--line);padding:5px 9px;border-radius:3px;cursor:pointer;font-size:10px;color:var(--dim);user-select:none}
+.chk.sel{border-color:var(--neon);color:var(--neon);background:rgba(227,24,55,.06)}
+
+/* ---------- misc ---------- */
+.note{border:1px solid var(--amber);background:rgba(245,158,11,.06);padding:12px;border-radius:5px;color:var(--amber);font-size:12px}
+.danger{border-color:var(--red);background:rgba(255,77,109,.07);color:#ffb3c1}
+.term-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.titem{border:1px solid var(--line);padding:11px;border-radius:4px;background:var(--panel)}
+.titem b{color:var(--cyan)}
+.titem small{color:var(--dim);display:block;margin-top:4px;font-size:10.5px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--dim);font-size:11px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;right:20px;z-index:9001;background:var(--neon);color:#000000;padding:10px 14px;border-radius:4px;font-size:11px;font-weight:700;transform:translateY(80px);opacity:0;transition:.25s}
+.toast.show{transform:none;opacity:1}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:1px 5px;color:var(--neon);font-size:10px}
+
+@media(max-width:700px){.hero{padding:18px}.term .body{padding:13px}h1{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#matrix{display:none}}
+@media print{#matrix,#boot,nav,.btn,#modal{display:none!important}.view{display:block!important;page-break-before:always}body{background:#ffffff;color:#000000}}
+
+  /* =========================================================
+     AMDEV · tema unificado para las guías de Recursos
+     Paleta y tipografía tomadas de amdev-webdeveloper-AI.
+     Efectos "terminal" reducidos a detalles sutiles: rejilla
+     tenue, líneas de escaneo muy suaves y un punto de estado.
+     ========================================================= */
+  :root{
+    --bg-dark:#050505;
+    --bg-card:#121212;
+    --bg-panel:#1a1a1a;
+    --bg-code:#0d0d0d;
+    --text-light:#ffffff;
+    --text-body:#d4d4d4;
+    --text-muted:#a0a0a0;
+    --accent-red:#e31837;
+    --accent-pink:#ff4d6d;
+    --accent-link:#ff6b83;
+    --accent-code:#ff8fa3;
+    --border-color:rgba(255,255,255,.1);
+    --font-main:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --danger:#ff4d6d;
+  }
+
+  html{scroll-padding-top:80px}
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg-dark)!important;
+    color:var(--text-body)!important;
+    font-family:var(--font-main)!important;
+    font-size:14px!important;
+    line-height:1.6!important;
+  }
+  body::before{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+    background-image:
+      linear-gradient(rgba(227,24,55,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(227,24,55,.035) 1px,transparent 1px)!important;
+    background-size:42px 42px!important;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    opacity:1!important;
+  }
+  body::after{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:9000!important;pointer-events:none!important;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px)!important;
+    opacity:.14!important;
+    mix-blend-mode:normal!important;
+  }
+  .glow{opacity:.05!important;filter:blur(100px)!important}
+  .glow.a,.glow.g{background:var(--accent-red)!important}
+  .glow.b,.glow.c,.glow.m,.glow.v{background:var(--accent-pink)!important}
+  #matrix,#boot{display:none!important}
+  ::selection{background:var(--accent-red)!important;color:#fff!important}
+
+  a{color:var(--accent-link)!important;text-decoration:none!important}
+  a:hover{color:var(--text-light)!important;text-decoration:none!important}
+  button,input,select,textarea{font-family:var(--font-main)!important}
+  pre,code,kbd,.line,.code,.comment,.prompt-pre,.out,.diagram,.bootline,.termbar .path,.topbar .title,.brand,.tag,.pill,.badge{font-family:var(--font-code)!important}
+
+  h1,h2,h3,h4,.brand,.kicker,.sec-head h2,.section-title{
+    font-family:var(--font-main)!important;font-weight:900!important;letter-spacing:-.4px!important;
+  }
+  h1{text-transform:uppercase!important;font-size:clamp(1.5rem,3.4vw,2.2rem)!important}
+  .hero h1,.course-hero h1{font-size:clamp(1.8rem,5vw,3rem)!important}
+  h2,.sec-head h2{text-transform:uppercase!important;font-size:1.25rem!important}
+  h2::before{content:"# "!important;color:var(--accent-red)!important}
+  .kicker,.eyebrow,.detail .badge,.role-card .group{color:var(--accent-red)!important;letter-spacing:2px!important}
+
+  /* El efecto glitch se sustituye por el degradado de amdev: sin parpadeos */
+  .glitch{
+    background:linear-gradient(135deg,var(--accent-red) 0%,var(--accent-pink) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:transparent!important;
+    text-shadow:none!important;
+  }
+  .glitch::before,.glitch::after{display:none!important;animation:none!important;content:none!important}
+
+  /* Tarjetas, paneles y terminales: superficies limpias, sin neón */
+  .card,.term,.mini,.codewrap,.table-wrap,.table-scroll,.side-box,.side-note,
+  .stat,.titem,.res,.detail,.modal-win,.prompt-pre,.out,.diagram,.quiz-opt,.result,
+  .step,.week,.fact,.role-card,.level,.opt,.panel{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+  .card::before{display:none!important}
+  .card-h,.term .bar,.modal-head,.mini-h,.termbar,.topbar,.side-box,.side-note{
+    background:var(--bg-panel)!important;
+    border-color:var(--border-color)!important;
+    box-shadow:none!important;
+  }
+  .termbar,.topbar{border-radius:10px 10px 0 0!important}
+  .card-h .tag,.card-h .badge,.mini-h,.card-h h3{color:var(--text-muted)!important}
+  .card-b p,.card-b strong,.card-b em,.card-b code.inl,.fact p,.fact p b,
+  .role-card .sum,.role-body ul,.tree li,.path,.check label{color:var(--text-body)!important}
+
+  .card:hover,.term:hover,.role-card:hover,.res:hover,.opt:hover,.level:hover,.mini:hover,
+  .resource-link:hover,.chart-card:hover,.phase:hover{
+    border-color:rgba(227,24,55,.45)!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+    transform:translateY(-2px)!important;
+  }
+
+  /* Resaltado de código sobrio, en tonos rojo/blanco/gris */
+  .t-str{color:#e6e6e6!important}
+  .t-com,.comment{color:#8a8a8a!important;font-style:italic!important}
+  .t-num{color:var(--warn)!important}
+  .t-kw,.t-att,.t-ann,.t-tag,.prompt-pre .k{color:var(--accent-code)!important}
+  .t-fn,.t-api,.code{color:var(--accent-link)!important}
+  .t-pp,.t-type{color:#c9c9c9!important}
+  .diagram,.diagram .c,.hook b{color:var(--accent-red)!important}
+  .diagram .d{color:var(--text-muted)!important}
+  .hook{border-left-color:var(--accent-red)!important;background:rgba(227,24,55,.04)!important}
+  .hook.cy{border-left-color:var(--accent-pink)!important;background:rgba(255,77,109,.04)!important}
+  tbody td:first-child{color:var(--text-light)!important;font-weight:700!important}
+  code{background:rgba(227,24,55,.09)!important;border-color:var(--border-color)!important;color:var(--accent-code)!important}
+  pre code,code.block,td code,.line code{background:none!important;border:0!important;color:inherit!important}
+  .line::before{color:#5a5a5a!important;border-right-color:var(--border-color)!important}
+
+  /* Avisos y notas: mismos colores que los callouts de amdev */
+  .note,.note.info{
+    background:rgba(227,24,55,.07)!important;color:var(--text-body)!important;
+    border:0!important;border-left:4px solid rgba(227,24,55,.65)!important;border-radius:0 8px 8px 0!important;
+  }
+  .note.danger,.danger{
+    background:rgba(227,24,55,.1)!important;color:#ffb3c1!important;
+    border:1px solid rgba(227,24,55,.45)!important;border-left:4px solid var(--accent-red)!important;
+  }
+  .note.ok,.note.tip,.note.gd,.note.cs{
+    background:rgba(34,197,94,.06)!important;color:var(--text-body)!important;
+    border-left-color:#22c55e!important;
+  }
+  .note.danger p:last-child,.note p:last-child{margin-bottom:0}
+
+  /* Pestañas y botones: interacción discreta */
+  .tab,.btn,.filter,.chip,.segmented button,.chk,.icon-btn,.copy,.quiz-opt{
+    background:var(--bg-panel)!important;
+    color:var(--text-muted)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+  .tab.active,.btn.on,.filter.active,.segmented button.active,.chk.sel,.copy.done{
+    background:var(--accent-red)!important;
+    border-color:var(--accent-red)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+    font-weight:700!important;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-pink))!important;border-color:transparent!important;color:#fff!important}
+  .tab:hover,.btn:hover,.filter:hover,.chip:hover,.icon-btn:hover,.copy:hover,.chk:hover{
+    color:#fff!important;background:#2a1016!important;border-color:var(--accent-pink)!important;
+    box-shadow:none!important;text-shadow:none!important;transform:none!important;
+  }
+  .tab{font-family:var(--font-main)!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+
+  .sidebar,.navlist a,.navlist a.cur,.navlist a.active{
+    border-left-color:var(--border-color)!important;color:var(--text-muted)!important;
+  }
+  .navlist a:hover,.navlist a.cur,.navlist a.active{
+    color:var(--text-light)!important;border-left-color:var(--accent-red)!important;background:transparent!important;
+  }
+  .searchbox input,.search input,input[type=search],input[type=text],textarea,select,.out{
+    background:var(--bg-code)!important;border-color:var(--border-color)!important;color:var(--text-light)!important;
+    border-radius:6px!important;
+  }
+  input:focus,textarea:focus,select:focus,.search input:focus{
+    border-color:var(--accent-red)!important;box-shadow:none!important;outline:2px solid rgba(227,24,55,.35)!important;outline-offset:1px!important;
+  }
+  .eyebrow::before,.ladder::before,.phase::before,.bar i{
+    background:linear-gradient(90deg,var(--accent-red),var(--accent-pink))!important;
+  }
+  .eyebrow::before{background:var(--accent-red)!important}
+  .level::before,.phase::after{background:var(--dot,var(--accent-red))!important;box-shadow:0 0 0 3px rgba(227,24,55,.15)!important}
+  .result,.detail .quote,.tree details>summary:hover,.tree details>summary.sel,.level.active{
+    border-color:rgba(227,24,55,.45)!important;background:rgba(227,24,55,.06)!important;
+  }
+  .tree details>summary::before,.detail .badge,.bar-mini i,.hscore b,.pill.b{color:var(--accent-red)!important}
+  .pill.b{border-color:rgba(227,24,55,.4)!important}
+  .stars,.titem b,.pill.c{color:var(--accent-code)!important}
+  .bar-mini{background:#2a2a2a!important}
+  .bar-mini i{background:var(--accent-red)!important}
+  .bar-mini.c i{background:var(--accent-pink)!important}
+  .toast{background:var(--accent-red)!important;color:#fff!important;border-radius:6px!important}
+  kbd{color:var(--accent-code)!important;border-color:var(--border-color)!important}
+  footer{border-top-color:var(--border-color)!important;color:var(--text-muted)!important;background:transparent!important}
+  footer b{color:var(--accent-link)!important}
+
+  /* Tema claro opcional (mapa-programadores) con la misma paleta */
+  html[data-theme="light"]{
+    --bg:#f5f5f5;--bg2:#ededed;--card:#ffffff;--card-hover:#f7f7f7;
+    --border:rgba(0,0,0,.12);--text:#171717;--muted:#666666;
+    --accent:#e31837;--accent2:#ff4d6d;--ok:#15803d;--warn:#b45309;--danger:#e31837;
+    --shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+  html[data-theme="light"] body{background:#f5f5f5!important;color:#2b2b2b!important}
+  html[data-theme="light"] body::after{opacity:.05!important}
+  html[data-theme="light"] body::before{
+    background-image:linear-gradient(rgba(227,24,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(227,24,55,.04) 1px,transparent 1px)!important;
+  }
+  html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] .level,
+  html[data-theme="light"] .role-card,html[data-theme="light"] .opt,html[data-theme="light"] .result,
+  html[data-theme="light"] .promo,html[data-theme="light"] table{
+    background:#ffffff!important;border-color:rgba(0,0,0,.12)!important;
+  }
+  html[data-theme="light"] a{color:#c21835!important}
+  html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#171717!important}
+  html[data-theme="light"] .muted,html[data-theme="light"] .card-b p,html[data-theme="light"] .role-card .sum{color:#666!important}
+  html[data-theme="light"] .tab.active,html[data-theme="light"] .btn.on,html[data-theme="light"] .filter.active{
+    background:#e31837!important;color:#fff!important
+  }
+
+  /* Animaciones mínimas: todo se resuelve en <0.01ms salvo el pulso del estado */
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.18s!important;
+  }
+  @keyframes amdevPulse{0%,100%{opacity:1}50%{opacity:.42}}
+  .status::before,.topbar .status::before,.availability::before{
+    background:#22c55e!important;color:#22c55e!important;
+    box-shadow:0 0 8px rgba(34,197,94,.5)!important;
+    animation:amdevPulse 3s ease-in-out infinite!important;
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .status::before,.topbar .status::before,.availability::before{animation:none!important}
+    #matrix,#boot{display:none!important}
+  }
+
+
+  /* =========================================================
+     AMDEV · cabecera, navegación y footer de amdev-webdeveloper-AI
+     ========================================================= */
+  body{padding-top:76px!important}
+  body::after{z-index:90!important}
+
+  .amdev-skip{
+    position:absolute;left:-999px;top:10px;z-index:1002;
+    background:#ffffff;color:#000000;padding:10px 16px;border-radius:5px;
+    font-weight:700;font-family:var(--font-main);
+  }
+  .amdev-skip:focus{left:10px}
+  #amdev-content{display:block;scroll-margin-top:80px}
+
+  #amdev-header{
+    position:fixed;top:0;left:0;width:100%;padding:15px 0;
+    background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+    z-index:999!important;border-bottom:1px solid var(--border-color);
+  }
+  #amdev-header .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-header .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #amdev-header .logo-container{display:flex;align-items:center;gap:15px}
+  #amdev-header .avatar-header{
+    width:45px;height:45px;border-radius:50%;border:2px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 10px rgba(227,24,55,.5);
+  }
+  #amdev-header .logo-text{
+    font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:baseline;color:var(--text-light);
+  }
+  #amdev-header .logo-text span{color:var(--accent-red)}
+  #amdev-header .menu-toggle{
+    display:none;background:transparent;border:0;color:var(--text-light);
+    font-size:1.6rem;line-height:1;cursor:pointer;padding:6px;
+  }
+  #amdev-header nav ul{display:flex;gap:30px}
+  #amdev-header nav a{
+    font-family:var(--font-main);font-weight:600;font-size:.9rem;
+    text-transform:uppercase;letter-spacing:1px;color:var(--text-light);
+    transition:color .3s;
+  }
+  #amdev-header nav a:hover{color:var(--accent-red)}
+  #amdev-header .lang-switch{
+    display:flex;flex-shrink:0;background:rgba(0,0,0,.8);
+    border:1px solid var(--accent-red);border-radius:5px;overflow:hidden;backdrop-filter:blur(5px);
+  }
+  #amdev-header .lang-switch button{
+    background:transparent;color:var(--text-light);border:none;padding:8px 15px;
+    cursor:pointer;font-weight:700;font-family:var(--font-main);
+    transition:background .3s,color .3s;
+  }
+  #amdev-header .lang-switch button.active{background:var(--accent-red);color:#ffffff}
+  #amdev-header .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* El contenido de cada guía empieza por debajo de la cabecera fija */
+  nav{top:76px!important}
+  .toolbar{top:76px!important}
+  .sidebar{top:150px!important}
+  .detail{top:150px!important}
+  thead th{top:76px!important}
+
+  #amdev-footer{
+    display:block!important;margin-top:60px!important;padding:60px 0 30px!important;
+    background:#000000!important;border-top:1px solid var(--border-color)!important;
+    text-align:center!important;color:var(--text-muted)!important;
+    font-size:.9rem!important;justify-content:initial!important;flex-wrap:initial!important;
+  }
+  #amdev-footer .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-footer .footer-avatar-container{display:flex;justify-content:center;margin-bottom:30px}
+  #amdev-footer .avatar-footer{
+    width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 20px rgba(227,24,55,.4);
+  }
+  #amdev-footer .footer-logo{font-size:2rem;font-weight:900;margin-bottom:20px;color:var(--text-light)}
+  #amdev-footer .footer-logo span{color:var(--accent-red)}
+  #amdev-footer .footer-text{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
+  #amdev-footer .social-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:40px;
+  }
+  #amdev-footer .social-links a{color:var(--text-light);font-size:1rem;transition:color .3s}
+  #amdev-footer .social-links a:hover{color:var(--accent-red)}
+  #amdev-footer .copyright{color:#555;font-size:.8rem;border-top:1px solid #222;padding-top:20px}
+  #amdev-footer .amdev-resource-note{color:var(--text-muted);font-size:.78rem;margin-bottom:26px}
+
+  @media (max-width:900px){
+    #amdev-header .menu-toggle{display:block}
+    #amdev-header nav ul{
+      display:none;position:absolute;top:70px;right:20px;flex-direction:column;gap:18px;
+      background:#121212;padding:20px 26px;border:1px solid var(--border-color);
+      border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+    #amdev-header nav ul.open{display:flex}
+  }
+  @media (max-width:520px){
+    #amdev-header .logo-text{font-size:1.5rem}
+    #amdev-header .lang-switch button{padding:7px 11px;font-size:.8rem}
+    body{padding-top:70px!important}
+    nav,.toolbar{top:70px!important}
+  }
+
+</style>
+</head>
+<body>
+
+<a class="amdev-skip" href="#amdev-content" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+<header id="amdev-header">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+            </picture>
+            <div class="logo-text">amde<span>v</span></div>
+        </div>
+
+        <nav id="amdev-nav" aria-label="Navegación principal">
+            <ul id="amdev-nav-list">
+                <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+            <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" onclick="amdevSetLang('en')" id="amdev-btn-en" aria-label="English" aria-pressed="false">EN</button>
+            <button type="button" onclick="amdevSetLang('es')" id="amdev-btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+
+        <button class="menu-toggle" id="amdev-menu-toggle" type="button" aria-controls="amdev-nav-list" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+    </div>
+</header>
+<span id="amdev-content" tabindex="-1"></span>
+
+<div class="wrap">
+<header>
+  <div class="topbar">
+    <div class="brand">root@ia-terminal<span class="x">:</span>~/guia<span class="x">$</span> <span class="status">./run --domain backend,cyber</span></div>
+    <div class="status">SYS <b>ONLINE</b> · DATA <b>24-NOV-2026</b></div>
+  </div>
+  <div class="hero">
+    <h1>&gt; AGENTES IA EN <span class="glitch" data-t="TERMINAL">TERMINAL</span>_</h1>
+    <p>Guía definitiva de harnesses, ranking real por popularidad (GitHub stars, instantánea 24-nov-2026), lenguajes por dominio, terminales preferidas y prompts listos para copiar. Enfocado en <b style="color:var(--neon)">BACKEND</b> y <b style="color:var(--cyan)">CIBERSEGURIDAD</b>.</p>
+    <div class="meta">
+      <span class="badge">AGENTES <b>15</b></span>
+      <span class="badge">PROMPTS <b>30</b></span>
+      <span class="badge">TERMINALES <b>9</b></span>
+      <span class="badge">HARNESS <b>MCP · HOOKS · SUBAGENTS · SANDBOX</b></span>
+    </div>
+    <div class="legend">[!] Stars = proxy de popularidad de código abierto. Las herramientas Closed Source (Claude Code, Copilot CLI) no tienen stars: su puesto es orientativo por adopción y ecosistema.</div>
+  </div>
+</header>
+
+<nav><div class="nav-in" id="nav">
+  <button class="tab active" data-v="ranking">01_RANKING</button>
+  <button class="tab" data-v="harness">02_HARNESS</button>
+  <button class="tab" data-v="agentes">03_AGENTES</button>
+  <button class="tab" data-v="lenguajes">04_LENGUAJES</button>
+  <button class="tab" data-v="terminales">05_TERMINALES</button>
+  <button class="tab" data-v="prompts">06_PROMPTS</button>
+  <button class="tab" data-v="builder">07_BUILDER</button>
+  <button class="tab" data-v="reglas">08_REGLAS</button>
+</div></nav>
+
+<main>
+
+<!-- ============ RANKING ============ -->
+<section class="view active" id="ranking">
+  <div class="sec"><h2>Ranking de uso / popularidad</h2><p class="muted">Ordenado por estrellas de GitHub a 24-nov-2026. Haz clic en una cabecera para ordenar. Filtros por dominio y tipo.</p></div>
+  <div class="searchbar"><span>🔎</span><input id="search" type="search" placeholder="filtrar: opencode, rust, pentest, mcp, ghidra…"></div>
+  <div class="checks" id="filters">
+    <span class="chk sel" data-f="all">TODOS</span>
+    <span class="chk" data-f="backend">BACKEND</span>
+    <span class="chk" data-f="cyber">CIBERSEGURIDAD</span>
+    <span class="chk" data-f="oss">OPEN SOURCE</span>
+    <span class="chk" data-f="harness">HARNESS AVANZADO</span>
+  </div>
+  <div class="table-wrap"><table id="rankTable">
+    <thead><tr>
+      <th data-s="rank">#</th><th data-s="name">AGENTE / HERRAMIENTA</th><th data-s="stars">STARS</th>
+      <th data-s="lang">LENGUAJE</th><th data-s="license">LICENCIA</th><th data-s="backend">BACKEND</th>
+      <th data-s="cyber">CYBER</th><th>FORTALEZA PRINCIPAL</th>
+    </tr></thead>
+    <tbody id="rankBody"></tbody>
+  </table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> top 5 · contexto</div><div class="body">
+<pre class="code">1. OpenCode     <span class="comment"># harness abierto, agnóstico de modelo, MCP+LSP+plugins</span>
+2. Claude Code  <span class="comment"># plan mode, hooks, subagents, sandbox nativo</span>
+3. Codex CLI    <span class="comment"># Rust, sandbox fuerte y aprobaciones granulares</span>
+4. Gemini CLI   <span class="comment"># contexto enorme, extensiones y MCP</span>
+5. OpenHands    <span class="comment"># sandbox Docker, multi-agente, web+CLI</span></pre>
+    </div></div>
+    <div class="note">PentestGPT (~16.6k) y proyectos de seguridad aparecen más abajo porque son <b>frameworks de investigación</b>, no agentes de propósito general. Para pentest real se suele combinar un agente general (OpenCode / Claude / Codex) con <b>MCP + binarios</b> (nmap, nuclei, ffuf, sqlmap, trivy, Ghidra).</div>
+  </div>
+</section>
+
+<!-- ============ HARNESS ============ -->
+<section class="view" id="harness">
+  <div class="sec"><h2>Qué es un "harness" (y por qué importa)</h2><p class="muted">El modelo es el motor; el harness es el chasis: decide qué herramientas puede usar, con qué permisos, cómo se pasa contexto y cuándo se para.</p></div>
+  <div class="grid g2">
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> agent_loop.explain</div><div class="body diagram">
+<pre>  USUARIO (prompt)
+        │
+        ▼
+┌───────────────────────┐
+│  CONTEXTO             │  <span class="d">repo, AGENTS.md, LSP, MCP, historial</span>
+│  + MODELO (LLM)       │  <span class="d">razona y elige acción</span>
+└───────────┬───────────┘
+            ▼
+   <span class="c">TOOL CALL</span> → read_file / edit / bash / grep
+            │
+            ▼
+┌───────────────────────┐
+│  PERMISOS + SANDBOX   │  <span class="d">allow · ask · deny · network off</span>
+└───────────┬───────────┘
+            ▼
+      RESULTADO → vuelve al modelo
+            │
+            ▼
+      HOOKS / SUBAGENTS / CHECKPOINTS
+            │
+            ▼
+       <span class="c">OUTPUT</span> (diff, tests, reporte)</pre>
+    </div></div>
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> harness_features.md</div><div class="body">
+<div class="hook"><b>MCP</b> — Model Context Protocol. Conecta el agente con herramientas externas: bases de datos, Jira, navegador, nmap, Burp, Kubernetes.</div>
+<div class="hook"><b>HOOKS</b> — disparadores PreToolUse / PostToolUse. Sirven para bloquear <code>rm -rf</code>, formatear al guardar o auditar cada comando.</div>
+<div class="hook"><b>SUBAGENTS</b> — delegar tareas aisladas (explorar, revisar, testear) sin contaminar el contexto principal.</div>
+<div class="hook"><b>SANDBOX</b> — aislamiento de sistema de archivos y red. Imprescindible en ciberseguridad.</div>
+<div class="hook"><b>PLAN MODE</b> — el agente propone antes de ejecutar. Úsalo siempre en cambios multi-archivo.</div>
+<div class="hook"><b>CHECKPOINTS</b> — snapshot deshacible antes de cada cambio; equivalente a un "git stash" automático.</div>
+<div class="hook"><b>LSP / INDEX</b> — entendimiento semántico del código: saltar a definición, referencias, errores.</div>
+    </div></div>
+  </div>
+  <div class="sec" style="margin-top:18px"><h2>Matriz de harness</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>AGENTE</th><th>MCP</th><th>HOOKS</th><th>SUBAGENTS</th><th>SANDBOX</th><th>PLAN MODE</th><th>CHECKPOINTS</th><th>IDE+CLI</th></tr></thead>
+    <tbody id="harnessBody"></tbody>
+  </table></div>
+</section>
+
+<!-- ============ AGENTES ============ -->
+<section class="view" id="agentes">
+  <div class="sec"><h2>Fichas de agentes</h2><p class="muted">Cada ficha incluye instalación, harness, lenguajes naturales, terminal recomendada y acceso a sus 2 prompts (backend y cyber).</p></div>
+  <div class="searchbar"><span>🔎</span><input id="searchAgents" type="search" placeholder="buscar agente, lenguaje o característica…"></div>
+  <div class="grid g3" id="agentGrid"></div>
+</section>
+
+<!-- ============ LENGUAJES ============ -->
+<section class="view" id="lenguajes">
+  <div class="sec"><h2>Lenguajes por dominio</h2><p class="muted">Qué pide el trabajo real y con qué lenguaje se construyen las herramientas que usarás.</p></div>
+  <div class="grid g2">
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> backend_stack.conf</div><div class="body" id="langBackend"></div></div>
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> cyber_stack.conf</div><div class="body" id="langCyber"></div></div>
+  </div>
+  <div class="sec" style="margin-top:18px"><h2>Herramientas que el agente debe invocar</h2></div>
+  <div class="grid g4" id="secTools"></div>
+  <div class="note" style="margin-top:14px">Regla práctica: elige el agente por su <b>harness</b> (permisos + MCP + sandbox), no por el modelo que trae por defecto. La mayoría permite cambiar de modelo y todos se benefician de un buen <code>AGENTS.md</code> en la raíz del repo.</div>
+</section>
+
+<!-- ============ TERMINALES ============ -->
+<section class="view" id="terminales">
+  <div class="sec"><h2>Terminales preferidas</h2><p class="muted">Un agente de terminal necesita: buen renderizado de diffs, scrolleo rápido, ligaduras, OSC52 (copiar al portapapeles) y soporte para splits/tmux.</p></div>
+  <div class="term-list" id="terminalGrid"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> tmux_cheatsheet.sh</div><div class="body"><pre class="code">tmux new -s work          <span class="comment"># nueva sesión</span>
+tmux split-window -h      <span class="comment"># panel lateral (logs)</span>
+tmux split-window -v      <span class="comment"># panel inferior (tests)</span>
+Ctrl+b d                  <span class="comment"># detach, sigue corriendo</span>
+tmux attach -t work       <span class="comment"># volver</span>
+Ctrl+b [                  <span class="comment"># scroll mode, q para salir</span></pre></div></div>
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> zellij_cheatsheet.sh</div><div class="body"><pre class="code">zellij                    <span class="comment"># sesión con layout</span>
+Ctrl+p + n                <span class="comment"># nuevo panel</span>
+Ctrl+p + s                <span class="comment"># nuevo tab</span>
+Ctrl+p + d                <span class="comment"># detach</span>
+Ctrl+p + w                <span class="comment"># ver atajos en vivo</span></pre></div></div>
+  </div>
+</section>
+
+<!-- ============ PROMPTS ============ -->
+<section class="view" id="prompts">
+  <div class="sec"><h2>Biblioteca de prompts</h2><p class="muted">30 plantillas reales. Cada una sigue la estructura <b>OBJETIVO → ESTRUCTURA → REQUISITOS → ENTREGABLE</b>. Haz clic en <b>VER PROMPT</b>.</p></div>
+  <div class="searchbar"><span>🔎</span><input id="searchPrompts" type="search" placeholder="filtrar prompts: sql, jwt, nuclei, kafka, reverse…"></div>
+  <div class="checks" id="promptFilters">
+    <span class="chk sel" data-pf="all">TODOS</span>
+    <span class="chk" data-pf="b">SOLO BACKEND</span>
+    <span class="chk" data-pf="c">SOLO CYBER</span>
+  </div>
+  <div class="grid g2" id="promptGrid"></div>
+</section>
+
+<!-- ============ BUILDER ============ -->
+<section class="view" id="builder">
+  <div class="sec"><h2>Generador de prompts</h2><p class="muted">Rellena los campos y genera un prompt estructurado listo para pegar en cualquier agente de terminal.</p></div>
+  <div class="grid g2">
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> prompt_factory.py</div><div class="body">
+      <label>Dominio</label>
+      <select id="bDomain"><option value="b">BACKEND</option><option value="c">CIBERSEGURIDAD</option></select>
+      <label>Objetivo (qué quieres conseguir)</label>
+      <input type="text" id="bGoal" value="Añadir autenticación JWT con refresh token al servicio de usuarios">
+      <label>Contexto / archivos relevantes</label>
+      <input type="text" id="bCtx" value="src/auth, src/routes/user.ts, tests/">
+      <label>Entregable esperado</label>
+      <select id="bOut">
+        <option>Diff + tests + comandos de verificación</option>
+        <option>Plan por pasos antes de tocar código</option>
+        <option>Reporte Markdown con hallazgos y severidad</option>
+        <option>Script ejecutable + explicación</option>
+      </select>
+      <label>Requisitos (marca los que apliquen)</label>
+      <div class="checks" id="bChecks">
+        <span class="chk sel" data-c="tests">TESTS</span>
+        <span class="chk sel" data-c="plan">PLAN ANTES DE CODE</span>
+        <span class="chk" data-c="nomodel">NO CAMBIAR DEPENDENCIAS</span>
+        <span class="chk" data-c="nonet">SIN RED EXTERNA</span>
+        <span class="chk sel" data-c="diff">MOSTRAR DIFF</span>
+        <span class="chk" data-c="cwe">CITAR CWE / OWASP</span>
+        <span class="chk" data-c="lab">SOLO LABORATORIO AUTORIZADO</span>
+        <span class="chk" data-c="secret">NO IMPRIMIR SECRETOS</span>
+      </div>
+      <button class="btn on" id="genBtn" style="margin-top:12px">&gt; GENERAR PROMPT</button>
+    </div></div>
+    <div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> output.txt</div><div class="body">
+      <pre class="out" id="bOutText"></pre>
+      <button class="btn cy" id="copyGen" style="margin-top:12px">COPIAR PROMPT</button>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ REGLAS ============ -->
+<section class="view" id="reglas">
+  <div class="sec"><h2>Reglas de oro del prompting en terminal</h2></div>
+  <div class="grid g2" id="rulesGrid"></div>
+  <div class="note danger" style="margin-top:16px">
+    [!] <b>CIBERSEGURIDAD — LÍMITE LEGAL.</b> Usa estos flujos solo en sistemas propios o laboratorios con autorización explícita (HTB, TryHackMe, rangos, VMs aisladas). Nunca ejecutes escaneos o exploits contra dominios de terceros. El agente no sustituye la responsabilidad legal ni el criterio humano.
+  </div>
+  <div class="term" style="margin-top:16px"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> AGENTS.md </div><div class="body"><pre class="code"># Contexto del repo
+- Stack: Node 20 + TypeScript + Postgres 15 + Redis
+- Tests: npm test (Vitest). Lint: npm run lint
+- No editar migrations antiguas. Nuevas migraciones en db/migrations
+- Antes de terminar: ejecuta tests y muestra el diff
+- Prohibido: npm install sin pedir permiso, imprimir .env
+
+# Seguridad
+- Ningún comando contra hosts externos
+- Reportar hallazgos con CWE y severidad</pre></div></div>
+</section>
+
+</main>
+
+<footer id="amdev-footer">
+    <div class="container">
+        <div class="footer-avatar-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer-logo">amde<span>v</span></div>
+        <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+
+        <div class="amdev-resource-note"><span>// guía generada con datos públicos · stars: GitHub API 24-nov-2026 · sin dependencias externas</span>
+  <span>ATAJOS: <kbd>/</kbd> buscar · <kbd>ESC</kbd> cerrar · <kbd>1-8</kbd> cambiar sección</span></div>
+
+        <div class="copyright">
+            <p data-en="&copy; <span id='amdev-year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='amdev-year'>2024</span> amdev. Todos los derechos reservados.">&copy; <span id="amdev-year">2024</span> amdev. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+</div>
+
+<div id="modal"><div class="modal-win">
+  <div class="modal-head"><b id="mTitle">PROMPT</b><button class="btn" id="mClose">[X] CERRAR</button></div>
+  <div class="modal-body">
+    <div class="ptabs">
+      <button class="btn on" data-pt="b">BACKEND</button>
+      <button class="btn cy" data-pt="c">CIBERSEGURIDAD</button>
+    </div>
+    <pre class="prompt-pre" id="mPrompt"></pre>
+    <button class="btn on" id="mCopy" style="margin-top:12px">COPIAR PROMPT</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const A = [
+ {rank:1,name:'OpenCode',slug:'anomalyco/opencode',stars:228825,lang:'TypeScript',license:'MIT',oss:true,
+  backend:5,cyber:4,harness:5,terminals:['Ghostty','Kitty','tmux','WezTerm'],
+  best:'Harness abierto y agnóstico: MCP, LSP, plugins, subagents y permisos finos.',
+  install:'npm i -g opencode-ai',
+  h:{mcp:1,hooks:1,sub:1,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Implementar POST /api/orders con validación e idempotencia en el servicio Node/TS existente.',
+     s:'1) Lee src/routes y src/domain/orders. 2) Propón plan de 3 pasos y espera confirmación. 3) Crea handler, servicio y test. 4) Muestra diff y ejecuta la suite.',
+     r:'Usa Zod para validar el body. Cabecera Idempotency-Key con Redis. No modificar otros módulos. Cobertura >80%. Si falta una dependencia, dime cuál, no la instales.'},
+  c:{o:'Auditar el manejo de sesiones y JWT del repositorio local en un laboratorio autorizado.',
+     s:'1) Inventaría los flujos de auth. 2) Marca hallazgos con CWE y severidad. 3) Escribe un PoC solo en local. 4) Propón parches y tests de regresión.',
+     r:'Solo código local. Sin escaneos a dominios externos. Sin exponer secretos. Salida en Markdown: Hallazgo | CWE | Impacto | Fix.'}},
+
+ {rank:2,name:'Claude Code',slug:'anthropics/claude-code',stars:156833,lang:'TypeScript',license:'Propietaria',oss:false,
+  backend:5,cyber:5,harness:5,terminals:['iTerm2','Warp','tmux','Ghostty'],
+  best:'Plan mode, hooks, subagents y sandbox nativo. Muy fuerte en refactors grandes y revisión de seguridad.',
+  install:'npm i -g @anthropic-ai/claude-code',
+  h:{mcp:1,hooks:1,sub:1,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Refactorizar el módulo de pagos separando lógica de dominio de infraestructura.',
+     s:'Usa plan mode: 1) mapa de dependencias, 2) propuesta de interfaces, 3) migración incremental con adaptadores, 4) tests de caracterización antes de tocar código.',
+     r:'Sin cambios en la API pública. Commits atómicos. Ejecuta npm test y npm run lint. Explica cualquier riesgo en el cuerpo del PR.'},
+  c:{o:'Revisar un endpoint de subida de archivos buscando path traversal y SSRF.',
+     s:'1) Lee el handler y la capa de storage. 2) Lista vectores con CWE-22 y CWE-918. 3) Propón tests de regresión. 4) Parchea sin romper la API.',
+     r:'Entorno local autorizado. No ejecutar payloads contra terceros. Incluir allowlist de extensiones, límite de tamaño y sandbox de salida.'}},
+
+ {rank:3,name:'Codex CLI',slug:'openai/codex',stars:136251,lang:'Rust',license:'OSS + plan',oss:true,
+  backend:5,cyber:4,harness:5,terminals:['Ghostty','Warp','Alacritty','tmux'],
+  best:'Escrito en Rust: sandbox robusto, aprobaciones granulares y ejecución aislada por defecto.',
+  install:'npm i -g @openai/codex',
+  h:{mcp:1,hooks:1,sub:1,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Añadir caché con Redis a getUsuario con TTL de 5 min e invalidación al actualizar.',
+     s:'1) Inspecciona src/cache y sus tests. 2) Implementa el wrapper. 3) Añade tests con Redis falso. 4) Ejecuta la suite dentro del sandbox.',
+     r:'Sin red externa. Usa el cliente existente. Si Redis falla, degrada a base de datos. No cambies firmas públicas.'},
+  c:{o:'Analizar logs de nginx en ./samples para detectar patrones de escaneo.',
+     s:'1) Lee el archivo. 2) Extrae IPs, paths y user-agents. 3) Clasifica por frecuencia. 4) Genera un script Python o regla Sigma.',
+     r:'Solo lectura de ./samples. Sin conexión de red. Salida CSV más resumen. No bloquees IPs en producción.'}},
+
+ {rank:4,name:'Gemini CLI',slug:'google-gemini/gemini-cli',stars:109029,lang:'TypeScript',license:'Apache-2.0',oss:true,
+  backend:4,cyber:4,harness:4,terminals:['Ghostty','Kitty','Windows Terminal','Zellij'],
+  best:'Ventana de contexto muy grande y sistema de extensiones; ideal para repos enormes y análisis de logs.',
+  install:'npm i -g @google/gemini-cli',
+  h:{mcp:1,hooks:1,sub:0,sand:1,plan:1,check:0,cli:1},
+  b:{o:'Diseñar esquema PostgreSQL para multitenancy con Row Level Security.',
+     s:'1) Revisa las migraciones actuales. 2) Propón DDL con políticas RLS. 3) Añade índices. 4) Escribe test de aislamiento entre tenants.',
+     r:'Postgres 15+. Sin cambios destructivos. tenant_id tipo UUID. La migración debe incluir rollback.'},
+  c:{o:'Explicar y mitigar un hallazgo de logs: posible SQLi en /search?q=',
+     s:'1) Analiza cómo se construye la query. 2) Demuestra el riesgo con un caso inverso. 3) Reescribe con prepared statements. 4) Añade test.',
+     r:'Laboratorio local, sin datos reales. Cita CWE-89. Entregable: diff más nota de severidad.'}},
+
+ {rank:5,name:'OpenHands',slug:'All-Hands-AI/OpenHands',stars:94167,lang:'TypeScript',license:'MIT',oss:true,
+  backend:4,cyber:5,harness:5,terminals:['Docker','Warp','tmux','WezTerm'],
+  best:'Sandbox Docker y multi-agente; muy cómodo para levantar laboratorios y ejecutar herramientas peligrosas aisladas.',
+  install:'docker run -it --rm -p 3000:3000 ghcr.io/all-hands-ai/openhands:latest',
+  h:{mcp:1,hooks:0,sub:1,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Migrar un microservicio de REST síncrono a eventos con Kafka sin downtime.',
+     s:'1) Mapea contratos actuales. 2) Define eventos y esquemas. 3) Implementa dual-write con outbox. 4) Añade tests de idempotencia.',
+     r:'Sin romper la API actual. Un consumidor por evento. Incluye rollback y métricas de lag.'},
+  c:{o:'Levantar un laboratorio Docker aislado con DVWA y ejecutar nuclei contra 127.0.0.1.',
+     s:'1) Genera docker-compose con red interna. 2) Arranca el objetivo. 3) Ejecuta nuclei con plantillas básicas. 4) Reporta hallazgos y cierra el entorno.',
+     r:'Solo 127.0.0.1 dentro del contenedor. Sin puertos expuestos a la LAN. Sin credenciales reales. Incluye docker compose down al final.'}},
+
+ {rank:6,name:'Cline',slug:'cline/cline',stars:71854,lang:'TypeScript',license:'Apache-2.0',oss:true,
+  backend:4,cyber:4,harness:4,terminals:['VS Code','Kitty','Ghostty'],
+  best:'Checkpoints, uso controlado de herramientas y navegador; buen equilibrio IDE + CLI.',
+  install:'ext install cline.cline  /  npm i -g cline',
+  h:{mcp:1,hooks:1,sub:0,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Añadir observabilidad OpenTelemetry (trazas y métricas) al servicio de pagos.',
+     s:'1) Identifica puntos de entrada y salida. 2) Define convención de nombres de spans. 3) Instrumenta y exporta a OTLP. 4) Añade test de propagación de contexto.',
+     r:'Sin cambiar la lógica de negocio. Variable OTEL_EXPORTER_OTLP_ENDPOINT configurable. No imprimir PII en spans.'},
+  c:{o:'Crear reglas Semgrep para detectar serialización insegura y deserialización de datos no confiables.',
+     s:'1) Busca usos de pickle/yaml.load/eval en el repo. 2) Escribe reglas YAML. 3) Ejecuta semgrep --config local. 4) Propón alternativas seguras.',
+     r:'Solo escaneo local del repo. Salida: archivo de reglas y lista de hallazgos con CWE-502.'}},
+
+ {rank:7,name:'Goose',slug:'block/goose',stars:56908,lang:'Rust',license:'Apache-2.0',oss:true,
+  backend:4,cyber:4,harness:5,terminals:['Kitty','Alacritty','tmux','Zellij'],
+  best:'Extensible mediante "recipes" y cualquier LLM. Excelente para automatizar pipelines de seguridad repetitivos.',
+  install:'curl -fsSL https://block.github.io/goose/docs/install.sh | bash',
+  h:{mcp:1,hooks:1,sub:1,sand:1,plan:1,check:0,cli:1},
+  b:{o:'Automatizar el despliegue de un servicio a staging con recipe reutilizable.',
+     s:'1) Revisa el pipeline actual. 2) Crea recipe con build, test, push y deploy. 3) Añade verificación de salud. 4) Documenta el rollback.',
+     r:'Nunca desplegar en producción. Requiere confirmación antes de push. Variables sensibles desde entorno, nunca en el archivo.'},
+  c:{o:'Recipe: escanear imágenes contenedor con trivy y generar reporte de vulnerabilidades.',
+     s:'1) Lista imágenes en docker-compose. 2) Ejecuta trivy image --severity HIGH,CRITICAL. 3) Agrupa por CVE. 4) Genera reporte Markdown.',
+     r:'Solo imágenes locales. Sin subida de resultados a servicios externos. Incluye recomendación de versión corregida.'}},
+
+ {rank:8,name:'Aider',slug:'Aider-AI/aider',stars:50233,lang:'Python',license:'MIT',oss:true,
+  backend:4,cyber:3,harness:3,terminals:['Kitty','Alacritty','WezTerm','tmux'],
+  best:'Git-native: cada cambio es un commit limpio. El más predecible para ediciones pequeñas y quirúrgicas.',
+  install:'pip install aider-install && aider-install',
+  h:{mcp:0,hooks:0,sub:0,sand:0,plan:0,check:1,cli:1},
+  b:{o:'Dividir un archivo monolítico de 1500 líneas en módulos sin cambiar comportamiento.',
+     s:'1) Muestra el mapa actual. 2) Propón división por responsabilidad. 3) Mueve código con commits atómicos. 4) Ejecuta tests tras cada commit.',
+     r:'Un commit por módulo extraído. Sin cambiar nombres públicos. Si un test falla, revierte ese commit y explícame por qué.'},
+  c:{o:'Corregir el uso de una dependencia vulnerable detectada por el escáner.',
+     s:'1) Identifica la versión instalada y el CVE. 2) Busca versión corregida. 3) Actualiza llamadas afectadas. 4) Añade test que evite la regresión.',
+     r:'Sin actualizar otras dependencias. Muestra la salida del escáner antes y después. No ejecutar exploits.'}},
+
+ {rank:9,name:'Continue',slug:'continuedev/continue',stars:36545,lang:'TypeScript',license:'Apache-2.0',oss:true,
+  backend:3,cyber:3,harness:4,terminals:['VS Code','JetBrains','Ghostty'],
+  best:'Muy configurable; context providers propios para traer documentación interna al prompt.',
+  install:'ext install continue.continue  /  npm i -g @continuedev/cli',
+  h:{mcp:1,hooks:0,sub:0,sand:1,plan:1,check:0,cli:1},
+  b:{o:'Documentar y testear un módulo heredado que nadie entiende.',
+     s:'1) Genera un mapa de responsabilidades. 2) Explica los contratos de entrada/salida. 3) Añade tests de caracterización. 4) Escribe README técnico.',
+     r:'No refactorices todavía. Los tests deben capturar el comportamiento actual, incluso el defectuoso. Marca TODO con CWE si detectas riesgo.'},
+  c:{o:'Mapear la superficie de ataque de un codebase a partir de sus entradas.',
+     s:'1) Lista endpoints, CLI flags, webhooks y consumidores de cola. 2) Clasifica por criticidad. 3) Señala validaciones ausentes. 4) Entrega matriz de ataque.',
+     r:'Análisis estático local. Sin ejecutar exploits. Agrupa por OWASP Top 10.'}},
+
+ {rank:10,name:'Crush',slug:'charmbracelet/crush',stars:29177,lang:'Go',license:'MIT',oss:true,
+  backend:3,cyber:3,harness:4,terminals:['Alacritty','Kitty','Ghostty','tmux'],
+  best:'TUI de Charmbracelet: rapidísima, LSP y MCP. Se siente como un editor dentro de la terminal.',
+  install:'go install github.com/charmbracelet/crush@latest',
+  h:{mcp:1,hooks:0,sub:0,sand:0,plan:1,check:1,cli:1},
+  b:{o:'Arreglar un test roto y explicar la causa raíz.',
+     s:'1) Ejecuta el test y lee el stack. 2) Localiza el cambio que lo rompió. 3) Corrige la causa, no el assert. 4) Vuelve a ejecutar.',
+     r:'No desactives el test. No uses skip. Muestra el diff mínimo.'},
+  c:{o:'Buscar secretos en el historial de git sin imprimir su valor.',
+     s:'1) Recorre commits con git log -S. 2) Detecta patrones de claves y tokens. 3) Reporta archivo y commit. 4) Sugiere rotación.',
+     r:'NUNCA muestres el secreto, solo la ubicación. Sin subir nada a internet. Entrega tabla Commit | Archivo | Tipo | Acción.'}},
+
+ {rank:11,name:'Kilo Code',slug:'Kilo-Org/kilocode',stars:28100,lang:'TypeScript',license:'Open source',oss:true,
+  backend:4,cyber:3,harness:4,terminals:['VS Code','Cursor','Ghostty','Warp'],
+  best:'Modos (architect / code / debug) y multi-proveedor; útil para separar diseño de ejecución.',
+  install:'ext install kilocode.kilo-code',
+  h:{mcp:1,hooks:0,sub:1,sand:1,plan:1,check:1,cli:1},
+  b:{o:'Implementar una cola de jobs con reintentos y backoff exponencial.',
+     s:'En modo architect: 1) diagrama de estados. 2) Contrato del job. En modo code: 3) worker y store. En modo debug: 4) pruebas de fallo.',
+     r:'Máximo 5 reintentos. Dead-letter queue obligatoria. Idempotencia por job_id.'},
+  c:{o:'Hacer un threat model STRIDE de un servicio de autenticidad de API.',
+     s:'1) Dibuja flujo de datos. 2) Aplica STRIDE a cada componente. 3) Prioriza con severidad. 4) Propón mitigaciones verificables.',
+     r:'Sin ejecutar ataques. Entrega tabla STRIDE con mitigación y test asociado.'}},
+
+ {rank:12,name:'Roo Code',slug:'RooCodeInc/Roo-Code',stars:24236,lang:'TypeScript',license:'MIT',oss:true,
+  backend:3,cyber:3,harness:4,terminals:['VS Code','Kitty','WezTerm'],
+  best:'Múltiples modos especializados y orquestación de tareas en paralelo dentro del editor.',
+  install:'ext install rooveterinaryinc.roo-cline',
+  h:{mcp:1,hooks:0,sub:1,sand:1,plan:1,check:1,cli:0},
+  b:{o:'Diseñar e implementar un circuit breaker para llamadas a un proveedor externo.',
+     s:'1) Modo architect: estados y umbrales. 2) Modo code: implementación. 3) Modo test: simula latencia y fallos. 4) Añade métricas.',
+     r:'Umbrales configurables. Fallback explícito. Sin librerías nuevas salvo autorización.'},
+  c:{o:'Revisar dependencias del proyecto buscando paquetes abandonados o con CVE.',
+     s:'1) Lee lockfile. 2) Consulta la base de datos local de advisories si está disponible. 3) Prioriza por criticidad. 4) Propón actualizaciones.',
+     r:'Sin descargar código arbitrario. Marca cada hallazgo con CVE y versión corregida.'}},
+
+ {rank:13,name:'PentestGPT',slug:'GreyDGL/PentestGPT',stars:16574,lang:'Python',license:'Investigación',oss:true,
+  backend:2,cyber:5,harness:3,terminals:['Kali Linux','tmux','Alacritty','GNOME Terminal'],
+  best:'Framework de pentest conversacional: guía fases, alcance y hallazgos. Más investigación que producto.',
+  install:'git clone https://github.com/GreyDGL/PentestGPT',
+  h:{mcp:0,hooks:0,sub:0,sand:0,plan:1,check:0,cli:1},
+  b:{o:'Explicar un hallazgo de seguridad y proponer el parche en código.',
+     s:'1) Resume el vector en lenguaje técnico. 2) Muestra el fragmento vulnerable. 3) Propón fix. 4) Añade test de regresión.',
+     r:'Cita CWE y OWASP. Sin ejecutar el ataque. Entregable: diff más nota para el equipo.'},
+  c:{o:'Planificar un engagement de pentest en un laboratorio propio con alcance definido.',
+     s:'1) Define alcance y reglas de compromiso. 2) Fases: reconocimiento, enumeración, explotación, post-explotación, reporte. 3) Registra evidencias. 4) Cierra con recomendaciones.',
+     r:'Solo laboratorio autorizado. Sin dominios de terceros. Cada acción debe tener propósito y evidencia. Reporte final en Markdown.'}},
+
+ {rank:14,name:'Plandex',slug:'plandex-ai/plandex',stars:15929,lang:'Go',license:'MIT',oss:true,
+  backend:4,cyber:2,harness:3,terminals:['tmux','Zellij','Alacritty','Kitty'],
+  best:'Pensado para tareas grandes y multi-archivo con planes persistentes y contexto controlado.',
+  install:'curl -sL https://plandex.ai/install.sh | bash',
+  h:{mcp:0,hooks:0,sub:0,sand:0,plan:1,check:1,cli:1},
+  b:{o:'Refactorizar un cambio que toca 20 archivos en un repositorio grande.',
+     s:'1) Carga solo los archivos relevantes al contexto. 2) Genera plan por fases. 3) Aplica fase por fase con revisión. 4) Ejecuta tests completos.',
+     r:'Un plan por fase. No cargar todo el repo. Revisa el diff de cada fase antes de continuar.'},
+  c:{o:'Auditoría amplia de autorización en los módulos de usuarios y facturación.',
+     s:'1) Define la matriz de roles esperada. 2) Recorre cada controlador. 3) Detecta missing checks. 4) Genera tests de acceso cruzado.',
+     r:'Solo análisis estático. Sin cambios en producción. Reporta con CWE-862/CWE-863.'}},
+
+ {rank:15,name:'GitHub Copilot CLI',slug:'github/copilot-cli',stars:11461,lang:'Python',license:'Propietaria',oss:false,
+  backend:3,cyber:3,harness:3,terminals:['Windows Terminal','Warp','iTerm2','Ghostty'],
+  best:'Integración nativa con GitHub: explora comandos, resumes PRs y entiende Actions sin salir de la terminal.',
+  install:'gh extension install github/gh-copilot',
+  h:{mcp:0,hooks:0,sub:0,sand:1,plan:0,check:0,cli:1},
+  b:{o:'Explicar un comando de git y generar el PR con buen mensaje.',
+     s:'1) Explica el comando propuesto. 2) Muestra el diff. 3) Redacta título y cuerpo del PR. 4) Lista checks pendientes.',
+     r:'No ejecutar push sin confirmación. El mensaje debe indicar riesgo y pasos de verificación.'},
+  c:{o:'Revisar GitHub Actions buscando secretos expuestos en logs o permisos excesivos.',
+     s:'1) Lee los workflows. 2) Detecta echo de secretos y permisos write innecesarios. 3) Aplica least privilege. 4) Muestra el diff.',
+     r:'No modificar ramas protegidas. No imprimir valores de secrets. Cita CWE-200.'}}
+];
+
+const HARN = A.map(a=>[a.name,a.h.mcp,a.h.hooks,a.h.sub,a.h.sand,a.h.plan,a.h.check,a.h.cli]);
+
+const TERMINALS = [
+ {n:'Ghostty',s:'★ Recomendada hoy',d:'Rápida, nativa, renderizado de diffs impecable y copia OSC52. Ideal para OpenCode y Codex.',c:'ghostty'},
+ {n:'Kitty',s:'GPU + ligaduras',d:'Muy configurable, excelente con Aider/Crush/Goose. Gran scrollback para logs largos.',c:'kitty'},
+ {n:'Warp',s:'Bloques + IA',d:'Interfaz moderna con bloques de comandos y búsqueda. Muy cómoda para Claude Code y Codex.',c:'warp'},
+ {n:'iTerm2',s:'macOS clásica',d:'Splits, triggers y profiling. La opción madura en macOS para Claude Code.',c:'iterm'},
+ {n:'WezTerm',s:'Multiplataforma + Lua',d:'Configurable por Lua, buena para escenarios híbridos y tipografías con ligaduras.',c:'wez'},
+ {n:'Alacritty',s:'Minimalista y rápida',d:'Sin extras, máxima velocidad. Perfecta si el agente dibuja mucho texto (Crush, Codex).',c:'alacritty'},
+ {n:'Windows Terminal',s:'Windows nativa',d:'Pestañas, perfiles y WSL integrado. Mejor opción para Copilot CLI y Gemini CLI en Windows.',c:'wt'},
+ {n:'tmux',s:'Sesiones persistentes',d:'No es terminal sino multiplexor: permite dejar el agente corriendo y volver después. Imprescindible en servidores.',c:'tmux'},
+ {n:'Zellij',s:'tmux moderno',d:'Layouts, pestañas y atajos descubribles. Alternativa cómoda a tmux para laboratorios.',c:'zellij'}
+];
+
+const LANGS_B = [
+ ['TypeScript / Node','El más común en APIs modernas; tipado, NestJS/Fastify y ecosistema maduro.'],
+ ['Go','Concurrencia simple, binarios estáticos; el estándar en microservicios y plataforma.'],
+ ['Rust','Seguridad de memoria y rendimiento; creciendo en servicios críticos y CLI (Codex, Goose).'],
+ ['Python','Django/FastAPI, scripting, automatización y gran parte del tooling de IA y seguridad.'],
+ ['Java / Kotlin','JVM empresarial, Spring Boot; dominante en banca y sistemas grandes.'],
+ ['C# / .NET','Ecosistema Microsoft, alto rendimiento y ASP.NET Core.'],
+ ['PHP / Ruby','Laravel y Rails siguen vivos en mucho código productivo.'],
+ ['SQL','No es opcional: índices, transacciones y EXPLAIN separan niveles.']
+];
+const LANGS_C = [
+ ['Python','Rey de la seguridad: pwntools, Impacket, Responder, Volatility, scripts de explotación.'],
+ ['Bash / Shell','Todo lo que se ejecuta en terminal: pipelines, recon, automatización.'],
+ ['Go','Nuclei, ffuf, Trivy: herramientas rápidas y portátiles.'],
+ ['PowerShell','Admin y post-explotación en entornos Windows/AD (BloodHound).'],
+ ['C / C++','Exploit development, radare2, Wireshark, YARA; control total de memoria.'],
+ ['Rust','Reversing moderno y herramientas seguras; cada vez más en malware analysis.'],
+ ['Java','Ghidra (NSA) y ZAP están escritos en Java.'],
+ ['YAML / Rego / YARA','Nuclei templates, políticas OPA y firmas de malware.']
+];
+const SECTOOLS = [
+ ['nmap','Recon de red','C'],['ffuf','Fuzzing web','Go'],['nuclei','Escaneo con templates','Go'],
+ ['sqlmap','Inyección SQL','Python'],['ZAP','Proxy web','Java'],['trivy','Contenedores e IaC','Go'],
+ ['Ghidra','Ingeniería inversa','Java'],['radare2','Reversing CLI','C'],['pwntools','Exploit dev','Python'],
+ ['YARA','Firmas de malware','C'],['Volatility','Memoria forense','Python'],['Impacket','Protocolos','Python'],
+ ['Semgrep','SAST multi-lenguaje','OCaml'],['Wireshark','Análisis de tráfico','C'],['BloodHound','Active Directory','PowerShell'],
+ ['Metasploit','Framework de explotación','Ruby']
+];
+
+const RULES = [
+ ['01 · DA CONTEXTO ANTES QUE ÓRDENES','Pega la estructura del repo, el stack y las convenciones. Un agente con contexto falla menos que uno con un prompt elegante.'],
+ ['02 · OBJETIVO, ESTRUCTURA, REQUISITOS','Define qué quieres, en qué pasos y con qué límites. Es la plantilla que uso en esta web.'],
+ ['03 · PIDE PLAN ANTES DE CÓDIGO','En cambios multi-archivo: "propón un plan y espera confirmación". Evita reescrituras innecesarias.'],
+ ['04 · EXIGE VERIFICACIÓN','"Ejecuta tests, lint y muestra el diff". Si no lo pides, muchos agentes se detienen en el código.'],
+ ['05 · RESTRINGE EL ALCANCE','"No instales dependencias", "no toques migrations antiguas", "sin red externa". Los límites son parte del prompt.'],
+ ['06 · UN AGENTE, UNA TAREA','Divide: explorar, implementar, revisar, testear. Los subagents existen para eso.'],
+ ['07 · NUNCA PEGUES SECRETOS','Ni .env, ni tokens, ni credenciales reales. Usa variables de entorno y pide al agente que no las imprima.'],
+ ['08 · EN CYBER, LABORATORIO SIEMPRE',' Alcance explícito, red aislada y autorización por escrito. Sin excepciones.'],
+ ['09 · EL MODELO ES CAMBIABLE, EL HARNESS NO TANTO','Aprende MCP, hooks y permisos de tu agente: esa habilidad sobrevive a cualquier cambio de modelo.'],
+ ['10 · REVISA SIEMPRE EL DIFF','El agente propone, tú firmas. Especialmente en seguridad y en código que toca dinero.']
+];
+
+/* ===================== HELPERS ===================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const stars=n=>n>=1000?(n/1000).toFixed(1)+'k':String(n);
+const bars=n=>'<span class="score">'+'▮'.repeat(n)+'<span style="color:#262626">'+'▮'.repeat(5-n)+'</span></span>';
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
+function go(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id===v));$$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.v===v));location.hash=v;window.scrollTo({top:0,behavior:'smooth'})}
+
+/* ===================== RENDER ===================== */
+let sortKey='rank',sortDir=1,filter='all';
+function visible(a){
+  if(filter==='backend'&&a.backend<4)return false;
+  if(filter==='cyber'&&a.cyber<4)return false;
+  if(filter==='oss'&&!a.oss)return false;
+  if(filter==='harness'&&a.harness<5)return false;
+  return true;
+}
+function renderTable(){
+  const q=$('#search').value.trim().toLowerCase();
+  const arr=A.filter(a=>visible(a)&&(!q||(a.name+' '+a.lang+' '+a.best+' '+a.terminals.join(' ')).toLowerCase().includes(q)))
+    .sort((x,y)=>{
+      const vx=x[sortKey],vy=y[sortKey];
+      return (typeof vx==='number'?vx-vy:String(vx).localeCompare(String(vy)))*sortDir;
+    });
+  $('#rankBody').innerHTML=arr.map(a=>`<tr>
+    <td class="rk">${String(a.rank).padStart(2,'0')}</td>
+    <td><b style="color:#ffffff">${esc(a.name)}</b><br><small class="muted">${esc(a.slug)}</small></td>
+    <td class="stars">★ ${stars(a.stars)}</td>
+    <td>${esc(a.lang)}</td><td><span class="pill">${esc(a.license)}</span></td>
+    <td>${bars(a.backend)}</td><td>${bars(a.cyber)}</td>
+    <td class="muted">${esc(a.best)}</td></tr>`).join('');
+  $('#harnessBody').innerHTML=HARN.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(v=>`<td>${v?'<span class="pill b">✓ SÍ</span>':'<span class="pill">—</span>'}</td>`).join('')}</tr>`).join('');
+}
+renderTable();
+$$('#rankTable th[data-s]').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.s;sortDir=(k===sortKey)?-sortDir:1;sortKey=k;renderTable();
+}));
+$('#search').addEventListener('input',renderTable);
+$$('#filters .chk').forEach(c=>c.addEventListener('click',()=>{
+  $$('#filters .chk').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');filter=c.dataset.f;renderTable();
+}));
+
+function renderAgents(){
+  const q=$('#searchAgents').value.trim().toLowerCase();
+  $('#agentGrid').innerHTML=A.filter(a=>!q||(a.name+a.lang+a.best+a.terminals.join(' ')).toLowerCase().includes(q)).map(a=>`
+  <article class="card" data-name="${esc(a.name)}">
+    <div class="top"><h3>${esc(a.name)}</h3><span class="rank">#${String(a.rank).padStart(2,'0')} · ★${stars(a.stars)}</span></div>
+    <div class="desc">${esc(a.best)}</div>
+    <div class="tags"><span class="tag lang">${esc(a.lang)}</span><span class="tag">${esc(a.license)}</span>
+      ${a.h.mcp?'<span class="tag">MCP</span>':''}${a.h.sand?'<span class="tag">SANDBOX</span>':''}${a.h.sub?'<span class="tag">SUBAGENT</span>':''}</div>
+    <div class="kv"><span>INSTALL:</span><b>${esc(a.install)}</b></div>
+    <div class="kv"><span>TERMINAL:</span><b>${a.terminals.map(esc).join(' · ')}</b></div>
+    <div class="hscore">BACKEND <b>${'▮'.repeat(a.backend)}</b> · CYBER <b style="color:var(--cyan)">${'▮'.repeat(a.cyber)}</b></div>
+    <div class="actions"><button class="btn on" data-p="${a.rank}" data-t="b">VER PROMPT BACKEND</button>
+      <button class="btn cy" data-p="${a.rank}" data-t="c">VER PROMPT CYBER</button></div>
+  </article>`).join('');
+  $$('#agentGrid .btn').forEach(b=>b.addEventListener('click',()=>openPrompt(+b.dataset.p,b.dataset.t)));
+}
+renderAgents();
+$('#searchAgents').addEventListener('input',renderAgents);
+
+function renderLangs(){
+  const row=x=>`<div class="hook"><b>${esc(x[0])}</b> — ${esc(x[1])}</div>`;
+  $('#langBackend').innerHTML=LANGS_B.map(row).join('');
+  $('#langCyber').innerHTML=LANGS_C.map(row).join('');
+  $('#secTools').innerHTML=SECTOOLS.map(t=>`<div class="titem"><b>${esc(t[0])}</b><small>${esc(t[1])}</small><span class="pill b">${esc(t[2])}</span></div>`).join('');
+}
+renderLangs();
+
+function renderTerminals(){
+  $('#terminalGrid').innerHTML=TERMINALS.map(t=>`<div class="titem"><b>${esc(t.n)}</b><small>${esc(t.s)}</small><small>${esc(t.d)}</small></div>`).join('');
+}
+renderTerminals();
+
+/* ===================== PROMPTS MODAL ===================== */
+function fmt(p,cy){
+  return '<span class="k">OBJETIVO</span>\n'+esc(p.o)+'\n\n'+
+         '<span class="k">ESTRUCTURA</span>\n'+esc(p.s)+'\n\n'+
+         '<span class="k">REQUISITOS</span>\n'+esc(p.r)+'\n\n'+
+         '<span class="k">ENTREGABLE</span>\n'+(cy?'Reporte Markdown + evidencias + recomendaciones.':'Diff + tests + comandos de verificación.')+'\n\n'+
+         '<span class="k">RESTRICCIÓN</span>\n'+(cy?'Solo laboratorio autorizado. Sin red externa. Sin secretos.':'No instalar dependencias sin permiso. No tocar archivos fuera de alcance.');
+}
+let curPrompt=null,curType='b';
+function openPrompt(rank,type){
+  const a=A.find(x=>x.rank===rank);if(!a)return;
+  curPrompt=a;curType=type;
+  $('#mTitle').textContent=a.name.toUpperCase()+' :: PROMPT '+(type==='b'?'BACKEND':'CYBER');
+  $$('.ptabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.pt===type));
+  showPrompt(type);
+  $('#modal').classList.add('open');
+}
+function showPrompt(t){
+  curType=t;const p=curPrompt[t];
+  const pre=$('#mPrompt');pre.className='prompt-pre'+(t==='c'?' cy':'');pre.innerHTML=fmt(p,t==='c');
+  $$('.ptabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.pt===t));
+}
+$$('.ptabs .btn').forEach(b=>b.addEventListener('click',()=>showPrompt(b.dataset.pt)));
+$('#mClose').addEventListener('click',()=>$('#modal').classList.remove('open'));
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+$('#mCopy').addEventListener('click',()=>{
+  const p=curPrompt[curType];
+  const txt='OBJETIVO: '+p.o+'\n\nESTRUCTURA:\n'+p.s+'\n\nREQUISITOS:\n'+p.r+'\n\nENTREGABLE: '+(curType==='c'?'Reporte Markdown + evidencias + recomendaciones.':'Diff + tests + comandos de verificación.')+'\n\nRESTRICCIÓN: '+(curType==='c'?'Solo laboratorio autorizado. Sin red externa. Sin secretos.':'No instalar dependencias sin permiso. No tocar archivos fuera de alcance.');
+  navigator.clipboard.writeText(txt).then(()=>toast('PROMPT COPIADO')).catch(()=>toast('ERROR AL COPIAR'));
+});
+function renderPromptGrid(){
+  const q=$('#searchPrompts').value.trim().toLowerCase();
+  const pf=$('#promptFilters .chk.sel').dataset.pf;
+  let html='';
+  A.forEach(a=>{
+    ['b','c'].forEach(t=>{
+      if(pf!=='all'&&pf!==t)return;
+      const p=a[t];
+      if(q&&!(a.name+p.o+p.s+p.r).toLowerCase().includes(q))return;
+      html+=`<article class="card" data-name="${esc(a.name)} ${esc(p.o)}">
+        <div class="top"><h3>${esc(a.name)}</h3><span class="rank">${t==='b'?'BACKEND':'CYBER'}</span></div>
+        <div class="desc"><b style="color:${t==='b'?'var(--neon)':'var(--cyan)'}">${esc(p.o)}</b></div>
+        <div class="kv"><span>REQ:</span><b>${esc(p.r.slice(0,95))}…</b></div>
+        <button class="btn ${t==='b'?'on':'cy'}" data-r="${a.rank}" data-t="${t}">VER PROMPT →</button>
+      </article>`;
+    });
+  });
+  $('#promptGrid').innerHTML=html||'<p class="muted">Sin resultados.</p>';
+  $$('#promptGrid .btn').forEach(b=>b.addEventListener('click',()=>openPrompt(+b.dataset.r,b.dataset.t)));
+}
+renderPromptGrid();
+$('#searchPrompts').addEventListener('input',renderPromptGrid);
+$$('#promptFilters .chk').forEach(c=>c.addEventListener('click',()=>{
+  $$('#promptFilters .chk').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');renderPromptGrid();
+}));
+
+/* ===================== BUILDER ===================== */
+$('#genBtn').addEventListener('click',()=>{
+  const dom=$('#bDomain').value,goal=$('#bGoal').value.trim()||'OBJETIVO SIN DEFINIR',
+        ctx=$('#bCtx').value.trim()||'(no especificado)',out=$('#bOut').value;
+  const checks=$$('#bChecks .chk.sel').map(c=>c.dataset.c);
+  const S=dom==='b'?'backend':'ciberseguridad';
+  let txt='OBJETIVO\n'+goal+'\n\nDOMINIO\n'+S.toUpperCase()+'\n\nCONTEXTO\n'+ctx+'\n\nESTRUCTURA\n'+
+    '1) Lee y comprende los archivos del contexto antes de actuar.\n'+
+    '2) Propón un plan por pasos y espera confirmación.\n'+
+    '3) Ejecuta los cambios con el menor diff posible.\n'+
+    '4) Verifica y reporta.\n\nREQUISITOS\n';
+  const map={
+    tests:'Añade tests que cubran el caso normal y al menos un caso límite.',
+    plan:'No escribas código hasta que yo apruebe el plan.',
+    nomodel:'No añadas ni actualices dependencias.',
+    nonet:'Sin acceso a red externa. Todo local.',
+    diff:'Muestra el diff final y explica cada cambio relevante.',
+    cwe:'Cita CWE u OWASP en cada hallazgo y asígnale severidad.',
+    lab:'Solo laboratorio autorizado; ningún objetivo de terceros.',
+    secret:'Nunca imprimas secretos, tokens ni credenciales.'
+  };
+  txt+=checks.length?checks.map(c=>'- '+map[c]).join('\n'):'- Sin requisitos adicionales.';
+  txt+='\n\nENTREGABLE\n'+out+'\n\nRESTRICCIÓN\n'+(dom==='c'?'Trabaja en entorno aislado y documenta cada acción.':'Respeta las convenciones del repo y no modifiques archivos fuera del alcance.');
+  $('#bOutText').textContent=txt;
+});
+$$('#bChecks .chk').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('sel')));
+$('#copyGen').addEventListener('click',()=>{
+  const t=$('#bOutText').textContent;
+  if(!t){toast('GENERA UN PROMPT PRIMERO');return}
+  navigator.clipboard.writeText(t).then(()=>toast('PROMPT COPIADO')).catch(()=>toast('ERROR AL COPIAR'));
+});
+
+/* ===================== RULES ===================== */
+$('#rulesGrid').innerHTML=RULES.map(r=>`<div class="term"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i> regla_${esc(r[0].slice(0,2))}</div><div class="body"><h3>${esc(r[0])}</h3><p class="muted">${esc(r[1])}</p></div></div>`).join('');
+
+/* ===================== NAV / KEYS ===================== */
+$$('.tab').forEach(t=>t.addEventListener('click',()=>go(t.dataset.v)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('#modal').classList.remove('open');
+  if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#search').focus();go('ranking')}
+  if(/^[1-8]$/.test(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    const ids=['ranking','harness','agentes','lenguajes','terminales','prompts','builder','reglas'];go(ids[+e.key-1]);
+  }
+});
+const h=location.hash.slice(1);if(h&&$('#'+h).classList.contains('view'))go(h);
+
+</script>
+
+<script>
+/* Cabecera/footer de amdev: idioma, año y menú móvil (sin dependencias) */
+(function () {
+    var btnEn = document.getElementById('amdev-btn-en');
+    var btnEs = document.getElementById('amdev-btn-es');
+
+    function updateYear() {
+        document.querySelectorAll('#amdev-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    }
+
+    window.amdevSetLang = function (lang, save) {
+        document.documentElement.lang = lang;
+        if (btnEn && btnEs) {
+            btnEn.classList.toggle('active', lang === 'en');
+            btnEs.classList.toggle('active', lang === 'es');
+            btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+            btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        }
+        document.querySelectorAll('.amdev-skip[data-en], #amdev-header [data-en], #amdev-footer [data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+        });
+        updateYear();
+        if (save !== false) {
+            try { localStorage.setItem('amdev-lang', lang); } catch (e) {}
+        }
+    };
+
+    var saved = 'es';
+    try { saved = localStorage.getItem('amdev-lang') || 'es'; } catch (e) {}
+    window.amdevSetLang(saved, false);
+
+    var menuBtn = document.getElementById('amdev-menu-toggle');
+    var navList = document.getElementById('amdev-nav-list');
+    if (menuBtn && navList) {
+        function closeMenu() {
+            navList.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function () {
+            var open = navList.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        navList.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

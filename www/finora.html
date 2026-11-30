@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Finora by amdev: plataforma offline-first para MIPYMES cubanas. POS, cierre de caja, inventario, finanzas y panel ejecutivo. Demo gratis y licencias desde 3 500 CUP.">
+  <meta name="theme-color" content="#071426">
+  <title>Finora by amdev — Tu negocio, bajo control. Incluso sin internet.</title>
+  <link rel="canonical" href="https://amdev1991.github.io/amdev-webdeveloper-AI/www/finora.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Finora by amdev">
+  <meta property="og:title" content="Finora by amdev — Control financiero offline-first">
+  <meta property="og:description" content="Cobra, cierra la caja y cuadra el inventario sin internet. Tus datos bajo tu control.">
+  <meta property="og:url" content="https://amdev1991.github.io/amdev-webdeveloper-AI/www/finora.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="amui/amui.css">
+  <link rel="stylesheet" href="amui/amui-components.css">
+  <link rel="stylesheet" href="amui/amui-data.css">
+  <link rel="stylesheet" href="amui/amui-interactive.css">
+  <link rel="stylesheet" href="amui/amui-store.css">
+
+  <style>
+    /* Finora conserva su verde sobre la base AMUI. */
+    :root {
+      --am-accent: #128a6c;
+      --am-accent-2: #4ee0b0;
+      --am-on-accent: #ffffff;
+    }
+    [data-theme='light'] {
+      --am-accent: #0f7a5f;
+      --am-accent-2: #128a6c;
+      --am-on-accent: #ffffff;
+    }
+    .price-card.is-featured { --am-accent: #128a6c; --am-accent-2: #4ee0b0; }
+    .mock-cash { display: grid; gap: .5rem; padding: var(--am-4); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-bg); }
+    .mock-cash .kv { display: flex; justify-content: space-between; gap: var(--am-3); padding: .45rem .6rem; border-radius: var(--am-radius-sm); background: var(--am-surface); font-size: .82rem; }
+    .mock-cash .kv b { color: var(--am-accent-2); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Volver al portal GASO">amde<span>v</span> <small class="muted">/ Finora</small></a>
+
+      <nav class="nav-links" id="menu" aria-label="Navegación de portales">
+        <a href="index.html">GASO</a>
+        <a href="wdevai.html">wdevAI</a>
+        <a href="#inicio" aria-current="page">Finora</a>
+        <a href="amui.html">AMUI</a>
+        <a href="finora/demo/index.html">Probar demo</a>
+        <a href="../suit/index.html">Presentaciones</a>
+        <a href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-ticker" aria-label="Novedades de la suite amdev">
+    <span class="promo-ticker-label">Novedades</span>
+    <div class="promo-ticker-viewport">
+      <div class="promo-ticker-track">
+        <span class="promo-ticker-item"><strong>Demo gratis</strong> · 15 días, 50 ventas, sin exportación → <a href="#demo">ver política</a></span>
+        <span class="promo-ticker-item"><strong>Profesional</strong> · Nodo del Dueño local incluido → <a href="#precios">ver planes</a></span>
+        <span class="promo-ticker-item"><strong>Pago único</strong> · desde 3 500 CUP / 19 USD → <a href="#precios">ver precios</a></span>
+        <span class="promo-ticker-item"><strong>GASO</strong> · control de combustible para flotas → <a href="index.html">ver portal</a></span>
+        <span class="promo-ticker-item"><strong>Demo gratis</strong> · 15 días, 50 ventas, sin exportación → <a href="#demo">ver política</a></span>
+        <span class="promo-ticker-item"><strong>Profesional</strong> · Nodo del Dueño local incluido → <a href="#precios">ver planes</a></span>
+        <span class="promo-ticker-item"><strong>Pago único</strong> · desde 3 500 CUP / 19 USD → <a href="#precios">ver precios</a></span>
+        <span class="promo-ticker-item"><strong>GASO</strong> · control de combustible para flotas → <a href="index.html">ver portal</a></span>
+      </div>
+    </div>
+    <button class="btn-close promo-ticker-close" type="button" data-am-promo-close aria-label="Cerrar anuncio"></button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">Offline-first · PWA · apps nativas</span>
+          <h1>Tu negocio, bajo control. <span>Incluso sin internet.</span></h1>
+          <p class="hero-lead">
+            Finora convierte la operación diaria de una MIPYME cubana en información financiera confiable:
+            cobra, cierra la caja, cuadra el inventario y decide con datos que están bajo tu control.
+          </p>
+          <p class="small muted">
+            <strong>Demo 0 CUP</strong> y licencias desde <strong>3 500 CUP (19 USD)</strong>, pago único, sin suscripción.
+            Precios de lanzamiento a validar con pilotos F0.
+          </p>
+          <div class="cluster">
+            <a class="btn btn-primary btn-lg" href="finora/demo/index.html">Probar demo gratis ↗</a>
+            <a class="btn btn-outline btn-lg" href="#precios">Ver planes</a>
+            <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones ↗</a>
+          </div>
+        </div>
+        <div class="mock-cash" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i><em>Finora · punto de venta</em></div>
+          <div class="kv"><span>Cliente</span><b>Mostrador 01</b></div>
+          <div class="kv"><span>Pago</span><b>CUP + USD</b></div>
+          <div class="kv"><span>Total</span><b>1 245,00 CUP</b></div>
+          <div class="grid grid-2">
+            <div class="stat"><strong>0</strong><span>internet necesario</span></div>
+            <div class="stat"><strong>3</strong><span>plataformas</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="que-es">
+      <div class="container">
+        <div class="section-title"><h2>No es «otro cajero <span>digital</span>»</h2></div>
+        <p class="section-intro">
+          El POS offline ya existe. Finora compite en portabilidad real, sincronía bajo control del dueño,
+          exportación abierta, panel ejecutivo y medición del aporte.
+        </p>
+        <div class="grid grid-3">
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📱</div><h3 class="card-title">Portabilidad real</h3><p class="card-text">Web/PWA, Android y Windows/Linux con el mismo núcleo.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🔄</div><h3 class="card-title">Sincronía del dueño</h3><p class="card-text">El Nodo del Dueño decide cuándo y cómo se sincronizan los dispositivos.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📤</div><h3 class="card-title">Exportación abierta</h3><p class="card-text">CSV y JSON: tus datos no quedan secuestrados en la app.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📈</div><h3 class="card-title">Panel ejecutivo</h3><p class="card-text">Activos, pasivos, flujo de caja y estados financieros.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">⏱️</div><h3 class="card-title">Índice de Aporte</h3><p class="card-text">Evaluación de turnos para saber quién aporta y dónde se pierde valor.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🔐</div><h3 class="card-title">Datos bajo control</h3><p class="card-text">La licencia es por negocio; el dueño conserva sus libros y copias.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-title"><h2>Planes y <span>precios</span></h2></div>
+        <p class="section-intro">
+          Licencia por negocio, sin suscripción obligatoria. El plan Empresarial se fija por sede:
+          una sede adicional requiere otra licencia. Precios de lanzamiento, a validar con 50 pilotos en F0.
+        </p>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="price-name">Demo gratis</span>
+            <div class="price-amount"><strong>0</strong><span>CUP</span></div>
+            <p>Para comprobar cierre de caja, inventario y pantallas en tu negocio.</p>
+            <ul class="pack-list">
+              <li>15 días desde la activación</li>
+              <li>1 dispositivo</li>
+              <li>Hasta 50 ventas</li>
+              <li>Sin exportación</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="finora/demo/index.html">Probar demo ↗</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-name">Esencial</span>
+            <div class="price-amount"><strong>3 500</strong><span>CUP</span></div>
+            <p class="small muted">o <strong>19 USD</strong> · pago único · 1 dispositivo</p>
+            <ul class="pack-list">
+              <li>POS y cierre de caja</li>
+              <li>Inventario</li>
+              <li>Libros</li>
+              <li>Exportación CSV/JSON</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="mailto:alexmmesa2008@gmail.com?subject=Finora%20Esencial">Elegir Esencial</a>
+          </article>
+
+          <article class="price-card is-featured">
+            <span class="price-card-flag">Más recomendado</span>
+            <span class="price-name">Profesional</span>
+            <div class="price-amount"><strong>6 500</strong><span>CUP</span></div>
+            <p class="small muted">o <strong>39 USD</strong> · pago único · hasta 3 dispositivos</p>
+            <ul class="pack-list">
+              <li>Todo lo de Esencial</li>
+              <li>Sincronía LAN</li>
+              <li>Nodo del Dueño local incluido</li>
+              <li>Dashboard CEO</li>
+              <li>Activos y pasivos, flujo de caja</li>
+              <li>Turnos e Índice de Aporte</li>
+              <li>Estados financieros</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="mailto:alexmmesa2008@gmail.com?subject=Finora%20Profesional">Elegir Profesional</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-name">Empresarial</span>
+            <div class="price-amount"><strong>12 000</strong><span>CUP</span></div>
+            <p class="small muted">o <strong>79 USD</strong> · pago único por sede</p>
+            <ul class="pack-list">
+              <li>Todo lo de Profesional</li>
+              <li>Multi-local</li>
+              <li>Roles avanzados y riesgo</li>
+              <li>Vista inversionista</li>
+              <li>API y soporte prioritario</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="mailto:alexmmesa2008@gmail.com?subject=Cotizar%20Finora%20Empresarial">Cotizar</a>
+          </article>
+        </div>
+
+        <div class="grid grid-2 mt-6">
+          <div class="table-wrap">
+            <table class="table table-striped">
+              <thead><tr><th>Extra</th><th>Precio</th></tr></thead>
+              <tbody>
+                <tr><td>Nodo del Dueño independiente</td><td>2 500 CUP · 15 USD (incluido en Profesional)</td></tr>
+                <tr><td>Formación presencial</td><td>500 CUP · pago único</td></tr>
+                <tr><td>Soporte extendido</td><td>1 200 CUP/año · voluntario</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Upgrades y pago</strong>
+            <p>Esencial → Profesional: <strong>3 000 CUP / 20 USD</strong>. Profesional → Empresarial: <strong>5 500 CUP / 40 USD</strong> por sede. Se paga por Transfermóvil o EnZona a la cuenta fiscal/corriente de amdev, sin recargo. Cada cobro genera recibo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-title"><h2>La <span>Demo</span>, sin letra pequeña</h2></div>
+        <div class="grid grid-4">
+          <div class="stat"><strong>0</strong><span>CUP de coste</span></div>
+          <div class="stat"><strong>15</strong><span>días desde la activación</span></div>
+          <div class="stat"><strong>50</strong><span>ventas como límite</span></div>
+          <div class="stat"><strong>0</strong><span>exportaciones</span></div>
+        </div>
+        <div class="callout callout-info mt-6">
+          <strong>Al vencer o alcanzar el límite</strong>
+          <p>Se invita a activar una licencia. Los datos introducidos se conservan para migrarlos al plan contratado. La Demo es una herramienta de evaluación, no una versión para trabajar de forma indefinida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="acceso">
+      <div class="container">
+        <div class="section-title"><h2>Ruta de <span>acceso</span></h2></div>
+        <ol class="route">
+          <li class="route-step done"><span class="route-dot">1</span><div><strong>Probar</strong><small>Demo 0 CUP</small></div></li>
+          <li class="route-step active"><span class="route-dot">2</span><div><strong>Piloto F0</strong><small>Hasta 50 negocios</small></div></li>
+          <li class="route-step"><span class="route-dot">3</span><div><strong>Activar licencia</strong><small>Pago único por sede</small></div></li>
+          <li class="route-step"><span class="route-dot">4</span><div><strong>Entregar</strong><small>Instalación, datos y formación</small></div></li>
+        </ol>
+        <div class="cluster mt-6">
+          <a class="btn btn-primary" href="finora/demo/index.html">Probar demo ↗</a>
+          <a class="btn btn-outline" href="finora/index.html">Ver sitio completo ↗</a>
+          <a class="btn btn-ghost" href="mailto:alexmmesa2008@gmail.com?subject=Piloto%20Finora">Solicitar piloto</a>
+          <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones</a>
+          <a class="btn btn-ghost" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portales">
+      <div class="container">
+        <div class="section-title"><h2>El ecosistema <span>amdev</span></h2></div>
+        <div class="grid grid-4">
+          <a class="card" href="index.html"><div class="card-body"><span class="badge">Flotas</span><h3 class="card-title">GASO</h3><p class="card-text">Combustible bajo control.</p></div></a>
+          <a class="card" href="wdevai.html"><div class="card-body"><span class="badge">IDE</span><h3 class="card-title">wdevAI</h3><p class="card-text">Construye con IA.</p></div></a>
+          <a class="card" href="finora.html"><div class="card-body"><span class="badge badge-accent">Estás aquí</span><h3 class="card-title">Finora</h3><p class="card-text">Finanzas para MIPYMES.</p></div></a>
+          <a class="card" href="amui.html"><div class="card-body"><span class="badge">CSS</span><h3 class="card-title">AMUI</h3><p class="card-text">Componentes sin build.</p></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="stack">
+        <p><strong>Finora by amdev</strong> — Tu negocio, bajo control. Incluso sin internet.</p>
+        <p class="small muted">Desarrollado por <strong>Alejandro Moreno Mesa (amdev)</strong> · <a href="tel:+5354601850">+5354601850</a> · <a href="mailto:alexmmesa2008@gmail.com">alexmmesa2008@gmail.com</a></p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-ghost btn-sm" href="../index.html">Web amdev</a>
+        <a class="btn btn-ghost btn-sm" href="../suit/index.html">Presentaciones</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="amui/amui.js"></script>
+  <script src="amui/amui-store.js"></script>
+</body>
+</html>

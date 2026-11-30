@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso completo de C# | amdev · Rutas completas</title>
+    <meta name="description" content="Curso completo y actualizado de C# y .NET: tipos, POO, LINQ, async/await, JSON, genéricos, pruebas y un proyecto final CLI con persistencia.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso completo de C# | amdev · Rutas completas">
+    <meta property="og:description" content="Ruta completa de C# 12 y .NET 8: desde el primer programa hasta un proyecto CLI con persistencia JSON, con ejemplos originales.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/csharp-completo.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Curso completo de C#",
+      "description": "Ruta completa de C# 12 y .NET 8: fundamentos, programación orientada a objetos, LINQ, asincronía, JSON, genéricos, pruebas y proyecto final.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/csharp-completo.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html#completos" data-en="Complete tracks" data-es="Rutas completas">Rutas completas</a> / <span>C#</span></p>
+                <h1 data-en="Complete <span>C#</span> course" data-es="Curso completo de <span>C#</span>">Curso completo de <span>C#</span></h1>
+                <p class="lead" data-en="A modern C# 12 and .NET 8 track: from the first console program to clean object-oriented code, LINQ, asynchronous I/O, JSON persistence and tests. All examples are original." data-es="Una ruta moderna de C# 12 y .NET 8: del primer programa de consola al código orientado a objetos limpio, LINQ, E/S asíncrona, persistencia JSON y pruebas. Todos los ejemplos son originales.">
+                    Una ruta moderna de C# 12 y .NET 8: del primer programa de consola al código orientado a objetos limpio, LINQ, E/S asíncrona, persistencia JSON y pruebas. Todos los ejemplos son originales.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Complete tracks · 03" data-es="Rutas completas · 03">Rutas completas · 03</span>
+                    <span data-en="~5 h" data-es="~5 h">~5 h</span>
+                    <span data-en=".NET 8+ / C# 12+" data-es=".NET 8+ / C# 12+">.NET 8+ / C# 12+</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start course" data-es="Empezar curso">Empezar curso</a>
+                    <a class="btn btn-outline" href="https://learn.microsoft.com/es-es/dotnet/csharp/" target="_blank" rel="noopener noreferrer" data-en="Microsoft docs" data-es="Docs de Microsoft">Docs de Microsoft</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice del curso">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. The .NET ecosystem and the SDK" data-es="1. Ecosistema .NET y SDK">1. Ecosistema .NET y SDK</a></li>
+                    <li><a href="#primer-programa" data-en="2. Your first program" data-es="2. Primer programa">2. Primer programa</a></li>
+                    <li><a href="#tipos" data-en="3. Types, variables and nullable" data-es="3. Tipos, variables y nullable">3. Tipos, variables y nullable</a></li>
+                    <li><a href="#operadores" data-en="4. Operators and pattern matching" data-es="4. Operadores y pattern matching">4. Operadores y pattern matching</a></li>
+                    <li><a href="#control" data-en="5. Control flow" data-es="5. Control de flujo">5. Control de flujo</a></li>
+                    <li><a href="#metodos" data-en="6. Methods and parameters" data-es="6. Métodos y parámetros">6. Métodos y parámetros</a></li>
+                    <li><a href="#colecciones" data-en="7. Arrays, strings and collections" data-es="7. Arrays, strings y colecciones">7. Arrays, strings y colecciones</a></li>
+                    <li><a href="#clases" data-en="8. Classes, objects and properties" data-es="8. Clases, objetos y properties">8. Clases, objetos y properties</a></li>
+                    <li><a href="#records" data-en="9. Records and initializers" data-es="9. Records e inicializadores">9. Records e inicializadores</a></li>
+                    <li><a href="#poo-avanzada" data-en="10. Inheritance, interfaces and abstract classes" data-es="10. Herencia, interfaces y clases abstractas">10. Herencia, interfaces y clases abstractas</a></li>
+                    <li><a href="#delegados" data-en="11. Delegates, events and lambdas" data-es="11. Delegados, eventos y lambdas">11. Delegados, eventos y lambdas</a></li>
+                    <li><a href="#linq" data-en="12. LINQ" data-es="12. LINQ">12. LINQ</a></li>
+                    <li><a href="#excepciones" data-en="13. Exceptions" data-es="13. Excepciones">13. Excepciones</a></li>
+                    <li><a href="#async" data-en="14. Async and await" data-es="14. Async/await">14. Async/await</a></li>
+                    <li><a href="#json" data-en="15. Files and JSON" data-es="15. Archivos y JSON">15. Archivos y JSON</a></li>
+                    <li><a href="#genericos" data-en="16. Generics" data-es="16. Genéricos">16. Genéricos</a></li>
+                    <li><a href="#pruebas" data-en="17. Testing and debugging" data-es="17. Pruebas y depuración">17. Pruebas y depuración</a></li>
+                    <li><a href="#proyecto" data-en="18. Best practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</a></li>
+                    <li><a href="#bibliografia" data-en="19. Bibliography and official resources" data-es="19. Bibliografía y recursos oficiales">19. Bibliografía y recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. The .NET ecosystem and the SDK" data-es="1. Ecosistema .NET y SDK">1. Ecosistema .NET y SDK</h2>
+                    <p class="i18n-es">.NET es una plataforma multiplataforma que incluye el runtime (CLR), la biblioteca de clases base (BCL) y el SDK. El CLR ejecuta el código compilado a IL y ofrece gestión de memoria y tipos; la BCL aporta colecciones, E/S, red y fechas.</p>
+                    <p class="i18n-en" hidden>.NET is a cross-platform platform made of the runtime (CLR), the base class library (BCL) and the SDK. The CLR runs IL-compiled code and provides memory and type services; the BCL supplies collections, I/O, networking and dates.</p>
+                    <p class="i18n-es">El SDK incluye el compilador, el gestor de paquetes NuGet y la CLI <code>dotnet</code>. Con él creas, compilas, pruebas y publicas proyectos desde la terminal, sin configuraciones complejas.</p>
+                    <p class="i18n-en" hidden>The SDK includes the compiler, the NuGet package manager and the <code>dotnet</code> CLI. With it you create, build, test and publish projects from the terminal without complex setup.</p>
+<pre><code>dotnet --info
+dotnet new console -n Tareas
+cd Tareas
+dotnet run</code></pre>
+                    <ul>
+                        <li class="i18n-es"><strong>SDK:</strong> herramientas para desarrollar; se instala una vez.</li>
+                        <li class="i18n-en" hidden><strong>SDK:</strong> development tools; install it once.</li>
+                        <li class="i18n-es"><strong>Runtime:</strong> lo necesario para ejecutar una aplicación ya publicada.</li>
+                        <li class="i18n-en" hidden><strong>Runtime:</strong> what is needed to run an already published app.</li>
+                        <li class="i18n-es"><strong>NuGet:</strong> gestiona dependencias y versiones.</li>
+                        <li class="i18n-en" hidden><strong>NuGet:</strong> manages dependencies and versions.</li>
+                    </ul>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Versión:</strong> esta ruta usa .NET 8 (LTS) y C# 12. Elige una versión LTS cuando el proyecto vaya a mantenerse varios años.</p>
+                        <p class="i18n-en" hidden><strong>Version:</strong> this track uses .NET 8 (LTS) and C# 12. Pick an LTS version for projects maintained over several years.</p>
+                    </div>
+                </section>
+                <section id="primer-programa">
+                    <h2 data-en="2. Your first program" data-es="2. Primer programa">2. Primer programa</h2>
+                    <p class="i18n-es">La plantilla <code>dotnet new console</code> genera <code>Program.cs</code> con <em>top-level statements</em>: el código se ejecuta de arriba abajo y no hace falta declarar una clase <code>Main</code>.</p>
+                    <p class="i18n-en" hidden>The <code>dotnet new console</code> template creates <code>Program.cs</code> with <em>top-level statements</em>: code runs top to bottom and no <code>Main</code> class is needed.</p>
+<pre><code>string nombre = args.Length &gt; 0 ? args[0] : "amdev";
+Console.WriteLine($"Hola, {nombre}");
+Console.WriteLine($"Argumentos recibidos: {args.Length}");</code></pre>
+                    <p class="i18n-es"><code>Console.WriteLine</code> escribe una línea; <code>$"..."</code> es una cadena interpolada. Prueba <code>dotnet run -- Alex</code> para pasar argumentos.</p>
+                    <p class="i18n-en" hidden><code>Console.WriteLine</code> writes a line; <code>$"..."</code> is an interpolated string. Try <code>dotnet run -- Alex</code> to pass arguments.</p>
+                </section>
+                <section id="tipos">
+                    <h2 data-en="3. Types, variables and nullable" data-es="3. Tipos, variables y nullable">3. Tipos, variables y nullable</h2>
+                    <p class="i18n-es">C# es fuertemente tipado. Los tipos de valor (<code>int</code>, <code>double</code>, <code>bool</code>, <code>DateTime</code>, <code>Guid</code>) guardan su dato; los tipos de referencia (<code>string</code>, clases, arrays) guardan una referencia.</p>
+                    <p class="i18n-en" hidden>C# is strongly typed. Value types (<code>int</code>, <code>double</code>, <code>bool</code>, <code>DateTime</code>, <code>Guid</code>) store their data; reference types (<code>string</code>, classes, arrays) store a reference.</p>
+                    <p class="i18n-es">Usa <code>var</code> cuando el tipo se deduzca claramente del valor asignado. Activa los tipos anulables con <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> para que el compilador avise de posibles <code>null</code>.</p>
+                    <p class="i18n-en" hidden>Use <code>var</code> when the type is obvious from the assigned value. Enable nullable types with <code>&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> so the compiler warns about possible <code>null</code> values.</p>
+<pre><code>int? total = null;
+string? apellido = null;
+var etiqueta = "Tarea";
+Console.WriteLine(total ?? 0);
+Console.WriteLine(apellido?.Length.ToString() ?? "sin apellido");</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Ojo con <code>!</code>:</strong> el operador <em>null-forgiving</em> silencia al compilador, no crea datos. Úsalo solo cuando tú garantices que el valor existe.</p>
+                        <p class="i18n-en" hidden><strong>Careful with <code>!</code>:</strong> the <em>null-forgiving</em> operator silences the compiler; it does not create data. Use it only when you can guarantee the value exists.</p>
+                    </div>
+                </section>
+                <section id="operadores">
+                    <h2 data-en="4. Operators and pattern matching" data-es="4. Operadores y pattern matching">4. Operadores y pattern matching</h2>
+                    <p class="i18n-es">Además de los operadores aritméticos y de comparación, C# ofrece <code>??</code> (valor alternativo), <code>?.</code> (acceso condicional) y patrones. Una <em>switch expression</em> devuelve un valor y admite patrones relacionales y la cláusula <code>when</code>.</p>
+                    <p class="i18n-en" hidden>Besides arithmetic and comparison operators, C# offers <code>??</code> (fallback value), <code>?.</code> (conditional access) and patterns. A <em>switch expression</em> returns a value and supports relational patterns and <code>when</code> clauses.</p>
+<pre><code>Console.WriteLine(Reglas.Categoria(12));
+public static class Reglas
+{
+    public static string Categoria(int edad) =&gt; edad switch
+    {
+        &lt; 6 =&gt; "gratis",
+        &lt; 18 =&gt; "reducido",
+        &gt;= 65 =&gt; "jubilado",
+        _ =&gt; "general"
+    };
+}</code></pre>
+                </section>
+
+                <section id="control">
+                    <h2 data-en="5. Control flow" data-es="5. Control de flujo">5. Control de flujo</h2>
+                    <p class="i18n-es">Las decisiones se escriben con <code>if</code>, <code>else if</code>, <code>else</code> y <code>switch</code>. Las repeticiones con <code>for</code> (número conocido), <code>foreach</code> (recorrer colecciones), <code>while</code> . <code>continue</code> salta una iteración y <code>break</code> sale del bucle.</p>
+                    <p class="i18n-en" hidden>Decisions use <code>if</code>, <code>else if</code>, <code>else</code> and <code>switch</code>. Repetition uses <code>for</code> (known count), <code>foreach</code> (collections), <code>while</code>. <code>continue</code> skips one iteration and <code>break</code> leaves the loop.</p>
+<pre><code>var numeros = new[] { 3, 8, 12, 5 };
+foreach (int n in numeros)
+{
+    if (n % 2 == 0) continue;
+    Console.WriteLine($"Impar: {n}");
+}
+for (int i = 0; i &lt; numeros.Length; i++)
+{
+    Console.WriteLine($"{i}: {numeros[i]}");
+}
+</code></pre>
+                </section>
+
+                <section id="metodos">
+                    <h2 data-en="6. Methods and parameters" data-es="6. Métodos y parámetros">6. Métodos y parámetros</h2>
+                    <p class="i18n-es">Un método agrupa una tarea con nombre. Puede devolver un valor, usar parámetros opcionales y nombrados, y comunicar éxito con un patrón <code>Try...</code> que devuelve <code>bool</code> y un resultado mediante <code>out</code>.</p>
+                    <p class="i18n-en" hidden>A method groups a named task. It can return a value, use optional and named arguments, and report success with a <code>Try...</code> pattern returning <code>bool</code> plus an <code>out</code> result.</p>
+<pre><code>static bool TryLeerEdad(string? texto, out int edad)
+{
+    return int.TryParse(texto, out edad) &amp;&amp; edad &gt;= 0 &amp;&amp; edad &lt;= 120;
+}
+static int Doble(int valor) =&gt; valor * 2;
+if (TryLeerEdad("42", out int resultado))
+{
+    Console.WriteLine($"Edad válida: {Doble(resultado) / 2}");
+}
+Console.WriteLine(Doble(valor: 5));</code></pre>
+                    <p class="i18n-es"><code>ref</code> permite modificar la variable original; <code>in</code> la pasa por referencia de solo lectura y <code>params</code> acepta un número variable de argumentos. Úsalos con moderación: los parámetros normales son más fáciles de razonar.</p>
+                    <p class="i18n-en" hidden><code>ref</code> lets you modify the original variable; <code>in</code> passes it as a read-only reference and <code>params</code> accepts a variable number of arguments. Use them sparingly: ordinary parameters are easier to reason about.</p>
+                </section>
+
+                <section id="colecciones">
+                    <h2 data-en="7. Arrays, strings and collections" data-es="7. Arrays, strings y colecciones">7. Arrays, strings y colecciones</h2>
+                    <p class="i18n-es">Un array tiene tamaño fijo. <code>List&lt;T&gt;</code> crece dinámicamente, <code>Dictionary&lt;TKey,TValue&gt;</code> asocia claves y valores, y <code>HashSet&lt;T&gt;</code> garantiza elementos únicos.</p>
+                    <p class="i18n-en" hidden>An array has a fixed size. <code>List&lt;T&gt;</code> grows dynamically, <code>Dictionary&lt;TKey,TValue&gt;</code> maps keys to values and <code>HashSet&lt;T&gt;</code> enforces unique elements.</p>
+<pre><code>var titulos = new List&lt;string&gt; { "Informe", "Presupuesto" };
+titulos.Add("Actas");
+var minutos = new Dictionary&lt;string, int&gt;
+{
+    ["Informe"] = 15,
+    ["Presupuesto"] = 30
+};
+var etiquetas = new HashSet&lt;string&gt;(titulos);
+Console.WriteLine($"{titulos.Count} tareas / {minutos["Informe"]} min");</code></pre>
+                    <p class="i18n-es">Las cadenas son inmutables: cada concatenación crea otra cadena. Para construir texto en un bucle usa <code>StringBuilder</code> y explicita los números con <code>ToString("0.00")</code> o interpolación con formato.</p>
+                    <p class="i18n-en" hidden>Strings are immutable: each concatenation creates a new string. To build text in a loop use <code>StringBuilder</code>, and format numbers with <code>ToString("0.00")</code> or formatted interpolation.</p>
+                </section>
+
+                <section id="clases">
+                    <h2 data-en="8. Classes, objects and properties" data-es="8. Clases, objetos y properties">8. Clases, objetos y properties</h2>
+                    <p class="i18n-es">Una clase define estado y comportamiento. Los campos privados protegen los datos; las properties exponen lectura y escritura controlada. <code>private set</code> permite leer desde fuera pero solo modificar dentro de la clase.</p>
+                    <p class="i18n-en" hidden>A class defines state and behaviour. Private fields protect data; properties expose controlled reads and writes. <code>private set</code> allows external reads but only internal changes.</p>
+<pre><code>public sealed class Tarea
+{
+    public Guid Id { get; } = Guid.NewGuid();
+    public string Titulo { get; }
+    public bool Completada { get; private set; }
+    public Tarea(string titulo)
+    {
+        if (string.IsNullOrWhiteSpace(titulo))
+            throw new ArgumentException("El titulo no puede estar vacio.", nameof(titulo));
+        Titulo = titulo.Trim();
+    }
+    public void Completar() =&gt; Completada = true;
+}</code></pre>
+                    <p class="i18n-es">Crea objetos con <code>new Tarea("... ")</code> y usa sus miembros con el punto. <code>sealed</code> indica que la clase no está pensada para heredarse.</p>
+                    <p class="i18n-en" hidden>Create objects with <code>new Tarea("...")</code> and access members with the dot operator. <code>sealed</code> states that the class is not designed for inheritance.</p>
+                </section>
+
+                <section id="records">
+                    <h2 data-en="9. Records and initializers" data-es="9. Records e inicializadores">9. Records e inicializadores</h2>
+                    <p class="i18n-es">Un <code>record</code> está pensado para datos inmutables: genera igualdad por valor, una representación legible en <code>ToString()</code> y la expresión <code>with</code> para copias modificadas.</p>
+                    <p class="i18n-en" hidden>A <code>record</code> is designed for immutable data: it generates value equality, a readable <code>ToString()</code> and the <code>with</code> expression for modified copies.</p>
+<pre><code>public record TareaResumen(string Titulo, bool Completada, DateTime Creada);
+var original = new TareaResumen("Informe", false, DateTime.UtcNow);
+var cerrada = original with { Completada = true };
+Console.WriteLine(cerrada);
+Console.WriteLine(original == cerrada);</code></pre>
+                    <p class="i18n-es">Los inicializadores asignan properties al crear la instancia, como <code>new Opciones { LongitudMinima = 5 }</code>; las properties <code>init</code> solo se establecen en ese momento.</p>
+                    <p class="i18n-en" hidden>Object initializers assign properties at creation time, as in <code>new Opciones { LongitudMinima = 5 }</code>; <code>init</code>-only properties can be set only then.</p>
+                </section>
+
+                <section id="poo-avanzada">
+                    <h2 data-en="10. Inheritance, interfaces and abstract classes" data-es="10. Herencia, interfaces y clases abstractas">10. Herencia, interfaces y clases abstractas</h2>
+                    <p class="i18n-es">Una interfaz define un contrato: qué se puede hacer, no cómo. Una clase abstracta aporta además código compartido y estado. Una clase concreta puede heredar de una sola clase base pero implementar varias interfaces.</p>
+                    <p class="i18n-en" hidden>An interface defines a contract: what can be done, not how. An abstract class also provides shared code and state. A concrete class inherits from one base class but can implement several interfaces.</p>
+<pre><code>public interface INotificable
+{
+    void Notificar(string mensaje);
+}
+public abstract class Almacen
+{
+    public abstract Task GuardarAsync(string datos);
+    protected static void Registrar(string accion) =&gt;
+        Console.WriteLine($"[log] {accion}");
+}
+public sealed class AlmacenConsola : Almacen, INotificable
+{
+    public override async Task GuardarAsync(string datos)
+    {
+        await Task.Yield();
+        Registrar("guardado");
+    }
+    public void Notificar(string mensaje) =&gt; Console.WriteLine(mensaje);
+}</code></pre>
+                    <p class="i18n-es"><code>override</code> sustituye la implementación base y <code>virtual</code> permite que las clases derivadas la cambien. Diseña hacia interfaces: el código que consume el servicio no necesita conocer la clase concreta.</p>
+                    <p class="i18n-en" hidden><code>override</code> replaces the base implementation and <code>virtual</code> lets derived classes change it. Design towards interfaces: consuming code does not need to know the concrete class.</p>
+                </section>
+
+                <section id="delegados">
+                    <h2 data-en="11. Delegates, events and lambdas" data-es="11. Delegados, eventos y lambdas">11. Delegados, eventos y lambdas</h2>
+                    <p class="i18n-es">Un delegado es un tipo que representa un método. <code>Action</code> no devuelve valor, <code>Func</code> sí y <code>Predicate</code> devuelve <code>bool</code>. Una lambda es una forma corta de escribir ese método.</p>
+                    <p class="i18n-en" hidden>A delegate is a type representing a method. <code>Action</code> returns no value, <code>Func</code> does and <code>Predicate</code> returns <code>bool</code>. A lambda is a short way to write that method.</p>
+<pre><code>Action&lt;string&gt; escribir = mensaje =&gt; Console.WriteLine(mensaje);
+Func&lt;int, int, int&gt; sumar = (a, b) =&gt; a + b;
+escribir($"Suma: {sumar(2, 3)}");
+public sealed class Bandera
+{
+    public event EventHandler&lt;string&gt;? Cambiada;
+    public void Cambiar(string estado) =&gt; Cambiada?.Invoke(this, estado);
+}
+var bandera = new Bandera();
+bandera.Cambiada += (_, estado) =&gt; escribir(estado);
+bandera.Cambiar("activa");</code></pre>
+                    <p class="i18n-es">Los eventos se suscriben con <code>+=</code> y se invocan con <code>?.</code> para no fallar si nadie escucha. Son la base del modelo de eventos de .NET y de muchos patrones de interfaz.</p>
+                    <p class="i18n-en" hidden>Events are subscribed with <code>+=</code> and raised with <code>?.</code> so nothing fails when nobody listens. They underpin the .NET event model and many UI patterns.</p>
+                </section>
+
+                <section id="linq">
+                    <h2 data-en="12. LINQ" data-es="12. LINQ">12. LINQ</h2>
+                    <p class="i18n-es">LINQ consulta colecciones con una sintaxis uniforme. Los operadores como <code>Where</code>, <code>Select</code>, <code>OrderBy</code> o <code>GroupBy</code> son <em>diferidos</em>: no se ejecutan hasta que enumeras el resultado con <code>ToList()</code>, <code>Count()</code> o un <code>foreach</code>. También existe <code>from t in tareas select t</code>.</p>
+                    <p class="i18n-en" hidden>LINQ queries collections with a uniform syntax. Operators such as <code>Where</code>, <code>Select</code>, <code>OrderBy</code> and <code>GroupBy</code> are <em>deferred</em>: they run only when you enumerate the result with <code>ToList()</code>, <code>Count()</code> or a <code>foreach</code>. Query syntax <code>from t in tareas select t</code> is also available.</p>
+<pre><code>var tareas = new[]
+{
+    new { Titulo = "Informe", Minutos = 25, Hecha = true },
+    new { Titulo = "Correos", Minutos = 10, Hecha = false },
+    new { Titulo = "Actas", Minutos = 40, Hecha = true }
+};
+var pendientes = tareas
+    .Where(t =&gt; !t.Hecha)
+    .OrderBy(t =&gt; t.Minutos)
+    .Select(t =&gt; t.Titulo)
+    .ToList();
+int total = tareas.Sum(t =&gt; t.Minutos);
+bool hayLargas = tareas.Any(t =&gt; t.Minutos &gt; 30);
+</code></pre>
+                </section>
+
+                <section id="excepciones">
+                    <h2 data-en="13. Exceptions" data-es="13. Excepciones">13. Excepciones</h2>
+                    <p class="i18n-es">Una excepción interrumpe el flujo normal cuando algo inesperado ocurre. <code>try</code> rodea el código riesgoso, <code>catch</code> lo atiende y <code>finally</code> libera recursos siempre.</p>
+                    <p class="i18n-en" hidden>An exception interrupts normal flow when something unexpected happens. <code>try</code> wraps risky code, <code>catch</code> handles it and <code>finally</code> always releases resources.</p>
+<pre><code>using System.Text.Json;
+try
+{
+    string json = await File.ReadAllTextAsync("tareas.json");
+    var datos = JsonSerializer.Deserialize&lt;List&lt;string&gt;&gt;(json)
+        ?? throw new InvalidDataException("JSON vacio");
+    Console.WriteLine(datos.Count);
+}
+catch (FileNotFoundException)
+{
+    Console.WriteLine("Aun no hay archivo; se creara mas tarde.");
+}
+catch (JsonException error)
+{
+    Console.WriteLine($"JSON no valido: {error.Message}");
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>No abuses de <code>catch (Exception)</code>:</strong> oculta errores de programa. Captura solo lo que puedes resolver y usa <code>throw;</code> para propagar el resto. Las excepciones no son control de flujo.</p>
+                        <p class="i18n-en" hidden><strong>Do not overuse <code>catch (Exception)</code>:</strong> it hides programming bugs. Catch only what you can handle and use <code>throw;</code> for the rest. Exceptions are not control flow.</p>
+                    </div>
+                </section>
+
+                <section id="async">
+                    <h2 data-en="14. Async and await" data-es="14. Async/await">14. Async/await</h2>
+                    <p class="i18n-es"><code>async</code> marca un método que puede pausarse en un <code>await</code> sin bloquear el hilo. La convención es devolver <code>Task</code> cuando no hay resultado y <code>Task&lt;T&gt;</code> cuando lo hay; los métodos asíncronos terminan en <code>Async</code>.</p>
+                    <p class="i18n-en" hidden><code>async</code> marks a method that can pause at an <code>await</code> without blocking a thread. By convention it returns <code>Task</code> when there is no result and <code>Task&lt;T&gt;</code> when there is one; async methods end in <code>Async</code>.</p>
+<pre><code>using var fuente = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+async Task&lt;int&gt; ContarLineasAsync(string ruta, CancellationToken token)
+{
+    string texto = await File.ReadAllTextAsync(ruta, token);
+    return texto.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length;
+}
+int[] conteos = await Task.WhenAll(
+    ContarLineasAsync("a.txt", fuente.Token),
+    ContarLineasAsync("b.txt", fuente.Token));
+Console.WriteLine($"Total: {conteos.Sum()}");</code></pre>
+                    <p class="i18n-es"><code>Task.WhenAll</code> ejecuta varias operaciones en paralelo y el <code>CancellationToken</code> permite cancelarlas. Evita <code>.Result</code> o <code>.Wait()</code>: pueden bloquear y provocar interbloqueos.</p>
+                    <p class="i18n-en" hidden><code>Task.WhenAll</code> runs several operations in parallel and a <code>CancellationToken</code> can cancel them. Avoid <code>.Result</code> or <code>.Wait()</code>: they can block and cause deadlocks.</p>
+                </section>
+
+                <section id="json">
+                    <h2 data-en="15. Files and JSON" data-es="15. Archivos y JSON">15. Archivos y JSON</h2>
+                    <p class="i18n-es"><code>System.Text.Json</code> serializa objetos a JSON y los deserializa de vuelta. Se configura con <code>JsonSerializerOptions</code>; para archivos grandes usa <code>SerializeAsync</code> con un <code>FileStream</code>.</p>
+                    <p class="i18n-en" hidden><code>System.Text.Json</code> serializes objects to JSON and back. Configure it with <code>JsonSerializerOptions</code>; for large files use <code>SerializeAsync</code> with a <code>FileStream</code>.</p>
+<pre><code>using System.Text.Json;
+var opciones = new JsonSerializerOptions
+{
+    WriteIndented = true,
+    PropertyNameCaseInsensitive = true
+};
+var tareas = new List&lt;TareaResumen&gt;
+{
+    new("Informe", true, DateTime.UtcNow)
+};
+string json = JsonSerializer.Serialize(tareas, opciones);
+await File.WriteAllTextAsync("tareas.json", json);
+string leido = await File.ReadAllTextAsync("tareas.json");
+var recuperadas = JsonSerializer.Deserialize&lt;List&lt;TareaResumen&gt;&gt;(leido, opciones)
+    ?? new List&lt;TareaResumen&gt;();</code></pre>
+                </section>
+
+                <section id="genericos">
+                    <h2 data-en="16. Generics" data-es="16. Genéricos">16. Genéricos</h2>
+                    <p class="i18n-es">Los genéricos permiten escribir una sola implementación para muchos tipos manteniendo la seguridad en tiempo de compilación. Evitan conversiones y el uso de <code>object</code>.</p>
+                    <p class="i18n-en" hidden>Generics let you write one implementation for many types while keeping compile-time safety. They avoid casts and the use of <code>object</code>.</p>
+<pre><code>public sealed class AlmacenMemoria&lt;T&gt; where T : class
+{
+    private readonly List&lt;T&gt; _elementos = new();
+    public void Añadir(T elemento) =&gt; _elementos.Add(elemento);
+    public IReadOnlyList&lt;T&gt; Obtener() =&gt; _elementos.AsReadOnly();
+    public T? Buscar(Func&lt;T, bool&gt; predicado) =&gt;
+        _elementos.FirstOrDefault(predicado);
+}
+var almacen = new AlmacenMemoria&lt;TareaResumen&gt;();
+almacen.Añadir(new("Informe", false, DateTime.UtcNow));</code></pre>
+                    <p class="i18n-es">La restricción <code>where T : class</code> limita el tipo a referencias. Otras restricciones habituales son <code>new()</code>, <code>struct</code> o una interfaz base. Las variance <code>out</code> e <code>in</code> se usan en interfaces y delegados.</p>
+                    <p class="i18n-en" hidden>The <code>where T : class</code> constraint limits T to reference types. Other common constraints are <code>new()</code>, <code>struct</code> or a base interface. The <code>out</code> and <code>in</code> variances apply to interfaces and delegates.</p>
+                </section>
+
+                <section id="pruebas">
+                    <h2 data-en="17. Testing and debugging" data-es="17. Pruebas y depuración">17. Pruebas y depuración</h2>
+                    <p class="i18n-es">Crea un proyecto de pruebas con xUnit, escribe casos pequeños y ejecútalos desde la terminal. Cada prueba debe comprobar una sola regla y tener un nombre que explique el escenario.</p>
+                    <p class="i18n-en" hidden>Create a test project with xUnit, write small cases and run them from the terminal. Each test should check one rule and have a name that explains the scenario.</p>
+<pre><code>dotnet new xunit -n Tareas.Tests
+dotnet add Tareas.Tests reference Tareas
+dotnet test</code></pre>
+<pre><code>using Xunit;
+public class CategoriaTests
+{
+    [Theory]
+    [InlineData(5, "gratis")]
+    [InlineData(12, "reducido")]
+    [InlineData(70, "jubilado")]
+    public void Categoria_DevuelveValorEsperado(int edad, string esperado)
+    {
+        Assert.Equal(esperado, Reglas.Categoria(edad));
+    }
+}</code></pre>
+                    <p class="i18n-es">Para depurar, coloca un punto de interrupción y pulsa F5 desde Visual Studio Code o Visual Studio. Inspecciona variables, recorre paso a paso y observa la pila de llamadas. <code>dotnet build -warnaserror</code> convierte advertencias en errores.</p>
+                    <p class="i18n-en" hidden>To debug, set a breakpoint and press F5 in Visual Studio Code or Visual Studio. Inspect variables, step through code and watch the call stack. <code>dotnet build -warnaserror</code> turns warnings into errors.</p>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Orden útil:</strong> haz que la prueba falle primero, escribe el mínimo código para pasarla y después refactoriza con las pruebas en verde.</p>
+                        <p class="i18n-en" hidden><strong>Useful order:</strong> make the test fail first, write the minimum code to pass it, then refactor with green tests.</p>
+                    </div>
+                </section>
+
+                <section id="proyecto">
+                    <h2 data-en="18. Best practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Nombres descriptivos:</strong> <code>Titulo</code> y <code>Completada</code>, no <code>x</code> ni <code>flag</code>.</li>
+                        <li class="i18n-en" hidden><strong>Descriptive names:</strong> <code>Titulo</code> and <code>Completada</code>, not <code>x</code> or <code>flag</code>.</li>
+                        <li class="i18n-es"><strong>Métodos cortos:</strong> una responsabilidad por método y clases cohesionadas.</li>
+                        <li class="i18n-en" hidden><strong>Short methods:</strong> one responsibility per method and cohesive classes.</li>
+                        <li class="i18n-es"><strong>Inmutabilidad por defecto:</strong> usa <code>record</code>, <code>init</code> y <code>IReadOnlyList&lt;T&gt;</code> cuando sea posible.</li>
+                        <li class="i18n-en" hidden><strong>Immutability by default:</strong> use <code>record</code>, <code>init</code> and <code>IReadOnlyList&lt;T&gt;</code> where possible.</li>
+                    </ul>
+                    <p class="i18n-es">Proyecto final: una CLI de gestión de tareas con cuatro comandos (<code>add</code>, <code>list</code>, <code>done</code>, <code>del</code>) y persistencia en <code>tareas.json</code>. Primero crea la solución y dos proyectos:</p>
+                    <p class="i18n-en" hidden>Final project: a task-management CLI with four commands (<code>add</code>, <code>list</code>, <code>done</code>, <code>del</code>) and <code>tareas.json</code> persistence. First create the solution and two projects:</p>
+<pre><code>dotnet new console -n Tareas
+dotnet new classlib -n Tareas.Core
+dotnet add Tareas reference Tareas.Core
+dotnet run --project Tareas -- add "Preparar informe"</code></pre>
+                    <p class="i18n-es">Modelo y almacenamiento, en <code>Tareas.Core</code>:</p>
+                    <p class="i18n-en" hidden>Model and storage, in <code>Tareas.Core</code>:</p>
+<pre><code>namespace Tareas.Core;
+public sealed record Tarea(Guid Id, string Titulo, bool Completada, DateTime Creada);</code></pre>
+<pre><code>using System.Text.Json;
+namespace Tareas.Core;
+public sealed class TareaStore(string ruta)
+{
+    private static readonly JsonSerializerOptions Opciones = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true
+    };
+    public async Task&lt;List&lt;Tarea&gt;&gt; CargarAsync()
+    {
+        if (!File.Exists(ruta)) return new List&lt;Tarea&gt;();
+        string json = await File.ReadAllTextAsync(ruta);
+        return JsonSerializer.Deserialize&lt;List&lt;Tarea&gt;&gt;(json, Opciones)
+            ?? new List&lt;Tarea&gt;();
+    }
+    public async Task GuardarAsync(IEnumerable&lt;Tarea&gt; tareas)
+    {
+        string json = JsonSerializer.Serialize(tareas, Opciones);
+        await File.WriteAllTextAsync(ruta, json);
+    }
+}</code></pre>
+                    <p class="i18n-es">Punto de entrada, en <code>Tareas/Program.cs</code>:</p>
+                    <p class="i18n-en" hidden>Entry point, in <code>Tareas/Program.cs</code>:</p>
+<pre><code>using Tareas.Core;
+var ruta = Path.Combine(AppContext.BaseDirectory, "tareas.json");
+var store = new TareaStore(ruta);
+var tareas = await store.CargarAsync();
+if (args.Length == 0)
+{
+    Console.WriteLine("Uso: add &lt;titulo&gt; | list | done &lt;id&gt; | del &lt;id&gt;");
+    return;
+}
+switch (args[0])
+{
+    case "add" when args.Length &gt; 1:
+        tareas.Add(new Tarea(Guid.NewGuid(), args[1], false, DateTime.UtcNow));
+        await store.GuardarAsync(tareas);
+        Console.WriteLine("Tarea anadida.");
+        break;
+    case "list":
+        foreach (var t in tareas)
+            Console.WriteLine($"{t.Id} {(t.Completada ? "[x]" : "[ ]")} {t.Titulo}");
+        break;
+    case "done" when args.Length &gt; 1 &amp;&amp; Guid.TryParse(args[1], out var idDone):
+        int pos = tareas.FindIndex(t =&gt; t.Id == idDone);
+        if (pos &lt; 0) { Console.WriteLine("ID no encontrado."); break; }
+        tareas[pos] = tareas[pos] with { Completada = true };
+        await store.GuardarAsync(tareas);
+        Console.WriteLine("Tarea completada.");
+        break;
+    case "del" when args.Length &gt; 1 &amp;&amp; Guid.TryParse(args[1], out var idDel):
+        int borradas = tareas.RemoveAll(t =&gt; t.Id == idDel);
+        await store.GuardarAsync(tareas);
+        Console.WriteLine(borradas == 0 ? "ID no encontrado." : "Tarea eliminada.");
+        break;
+    default:
+        Console.WriteLine("Comando no reconocido.");
+        break;
+}</code></pre>
+                    <p class="i18n-es">El programa combina casi todo lo visto: tipos anulables, patrones en <code>switch</code>, LINQ implícito en <code>FindIndex</code>, <code>record with</code>, async/await y JSON. Prueba los cuatro comandos y comproba que los datos sobreviven entre ejecuciones.</p>
+                    <p class="i18n-en" hidden>The program combines nearly everything: nullable types, switch patterns, LINQ through <code>FindIndex</code>, <code>record with</code>, async/await and JSON. Try all four commands and check that data survives between runs.</p>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Siguiente paso:</strong> extrae la lógica de cada comando a métodos, añade un comando <code>edit</code> y escribe pruebas xUnit para <code>TareaStore</code> usando un archivo temporal.</p>
+                        <p class="i18n-en" hidden><strong>Next step:</strong> extract each command's logic into methods, add an <code>edit</code> command and write xUnit tests for <code>TareaStore</code> using a temporary file.</p>
+                    </div>
+                </section>
+
+                <section id="bibliografia">
+                    <h2 data-en="19. Bibliography and official resources" data-es="19. Bibliografía y recursos oficiales">19. Bibliografía y recursos oficiales</h2>
+                    <p class="i18n-es">Esta ruta es contenido 100% original: los textos y ejemplos están escritos para amdev. La progresión didáctica se inspira en el enfoque gradual de los libros de Deitel, que se citan aquí con sus enlaces oficiales.</p>
+                    <p class="i18n-en" hidden>This track is 100% original content: all text and examples were written for amdev. The teaching progression is inspired by the gradual approach of Deitel books, cited here with their official links.</p>
+                    <ol>
+                        <li class="i18n-es"><a href="https://deitel.com/visual-c-how-to-program-6-e" target="_blank" rel="noopener noreferrer">Visual C# How to Program, 6/e</a> (Paul y Harvey Deitel) — referencia clásica de fundamentos, control de flujo, métodos y orientación a objetos.</li>
+                        <li class="i18n-en" hidden><a href="https://deitel.com/visual-c-how-to-program-6-e" target="_blank" rel="noopener noreferrer">Visual C# How to Program, 6/e</a> (Paul and Harvey Deitel) — classic reference for fundamentals, control flow, methods and object-oriented programming.</li>
+                        <li class="i18n-es"><a href="https://deitel.com/c-sharp-6-for-programmers" target="_blank" rel="noopener noreferrer">C# 6 for Programmers</a> (Paul y Harvey Deitel) — introducción concisa a la sintaxis de C# para programadores con experiencia.</li>
+                        <li class="i18n-en" hidden><a href="https://deitel.com/c-sharp-6-for-programmers" target="_blank" rel="noopener noreferrer">C# 6 for Programmers</a> (Paul and Harvey Deitel) — concise C# syntax introduction for experienced programmers.</li>
+                        <li class="i18n-es"><a href="https://deitel.com/books" target="_blank" rel="noopener noreferrer">Deitel · Books</a> — catálogo oficial de la serie How to Program.</li>
+                        <li class="i18n-en" hidden><a href="https://deitel.com/books" target="_blank" rel="noopener noreferrer">Deitel · Books</a> — official catalog of the How to Program series.</li>
+                    </ol>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/dotnet/csharp/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="C# · Official guide" data-es="C# · Guía oficial">C# · Guía oficial</strong>
+                            <span data-en="Language reference and conceptual docs" data-es="Referencia del lenguaje y documentación conceptual">Referencia del lenguaje y documentación conceptual</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/dotnet/csharp/tutorials/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="C# · Tutorials" data-es="C# · Tutoriales">C# · Tutoriales</strong>
+                            <span data-en="Guided learning paths from Microsoft" data-es="Rutas guiadas de aprendizaje de Microsoft">Rutas guiadas de aprendizaje de Microsoft</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/dotnet/standard/linq/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="LINQ · Official overview" data-es="LINQ · Visión oficial">LINQ · Visión oficial</strong>
+                            <span data-en="Query syntax, providers and operators" data-es="Sintaxis de consultas, proveedores y operadores">Sintaxis de consultas, proveedores y operadores</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/dotnet/api/system.text.json" target="_blank" rel="noopener noreferrer">
+                            <strong>System.Text.Json</strong>
+                            <span data-en="API reference for JSON serialization" data-es="Referencia de API para serialización JSON">Referencia de API para serialización JSON</span>
+                        </a>
+                        <a class="resource-link" href="https://dotnet.microsoft.com/es-es/learn/dotnet/hello-world-tutorial/intro" target="_blank" rel="noopener noreferrer">
+                            <strong data-en=".NET · Hello world" data-es=".NET · Hola mundo">.NET · Hola mundo</strong>
+                            <span data-en="Install the SDK and run your first app" data-es="Instala el SDK y ejecuta tu primera aplicación">Instala el SDK y ejecuta tu primera aplicación</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="cpp-completo.html" data-en="← Previous: C++" data-es="← Anterior: C++">← Anterior: C++</a>
+            <a class="pager-next" href="index.html#completos" data-en="All courses →" data-es="Todos los cursos →">Todos los cursos →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

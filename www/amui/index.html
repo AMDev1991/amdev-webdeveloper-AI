@@ -1,0 +1,2194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guía desde cero de AMUI: el framework CSS de amdev. Botones, tarjetas, tablas, formularios y más, sin npm ni build.">
+  <title>AMUI · Guía desde cero</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="amui.css">
+  <link rel="stylesheet" href="amui-components.css">
+  <link rel="stylesheet" href="amui-data.css">
+  <link rel="stylesheet" href="amui-interactive.css">
+  <link rel="stylesheet" href="amui-store.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">am<span>ui</span></a>
+      <nav class="nav-links nav-grouped" id="menu" aria-label="Navegación de la guía">
+        <a href="#inicio" aria-current="page">Inicio</a>
+
+        <div class="float nav-drop">
+          <button class="nav-drop-btn" type="button" data-am-float aria-expanded="false">Fundamentos <span aria-hidden="true">▾</span></button>
+          <div class="float-panel nav-drop-panel" role="group" aria-label="Fundamentos">
+            <a href="#empezar">1. Empezar</a>
+            <a href="#tokens">2. Colores</a>
+            <a href="#componentes">3. Componentes</a>
+            <a href="#layout">4. Layout</a>
+          </div>
+        </div>
+
+        <div class="float nav-drop">
+          <button class="nav-drop-btn" type="button" data-am-float aria-expanded="false">Herramientas <span aria-hidden="true">▾</span></button>
+          <div class="float-panel nav-drop-panel" role="group" aria-label="Herramientas">
+            <a href="#amframe">5. ¿Y amframe?</a>
+            <a href="#publicar">6. Publicar</a>
+            <a href="#extras">7. Extras</a>
+            <a href="#datos">8. Datos</a>
+          </div>
+        </div>
+
+        <div class="float nav-drop">
+          <button class="nav-drop-btn" type="button" data-am-float aria-expanded="false">Elementos <span aria-hidden="true">▾</span></button>
+          <div class="float-panel nav-drop-panel is-wide" role="group" aria-label="Elementos por grupos">
+            <a class="nav-drop-title" href="#interactivos">9. Interactivos · grupos →</a>
+            <div class="nav-drop-cols">
+              <a href="#g-navegacion">1 · Navegación</a>
+              <a href="#g-popups">2 · Popups y menús</a>
+              <a href="#g-seleccion">3 · Selección</a>
+              <a href="#g-ventanas">4 · Ventanas</a>
+              <a href="#g-vistas">5 · Vistas</a>
+              <a href="#g-listas">6 · Listas</a>
+              <a href="#g-comandos">7 · Comandos y avisos</a>
+              <a href="#g-controles">8 · Controles</a>
+              <a href="#g-utilidades">9 · Utilidades</a>
+            </div>
+            <a class="nav-drop-title" href="#pack-final">10. Pack final →</a>
+            <a href="#g-final">Los 10 elementos finales</a>
+          </div>
+        </div>
+
+        <div class="float nav-drop">
+          <button class="nav-drop-btn" type="button" data-am-float aria-expanded="false">Tienda <span aria-hidden="true">▾</span></button>
+          <div class="float-panel nav-drop-panel" role="group" aria-label="Tienda">
+            <a href="#packs-pro">11. Packs Pro</a>
+            <a href="#plantillas">12. Plantillas</a>
+            <a href="#negocio">13. Negocio</a>
+            <a href="#pro-acceso">14. Área Pro privada</a>
+            <a href="#lista-precios">Ver precios</a>
+            <a href="#comparativa">Comparativa</a>
+          </div>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema">
+          <span class="am-theme-label">Modo claro</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-ticker" aria-label="Novedades de la tienda">
+    <span class="promo-ticker-label">Novedades</span>
+    <div class="promo-ticker-viewport">
+      <div class="promo-ticker-track">
+        <span class="promo-ticker-item"><strong>Starter Pro</strong> · 10 elementos por USD 3 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>Studio Pro</strong> · 29 elementos por USD 10 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>Enterprise Pro</strong> · 60 elementos por USD 25 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>6 plantillas nuevas</strong> · 3 sencillas y 3 Pro → <a href="#plantillas">ver ejemplos</a></span>
+        <span class="promo-ticker-item"><strong>AMUI Pro</strong> · 60 elementos en área privada → <a href="#pro-acceso">ver acceso</a></span>
+        <span class="promo-ticker-item"><strong>Starter Pro</strong> · 10 elementos por USD 3 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>Studio Pro</strong> · 29 elementos por USD 10 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>Enterprise Pro</strong> · 60 elementos por USD 25 → <a href="#packs-pro">ver pack</a></span>
+        <span class="promo-ticker-item"><strong>6 plantillas nuevas</strong> · 3 sencillas y 3 Pro → <a href="#plantillas">ver ejemplos</a></span>
+        <span class="promo-ticker-item"><strong>AMUI Pro</strong> · 60 elementos en área privada → <a href="#pro-acceso">ver acceso</a></span>
+      </div>
+    </div>
+    <button class="btn-close promo-ticker-close" type="button" data-am-promo-close aria-label="Cerrar anuncio"></button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">CSS + JS · 0 dependencias</span>
+          <h1>Tu estilo, <span>sin escribir CSS</span></h1>
+          <p class="hero-lead">AMUI es el estilo visual de <strong>amdev</strong> —negro <code>#050505</code>, rojo <code>#e31837</code>, Montserrat— convertido en clases listas para usar. Copias dos líneas y ya tienes botones, tarjetas, tablas y formularios.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#empezar">Empezar en 3 líneas</a>
+            <a class="btn btn-outline" href="#componentes">Ver componentes</a>
+          </div>
+          <p class="small muted">No hay npm, no hay build, no hay framework de JavaScript. Abre un archivo y funciona.</p>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat" data-am-reveal><strong>1</strong><span>archivo CSS</span></div>
+          <div class="stat" data-am-reveal><strong>0</strong><span>dependencias</span></div>
+          <div class="stat" data-am-reveal><strong>25+</strong><span>clases listas</span></div>
+          <div class="stat" data-am-reveal><strong>∞</strong><span>páginas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="empezar">
+      <div class="container">
+        <div class="section-title"><h2>1. Cómo <span>empezar</span></h2></div>
+        <p class="section-intro">Tres pasos. No necesitas instalar nada: ni Node, ni npm, ni Vite.</p>
+
+        <div class="grid grid-3 mb-6">
+          <div class="card" data-am-reveal><div class="card-body"><span class="badge">Paso 1</span><h3 class="card-title">Copia dos archivos</h3><p class="card-text">Pon <code>amui.css</code> y <code>amui.js</code> en la misma carpeta que tu HTML.</p></div></div>
+          <div class="card" data-am-reveal><div class="card-body"><span class="badge">Paso 2</span><h3 class="card-title">Añade el CSS</h3><p class="card-text">Una línea dentro del <code>&lt;head&gt;</code>.</p></div></div>
+          <div class="card" data-am-reveal><div class="card-body"><span class="badge">Paso 3</span><h3 class="card-title">Añade el JS</h3><p class="card-text">Una línea justo antes de cerrar <code>&lt;body&gt;</code>.</p></div></div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>tu-pagina.html</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-empezar">Copiar</button></div>
+          <pre><code id="snippet-empezar">&lt;head&gt;
+  &lt;link rel="stylesheet" href="amui.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- tu contenido --&gt;
+  &lt;script src="amui.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+
+        <div class="callout mt-6">
+          <strong>¿Y si solo quieres el estilo?</strong>
+          <p><code>amui.js</code> es opcional: solo aporta el botón de modo claro/oscuro, el menú móvil y el botón «Copiar». Si no lo incluyes, la página se ve y funciona igual.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tokens">
+      <div class="container">
+        <div class="section-title"><h2>2. Los <span>colores</span></h2></div>
+        <p class="section-intro">Todo parte de variables CSS. Si cambias una aquí, cambia en todos los botones, tarjetas y fondos a la vez.</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Variable</th><th>Valor</th><th>Para qué sirve</th></tr></thead>
+            <tbody>
+              <tr><td><code>--am-bg</code></td><td><code>#050505</code></td><td>Fondo de la página</td></tr>
+              <tr><td><code>--am-surface</code></td><td><code>#121212</code></td><td>Tarjetas y bloques</td></tr>
+              <tr><td><code>--am-accent</code></td><td><code>#e31837</code></td><td>Rojo principal</td></tr>
+              <tr><td><code>--am-accent-2</code></td><td><code>#ff4d6d</code></td><td>Degradado y hover</td></tr>
+              <tr><td><code>--am-muted</code></td><td><code>#a0a0a0</code></td><td>Texto secundario</td></tr>
+              <tr><td><code>--am-border</code></td><td><code>rgba(255,255,255,.1)</code></td><td>Bordes sutiles</td></tr>
+              <tr><td><code>--am-font</code></td><td><code>Montserrat</code></td><td>Tipografía</td></tr>
+              <tr><td><code>--am-1 … --am-8</code></td><td><code>4px … 128px</code></td><td>Escala de espaciado</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cluster mt-6">
+          <span class="badge" style="background:#050505;border-color:#333">Fondo</span>
+          <span class="badge" style="background:#e31837;color:#fff;border-color:#ff4d6d">Rojo</span>
+          <span class="badge" style="background:#121212">Tarjeta</span>
+          <span class="badge badge-accent">Acento</span>
+          <span class="badge badge-dot">Disponible</span>
+        </div>
+
+        <details class="am-details mt-6">
+          <summary>Quiero cambiar el rojo por otro color</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>después de amui.css</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-color">Copiar</button></div>
+            <pre><code id="snippet-color">&lt;style&gt;
+  :root { --am-accent: #7c3aed; --am-accent-2: #a78bfa; }
+&lt;/style&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">Importante: pon tu <code>&lt;style&gt;</code> <strong>después</strong> de la línea de <code>amui.css</code>, para que sobrescriba los valores.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="componentes">
+      <div class="container">
+        <div class="section-title"><h2>3. Los <span>componentes</span></h2></div>
+        <p class="section-intro">Aquí están todos. Los ves funcionando y debajo tienes el código exacto. Es la misma idea de Bootstrap: una clase y listo.</p>
+
+        <h3 class="mt-6 mb-4">Botones</h3>
+        <div class="cluster">
+          <a class="btn btn-primary" href="#componentes">Primario</a>
+          <a class="btn btn-outline" href="#componentes">Contorno</a>
+          <a class="btn btn-ghost" href="#componentes">Secundario</a>
+          <a class="btn btn-primary btn-sm" href="#componentes">Pequeño</a>
+          <a class="btn btn-primary btn-lg" href="#componentes">Grande</a>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-botones">Copiar</button></div>
+            <pre><code id="snippet-botones">&lt;a class="btn btn-primary" href="#"&gt;Primario&lt;/a&gt;
+&lt;a class="btn btn-outline" href="#"&gt;Contorno&lt;/a&gt;
+&lt;a class="btn btn-ghost" href="#"&gt;Secundario&lt;/a&gt;
+&lt;a class="btn btn-primary btn-sm" href="#"&gt;Pequeño&lt;/a&gt;
+&lt;a class="btn btn-primary btn-lg" href="#"&gt;Grande&lt;/a&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">Tarjetas</h3>
+        <div class="grid grid-3">
+          <article class="card" data-am-reveal>
+            <div class="card-body">
+              <div class="card-icon">💻</div>
+              <h3 class="card-title">Desarrollo web</h3>
+              <p class="card-text">Sitios rápidos, responsivos y accesibles con HTML, CSS y JS.</p>
+              <span class="badge">HTML · CSS · JS</span>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#componentes">Ver más</a></div>
+          </article>
+          <article class="card" data-am-reveal>
+            <div class="card-body">
+              <div class="card-icon">🤖</div>
+              <h3 class="card-title">Integración de IA</h3>
+              <p class="card-text">Chatbots y automatizaciones conectadas por API.</p>
+              <span class="badge badge-accent">API</span>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#componentes">Ver más</a></div>
+          </article>
+          <article class="card" data-am-reveal>
+            <div class="card-body">
+              <div class="card-icon">🚀</div>
+              <h3 class="card-title">SEO</h3>
+              <p class="card-text">Core Web Vitals, semántica y estructura limpia.</p>
+              <span class="badge">Rendimiento</span>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#componentes">Ver más</a></div>
+          </article>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-card">Copiar</button></div>
+            <pre><code id="snippet-card">&lt;article class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;div class="card-icon"&gt;💻&lt;/div&gt;
+    &lt;h3 class="card-title"&gt;Desarrollo web&lt;/h3&gt;
+    &lt;p class="card-text"&gt;Sitios rápidos y accesibles.&lt;/p&gt;
+    &lt;span class="badge"&gt;HTML · CSS · JS&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="card-footer"&gt;
+    &lt;a class="btn btn-outline btn-sm" href="#"&gt;Ver más&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">Etiquetas y avisos</h3>
+        <div class="cluster mb-4">
+          <span class="badge">Normal</span>
+          <span class="badge badge-accent">Acento</span>
+          <span class="badge badge-dot">Disponible</span>
+          <span class="tag">Etiqueta</span>
+        </div>
+        <div class="grid grid-2">
+          <div class="callout"><strong>Consejo</strong><p>Usa <code>.callout</code> para informar sin interrumpir.</p></div>
+          <div class="callout callout-warn"><strong>Atención</strong><p>Cambia el borde con <code>.callout-warn</code>.</p></div>
+        </div>
+
+        <h3 class="mt-6 mb-4">Tablas</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Servicio</th><th>Stack</th><th>Entrega</th></tr></thead>
+            <tbody>
+              <tr><td>Sitio web</td><td>HTML · CSS · JS</td><td>5 días</td></tr>
+              <tr><td>Chatbot</td><td>Node · OpenAI API</td><td>7 días</td></tr>
+              <tr><td>SEO técnico</td><td>Lighthouse</td><td>3 días</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted mt-4">Envuelve la tabla en <code>&lt;div class="table-wrap"&gt;</code> para que se desplace en móvil.</p>
+
+        <h3 class="mt-6 mb-4">Formularios</h3>
+        <form class="card" style="max-width:34rem" onsubmit="return false">
+          <div class="card-body">
+            <div class="field">
+              <label for="demo-nombre">Nombre</label>
+              <input class="input" id="demo-nombre" placeholder="Tu nombre">
+              <small>Escribe tu nombre completo.</small>
+            </div>
+            <div class="field">
+              <label for="demo-email">Email</label>
+              <input class="input" id="demo-email" type="email" placeholder="tu@email.com">
+            </div>
+            <div class="check"><input type="checkbox" id="demo-ok" checked><label for="demo-ok">Acepto la política de privacidad</label></div>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+          </div>
+        </form>
+
+        <h3 class="mt-6 mb-4">Bloques de código con copiar</h3>
+        <div class="code-block">
+          <div class="code-bar"><span>index.html</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-codigo">Copiar</button></div>
+          <pre><code id="snippet-codigo">&lt;link rel="stylesheet" href="amui.css"&gt;
+&lt;script src="amui.js"&gt;&lt;/script&gt;</code></pre>
+        </div>
+        <p class="small muted mt-4">El botón «Copiar» funciona gracias a <code>data-am-copy="#snippet-codigo"</code>.</p>
+
+        <h3 class="mt-6 mb-4">Detalles sueltos</h3>
+        <div class="cluster">
+          <span class="breadcrumb"><a href="#inicio">Inicio</a> / <span>Componentes</span></span>
+          <span class="divider"></span>
+          <span class="lang-switch"><a href="#amframe" aria-current="true">ES</a><a href="#amframe">EN</a></span>
+        </div>
+        <div class="cluster mt-4">
+          <div class="stat"><strong>13</strong><span>páginas</span></div>
+          <div class="stat"><strong>26</strong><span>archivos HTML</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="layout">
+      <div class="container">
+        <div class="section-title"><h2>4. Layout <span>rápido</span></h2></div>
+        <p class="section-intro">Cuatro clases resuelven casi cualquier maquetación:</p>
+        <div class="grid grid-2 mb-6">
+          <div class="callout callout-info"><strong><code>.container</code></strong><p>Ancho máximo y centrado. Ponlo dentro de cada sección.</p></div>
+          <div class="callout callout-info"><strong><code>.section</code></strong><p>Espaciado vertical entre bloques.</p></div>
+          <div class="callout callout-info"><strong><code>.grid</code></strong><p>Columnas automáticas y responsivas. Prueba <code>.grid-2</code>, <code>.grid-3</code>, <code>.grid-4</code>.</p></div>
+          <div class="callout callout-info"><strong><code>.stack</code> / <code>.cluster</code></strong><p>Apilar en columna o alinear en fila con <code>gap</code>.</p></div>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card"><div class="card-body"><span class="badge badge-accent">1</span><p class="card-text">Columna uno</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-accent">2</span><p class="card-text">Columna dos</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-accent">3</span><p class="card-text">Columna tres</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge badge-accent">4</span><p class="card-text">Columna cuatro</p></div></div>
+        </div>
+
+        <details class="am-details mt-6">
+          <summary>Ver código de esta rejilla</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-grid">Copiar</button></div>
+            <pre><code id="snippet-grid">&lt;section class="section"&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="grid grid-4"&gt;
+      &lt;div class="card"&gt;&lt;div class="card-body"&gt;...&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="card"&gt;&lt;div class="card-body"&gt;...&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="card"&gt;&lt;div class="card-body"&gt;...&lt;/div&gt;&lt;/div&gt;
+      &lt;div class="card"&gt;&lt;div class="card-body"&gt;...&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="amframe">
+      <div class="container">
+        <div class="section-title"><h2>5. ¿Y <span>amframe</span>?</h2></div>
+        <div class="callout callout-warn mb-6">
+          <strong>Importante: no lo necesitas para usar AMUI.</strong>
+          <p>AMUI es lo que usas para <em>hacer la web</em>. amframe es una herramienta opcional que construí para un caso concreto: publicar la misma página en español e inglés sin JavaScript. Si ahora mismo solo quieres crear páginas bonitas, puedes ignorar esta sección.</p>
+        </div>
+
+        <p class="mb-4">Dicho eso, va en palabras normales. amframe es unprograma pequeño que lee tus archivos <code>.html</code> y deja las páginas terminadas en una carpeta llamada <code>dist/</code>. Si un elemento tiene <code>data-en="..."</code> y <code>data-es="..."</code>, genera dos versiones: la española en la raíz y la inglesa en <code>/en/</code>. Así el idioma funciona aunque el navegador tenga JS desactivado y Google indexa las dos.</p>
+
+        <div class="grid grid-3 mb-6">
+          <div class="card"><div class="card-body"><span class="badge">build</span><h3 class="card-title">Generar</h3><p class="card-text">Crea <code>dist/</code> con todo listo para subir.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge">dev</span><h3 class="card-title">Ver en local</h3><p class="card-text">Abre <code>localhost:4321</code> y recarga al guardar.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge">check</span><h3 class="card-title">Revisar</h3><p class="card-text">Avisa de enlaces rotos, falta de <code>alt</code>, <code>title</code> o <code>description</code>.</p></div></div>
+        </div>
+
+        <div class="code-block">
+          <div class="code-bar"><span>terminal · desde la carpeta amdev</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-amframe">Copiar</button></div>
+          <pre><code id="snippet-amframe">node amframe/bin/am.mjs build --root amdev
+node amframe/bin/am.mjs check --root amdev
+node amframe/bin/am.mjs dev --root amdev</code></pre>
+        </div>
+
+        <div class="callout mt-6">
+          <strong>Resumen para no liarse</strong>
+          <p>Hoy puedes ignorar amframe. Tu sitio sigue como estaba: no modifiqué ninguna página. Cuando quieras publicar en dos idiomas, vuelves aquí. Y si quieres ver un ejemplo completo, está en <code>amframe/starter/</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="publicar">
+      <div class="container">
+        <div class="section-title"><h2>6. A <span>publicar</span></h2></div>
+        <div class="grid grid-2">
+          <div class="card"><div class="card-body"><span class="badge badge-accent">Opción A · recomendada ahora</span><h3 class="card-title">Página nueva con AMUI</h3><p class="card-text">Copia <code>plantilla.html</code>, cambia el texto, añade el <code>&lt;link&gt;</code> a <code>amui.css</code> y súbela con tu <code>publicar.sh</code> de siempre.</p></div></div>
+          <div class="card"><div class="card-body"><span class="badge">Opción B · más adelante</span><h3 class="card-title">Con amframe</h3><p class="card-text">Ejecuta <code>build</code> y publica la carpeta <code>dist/</code>. Tu <code>publicar.sh</code> actual publica la raíz, así que habría que ajustarlo.</p></div></div>
+        </div>
+        <p class="muted mt-6 text-center">Hecho con AMUI, sin frameworks de JavaScript. <span class="accent">♥</span> por amdev.</p>
+      </div>
+    </section>
+    <section class="section" id="extras">
+      <div class="container">
+        <div class="section-title"><h2>7. Más componentes <span>(tipo Bootstrap)</span></h2></div>
+        <p class="section-intro">Los añadí en un archivo aparte para no cargar lo que no usas. Siguen siendo los mismos colores: negro, grises, rojo y su versión clara. No hay azul, ámbar ni verde nuevo (el punto verde ya estaba en tu sitio).</p>
+
+        <div class="callout callout-info mb-6">
+          <strong>Cómo activarlos</strong>
+          <p>Añade <code>&lt;link rel="stylesheet" href="amui-components.css"&gt;</code> justo después de <code>amui.css</code>. Prueba el botón «Modo claro» de arriba: todo lo de abajo cambia solo.</p>
+        </div>
+
+        <h3 class="mt-6 mb-4">Grupo de botones y desplegable</h3>
+        <div class="cluster">
+          <div class="btn-group">
+            <button class="btn btn-ghost btn-sm" type="button">Izquierda</button>
+            <button class="btn btn-ghost btn-sm" type="button">Centro</button>
+            <button class="btn btn-ghost btn-sm" type="button">Derecha</button>
+          </div>
+          <details class="dropdown">
+            <summary class="btn btn-outline">Opciones ▾</summary>
+            <div class="dropdown-menu">
+              <a class="dropdown-item" href="#extras" aria-current="true">Editar</a>
+              <a class="dropdown-item" href="#extras">Duplicar</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="#extras">Eliminar</a>
+            </div>
+          </details>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-grupo">Copiar</button></div>
+            <pre><code id="snippet-grupo">&lt;div class="btn-group"&gt;
+  &lt;button class="btn btn-ghost btn-sm"&gt;Izquierda&lt;/button&gt;
+  &lt;button class="btn btn-ghost btn-sm"&gt;Centro&lt;/button&gt;
+  &lt;button class="btn btn-ghost btn-sm"&gt;Derecha&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;details class="dropdown"&gt;
+  &lt;summary class="btn btn-outline"&gt;Opciones ▾&lt;/summary&gt;
+  &lt;div class="dropdown-menu"&gt;
+    &lt;a class="dropdown-item" href="#"&gt;Editar&lt;/a&gt;
+    &lt;a class="dropdown-item" href="#"&gt;Duplicar&lt;/a&gt;
+    &lt;div class="dropdown-divider"&gt;&lt;/div&gt;
+    &lt;a class="dropdown-item" href="#"&gt;Eliminar&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/details&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">El desplegable usa <code>&lt;details&gt;</code>: funciona sin JavaScript.</p>
+        </details>
+
+        <h3 class="mt-6 mb-4">Lista agrupada y paginación</h3>
+        <div class="grid grid-2">
+          <div class="list-group">
+            <a class="list-group-item active" href="#extras">Inicio <span class="badge">Actual</span></a>
+            <a class="list-group-item" href="#extras">Servicios <small>3 items</small></a>
+            <a class="list-group-item" href="#extras">Cursos <span class="badge badge-accent">13</span></a>
+            <span class="list-group-item disabled">Próximamente <small>—</small></span>
+          </div>
+          <nav aria-label="Paginación de ejemplo">
+            <ul class="pagination">
+              <li class="page-item disabled"><a class="page-link" href="#extras" aria-disabled="true">‹</a></li>
+              <li class="page-item active"><a class="page-link" href="#extras" aria-current="page">1</a></li>
+              <li class="page-item"><a class="page-link" href="#extras">2</a></li>
+              <li class="page-item"><a class="page-link" href="#extras">3</a></li>
+              <li class="page-item"><a class="page-link" href="#extras">›</a></li>
+            </ul>
+          </nav>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-lista">Copiar</button></div>
+            <pre><code id="snippet-lista">&lt;div class="list-group"&gt;
+  &lt;a class="list-group-item active" href="#"&gt;Inicio &lt;span class="badge"&gt;Actual&lt;/span&gt;&lt;/a&gt;
+  &lt;a class="list-group-item" href="#"&gt;Servicios &lt;small&gt;3 items&lt;/small&gt;&lt;/a&gt;
+  &lt;span class="list-group-item disabled"&gt;Próximamente&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;ul class="pagination"&gt;
+  &lt;li class="page-item disabled"&gt;&lt;a class="page-link" href="#"&gt;‹&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="page-item active"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">Progreso, spinner y skeleton</h3>
+        <div class="stack">
+          <div class="progress" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de ejemplo">
+            <div class="progress-bar" style="--value: 65%"></div>
+          </div>
+          <div class="cluster">
+            <span class="spinner" role="status" aria-label="Cargando"></span>
+            <span class="muted small">Cargando…</span>
+          </div>
+          <div class="skeleton" style="height:0.8rem;width:60%"></div>
+          <div class="skeleton" style="height:0.8rem;width:40%"></div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-carga">Copiar</button></div>
+            <pre><code id="snippet-carga">&lt;div class="progress" role="progressbar" aria-valuenow="65"
+     aria-valuemin="0" aria-valuemax="100"&gt;
+  &lt;div class="progress-bar" style="--value: 65%"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;span class="spinner" role="status" aria-label="Cargando"&gt;&lt;/span&gt;
+&lt;div class="skeleton" style="height:.8rem;width:60%"&gt;&lt;/div&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">El valor se pone con la variable <code>--value</code>. Si cambias la variable con JS, la barra se anima sola.</p>
+        </details>
+
+        <h3 class="mt-6 mb-4">Acordeón y pestañas</h3>
+        <div class="grid grid-2">
+          <div class="accordion">
+            <details class="accordion-item" open>
+              <summary>¿Qué es AMUI?</summary>
+              <div class="accordion-body">Un archivo CSS con el estilo de amdev y clases listas para usar.</div>
+            </details>
+            <details class="accordion-item">
+              <summary>¿Necesito React?</summary>
+              <div class="accordion-body">No. Para páginas de contenido, HTML + CSS resuelven casi todo.</div>
+            </details>
+          </div>
+          <div class="tabs" data-am-tabs>
+            <div class="tab-list" role="tablist">
+              <button class="tab-btn" type="button" data-tab="panel-resumen" aria-selected="true">Resumen</button>
+              <button class="tab-btn" type="button" data-tab="panel-detalles" aria-selected="false">Detalles</button>
+            </div>
+            <div class="tab-panel" id="panel-resumen" role="tabpanel"><p class="muted small">Contenido del resumen. Las pestañas funcionan con <code>amui.js</code>.</p></div>
+            <div class="tab-panel" id="panel-detalles" role="tabpanel" hidden><p class="muted small">Contenido de detalles. Sin JS, se ve el primero.</p></div>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-tabs">Copiar</button></div>
+            <pre><code id="snippet-tabs">&lt;details class="accordion-item" open&gt;
+  &lt;summary&gt;¿Qué es AMUI?&lt;/summary&gt;
+  &lt;div class="accordion-body"&gt;Un archivo CSS con tu estilo.&lt;/div&gt;
+&lt;/details&gt;
+
+&lt;div class="tabs" data-am-tabs&gt;
+  &lt;div class="tab-list" role="tablist"&gt;
+    &lt;button class="tab-btn" data-tab="panel-a" aria-selected="true"&gt;A&lt;/button&gt;
+    &lt;button class="tab-btn" data-tab="panel-b" aria-selected="false"&gt;B&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tab-panel" id="panel-a"&gt;...&lt;/div&gt;
+  &lt;div class="tab-panel" id="panel-b" hidden&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">Modal, aviso y alerta cerrable</h3>
+        <div class="cluster">
+          <button class="btn btn-primary" type="button" data-am-open="#demo-modal">Abrir modal</button>
+          <button class="btn btn-outline" type="button" data-am-toast="Guardado correctamente">Mostrar aviso</button>
+          <button class="btn btn-ghost" type="button" data-tooltip="Se hace con CSS">Tooltip</button>
+        </div>
+        <div class="alert alert-accent alert-dismissible mt-4" role="status">
+          <strong>Aviso de ejemplo</strong>
+          <p>Este aviso se puede cerrar con la X.</p>
+          <button class="btn-close" type="button" data-am-dismiss aria-label="Cerrar aviso">×</button>
+        </div>
+        <dialog class="modal" id="demo-modal" aria-labelledby="demo-modal-title">
+          <div class="modal-header">
+            <h3 class="modal-title" id="demo-modal-title">Título del modal</h3>
+            <button class="btn-close" type="button" data-am-close aria-label="Cerrar">×</button>
+          </div>
+          <div class="modal-body"><p>Usa el <code>&lt;dialog&gt;</code> nativo: accesible por teclado y con <kbd>Esc</kbd>.</p></div>
+          <div class="modal-footer">
+            <button class="btn btn-ghost" type="button" data-am-close>Cancelar</button>
+            <button class="btn btn-primary" type="button" data-am-close>Aceptar</button>
+          </div>
+        </dialog>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-modal">Copiar</button></div>
+            <pre><code id="snippet-modal">&lt;button class="btn btn-primary" data-am-open="#mi-modal"&gt;Abrir&lt;/button&gt;
+&lt;button class="btn btn-outline" data-am-toast="Guardado"&gt;Aviso&lt;/button&gt;
+
+&lt;dialog class="modal" id="mi-modal"&gt;
+  &lt;div class="modal-header"&gt;
+    &lt;h3 class="modal-title"&gt;Título&lt;/h3&gt;
+    &lt;button class="btn-close" data-am-close aria-label="Cerrar"&gt;×&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="modal-body"&gt;Contenido.&lt;/div&gt;
+  &lt;div class="modal-footer"&gt;
+    &lt;button class="btn btn-primary" data-am-close&gt;Aceptar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">Input group y tabla rayada</h3>
+        <div class="grid grid-2">
+          <div class="input-group">
+            <span class="input-group-addon">@</span>
+            <input class="input" type="email" placeholder="usuario" aria-label="Usuario">
+            <button class="btn btn-primary" type="button">Enviar</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table table-striped table-hover table-sm">
+              <thead><tr><th>Item</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>HTML</td><td><span class="badge badge-accent">Listo</span></td></tr>
+                <tr><td>CSS</td><td><span class="badge">Listo</span></td></tr>
+                <tr><td>JS</td><td><span class="badge">Listo</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-input">Copiar</button></div>
+            <pre><code id="snippet-input">&lt;div class="input-group"&gt;
+  &lt;span class="input-group-addon"&gt;@&lt;/span&gt;
+  &lt;input class="input" type="email" placeholder="usuario"&gt;
+  &lt;button class="btn btn-primary"&gt;Enviar&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;table class="table table-striped table-hover table-sm"&gt;...&lt;/table&gt;</code></pre>
+          </div>
+        </details>
+
+        <div class="callout mt-6">
+          <strong>También incluidos</strong>
+          <p><code>.ratio</code> para vídeos y mapas responsive, <code>.card-img-top</code>, <code>.alert-success</code>, <code>.alert-neutral</code>, <code>.table-hover</code> y <code>.table-sm</code>. Todos con la misma paleta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="datos">
+      <div class="container">
+        <div class="section-title"><h2>8. Datos <span>y gráficos</span></h2></div>
+        <p class="section-intro">Diez componentes visuales nuevos. No hay Chart.js, ni D3, ni imágenes externas: son HTML, CSS y un poco de SVG inline. Todo sigue usando tus colores y cambia solo con el modo claro.</p>
+
+        <div class="callout callout-info mb-6">
+          <strong>Cómo activarlos</strong>
+          <p>Añade <code>&lt;link rel="stylesheet" href="amui-data.css"&gt;</code> después de los otros dos CSS. No hay nuevo JavaScript: las barras se animan con CSS y respetan <code>prefers-reduced-motion</code>.</p>
+        </div>
+
+        <h3 class="mt-6 mb-4">1 · Imágenes con pie y galería</h3>
+        <div class="gallery">
+          <figure class="figure">
+            <div class="figure-media" role="img" aria-label="Imagen de ejemplo 1">IMAGEN 01</div>
+            <figcaption><strong>wdevAI</strong><span>IDE web con IA · 800 × 450</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-media" role="img" aria-label="Imagen de ejemplo 2">IMAGEN 02</div>
+            <figcaption><strong>GASO</strong><span>Inventario y mapa · 800 × 450</span></figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="figure-media" role="img" aria-label="Imagen de ejemplo 3">IMAGEN 03</div>
+            <figcaption><strong>Web finora</strong><span>Portal financiero · 800 × 450</span></figcaption>
+          </figure>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-figura">Copiar</button></div>
+            <pre><code id="snippet-figura">&lt;div class="gallery"&gt;
+  &lt;figure class="figure"&gt;
+    &lt;img src="https://ejemplo.com/proyecto.webp" alt="Vista previa del proyecto" loading="lazy"&gt;
+    &lt;figcaption&gt;
+      &lt;strong&gt;wdevAI&lt;/strong&gt;
+      &lt;span&gt;IDE web con IA&lt;/span&gt;
+    &lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/div&gt;
+
+&lt;!-- Sin archivo aún: &lt;div class="figure-media"&gt;IMAGEN 01&lt;/div&gt; --&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">2 · Nube de logos</h3>
+        <div class="logo-cloud" aria-label="Proyectos y marcas">
+          <span class="logo-item is-accent"><span class="logo-mark">a</span>amdev</span>
+          <span class="logo-item"><span class="logo-mark">W</span>wdevAI</span>
+          <span class="logo-item"><span class="logo-mark">G</span>GASO</span>
+          <span class="logo-item"><span class="logo-mark">F</span>finora</span>
+          <span class="logo-item"><span class="logo-mark">c</span>comercial</span>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-logo">Copiar</button></div>
+            <pre><code id="snippet-logo">&lt;div class="logo-cloud" aria-label="Clientes"&gt;
+  &lt;span class="logo-item is-accent"&gt;
+    &lt;span class="logo-mark"&gt;a&lt;/span&gt;amdev
+  &lt;/span&gt;
+  &lt;span class="logo-item"&gt;
+    &lt;span class="logo-mark"&gt;W&lt;/span&gt;wdevAI
+  &lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">También puedes poner <code>&lt;img&gt;</code> dentro de <code>.logo-item</code>: se alinea y se atenúa igual.</p>
+        </details>
+
+        <h3 class="mt-6 mb-4">3 · Tabla de base de datos</h3>
+        <div class="schema">
+          <div class="schema-head"><strong>usuarios</strong><span class="badge badge-accent">4 campos</span><code>MySQL 8</code></div>
+          <div class="table-wrap" style="border:0;border-radius:0">
+            <table>
+              <thead><tr><th>Campo</th><th>Tipo</th><th>Nulo</th><th>Clave</th></tr></thead>
+              <tbody>
+                <tr><td>id</td><td class="type">BIGINT</td><td>NO</td><td><span class="key key-primary">PK</span></td></tr>
+                <tr><td>email</td><td class="type">VARCHAR(255)</td><td>NO</td><td><span class="key">UNIQUE</span></td></tr>
+                <tr><td>empresa_id</td><td class="type">BIGINT</td><td>SÍ</td><td><span class="key key-foreign">FK</span></td></tr>
+                <tr><td>creado_at</td><td class="type">TIMESTAMP</td><td>NO</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-schema">Copiar</button></div>
+            <pre><code id="snippet-schema">&lt;div class="schema"&gt;
+  &lt;div class="schema-head"&gt;
+    &lt;strong&gt;usuarios&lt;/strong&gt;
+    &lt;span class="badge badge-accent"&gt;4 campos&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Campo&lt;/th&gt;&lt;th&gt;Tipo&lt;/th&gt;&lt;th&gt;Clave&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;id&lt;/td&gt;&lt;td class="type"&gt;BIGINT&lt;/td&gt;
+          &lt;td&gt;&lt;span class="key key-primary"&gt;PK&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;empresa_id&lt;/td&gt;&lt;td class="type"&gt;BIGINT&lt;/td&gt;
+          &lt;td&gt;&lt;span class="key key-foreign"&gt;FK&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">4 · Gráficos de barras</h3>
+        <div class="chart-grid">
+          <div class="chart-card">
+            <h3>Ventas por mes</h3>
+            <div class="bar-chart" role="img" aria-label="Ventas: ene 85, feb 62, mar 48, abr 30">
+              <div class="bar-row"><span class="bar-label">Ene</span><div class="bar-track"><div class="bar-fill" style="--value:85%"></div></div><span class="bar-value">85</span></div>
+              <div class="bar-row"><span class="bar-label">Feb</span><div class="bar-track"><div class="bar-fill" style="--value:62%"></div></div><span class="bar-value">62</span></div>
+              <div class="bar-row"><span class="bar-label">Mar</span><div class="bar-track"><div class="bar-fill" style="--value:48%"></div></div><span class="bar-value">48</span></div>
+              <div class="bar-row"><span class="bar-label">Abr</span><div class="bar-track"><div class="bar-fill" style="--value:30%"></div></div><span class="bar-value">30</span></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Visitas por día</h3>
+            <div class="bar-plot" role="img" aria-label="Visitas: lunes 40, martes 70, miércoles 55, jueves 90">
+              <div class="bar-col"><div class="bar" style="--value:40%"></div><small>Lun</small></div>
+              <div class="bar-col"><div class="bar" style="--value:70%"></div><small>Mar</small></div>
+              <div class="bar-col"><div class="bar" style="--value:55%"></div><small>Mié</small></div>
+              <div class="bar-col"><div class="bar" style="--value:90%"></div><small>Jue</small></div>
+            </div>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-barras">Copiar</button></div>
+            <pre><code id="snippet-barras">&lt;div class="bar-chart" role="img" aria-label="Ventas por mes"&gt;
+  &lt;div class="bar-row"&gt;
+    &lt;span class="bar-label"&gt;Ene&lt;/span&gt;
+    &lt;div class="bar-track"&gt;&lt;div class="bar-fill" style="--value:85%"&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;span class="bar-value"&gt;85&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="bar-plot" role="img" aria-label="Visitas por día"&gt;
+  &lt;div class="bar-col"&gt;&lt;div class="bar" style="--value:70%"&gt;&lt;/div&gt;&lt;small&gt;Mar&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">El valor va en <code>--value</code>. Las clases <code>.bar-row:nth-child(n)</code> y <code>.bar-col:nth-child(even)</code> alternan entre rojo, rojo claro, gris y un tono mezclado.</p>
+        </details>
+
+        <h3 class="mt-6 mb-4">5 · Rutas y esquema de flujo</h3>
+        <div class="chart-grid">
+          <ol class="route">
+            <li class="route-step done"><span class="route-dot">1</span><div><strong>Brief</strong><small>Completado · día 1</small></div></li>
+            <li class="route-step done"><span class="route-dot">2</span><div><strong>Diseño</strong><small>Completado · día 3</small></div></li>
+            <li class="route-step active"><span class="route-dot">3</span><div><strong>Desarrollo</strong><small>En curso · día 7</small></div></li>
+            <li class="route-step"><span class="route-dot">4</span><div><strong>Publicación</strong><small>Pendiente</small></div></li>
+          </ol>
+          <div class="chart-card">
+            <h3>Ruta compacta</h3>
+            <ol class="route route-horizontal">
+              <li class="route-step done"><span class="route-dot">1</span><strong>HTML</strong></li>
+              <li class="route-step active"><span class="route-dot">2</span><strong>CSS</strong></li>
+              <li class="route-step"><span class="route-dot">3</span><strong>JS</strong></li>
+            </ol>
+            <div class="flow mt-6" role="group" aria-label="Flujo de trabajo">
+              <span class="flow-node">Idea</span><span class="flow-arrow">→</span>
+              <span class="flow-node is-accent">Diseño</span><span class="flow-arrow">→</span>
+              <span class="flow-node">Código</span><span class="flow-arrow">→</span>
+              <span class="flow-node is-muted">Pruebas</span>
+            </div>
+            <div class="flow-branch mt-4">
+              <div class="flow"><span class="flow-node is-accent">Validar</span><span class="flow-arrow">→</span><span class="flow-node">Sí: publicar</span></div>
+              <div class="flow-branch-row"><span class="flow-node">No: corregir</span><span class="flow-arrow">↺</span></div>
+            </div>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-ruta">Copiar</button></div>
+            <pre><code id="snippet-ruta">&lt;ol class="route"&gt;
+  &lt;li class="route-step done"&gt;
+    &lt;span class="route-dot"&gt;1&lt;/span&gt;
+    &lt;div&gt;&lt;strong&gt;Brief&lt;/strong&gt;&lt;small&gt;Completado&lt;/small&gt;&lt;/div&gt;
+  &lt;/li&gt;
+  &lt;li class="route-step active"&gt;...&lt;/li&gt;
+  &lt;li class="route-step"&gt;...&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;div class="flow" role="group" aria-label="Flujo"&gt;
+  &lt;span class="flow-node"&gt;Idea&lt;/span&gt;
+  &lt;span class="flow-arrow"&gt;→&lt;/span&gt;
+  &lt;span class="flow-node is-accent"&gt;Diseño&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">6 · Grafo de nodos</h3>
+        <div class="chart-card">
+          <div class="graph" role="img" aria-label="Grafo con cinco nodos conectados">
+            <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="graph-edge is-main" d="M160 40 L260 80 M260 80 L160 120 M160 120 L60 80 M60 80 L160 40 M60 80 L260 80"/>
+              <circle class="graph-node is-accent" cx="160" cy="40" r="18"/>
+              <circle class="graph-node" cx="260" cy="80" r="16"/>
+              <circle class="graph-node" cx="160" cy="120" r="16"/>
+              <circle class="graph-node" cx="60" cy="80" r="16"/>
+              <circle class="graph-node" cx="160" cy="80" r="13"/>
+              <text class="graph-label" x="160" y="40">A</text>
+              <text class="graph-label" x="260" y="80">B</text>
+              <text class="graph-label" x="160" y="120">C</text>
+              <text class="graph-label" x="60" y="80">D</text>
+              <text class="graph-label" x="160" y="80">E</text>
+            </svg>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-grafo">Copiar</button></div>
+            <pre><code id="snippet-grafo">&lt;div class="graph" role="img" aria-label="Grafo de ejemplo"&gt;
+  &lt;svg viewBox="0 0 320 160" aria-hidden="true"&gt;
+    &lt;path class="graph-edge is-main" d="M160 40 L260 80 M60 80 L160 40"/&gt;
+    &lt;circle class="graph-node is-accent" cx="160" cy="40" r="18"/&gt;
+    &lt;circle class="graph-node" cx="260" cy="80" r="16"/&gt;
+    &lt;text class="graph-label" x="160" y="40"&gt;A&lt;/text&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">Los <code>.graph-edge</code>, <code>.graph-node</code> y <code>.graph-label</code> cogen el color de las variables: en modo claro se redibujan solos.</p>
+        </details>
+
+        <h3 class="mt-6 mb-4">7 · Fórmulas más usadas</h3>
+        <div class="formula-set">
+          <div class="formula"><span class="formula-label">Geometría</span><code>A = π r²</code><span class="formula-note">Área del círculo · r = radio</span></div>
+          <div class="formula"><span class="formula-label">Pitágoras</span><code>a² + b² = c²</code><span class="formula-note">Triángulo rectángulo</span></div>
+          <div class="formula"><span class="formula-label">Estadística</span><code>x̄ = Σx / n</code><span class="formula-note">Media aritmética</span></div>
+          <div class="formula"><span class="formula-label">Recta</span><code>m = (y₂ − y₁) / (x₂ − x₁)</code><span class="formula-note">Pendiente</span></div>
+          <div class="formula"><span class="formula-label">Finanzas</span><code>A = P(1 + r)ⁿ</code><span class="formula-note">Interés compuesto</span></div>
+          <div class="formula"><span class="formula-label">Distancia</span><code>d = √((x₂ − x₁)² + (y₂ − y₁)²)</code><span class="formula-note">Dos puntos</span></div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-formula">Copiar</button></div>
+            <pre><code id="snippet-formula">&lt;div class="formula-set"&gt;
+  &lt;div class="formula"&gt;
+    &lt;span class="formula-label"&gt;Geometría&lt;/span&gt;
+    &lt;code&gt;A = π r&lt;sup&gt;2&lt;/sup&gt;&lt;/code&gt;
+    &lt;span class="formula-note"&gt;Área del círculo&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="formula"&gt;
+    &lt;span class="formula-label"&gt;Pendiente&lt;/span&gt;
+    &lt;code&gt;m = (y&lt;sub&gt;2&lt;/sub&gt; − y&lt;sub&gt;1&lt;/sub&gt;) / (x&lt;sub&gt;2&lt;/sub&gt; − x&lt;sub&gt;1&lt;/sub&gt;)&lt;/code&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+
+        <h3 class="mt-6 mb-4">8 · Sparkline y anillo de progreso</h3>
+        <div class="chart-grid">
+          <div class="sparkline">
+            <div class="sparkline-head"><strong>Visitas</strong><span class="badge badge-accent">+18%</span></div>
+            <span class="sparkline-value">12.480</span>
+            <svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true">
+              <path class="sparkline-area" d="M0 30 L20 24 L40 26 L60 14 L80 18 L100 6 L120 10 L120 36 L0 36 Z"/>
+              <path class="sparkline-line" d="M0 30 L20 24 L40 26 L60 14 L80 18 L100 6 L120 10"/>
+            </svg>
+          </div>
+          <div class="chart-card">
+            <h3>Avance del proyecto</h3>
+            <div class="donut-row">
+              <div class="donut" style="--pct:72" role="img" aria-label="72 por ciento completado">
+                <div class="donut-content"><span class="donut-value">72%</span><span class="donut-label">Completado</span></div>
+              </div>
+              <div class="donut" style="--pct:45" role="img" aria-label="45 por ciento completado">
+                <div class="donut-content"><span class="donut-value">45%</span><span class="donut-label">QA</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <details class="am-details mt-4">
+          <summary>Ver código</summary>
+          <div class="code-block mt-4">
+            <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-spark">Copiar</button></div>
+            <pre><code id="snippet-spark">&lt;div class="sparkline"&gt;
+  &lt;div class="sparkline-head"&gt;&lt;strong&gt;Visitas&lt;/strong&gt;&lt;span class="badge badge-accent"&gt;+18%&lt;/span&gt;&lt;/div&gt;
+  &lt;span class="sparkline-value"&gt;12.480&lt;/span&gt;
+  &lt;svg viewBox="0 0 120 36" preserveAspectRatio="none" aria-hidden="true"&gt;
+    &lt;path class="sparkline-area" d="M0 30 L20 24 L120 10 L120 36 L0 36 Z"/&gt;
+    &lt;path class="sparkline-line" d="M0 30 L20 24 L120 10"/&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;div class="donut" style="--pct:72" role="img" aria-label="72 por ciento"&gt;
+  &lt;div class="donut-content"&gt;
+    &lt;span class="donut-value"&gt;72%&lt;/span&gt;
+    &lt;span class="donut-label"&gt;Completado&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+          <p class="small muted mt-4">El anillo es un <code>conic-gradient</code> con <code>--pct</code>. Para el sparkline, cambia los puntos del <code>path</code> con tus datos.</p>
+        </details>
+
+        <div class="callout mt-6">
+          <strong>Los 10 de un vistazo</strong>
+          <p><code>.figure</code> / <code>.gallery</code>, <code>.logo-cloud</code>, <code>.schema</code>, <code>.bar-chart</code> y <code>.bar-plot</code>, <code>.route</code>, <code>.flow</code>, <code>.graph</code>, <code>.formula-set</code>, <code>.sparkline</code> y <code>.donut</code>. La ruta y el flujo cuentan como dos, así que hay diez bloques visuales distintos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interactivos">
+      <div class="container">
+        <div class="section-title"><h2>9. Interactivos <span>organizados por grupos</span></h2></div>
+        <p class="section-intro">Ideas tomadas de Radix, Shoelace y Mantine, pero escritas aquí con HTML, CSS y JavaScript propio. La barra de abajo abre menús por grupos para que no tengas que recorrer toda la página.</p>
+
+        <div class="callout callout-info mb-6">
+          <strong>Cómo activarlos</strong>
+          <p>Añade <code>&lt;link rel="stylesheet" href="amui-interactive.css"&gt;</code> después de los otros CSS. El comportamiento ya está dentro de <code>amui.js</code>. La barra de navegación de ejemplo ya no se desplaza: es estática por defecto; si la quieres fija, añade <code>class="navbar is-sticky"</code>.</p>
+        </div>
+
+        <div class="component-toolbar" aria-label="Organización de componentes interactivos">
+          <span class="component-toolbar-label">Ir a</span>
+          <div class="float">
+            <button class="btn btn-ghost btn-sm" type="button" data-am-float aria-expanded="false">Navegación ▾</button>
+            <div class="float-panel" role="menu">
+              <a class="menu-item" href="#g-navegacion" role="menuitem">1 · Navbar, cajón y ventana</a>
+              <a class="menu-item" href="#g-popups" role="menuitem">2 · Popups y menús</a>
+              <a class="menu-item" href="#g-seleccion" role="menuitem">3 · Select y combobox</a>
+            </div>
+          </div>
+          <div class="float">
+            <button class="btn btn-ghost btn-sm" type="button" data-am-float aria-expanded="false">Contenido ▾</button>
+            <div class="float-panel" role="menu">
+              <a class="menu-item" href="#g-ventanas" role="menuitem">4 · Diálogo y hoja</a>
+              <a class="menu-item" href="#g-vistas" role="menuitem">5 · Carrusel y acordeón</a>
+              <a class="menu-item" href="#g-listas" role="menuitem">6 · Listas</a>
+            </div>
+          </div>
+          <div class="float">
+            <button class="btn btn-ghost btn-sm" type="button" data-am-float aria-expanded="false">Interacción ▾</button>
+            <div class="float-panel" role="menu">
+              <a class="menu-item" href="#g-comandos" role="menuitem">7 · Comandos y avisos</a>
+              <a class="menu-item" href="#g-controles" role="menuitem">8 · Controles</a>
+              <a class="menu-item" href="#g-utilidades" role="menuitem">9 · Utilidades</a>
+            </div>
+          </div>
+          <div class="float">
+            <button class="btn btn-outline btn-sm" type="button" data-am-float aria-expanded="false">Pack final ▾</button>
+            <div class="float-panel" role="menu">
+              <a class="menu-item" href="#g-final" role="menuitem">10 · Los 10 elementos restantes</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-block" id="g-navegacion">
+          <div class="group-head">
+            <span class="group-num">1</span>
+            <h3>Navegación</h3>
+            <p class="group-desc">Barra, cajón lateral y ventana arrastrable.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Navbar</h3>
+              <div class="navbar">
+                <span class="navbar-brand">am<span style="color:var(--am-accent)">ui</span></span>
+                <nav class="navbar-links" id="mini-nav" aria-label="Navegación de ejemplo">
+                  <a href="#interactivos" aria-current="page">Inicio</a>
+                  <a href="#interactivos">Servicios</a>
+                  <a href="#interactivos">Contacto</a>
+                </nav>
+                <div class="navbar-actions">
+                  <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#mini-nav" aria-controls="mini-nav" aria-expanded="false" aria-label="Abrir menú">☰</button>
+                </div>
+              </div>
+              <p class="small muted mt-4">Ahora es estática. Añade <code>is-sticky</code> solo si quieres que se quede arriba.</p>
+            </div>
+            <div class="chart-card">
+              <h3>Cajón lateral</h3>
+              <div class="cluster">
+                <button class="btn btn-primary btn-sm" type="button" data-am-drawer-open="#demo-drawer" aria-controls="demo-drawer" aria-expanded="false">Abrir cajón</button>
+              </div>
+              <p class="small muted mt-4">Se cierra con la X, con Escape o pulsando fuera.</p>
+            </div>
+            <div class="chart-card">
+              <h3>Ventana flotante</h3>
+              <div class="window-stage">
+                <div class="window" data-am-window>
+                  <div class="window-head">
+                    <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="window-title">panel.html</span>
+                    <button class="btn-close" type="button" data-am-window-close aria-label="Cerrar ventana"></button>
+                  </div>
+                  <div class="window-body">Agarra la barra gris y muéveme por el recuadro.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-nav">Copiar</button></div>
+              <pre><code id="snippet-int-nav">&lt;!-- Navbar estática; añade is-sticky para fijarla --&gt;
+&lt;div class="navbar"&gt;
+  &lt;span class="navbar-brand"&gt;amui&lt;/span&gt;
+  &lt;nav class="navbar-links" id="menu-demo"&gt;
+    &lt;a href="#" aria-current="page"&gt;Inicio&lt;/a&gt;
+    &lt;a href="#"&gt;Servicios&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;div class="navbar-actions"&gt;
+    &lt;button data-am-menu="#menu-demo" aria-expanded="false"&gt;☰&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Cajón lateral --&gt;
+&lt;button data-am-drawer-open="#drawer" aria-expanded="false"&gt;Abrir&lt;/button&gt;
+&lt;aside class="nav-drawer" id="drawer"&gt;
+  &lt;div class="drawer-head"&gt;
+    &lt;strong&gt;Menú&lt;/strong&gt;
+    &lt;button data-am-drawer-close&gt;✕&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;nav class="drawer-links"&gt;&lt;a href="#"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;
+&lt;/aside&gt;
+
+&lt;!-- Ventana arrastrable --&gt;
+&lt;div class="window-stage"&gt;
+  &lt;div class="window" data-am-window&gt;
+    &lt;div class="window-head"&gt;Título&lt;/div&gt;
+    &lt;div class="window-body"&gt;Contenido&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-popups">
+          <div class="group-head">
+            <span class="group-num">2</span>
+            <h3>Popups y menús</h3>
+            <p class="group-desc">Cuatro formas de mostrar información o acciones sin salir de la página.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Popover</h3>
+              <div class="float">
+                <button class="btn btn-outline btn-sm" type="button" data-am-float aria-expanded="false">Ver detalle</button>
+                <div class="float-panel popover">
+                  <div class="popover-title">Detalle rápido</div>
+                  <p class="popover-text">Panel flotante anclado al botón. Se cierra al pulsar fuera.</p>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Menú desplegable</h3>
+              <div class="float">
+                <button class="btn btn-outline btn-sm" type="button" data-am-float aria-expanded="false">Acciones ▾</button>
+                <div class="float-panel">
+                  <button class="menu-item" type="button">Editar <kbd>⌘E</kbd></button>
+                  <div class="menu-divider"></div>
+                  <button class="menu-item" type="button">Archivar <kbd>⌘A</kbd></button>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Confirmación</h3>
+              <div class="float">
+                <button class="btn btn-outline btn-sm" type="button" data-am-float aria-expanded="false">Eliminar</button>
+                <div class="float-panel popover">
+                  <p class="popover-text">¿Seguro que quieres borrarlo?</p>
+                  <div class="popconfirm-actions">
+                    <button class="btn btn-ghost btn-sm" type="button" data-am-popconfirm-cancel>Cancelar</button>
+                    <button class="btn btn-primary btn-sm" type="button" data-am-popconfirm="Elemento eliminado">Sí, borrar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Menú contextual</h3>
+              <div class="context-area" data-am-context="#demo-context">Haz clic derecho aquí</div>
+            </div>
+          </div>
+          <div class="float-panel context-menu" id="demo-context" role="menu">
+            <button class="menu-item" type="button" role="menuitem">Copiar</button>
+            <button class="menu-item" type="button" role="menuitem">Pegar</button>
+            <div class="menu-divider"></div>
+            <button class="menu-item" type="button" role="menuitem">Propiedades</button>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-float">Copiar</button></div>
+              <pre><code id="snippet-int-float">&lt;div class="float"&gt;
+  &lt;button data-am-float aria-expanded="false"&gt;Acciones ▾&lt;/button&gt;
+  &lt;div class="float-panel"&gt;
+    &lt;button class="menu-item" type="button"&gt;Editar &lt;kbd&gt;⌘E&lt;/kbd&gt;&lt;/button&gt;
+    &lt;button class="menu-item" type="button"&gt;Archivar &lt;kbd&gt;⌘A&lt;/kbd&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="float"&gt;
+  &lt;button data-am-float aria-expanded="false"&gt;Eliminar&lt;/button&gt;
+  &lt;div class="float-panel popover"&gt;
+    &lt;button data-am-popconfirm-cancel&gt;Cancelar&lt;/button&gt;
+    &lt;button data-am-popconfirm="Borrado"&gt;Sí, borrar&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="context-area" data-am-context="#menu-contextual"&gt;Clic derecho aquí&lt;/div&gt;
+&lt;div class="float-panel context-menu" id="menu-contextual" role="menu"&gt;
+  &lt;button class="menu-item" role="menuitem"&gt;Copiar&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-seleccion">
+          <div class="group-head">
+            <span class="group-num">3</span>
+            <h3>Selección</h3>
+            <p class="group-desc">Select personalizado y combobox con búsqueda.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Select personalizado</h3>
+              <div class="float" data-am-select>
+                <button class="select-trigger" type="button" data-am-select-trigger data-am-float aria-expanded="false">
+                  <span data-am-select-label>Elige lenguaje</span><span aria-hidden="true">▾</span>
+                </button>
+                <input type="hidden" data-am-select-value name="lenguaje">
+                <div class="float-panel" role="listbox">
+                  <button class="select-option" type="button" role="option" data-am-select-option data-value="php" aria-selected="false">PHP</button>
+                  <button class="select-option" type="button" role="option" data-am-select-option data-value="node" aria-selected="false">Node.js</button>
+                  <button class="select-option" type="button" role="option" data-am-select-option data-value="python" aria-selected="false">Python</button>
+                </div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Combobox con búsqueda</h3>
+              <div class="combobox" data-am-combobox>
+                <input class="input" type="text" data-am-combobox-input placeholder="Busca un servicio…" autocomplete="off" role="combobox" aria-expanded="false" aria-label="Buscar servicio">
+                <input type="hidden" data-am-combobox-value>
+                <div class="combobox-list" role="listbox">
+                  <button class="combobox-option" type="button" role="option" data-am-combobox-option data-value="web">Desarrollo web</button>
+                  <button class="combobox-option" type="button" role="option" data-am-combobox-option data-value="ia">Integración de IA</button>
+                  <button class="combobox-option" type="button" role="option" data-am-combobox-option data-value="seo">SEO y velocidad</button>
+                  <button class="combobox-option" type="button" role="option" data-am-combobox-option data-value="soporte">Soporte mensual</button>
+                  <p class="combobox-empty" hidden>Sin resultados</p>
+                </div>
+              </div>
+              <p class="small muted mt-4">Escribe «web» y usa ↑ ↓ y Enter.</p>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-select">Copiar</button></div>
+              <pre><code id="snippet-int-select">&lt;div class="float" data-am-select&gt;
+  &lt;button class="select-trigger" data-am-select-trigger data-am-float aria-expanded="false"&gt;
+    &lt;span data-am-select-label&gt;Elige lenguaje&lt;/span&gt; &lt;span&gt;▾&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;input type="hidden" data-am-select-value name="lenguaje"&gt;
+  &lt;div class="float-panel" role="listbox"&gt;
+    &lt;button class="select-option" data-am-select-option data-value="php"&gt;PHP&lt;/button&gt;
+    &lt;button class="select-option" data-am-select-option data-value="node"&gt;Node.js&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="combobox" data-am-combobox&gt;
+  &lt;input class="input" data-am-combobox-input placeholder="Buscar…" role="combobox"&gt;
+  &lt;input type="hidden" data-am-combobox-value&gt;
+  &lt;div class="combobox-list" role="listbox"&gt;
+    &lt;button class="combobox-option" data-am-combobox-option data-value="web"&gt;Desarrollo web&lt;/button&gt;
+    &lt;button class="combobox-option" data-am-combobox-option data-value="ia"&gt;Integración de IA&lt;/button&gt;
+    &lt;p class="combobox-empty" hidden&gt;Sin resultados&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-ventanas">
+          <div class="group-head">
+            <span class="group-num">4</span>
+            <h3>Ventanas</h3>
+            <p class="group-desc">Diálogo centrado y hoja lateral con el elemento nativo <code>&lt;dialog&gt;</code>.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Cuadro de diálogo</h3>
+              <div class="cluster">
+                <button class="btn btn-primary btn-sm" type="button" data-am-open="#demo-dialog">Abrir diálogo</button>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Hoja lateral</h3>
+              <div class="cluster">
+                <button class="btn btn-outline btn-sm" type="button" data-am-open="#demo-sheet">Abrir hoja</button>
+              </div>
+            </div>
+          </div>
+          <dialog class="modal" id="demo-dialog">
+            <div class="modal-header">
+              <strong class="modal-title">Confirmar cambios</strong>
+              <button class="btn-close" type="button" data-am-close aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+              <div class="dialog-icon mb-4" aria-hidden="true">✓</div>
+              <p>Tu contenido va aquí. Es un <code>&lt;dialog&gt;</code> nativo: funciona con teclado y cierra con Escape.</p>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-ghost btn-sm" type="button" data-am-close>Cancelar</button>
+              <button class="btn btn-primary btn-sm" type="button" data-am-close>Entendido</button>
+            </div>
+          </dialog>
+          <dialog class="sheet" id="demo-sheet">
+            <div class="sheet-header">
+              <strong>Detalle del proyecto</strong>
+              <button class="btn-close" type="button" data-am-close aria-label="Cerrar"></button>
+            </div>
+            <div class="sheet-body">
+              <p>La hoja entra desde el lateral y deja el fondo desenfocado.</p>
+              <div class="stack mt-4">
+                <div class="file-item">Cliente · amdev</div>
+                <div class="file-item">Estado · En curso</div>
+                <div class="file-item">Entrega · 15 diciembre</div>
+              </div>
+            </div>
+            <div class="sheet-footer">
+              <button class="btn btn-outline btn-sm" type="button" data-am-close>Cerrar</button>
+              <button class="btn btn-primary btn-sm" type="button" data-am-close>Guardar</button>
+            </div>
+          </dialog>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-dialog">Copiar</button></div>
+              <pre><code id="snippet-int-dialog">&lt;button data-am-open="#dialog"&gt;Abrir diálogo&lt;/button&gt;
+&lt;dialog class="modal" id="dialog"&gt;
+  &lt;div class="modal-header"&gt;
+    &lt;strong class="modal-title"&gt;Confirmar cambios&lt;/strong&gt;
+    &lt;button class="btn-close" data-am-close&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="modal-body"&gt;Contenido del diálogo.&lt;/div&gt;
+  &lt;div class="modal-footer"&gt;
+    &lt;button data-am-close&gt;Cancelar&lt;/button&gt;
+    &lt;button class="btn btn-primary" data-am-close&gt;Entendido&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;button data-am-open="#sheet"&gt;Abrir hoja&lt;/button&gt;
+&lt;dialog class="sheet" id="sheet"&gt;
+  &lt;div class="sheet-header"&gt;
+    &lt;strong&gt;Detalle&lt;/strong&gt;
+    &lt;button class="btn-close" data-am-close&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="sheet-body"&gt;Contenido lateral.&lt;/div&gt;
+  &lt;div class="sheet-footer"&gt;&lt;button data-am-close&gt;Cerrar&lt;/button&gt;&lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-vistas">
+          <div class="group-head">
+            <span class="group-num">5</span>
+            <h3>Vistas</h3>
+            <p class="group-desc">El carrusel ocupa toda la fila; el acordeón y el resto van debajo.</p>
+          </div>
+          <div class="full-row">
+            <div class="chart-card" data-am-carousel>
+              <h3>Carrusel a ancho completo</h3>
+              <div class="carousel">
+                <button class="carousel-btn prev" type="button" data-am-carousel-prev aria-label="Anterior">‹</button>
+                <div class="carousel-track" data-am-carousel-track>
+                  <div class="carousel-item"><strong>01 · Web</strong><span>Sitios rápidos y accesibles</span></div>
+                  <div class="carousel-item"><strong>02 · IA</strong><span>Chatbots y automatizaciones</span></div>
+                  <div class="carousel-item"><strong>03 · SEO</strong><span>Core Web Vitals</span></div>
+                  <div class="carousel-item"><strong>04 · Soporte</strong><span>Mejoras cada mes</span></div>
+                </div>
+                <button class="carousel-btn next" type="button" data-am-carousel-next aria-label="Siguiente">›</button>
+                <div class="carousel-dots" aria-label="Páginas del carrusel">
+                  <button class="carousel-dot" type="button" data-am-carousel-dot aria-label="Ir al elemento 1" aria-current="true"></button>
+                  <button class="carousel-dot" type="button" data-am-carousel-dot aria-label="Ir al elemento 2" aria-current="false"></button>
+                  <button class="carousel-dot" type="button" data-am-carousel-dot aria-label="Ir al elemento 3" aria-current="false"></button>
+                  <button class="carousel-dot" type="button" data-am-carousel-dot aria-label="Ir al elemento 4" aria-current="false"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Acordeón</h3>
+              <div class="accordion-stack" data-am-accordion>
+                <details class="accordion-card" open>
+                  <summary>¿Necesita JavaScript?</summary>
+                  <div class="accordion-body">Solo el pack interactivo. La base de AMUI funciona con CSS.</div>
+                </details>
+                <details class="accordion-card">
+                  <summary>¿Se puede personalizar?</summary>
+                  <div class="accordion-body">Sí. Cambia las variables <code>--am-*</code> y todo se adapta.</div>
+                </details>
+                <details class="accordion-card">
+                  <summary>¿Es accesible?</summary>
+                  <div class="accordion-body">Usa <code>&lt;details&gt;</code>, <code>dialog</code> y estados ARIA nativos.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-carousel">Copiar</button></div>
+              <pre><code id="snippet-int-carousel">&lt;!-- El contenedor .full-row reserva toda la fila --&gt;
+&lt;div class="full-row"&gt;
+  &lt;div class="chart-card" data-am-carousel&gt;
+    &lt;div class="carousel"&gt;
+      &lt;button class="carousel-btn prev" data-am-carousel-prev&gt;‹&lt;/button&gt;
+      &lt;div class="carousel-track" data-am-carousel-track&gt;
+        &lt;div class="carousel-item"&gt;Uno&lt;/div&gt;
+        &lt;div class="carousel-item"&gt;Dos&lt;/div&gt;
+        &lt;div class="carousel-item"&gt;Tres&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class="carousel-btn next" data-am-carousel-next&gt;›&lt;/button&gt;
+      &lt;div class="carousel-dots"&gt;
+        &lt;button class="carousel-dot" data-am-carousel-dot aria-current="true"&gt;&lt;/button&gt;
+        &lt;button class="carousel-dot" data-am-carousel-dot aria-current="false"&gt;&lt;/button&gt;
+        &lt;button class="carousel-dot" data-am-carousel-dot aria-current="false"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- El acordeón va en la fila de abajo --&gt;
+&lt;div class="accordion-stack" data-am-accordion&gt;
+  &lt;details class="accordion-card" open&gt;
+    &lt;summary&gt;Pregunta uno&lt;/summary&gt;
+    &lt;div class="accordion-body"&gt;Respuesta uno.&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-listas">
+          <div class="group-head">
+            <span class="group-num">6</span>
+            <h3>Listas</h3>
+            <p class="group-desc">Una con contador y otra ordenable por arrastre.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card" data-am-checklist>
+              <h3>Lista con contador</h3>
+              <div class="check-list">
+                <label class="list-check"><input type="checkbox" checked> HTML <small>base</small></label>
+                <label class="list-check"><input type="checkbox" checked> CSS <small>estilo</small></label>
+                <label class="list-check"><input type="checkbox"> JavaScript <small>interacción</small></label>
+              </div>
+              <p class="small muted mt-4"><span data-am-check-count>0/0 seleccionados</span></p>
+            </div>
+            <div class="chart-card">
+              <h3>Lista ordenable</h3>
+              <div class="sortable-list" data-am-sortable>
+                <div class="sortable-item"><span class="sort-handle" aria-hidden="true">⠿</span> Brief</div>
+                <div class="sortable-item"><span class="sort-handle" aria-hidden="true">⠿</span> Diseño</div>
+                <div class="sortable-item"><span class="sort-handle" aria-hidden="true">⠿</span> Desarrollo</div>
+                <div class="sortable-item"><span class="sort-handle" aria-hidden="true">⠿</span> Publicación</div>
+              </div>
+              <p class="small muted mt-4">Arrastra una fila para cambiar el orden.</p>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-list">Copiar</button></div>
+              <pre><code id="snippet-int-list">&lt;div class="chart-card" data-am-checklist&gt;
+  &lt;div class="check-list"&gt;
+    &lt;label class="list-check"&gt;&lt;input type="checkbox" checked&gt; HTML&lt;/label&gt;
+    &lt;label class="list-check"&gt;&lt;input type="checkbox"&gt; CSS&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;span data-am-check-count&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="sortable-list" data-am-sortable&gt;
+  &lt;div class="sortable-item"&gt;&lt;span class="sort-handle"&gt;⠿&lt;/span&gt; Brief&lt;/div&gt;
+  &lt;div class="sortable-item"&gt;&lt;span class="sort-handle"&gt;⠿&lt;/span&gt; Diseño&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-comandos">
+          <div class="group-head">
+            <span class="group-num">7</span>
+            <h3>Comandos y avisos</h3>
+            <p class="group-desc">Paleta de búsqueda y avisos que se apilan abajo.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Paleta de comandos</h3>
+              <div class="cluster">
+                <button class="btn btn-primary btn-sm" type="button" data-am-command-open="#demo-command">Buscar acción… <kbd>⌘K</kbd></button>
+              </div>
+              <p class="small muted mt-4">Filtra, navega con ↑ ↓ y confirma con Enter.</p>
+            </div>
+            <div class="chart-card">
+              <h3>Snackbar</h3>
+              <div class="cluster">
+                <button class="btn btn-outline btn-sm" type="button" data-am-snackbar="Cambios guardados">Mostrar aviso</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-am-snackbar="Copia lista para publicar">Otro aviso</button>
+              </div>
+              <p class="small muted mt-4">Aparece abajo con barra de tiempo y se apila si lanzas varios.</p>
+            </div>
+          </div>
+          <div class="command-overlay" id="demo-command" data-am-command>
+            <div class="command" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+              <input class="command-input" type="search" data-am-command-input placeholder="Escribe una acción…">
+              <div class="command-list">
+                <button class="command-item" type="button" data-am-command-item>Nuevo proyecto <kbd>N</kbd></button>
+                <button class="command-item" type="button" data-am-command-item>Publicar sitio <kbd>P</kbd></button>
+                <button class="command-item" type="button" data-am-command-item>Cambiar tema <kbd>T</kbd></button>
+                <button class="command-item" type="button" data-am-command-item>Abrir guía <kbd>G</kbd></button>
+                <p class="command-empty" hidden>Sin resultados</p>
+              </div>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-command">Copiar</button></div>
+              <pre><code id="snippet-int-command">&lt;button data-am-command-open="#command"&gt;Buscar acción…&lt;/button&gt;
+&lt;div class="command-overlay" id="command" data-am-command&gt;
+  &lt;div class="command" role="dialog" aria-modal="true"&gt;
+    &lt;input class="command-input" data-am-command-input placeholder="Escribe una acción…"&gt;
+    &lt;div class="command-list"&gt;
+      &lt;button class="command-item" data-am-command-item&gt;Nuevo proyecto &lt;kbd&gt;N&lt;/kbd&gt;&lt;/button&gt;
+      &lt;button class="command-item" data-am-command-item&gt;Publicar sitio &lt;kbd&gt;P&lt;/kbd&gt;&lt;/button&gt;
+      &lt;p class="command-empty" hidden&gt;Sin resultados&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button data-am-snackbar="Cambios guardados"&gt;Mostrar aviso&lt;/button&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-controles">
+          <div class="group-head">
+            <span class="group-num">8</span>
+            <h3>Controles</h3>
+            <p class="group-desc">Interruptor, deslizador, contador y valoración.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Switch</h3>
+              <label class="switch" data-am-switch>
+                <input type="checkbox" checked data-on-text="Publicado" data-off-text="Borrador">
+                <span class="switch-track" aria-hidden="true"></span>
+              </label>
+              <p class="small muted mt-4"><span data-am-switch-output></span></p>
+            </div>
+            <div class="chart-card" data-am-slider-wrap>
+              <h3>Slider</h3>
+              <input class="slider" type="range" min="0" max="100" value="65" data-am-slider data-suffix="%" aria-label="Porcentaje">
+              <p class="small muted mt-4"><span class="slider-value" data-am-slider-output></span></p>
+            </div>
+            <div class="chart-card">
+              <h3>Stepper</h3>
+              <div class="stepper" data-am-stepper>
+                <button type="button" data-am-stepper-step="-1" aria-label="Restar">−</button>
+                <input type="number" value="2" min="0" max="10" step="1" aria-label="Cantidad">
+                <button type="button" data-am-stepper-step="1" aria-label="Sumar">+</button>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Valoración</h3>
+              <div class="rating" data-am-rating>
+                <input type="radio" id="demo-r1" name="demo-rating" value="1"><label for="demo-r1" aria-label="1 estrella">★</label>
+                <input type="radio" id="demo-r2" name="demo-rating" value="2"><label for="demo-r2" aria-label="2 estrellas">★</label>
+                <input type="radio" id="demo-r3" name="demo-rating" value="3"><label for="demo-r3" aria-label="3 estrellas">★</label>
+                <input type="radio" id="demo-r4" name="demo-rating" value="4"><label for="demo-r4" aria-label="4 estrellas">★</label>
+                <input type="radio" id="demo-r5" name="demo-rating" value="5"><label for="demo-r5" aria-label="5 estrellas">★</label>
+                <span class="small muted" data-am-rating-output></span>
+              </div>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-controls">Copiar</button></div>
+              <pre><code id="snippet-int-controls">&lt;label class="switch" data-am-switch&gt;
+  &lt;input type="checkbox" checked data-on-text="Publicado" data-off-text="Borrador"&gt;
+  &lt;span class="switch-track"&gt;&lt;/span&gt;
+&lt;/label&gt;
+
+&lt;div data-am-slider-wrap&gt;
+  &lt;input class="slider" type="range" min="0" max="100" value="65"
+         data-am-slider data-suffix="%"&gt;
+  &lt;span data-am-slider-output&gt;&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class="stepper" data-am-stepper&gt;
+  &lt;button data-am-stepper-step="-1"&gt;−&lt;/button&gt;
+  &lt;input type="number" value="2" min="0" max="10" step="1"&gt;
+  &lt;button data-am-stepper-step="1"&gt;+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="rating" data-am-rating&gt;
+  &lt;input type="radio" id="r1" name="rating" value="1"&gt;&lt;label for="r1"&gt;★&lt;/label&gt;
+  &lt;input type="radio" id="r2" name="rating" value="2"&gt;&lt;label for="r2"&gt;★&lt;/label&gt;
+  &lt;span data-am-rating-output&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="group-block" id="g-utilidades">
+          <div class="group-head">
+            <span class="group-num">9</span>
+            <h3>Utilidades</h3>
+            <p class="group-desc">Archivos, portapapeles, tiempo y tema.</p>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>Zona de subida</h3>
+              <div class="file-drop" data-am-dropzone>
+                <strong>Suelta archivos aquí</strong>
+                <span>o haz clic para elegir</span>
+                <input type="file" multiple hidden data-am-dropzone-input>
+              </div>
+              <div class="file-list" data-am-dropzone-list></div>
+            </div>
+            <div class="chart-card">
+              <h3>Portapapeles</h3>
+              <div class="clipboard-field">
+                <code id="demo-token">AMUI-2026-AMDEV</code>
+                <button class="btn btn-ghost btn-sm" type="button" data-am-clipboard data-am-clipboard-target="#demo-token">Copiar</button>
+              </div>
+              <p class="small muted mt-4">Funciona incluso abriendo el archivo directamente.</p>
+            </div>
+            <div class="chart-card">
+              <h3>Cuenta atrás</h3>
+              <div class="countdown" data-am-countdown="2026-12-31T23:59:59">
+                <div class="countdown-box"><strong data-am-countdown-part="days">00</strong><span>Días</span></div>
+                <div class="countdown-box"><strong data-am-countdown-part="hours">00</strong><span>Horas</span></div>
+                <div class="countdown-box"><strong data-am-countdown-part="minutes">00</strong><span>Min</span></div>
+                <div class="countdown-box"><strong data-am-countdown-part="seconds">00</strong><span>Seg</span></div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>Selector de tema</h3>
+              <div class="theme-segment" role="group" aria-label="Tema">
+                <button type="button" data-am-theme-segment="dark" aria-pressed="true">Oscuro</button>
+                <button type="button" data-am-theme-segment="light" aria-pressed="false">Claro</button>
+              </div>
+              <p class="small muted mt-4">Se sincroniza con el botón de la cabecera y recuerda tu elección.</p>
+            </div>
+          </div>
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-int-utils">Copiar</button></div>
+              <pre><code id="snippet-int-utils">&lt;div class="file-drop" data-am-dropzone&gt;
+  &lt;strong&gt;Suelta archivos aquí&lt;/strong&gt;
+  &lt;input type="file" multiple hidden data-am-dropzone-input&gt;
+&lt;/div&gt;
+&lt;div class="file-list" data-am-dropzone-list&gt;&lt;/div&gt;
+
+&lt;div class="clipboard-field"&gt;
+  &lt;code id="token"&gt;AMUI-2026-AMDEV&lt;/code&gt;
+  &lt;button data-am-clipboard data-am-clipboard-target="#token"&gt;Copiar&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="countdown" data-am-countdown="2026-12-31T23:59:59"&gt;
+  &lt;div class="countdown-box"&gt;
+    &lt;strong data-am-countdown-part="days"&gt;00&lt;/strong&gt;&lt;span&gt;Días&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="countdown-box"&gt;
+    &lt;strong data-am-countdown-part="hours"&gt;00&lt;/strong&gt;&lt;span&gt;Horas&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="theme-segment" role="group" aria-label="Tema"&gt;
+  &lt;button data-am-theme-segment="dark" aria-pressed="true"&gt;Oscuro&lt;/button&gt;
+  &lt;button data-am-theme-segment="light" aria-pressed="false"&gt;Claro&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+
+        <div class="callout mt-6">
+          <strong>Resumen de los 9 grupos</strong>
+          <p>Navegación, popups, selección, ventanas, vistas, listas, comandos, controles y utilidades. Cada grupo tiene su ancla en la barra superior de esta sección, así que puedes saltar directamente.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pack-final">
+      <div class="container">
+        <div class="section-title"><h2>10. Pack final <span>los 10 que faltaban</span></h2></div>
+        <p class="section-intro">Cerramos la colección con piezas que faltaban: migas de pan, avatares, chips, estados vacíos, árboles, banners, navegación inferior, botón flotante, tabla filtrable y fecha legible. Sigue siendo el mismo CSS y el mismo JS.</p>
+
+        <div class="callout callout-info mb-6">
+          <strong>Último pack</strong>
+          <p>Con estos 10, AMUI suma <strong>35 elementos interactivos</strong>. No hay un archivo nuevo: todo vive en <code>amui-interactive.css</code> y <code>amui.js</code>.</p>
+        </div>
+
+        <div class="group-block" id="g-final">
+          <div class="group-head">
+            <span class="group-num">10</span>
+            <h3>Elementos finales</h3>
+            <p class="group-desc">Del 26 al 35, listos para copiar.</p>
+          </div>
+
+          <div class="chart-grid">
+            <div class="chart-card">
+              <h3>26 · Migas de pan</h3>
+              <nav aria-label="Migas de pan">
+                <ol class="breadcrumb">
+                  <li><a href="#interactivos">AMUI</a></li>
+                  <li><a href="#interactivos">Componentes</a></li>
+                  <li><span aria-current="page">Pack final</span></li>
+                </ol>
+              </nav>
+            </div>
+            <div class="chart-card">
+              <h3>27 · Avatares</h3>
+              <div class="cluster">
+                <div class="avatar-stack" aria-label="Equipo">
+                  <span class="avatar">AM<span class="avatar-status" aria-hidden="true"></span></span>
+                  <span class="avatar">CN</span>
+                  <span class="avatar is-muted">GA</span>
+                  <span class="avatar is-muted">+3</span>
+                </div>
+              </div>
+              <p class="small muted mt-4">El punto verde usa <code>--am-success</code>.</p>
+            </div>
+            <div class="chart-card">
+              <h3>28 · Chips</h3>
+              <div class="chip-set" id="demo-chips" data-am-chip-list>
+                <span class="chip is-accent">PHP <button type="button" data-am-chip-remove aria-label="Quitar PHP">×</button></span>
+                <span class="chip">Node <button type="button" data-am-chip-remove aria-label="Quitar Node">×</button></span>
+                <span class="chip">SEO <button type="button" data-am-chip-remove aria-label="Quitar SEO">×</button></span>
+              </div>
+              <div class="chip-input mt-4">
+                <input type="text" data-am-chip-add="#demo-chips" placeholder="Escribe y pulsa Enter" aria-label="Añadir etiqueta">
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>29 · Estado vacío</h3>
+              <div class="empty-state">
+                <span class="empty-state-icon" aria-hidden="true">◌</span>
+                <strong>Aún no hay proyectos</strong>
+                <p>Crea el primero para verlo aquí.</p>
+                <button class="btn btn-primary btn-sm" type="button" data-am-snackbar="Nuevo proyecto listo">Nuevo proyecto</button>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>30 · Árbol de archivos</h3>
+              <ul class="tree">
+                <li class="tree-node is-open">
+                  <div class="tree-row"><button class="tree-toggle" type="button" data-am-tree-toggle aria-expanded="true" aria-label="Desplegar src">▶</button><span>📁 src</span></div>
+                  <ul>
+                    <li class="tree-node is-open">
+                      <div class="tree-row"><button class="tree-toggle" type="button" data-am-tree-toggle aria-expanded="true" aria-label="Desplegar app">▶</button><span>📁 app</span></div>
+                      <ul>
+                        <li><div class="tree-row"><span aria-hidden="true">▫</span> header.js</div></li>
+                        <li><div class="tree-row"><span aria-hidden="true">▫</span> main.css</div></li>
+                      </ul>
+                    </li>
+                    <li><div class="tree-row"><span aria-hidden="true">▫</span> index.html</div></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="chart-card">
+              <h3>31 · Banner de estado</h3>
+              <div class="status-banner is-success">
+                <span aria-hidden="true">✓</span>
+                <div>
+                  <strong>Publicación completada</strong>
+                  <p>El último cambio ya está disponible.</p>
+                </div>
+                <button class="btn-close" type="button" data-am-banner-close aria-label="Cerrar aviso"></button>
+              </div>
+              <div class="status-banner mt-4">
+                <span aria-hidden="true">!</span>
+                <div>
+                  <strong>Revisa los datos</strong>
+                  <p>Faltan dos campos obligatorios.</p>
+                </div>
+                <button class="btn-close" type="button" data-am-banner-close aria-label="Cerrar aviso"></button>
+              </div>
+            </div>
+            <div class="chart-card">
+              <h3>32 · Navegación inferior</h3>
+              <div class="bottom-nav" data-am-bottom-nav aria-label="Navegación inferior de ejemplo">
+                <a href="#pack-final" aria-current="page"><span aria-hidden="true">⌂</span>Inicio</a>
+                <button type="button"><span aria-hidden="true">▤</span>Listado</button>
+                <button type="button"><span aria-hidden="true">☆</span>Favoritos</button>
+                <button type="button"><span aria-hidden="true">⚙</span>Ajustes</button>
+              </div>
+              <p class="small muted mt-4">Añade <code>bottom-nav-fixed</code> para pegarla al pie en móvil.</p>
+            </div>
+            <div class="chart-card fab-demo">
+              <h3>33 · Botón flotante</h3>
+              <div class="fab-wrap">
+                <div class="fab-menu" role="menu">
+                  <button type="button" role="menuitem">Nuevo proyecto</button>
+                  <button type="button" role="menuitem">Subir archivo</button>
+                  <button type="button" role="menuitem">Compartir</button>
+                </div>
+                <button class="fab" type="button" data-am-fab aria-expanded="false" aria-label="Acciones rápidas">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="full-row mt-6">
+            <div class="data-table" data-am-table>
+              <div class="data-table-head">
+                <input class="input" type="search" data-am-table-search placeholder="Filtrar proyectos…" aria-label="Filtrar proyectos">
+                <span class="badge" data-am-table-count>5/5 filas</span>
+                <span class="small muted">Pulsa los encabezados para ordenar</span>
+              </div>
+              <div class="table-wrap" style="border:0;border-radius:0">
+                <table>
+                  <thead>
+                    <tr>
+                      <th><button type="button" data-am-table-sort="0">Proyecto ↕</button></th>
+                      <th><button type="button" data-am-table-sort="1">Año ↕</button></th>
+                      <th><button type="button" data-am-table-sort="2">Estado ↕</button></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>wdevAI</td><td data-value="2026">2026</td><td><span class="badge badge-accent">Activo</span></td></tr>
+                    <tr><td>GASO</td><td data-value="2025">2025</td><td><span class="badge">Activo</span></td></tr>
+                    <tr><td>Web finora</td><td data-value="2024">2024</td><td><span class="badge">Cerrado</span></td></tr>
+                    <tr><td>comercial</td><td data-value="2026">2026</td><td><span class="badge badge-accent">Activo</span></td></tr>
+                    <tr><td>Amdev</td><td data-value="2023">2023</td><td><span class="badge">Cerrado</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-grid mt-6">
+            <div class="chart-card" data-am-date-wrap>
+              <h3>35 · Fecha legible</h3>
+              <div class="date-field">
+                <div class="field">
+                  <label for="demo-date">Fecha de entrega</label>
+                  <input class="input" id="demo-date" type="date" value="2026-12-15" data-am-date>
+                </div>
+                <p class="date-output" data-am-date-output></p>
+              </div>
+            </div>
+          </div>
+
+          <details class="am-details mt-4">
+            <summary>Ver código</summary>
+            <div class="code-block mt-4">
+              <div class="code-bar"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-final-basics">Copiar basics</button></div>
+              <pre><code id="snippet-final-basics">&lt;!-- 26 · Migas de pan --&gt;
+&lt;ol class="breadcrumb"&gt;
+  &lt;li&gt;&lt;a href="#"&gt;AMUI&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;span aria-current="page"&gt;Pack final&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 27 · Avatares --&gt;
+&lt;div class="avatar-stack"&gt;
+  &lt;span class="avatar"&gt;AM&lt;span class="avatar-status"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="avatar is-muted"&gt;+3&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- 28 · Chips --&gt;
+&lt;div class="chip-set" id="chips"&gt;
+  &lt;span class="chip is-accent"&gt;PHP &lt;button data-am-chip-remove&gt;×&lt;/button&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;input data-am-chip-add="#chips" placeholder="Escribe y pulsa Enter"&gt;
+
+&lt;!-- 29 · Estado vacío --&gt;
+&lt;div class="empty-state"&gt;
+  &lt;span class="empty-state-icon"&gt;◌&lt;/span&gt;
+  &lt;strong&gt;Aún no hay proyectos&lt;/strong&gt;
+  &lt;p&gt;Crea el primero para verlo aquí.&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+              <div class="code-bar mt-4"><span>HTML</span><button class="btn btn-ghost btn-sm" type="button" data-am-copy="#snippet-final-actions">Copiar acciones y datos</button></div>
+              <pre class="mt-4"><code id="snippet-final-actions">&lt;!-- 30 · Árbol --&gt;
+&lt;li class="tree-node is-open"&gt;
+  &lt;div class="tree-row"&gt;
+    &lt;button data-am-tree-toggle aria-expanded="true"&gt;▶&lt;/button&gt; src
+  &lt;/div&gt;
+  &lt;ul&gt;&lt;li&gt;index.html&lt;/li&gt;&lt;/ul&gt;
+&lt;/li&gt;
+
+&lt;!-- 31 · Banner --&gt;
+&lt;div class="status-banner is-success"&gt;
+  &lt;div&gt;&lt;strong&gt;Listo&lt;/strong&gt;&lt;p&gt;Cambios guardados.&lt;/p&gt;&lt;/div&gt;
+  &lt;button class="btn-close" data-am-banner-close&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 32 · Navegación inferior --&gt;
+&lt;div class="bottom-nav" data-am-bottom-nav&gt;
+  &lt;a href="#" aria-current="page"&gt;Inicio&lt;/a&gt;
+  &lt;button type="button"&gt;Listado&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 33 · Botón flotante --&gt;
+&lt;div class="fab-wrap"&gt;
+  &lt;div class="fab-menu"&gt;&lt;button&gt;Nuevo proyecto&lt;/button&gt;&lt;/div&gt;
+  &lt;button class="fab" data-am-fab aria-expanded="false"&gt;+&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- 34 · Tabla filtrable --&gt;
+&lt;div class="data-table" data-am-table&gt;
+  &lt;div class="data-table-head"&gt;
+    &lt;input data-am-table-search placeholder="Filtrar…"&gt;
+    &lt;span data-am-table-count&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;table&gt;
+    &lt;thead&gt;&lt;th&gt;&lt;button data-am-table-sort="0"&gt;Proyecto ↕&lt;/button&gt;&lt;/th&gt;&lt;/thead&gt;
+    &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;wdevAI&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+
+&lt;!-- 35 · Fecha --&gt;
+&lt;div data-am-date-wrap&gt;
+  &lt;input type="date" data-am-date value="2026-12-15"&gt;
+  &lt;p data-am-date-output&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+      <section class="section" id="packs-pro">
+      <div class="container">
+        <div class="section-title"><h2>11. Packs Pro <span>la tienda</span></h2></div>
+        <p class="section-intro">Versiones perfeccionadas de los componentes de la guía: más estados, mejor teclado, accesibilidad revisada y documentación lista para copiar. Pago único, sin suscripción.</p>
+
+        <div class="callout callout-info mb-6">
+          <strong>Antes de comprar</strong>
+          <p>Esta tienda es estática y funciona abriendo el archivo. El carrito y el resumen de pedido son reales; los enlaces de pago están preparados pero hay que sustituir los marcadores en <code>amui-store.js</code>. Las condiciones completas están en <code>MODELO_NEGOCIO.md</code>.</p>
+        </div>
+
+        <div class="store-hero">
+          <div class="stack">
+            <span class="badge badge-accent">AMUI Pro · edición 2026</span>
+            <h2>Componentes que ya funcionan. Ahora, <span>preparados para vender.</span></h2>
+            <p>Elige el tamaño del pack. Los elementos se agrupan por tipo para que sepas exactamente qué estás comprando, y se repiten entre packs a propósito: en el superior llegan en versión Pro ampliada.</p>
+            <div class="cluster">
+              <button class="btn btn-primary pro-btn" type="button" data-am-store-link="#lista-precios">Ver los tres packs</button>
+              <button class="btn btn-outline" type="button" data-am-store-link="#comparativa">Compararlos</button>
+            </div>
+          </div>
+          <div class="store-hero-grid">
+            <div class="store-hero-stat"><strong>3</strong><span>Packs cerrados</span></div>
+            <div class="store-hero-stat"><strong>10 / 29 / 60</strong><span>Elementos Pro</span></div>
+            <div class="store-hero-stat"><strong>4</strong><span>Tipos: interfaz, datos, acciones y negocio</span></div>
+            <div class="store-hero-stat"><strong>12 meses</strong><span>Actualizaciones incluidas</span></div>
+          </div>
+        </div>
+
+        <div class="ad-rotator mt-6" aria-label="Anuncios de la tienda">
+          <div class="ad-slide"><strong>¿Empiezas con un cliente?</strong><span>El pack Starter Pro de 10 elementos cuesta USD 3 y se instala en minutos.</span></div>
+          <div class="ad-slide"><strong>¿Construyes sitios cada semana?</strong><span>Studio Pro reúne 29 elementos Pro por USD 10. Es el más elegido.</span></div>
+          <div class="ad-slide"><strong>¿Un panel para toda la empresa?</strong><span>Enterprise Pro: 60 elementos y las plantillas Pro incluidas por USD 25.</span></div>
+        </div>
+
+        <h3 class="mt-6" id="lista-precios">Elige tu pack</h3>
+        <div class="price-grid">
+          <div class="price-card">
+            <span class="price-name">Starter Pro</span>
+            <div class="price-amount"><strong>3</strong><span>USD · pago único</span></div>
+            <p>Para cerrar un proyecto pequeño con buena pinta y sin perder tiempo.</p>
+            <p class="pack-group">Interfaz · 3</p>
+            <ul class="pack-list"><li>Tooltip Pro con flecha y teclado</li><li>Badge de notificación con contador</li><li>Control segmentado</li></ul>
+            <p class="pack-group">Datos · 1</p>
+            <ul class="pack-list"><li>Filtro con contador por categoría</li></ul>
+            <p class="pack-group">Acciones · 2</p>
+            <ul class="pack-list"><li>Snackbar con Deshacer</li><li>Lightbox de galería</li></ul>
+            <p class="pack-group">Negocio · 4</p>
+            <ul class="pack-list"><li>Botón con estado de carga</li><li>Ver más expandible</li><li>Validación de campo en vivo</li><li>Banner de cookies por categorías</li></ul>
+            <p class="small mt-4"><a href="#pro-acceso">Ver en el área Pro →</a></p>
+            <button class="btn btn-outline pro-btn" type="button" data-am-buy="starter">Añadir por USD 3</button>
+          </div>
+
+          <div class="price-card is-featured pro-card">
+            <span class="price-card-flag">Más elegido</span>
+            <span class="price-name">Studio Pro</span>
+            <div class="price-amount"><strong>10</strong><span>USD · pago único</span></div>
+            <p>Incluye los 10 de Starter Pro y suma 19 piezas más. Pensado para agencias.</p>
+            <p class="pack-group">Interfaz · 8</p>
+            <ul class="pack-list"><li>Tooltip, badge y segmento Pro</li><li>Centro de notificaciones</li><li>Edición en sitio</li><li>Alerta con acciones</li><li>Avatar con fallback y ayuda ?</li></ul>
+            <p class="pack-group">Datos · 7</p>
+            <ul class="pack-list"><li>Filtro con contador</li><li>Tabla paginada y buscable</li><li>Exportación CSV / JSON</li><li>Rango de fechas con presets</li><li>Métrica con tendencia</li><li>Línea de actividad</li><li>Tablero Kanban</li></ul>
+            <p class="pack-group">Acciones · 7</p>
+            <ul class="pack-list"><li>Snackbar con Deshacer y lightbox</li><li>Asistente multi paso</li><li>Cargar más progresivo</li><li>Selector de idioma</li><li>Confirmación accesible</li><li>Validación en vivo</li></ul>
+            <p class="pack-group">Negocio · 7</p>
+            <ul class="pack-list"><li>Botón con carga y ver más</li><li>Banner de cookies</li><li>Interruptor mensual / anual</li><li>Testimonios con valoración</li><li>Newsletter validada</li><li>Checklist de onboarding</li></ul>
+            <p class="small mt-4"><a href="#pro-acceso">Ver en el área Pro →</a></p>
+            <button class="btn btn-primary pro-btn" type="button" data-am-buy="studio">Añadir por USD 10</button>
+          </div>
+
+          <div class="price-card">
+            <span class="price-name">Enterprise Pro</span>
+            <div class="price-amount"><strong>25</strong><span>USD · pago único</span></div>
+            <p>Incluye Studio Pro y 31 exclusivos, con las plantillas Pro de la sección 12.</p>
+            <p class="pack-group">Interfaz · 16</p>
+            <ul class="pack-list"><li>Todos los de Studio Pro</li><li>Paleta de comandos extendida</li><li>Gestor de atajos</li><li>Deshacer / rehacer global</li><li>Tablero de widgets y skeleton</li><li>Drawer anidado</li><li>Pestañas persistentes</li><li>Tema del sistema</li></ul>
+            <p class="pack-group">Datos · 15</p>
+            <ul class="pack-list"><li>Mapa de calor y Gantt</li><li>Gráfico de líneas y áreas</li><li>Página de estado con uptime</li><li>Registro de auditoría</li><li>Medidor de uso del plan</li><li>Selector de columnas</li><li>Resumen pivot y mapa SVG</li></ul>
+            <p class="pack-group">Acciones · 15</p>
+            <ul class="pack-list"><li>Importación asistida</li><li>Exportación masiva</li><li>Selección múltiple por lotes</li><li>Búsquedas guardadas</li><li>Compartir enlace</li><li>Autoguardado</li><li>Confirmación por lotes</li><li>Arrastrar entre listas</li></ul>
+            <p class="pack-group">Negocio · 14</p>
+            <ul class="pack-list"><li>Consentimiento por categorías</li><li>Resumen de pedido / factura</li><li>Multi-organización</li><li>Etiqueta de SLA</li><li>Tokens white-label</li><li>Licencia de equipo</li><li>Plantillas Pro incluidas</li></ul>
+            <p class="small mt-4"><a href="#pro-acceso">Ver en el área Pro →</a></p>
+            <button class="btn btn-outline pro-btn" type="button" data-am-buy="enterprise">Añadir por USD 25</button>
+          </div>
+        </div>
+
+        <h3 class="mt-6">Así se ve la versión Pro</h3>
+        <p class="section-intro">No es otro framework: son los mismos componentes con acabado superior. Aquí tienes cuatro ejemplos en vivo.</p>
+        <div class="pro-demo chart-grid">
+          <div class="chart-card pro-card"><h3>Botón Pro</h3><div class="cluster"><button class="btn btn-primary pro-btn" type="button" data-am-toast="Acción Pro ejecutada">Guardar cambios</button><button class="btn btn-outline pro-btn" type="button">Ver detalle</button></div></div>
+          <div class="chart-card pro-card"><h3>Campo Pro</h3><div class="field"><label for="pro-email">Correo</label><input class="input pro-input" id="pro-email" type="email" placeholder="tu@email.com"></div></div>
+          <div class="chart-card pro-card"><h3>Tarjeta Pro</h3><p class="small muted">Borde de degradado, sombra y microinteracción. Sin imágenes ni librerías.</p><span class="pro-badge">Pro</span></div>
+          <div class="chart-card pro-card"><h3>Tabla Pro</h3><div class="table-wrap" style="border:0;border-radius:0"><table class="table pro-table"><thead><tr><th>Elemento</th><th>Estado</th></tr></thead><tbody><tr><td>Navbar</td><td><span class="badge badge-accent">Pro</span></td></tr><tr><td>Modal</td><td><span class="badge">Pro</span></td></tr></tbody></table></div></div>
+        </div>
+
+        <h3 class="mt-6" id="comparativa">Comparativa rápida</h3>
+        <div class="compare-wrap">
+          <table class="table compare-table">
+            <thead><tr><th>Qué incluye</th><th>Starter · 3</th><th>Studio · 10</th><th>Enterprise · 25</th></tr></thead>
+            <tbody>
+              <tr><td>Elementos Pro</td><td>10</td><td>29</td><td>60</td></tr>
+              <tr><td>Tipos agrupados</td><td>4</td><td>4</td><td>4</td></tr>
+              <tr><td>Actualizaciones 12 meses</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Plantillas Pro</td><td>—</td><td>Vista previa</td><td>Incluidas</td></tr>
+              <tr><td>Licencia comercial</td><td>✓</td><td>✓</td><td>✓ + equipo</td></tr>
+              <tr><td>Upgrade con descuento</td><td>✓</td><td>✓</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout mt-6">
+          <strong>Carrito y pedido</strong>
+          <p>Pulsa «Añadir» en cualquier pack. El carrito se guarda en tu navegador y el botón «Preparar pedido» genera un resumen que puedes copiar o enviar por email. Las licencias, entregas y métricas están explicadas en <code>MODELO_NEGOCIO.md</code>.</p>
+          <div class="cluster mt-4">
+            <button class="btn btn-primary" type="button" data-am-open="#cart-dialog">Abrir carrito <span class="badge badge-accent" data-am-cart-count>0</span></button>
+            <button class="btn btn-outline" type="button" data-am-checkout>Preparar pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="plantillas">
+      <div class="container">
+        <div class="section-title"><h2>12. Plantillas <span>de ejemplo</span></h2></div>
+        <p class="section-intro">Puntos de partida reales: tres sitios sencillos para freelancers y tres bases Pro para empresas. Se pueden abrir directamente y no necesitan npm ni build.</p>
+
+        <div class="template-filters mb-6" role="group" aria-label="Filtrar plantillas">
+          <button class="btn btn-ghost btn-sm" type="button" data-am-template-filter="all" aria-pressed="true">Todas · 6</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-am-template-filter="simple" aria-pressed="false">Sencillas · 3</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-am-template-filter="pro" aria-pressed="false">Pro · 3</button>
+        </div>
+
+        <div class="template-grid">
+          <article class="template-card" data-type="simple">
+            <header><h3>Freelancer</h3><span class="badge">Sencilla</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-line w70"></div><div class="mock-block"></div><div class="mock-line w45"></div><div class="mock-cols"><span></span><span></span><span></span></div></div></div>
+            <p>Portfolio de una persona: servicios, proyectos y formulario de contacto.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/freelancer.html" data-am-template-name="Freelancer">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/freelancer.html">Abrir →</a></div>
+          </article>
+
+          <article class="template-card" data-type="simple">
+            <header><h3>Agencia</h3><span class="badge">Sencilla</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-line w45"></div><div class="mock-block"></div><div class="mock-cols"><span></span><span></span><span></span></div><div class="mock-line w70"></div></div></div>
+            <p>Landing de estudio creativo con trabajos, galería y proceso en cuatro pasos.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/agencia.html" data-am-template-name="Agencia">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/agencia.html">Abrir →</a></div>
+          </article>
+
+          <article class="template-card" data-type="simple">
+            <header><h3>Consultoría</h3><span class="badge">Sencilla</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-line w70"></div><div class="mock-line w45"></div><div class="mock-cols"><span></span><span></span><span></span></div><div class="mock-block"></div></div></div>
+            <p>Servicios profesionales, método corto y testimonios en una sola página.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/consultoria.html" data-am-template-name="Consultoría">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/consultoria.html">Abrir →</a></div>
+          </article>
+
+          <article class="template-card pro-card" data-type="pro">
+            <header><h3>SaaS</h3><span class="pro-badge">Pro</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-block"></div><div class="mock-cols"><span></span><span></span><span></span></div><div class="mock-line w70"></div><div class="mock-line w45"></div></div></div>
+            <p>Producto digital con funciones, pestañas, precios y FAQ desplegable.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/saas.html" data-am-template-name="SaaS Pro">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/saas.html">Abrir →</a></div>
+          </article>
+
+          <article class="template-card pro-card" data-type="pro">
+            <header><h3>Empresa</h3><span class="pro-badge">Pro</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-line w45"></div><div class="mock-cols"><span></span><span></span><span></span></div><div class="mock-block"></div><div class="mock-line w70"></div></div></div>
+            <p>Corporativo con cifras, gráficos, clientes, equipo y formulario.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/empresa.html" data-am-template-name="Empresa Pro">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/empresa.html">Abrir →</a></div>
+          </article>
+
+          <article class="template-card pro-card" data-type="pro">
+            <header><h3>Panel</h3><span class="pro-badge">Pro</span></header>
+            <div class="template-preview" aria-hidden="true"><div class="mock-bar"><i></i><i></i><i></i></div><div class="mock-body"><div class="mock-cols"><span></span><span></span><span></span></div><div class="mock-line w70"></div><div class="mock-line w45"></div><div class="mock-block"></div></div></div>
+            <p>Dashboard interno con métricas, tabla filtrable y buscador de comandos.</p>
+            <div class="cluster"><button class="btn btn-outline btn-sm" type="button" data-am-template-preview="plantillas/panel.html" data-am-template-name="Panel Pro">Vista previa</button><a class="btn btn-ghost btn-sm" href="plantillas/panel.html">Abrir →</a></div>
+          </article>
+        </div>
+
+        <div class="callout mt-6">
+          <strong>Índice y uso</strong>
+          <p>Todas están listadas en <a href="plantillas/index.html">plantillas/index.html</a>. Las tres Pro están incluidas en Enterprise Pro; también se pueden comprar por separado en el modelo de negocio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="negocio">
+      <div class="container">
+        <div class="section-title"><h2>13. Modelo de negocio <span>resumen</span></h2></div>
+        <p class="section-intro">La tienda no es solo una lista de precios: detrás hay producto, licencia, cobro, entrega y métricas. Esta es la versión corta; la completa está en <code>MODELO_NEGOCIO.md</code>.</p>
+
+        <div class="chart-grid">
+          <div class="chart-card"><h3>1 · Producto</h3><p>AMUI gratis capta tráfico; Pro vende versiones perfeccionadas en tres packs cerrados.</p></div>
+          <div class="chart-card"><h3>2 · Precios</h3><p>USD 3 / 10 / 25 con anclaje de valor. Starter abre la puerta, Studio es el recomendado, Enterprise ancla el precio.</p></div>
+          <div class="chart-card"><h3>3 · Por tipo</h3><p>Interfaz, datos, acciones y negocio. Los elementos se repiten entre packs en versión ampliada.</p></div>
+          <div class="chart-card"><h3>4 · Licencia</h3><p>Uso comercial ilimitado en proyectos propios y de clientes. Sin reventa del código como plantilla genérica.</p></div>
+          <div class="chart-card"><h3>5 · Funnel</h3><p>Guía → anuncios → comparativa → carrito → pedido → pago → entrega → upgrade.</p></div>
+          <div class="chart-card"><h3>6 · Cobro</h3><p>Puedes pagar por remesa o por USDT (TRC20). Las instrucciones están en <a href="PAGOS.md" target="_blank" rel="noopener">PAGOS.md</a>; primero prepara el pedido y envíaselo a <code>amdevfrontend@gmail.com</code>.</p></div>
+          <div class="chart-card"><h3>7 · Entrega</h3><p>ZIP con CSS/JS Pro, ejemplos, LICENSE.txt y factura con número de pedido.</p></div>
+          <div class="chart-card"><h3>8 · Métricas</h3><p>Clics a packs, carritos, pedidos completados, ticket medio, upgrades y reembolsos.</p></div>
+          <div class="chart-card"><h3>9 · Upsell</h3><p>Plantillas sencillas a USD 9–19 y Pro a USD 39–79, o incluidas en Studio y Enterprise.</p></div>
+          <div class="chart-card"><h3>10 · Validación</h3><p>Objetivo inicial: 20 ventas del pack Starter antes de montar backend o automatización.</p></div>
+        </div>
+
+        <details class="am-details mt-6">
+          <summary>Licencia, privacidad, términos y reembolsos</summary>
+          <p class="mt-4">Los textos completos están en <code>legal/LICENCIA.md</code>, <code>legal/PRIVACIDAD.md</code>, <code>legal/TERMINOS.md</code> y <code>legal/REEMBOLSOS.md</code>. Resumen:</p>
+          <ul class="mt-4">
+            <li><a href="legal/LICENCIA.md">Licencia de uso</a> · comercial ilimitado en tus proyectos y los de tus clientes, sin reventa del código.</li>
+            <li><a href="legal/PRIVACIDAD.md">Privacidad</a> · el carrito se guarda solo en tu navegador; no hay servidor propio.</li>
+            <li><a href="legal/TERMINOS.md">Términos</a> · qué se vende, qué incluye cada pack y cómo se entrega.</li>
+            <li><a href="legal/REEMBOLSOS.md">Reembolsos</a> · 14 días si el pack no se entrega o falla.</li>
+          </ul>
+          <p class="small muted mt-4">Consultas: <a href="mailto:amdevfrontend@gmail.com">amdevfrontend@gmail.com</a>.</p>
+        </details>
+
+        <div class="callout callout-warn mt-6">
+          <strong>Importante</strong>
+          <p>La tienda prepara el pedido y te lleva a <code>PAGOS.md</code>. Antes de publicar, edita ese archivo con tus datos reales de remesa y tu dirección USDT TRC20. Los ZIPs privados no se publican.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pro-acceso">
+      <div class="container">
+        <div class="section-title"><h2>14. AMUI Pro <span>área privada</span></h2></div>
+        <p class="section-intro">Los 60 elementos Pro ya no están en la guía pública. Se consultan en una página aparte con una clave de acceso de un solo uso. La guía puede vivir en GitHub Pages; el área privada se sirve desde el servicio local o un servidor propio.</p>
+        <div class="chart-grid">
+          <div class="chart-card"><h3>Descarga gratuita</h3><p>CSS mínimo con tokens, botones, tarjetas, campos, tablas y utilidades. Sin dependencias.</p><a class="btn btn-outline btn-sm" href="amui-lite.css" download>Descargar amui-lite.css</a></div>
+          <div class="chart-card"><h3>Área Pro</h3><p>Starter (10), Studio (29) y Enterprise (60), con ejemplos en vivo y CSS descargable por pack.</p><a class="btn btn-primary btn-sm pro-btn" href="mailto:alexmmesa2008@gmail.com?subject=AMUI%20acceso%20Pro">Solicitar acceso Pro</a></div>
+        </div>
+        <div class="callout callout-info mt-6">
+          <strong>Cómo funciona</strong>
+          <p>Después de pagar recibes una clave por email o WhatsApp. La introduces una sola vez junto a ese mismo destino; el servicio la valida, abre tu sesión y la marca como usada. Si la pierdes, un enlace de recuperación te devuelve el acceso sin revelar la clave original.</p>
+        </div>
+      </div>
+    </section>
+
+  <aside class="nav-drawer" id="demo-drawer" aria-label="Cajón de ejemplo">
+      <div class="drawer-head">
+        <strong>Menú rápido</strong>
+        <button class="btn-close" type="button" data-am-drawer-close aria-label="Cerrar cajón"></button>
+      </div>
+      <nav class="drawer-links" aria-label="Enlaces del cajón">
+        <a href="#interactivos">Ver componentes</a>
+        <a href="#pro-acceso">Área Pro privada</a>
+        <a href="#packs-pro">Ver packs Pro</a>
+        <a href="#plantillas">Ver plantillas</a>
+        <a href="#negocio">Modelo de negocio</a>
+      </nav>
+    </aside>
+
+  </main>
+
+    <dialog class="lightbox" id="pro-lightbox" aria-label="Vista ampliada">
+      <button class="lightbox-nav prev" type="button" data-am-lightbox-prev aria-label="Imagen anterior">‹</button>
+      <button class="lightbox-nav next" type="button" data-am-lightbox-next aria-label="Imagen siguiente">›</button>
+      <div class="lightbox-stage" data-am-lightbox-stage></div>
+      <div class="lightbox-bar">
+        <span data-am-lightbox-caption></span>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-close>Cerrar ✕</button>
+      </div>
+    </dialog>
+
+  <dialog class="modal" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="modal-header">
+      <strong class="modal-title" id="cart-title">Tu carrito <span class="badge badge-accent" data-am-cart-count>0</span></strong>
+      <button class="btn-close" type="button" data-am-close aria-label="Cerrar carrito"></button>
+    </div>
+    <div class="modal-body">
+      <div class="stack" data-am-cart-items></div>
+      <div class="field mt-4">
+        <label for="checkout-email">Tu correo, para enviarte el pack</label>
+        <input class="input" id="checkout-email" type="email" placeholder="tu@email.com" data-am-checkout-email>
+      </div>
+      <div class="checkout-summary mt-4">
+        <span>Total</span>
+        <strong data-am-cart-total>USD 0.00</strong>
+        <p class="license-note">Pago único. Licencia comercial para tus proyectos y los de tus clientes. Sin suscripción.</p>
+      </div>
+      <pre class="code-block mt-4" style="padding:var(--am-4);white-space:pre-wrap"><code data-am-checkout-summary>Prepara el pedido para ver aquí el resumen.</code></pre>
+      <div class="cluster mt-4">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-clear-cart>Vaciar carrito</button>
+        <button class="btn btn-outline btn-sm" type="button" data-am-checkout>Preparar pedido</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <a class="btn btn-outline btn-sm" data-am-checkout-mail href="mailto:amdevfrontend@gmail.com">Enviar pedido</a>
+      <button class="btn btn-primary btn-sm pro-btn" type="button" data-am-pay="starter">Pagar Starter</button>
+      <button class="btn btn-primary btn-sm pro-btn" type="button" data-am-pay="studio">Pagar Studio</button>
+      <button class="btn btn-primary btn-sm pro-btn" type="button" data-am-pay="enterprise">Pagar Enterprise</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal template-modal" id="template-dialog" aria-labelledby="template-title">
+    <div class="template-modal-bar">
+      <button class="btn btn-ghost btn-sm" type="button" data-am-template-close>Cerrar vista previa ✕</button>
+    </div>
+    <iframe data-am-template-frame title="Vista previa de plantilla" loading="lazy"></iframe>
+    <span class="sr-only" id="template-title" data-am-template-name>Plantilla</span>
+  </dialog>
+
+  <div class="promo-chip" role="status">
+    <span>¿Ya viste los <strong>packs Pro</strong>? Desde USD 3.</span>
+    <a class="btn btn-primary btn-sm pro-btn" href="#packs-pro">Ver packs</a>
+    <button class="btn-close" type="button" data-am-promo-close aria-label="Cerrar anuncio"></button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand" style="font-size:1rem">am<span>ui</span></span> · guía desde cero</p>
+      <p>© <span id="year">2026</span> amdev · <a href="mailto:amdevfrontend@gmail.com">contacto</a> · <a href="legal/LICENCIA.md">licencia</a> · <a href="legal/PRIVACIDAD.md">privacidad</a> · <span>modelo de negocio (privado)</span> · <a href="MANUAL_CEO.md">manual CEO</a></p>
+    </div>
+  </footer>
+
+  <script src="amui.js"></script>
+  <script src="amui-store.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

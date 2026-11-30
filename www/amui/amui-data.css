@@ -1,0 +1,135 @@
+/* =========================================================
+   AMUI · componentes de datos y gráficos
+   Cargar DESPUÉS de amui.css. Cero librerías de gráficos.
+   Paleta: solo tokens --am-*. SVG usa currentColor / tokens.
+   ========================================================= */
+
+@layer components {
+  .chart-grid { display: grid; gap: var(--am-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .chart-card { display: grid; gap: var(--am-3); align-content: start; padding: var(--am-5); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-surface); }
+  .chart-card > h3 { font-size: 0.95rem; }
+  .chart-card > p { color: var(--am-muted); font-size: 0.82rem; }
+
+  /* 1 · Imágenes con pie y galería */
+  .figure { display: grid; gap: var(--am-3); margin: 0; }
+  .figure > img, .figure > video, .figure-media {
+    width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border: 1px solid var(--am-border); border-radius: var(--am-radius);
+  }
+  .figure-media {
+    display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(circle at 70% 25%, color-mix(in srgb, var(--am-accent) 20%, transparent), transparent 55%), var(--am-surface-2);
+    color: var(--am-muted); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em;
+  }
+  .figure figcaption { display: grid; gap: 2px; font-size: 0.82rem; }
+  .figure figcaption strong { color: var(--am-fg); }
+  .figure figcaption span { color: var(--am-muted); }
+  .gallery { display: grid; gap: var(--am-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .gallery .figure-media { transition: transform var(--am-speed), border-color var(--am-speed); }
+  .gallery .figure:hover .figure-media { transform: translateY(-3px); border-color: var(--am-accent); }
+
+  /* 2 · Nube de logos */
+  .logo-cloud {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-4);
+    padding: var(--am-5); border: 1px solid var(--am-border);
+    border-radius: var(--am-radius); background: var(--am-surface);
+  }
+  .logo-item { display: inline-flex; align-items: center; gap: var(--am-2); color: var(--am-muted); font-weight: 800; letter-spacing: 0.02em; opacity: 0.85; transition: color var(--am-speed), opacity var(--am-speed); }
+  .logo-item:hover { color: var(--am-accent); opacity: 1; }
+  .logo-mark { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--am-border); border-radius: var(--am-radius-sm); background: var(--am-surface-2); font-size: 0.8rem; }
+  .logo-item.is-accent .logo-mark { background: var(--am-gradient); border-color: transparent; color: var(--am-on-accent); }
+
+  /* 3 · Tabla de base de datos */
+  .schema { border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-surface); overflow: hidden; }
+  .schema-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-3); padding: var(--am-4); border-bottom: 1px solid var(--am-border); background: var(--am-surface-2); }
+  .schema-head strong { font-size: 0.95rem; }
+  .schema-head code { color: var(--am-accent); font-size: 0.8rem; }
+  .schema table { font-size: 0.8rem; min-width: 30rem; }
+  .schema th, .schema td { padding: 0.55rem 0.8rem; text-align: left; border-bottom: 1px solid var(--am-border); }
+  .schema th { color: var(--am-muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .schema tbody tr:last-child td { border-bottom: 0; }
+  .schema td:first-child { font-weight: 700; }
+  .schema .type { color: var(--am-muted); font-family: ui-monospace, monospace; }
+  .key { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; border: 1px solid var(--am-border); font-size: 0.65rem; font-weight: 800; }
+  .key-primary { background: var(--am-accent); border-color: var(--am-accent); color: var(--am-on-accent); }
+  .key-foreign { color: var(--am-accent); border-color: color-mix(in srgb, var(--am-accent) 45%, var(--am-border)); }
+
+  /* 4 · Gráfico de barras (horizontal y vertical) */
+  .bar-chart { display: grid; gap: var(--am-3); }
+  .bar-row { display: grid; grid-template-columns: 3.25rem 1fr 2.25rem; gap: var(--am-3); align-items: center; font-size: 0.8rem; }
+  .bar-label, .bar-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar-label { color: var(--am-muted); }
+  .bar-value { text-align: right; }
+  .bar-track { height: 0.7rem; border: 1px solid var(--am-border); border-radius: 999px; background: var(--am-surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; width: var(--value, 0%); border-radius: inherit; background: var(--am-gradient); transform-origin: left; animation: am-bar-x 700ms ease-out both; }
+  .bar-row:nth-child(2) .bar-fill { background: var(--am-accent-2); }
+  .bar-row:nth-child(3) .bar-fill { background: var(--am-muted); }
+  .bar-row:nth-child(4) .bar-fill { background: color-mix(in srgb, var(--am-accent) 55%, var(--am-fg)); }
+  @keyframes am-bar-x { from { transform: scaleX(0); } }
+  .bar-plot { display: flex; align-items: flex-end; gap: var(--am-4); height: 8rem; padding-inline: var(--am-2); border-bottom: 1px solid var(--am-border); }
+  .bar-col { flex: 1; height: 100%; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: var(--am-2); }
+  .bar-col .bar { align-self: end; width: 100%; height: var(--value, 0%); background: var(--am-gradient); border-radius: var(--am-radius-sm) var(--am-radius-sm) 0 0; transform-origin: bottom; animation: am-bar-y 700ms ease-out both; }
+  .bar-col:nth-child(even) .bar { background: var(--am-accent-2); }
+  .bar-col small { color: var(--am-muted); font-size: 0.72rem; }
+  @keyframes am-bar-y { from { transform: scaleY(0); } }
+
+  /* 5 · Rutas / pasos */
+  .route { list-style: none; display: grid; }
+  .route-step { position: relative; display: grid; grid-template-columns: 2rem 1fr; gap: var(--am-3); padding-block: var(--am-3); }
+  .route-step::before { content: ''; position: absolute; inset-inline-start: 0.95rem; inset-block-start: 2.8rem; inset-block-end: -0.4rem; width: 2px; background: var(--am-border); }
+  .route-step:last-child::before { display: none; }
+  .route-dot { z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid var(--am-border); border-radius: 50%; background: var(--am-surface); color: var(--am-muted); font-size: 0.72rem; font-weight: 800; }
+  .route-step.done .route-dot { background: var(--am-accent); border-color: var(--am-accent); color: var(--am-on-accent); }
+  .route-step.active .route-dot { border-color: var(--am-accent); color: var(--am-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--am-accent) 16%, transparent); }
+  .route-step strong { display: block; font-size: 0.88rem; }
+  .route-step small { color: var(--am-muted); font-size: 0.76rem; }
+  .route-horizontal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-2); }
+  .route-horizontal .route-step { display: flex; align-items: center; gap: var(--am-2); padding: 0; }
+  .route-horizontal .route-step::before { display: none; }
+  .route-horizontal .route-step:not(:last-child)::after { content: '→'; color: var(--am-muted); margin-inline-start: var(--am-3); }
+
+  /* 6 · Esquema de flujo */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--am-3); }
+  .flow-node { padding: 0.65rem 1rem; border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-surface); font-size: 0.82rem; font-weight: 700; }
+  .flow-node.is-accent { background: var(--am-gradient); border-color: transparent; color: var(--am-on-accent); box-shadow: var(--am-glow); }
+  .flow-node.is-muted { background: var(--am-surface-2); color: var(--am-muted); }
+  .flow-arrow { color: var(--am-muted); font-size: 1.1rem; }
+  .flow-branch { display: grid; gap: var(--am-3); }
+  .flow-branch-row { display: flex; flex-wrap: wrap; gap: var(--am-3); padding-inline-start: var(--am-5); border-inline-start: 2px solid var(--am-border); }
+
+  /* 7 · Grafo de nodos (SVG inline) */
+  .graph svg { display: block; width: 100%; height: auto; }
+  .graph-edge { stroke: var(--am-border); stroke-width: 2; fill: none; }
+  .graph-edge.is-main { stroke: color-mix(in srgb, var(--am-accent) 55%, var(--am-border)); }
+  .graph-node { fill: var(--am-surface-2); stroke: var(--am-muted); stroke-width: 2; }
+  .graph-node.is-accent { fill: var(--am-accent); stroke: var(--am-accent-2); }
+  .graph-label { fill: var(--am-fg); font: 700 11px var(--am-font); text-anchor: middle; dominant-baseline: central; }
+
+  /* 8 · Fórmulas */
+  .formula-set { display: grid; gap: var(--am-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .formula { display: grid; gap: var(--am-2); padding: var(--am-4); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-surface); }
+  .formula-label { color: var(--am-muted); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .formula code { display: block; overflow-x: auto; color: var(--am-accent); font-size: 1rem; white-space: nowrap; }
+  .formula-note { color: var(--am-muted); font-size: 0.74rem; }
+  .formula sub, .formula sup { font-size: 0.7em; }
+
+  /* 9 · Sparkline */
+  .sparkline { display: grid; gap: var(--am-3); padding: var(--am-4); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-surface); }
+  .sparkline-head { display: flex; align-items: center; justify-content: space-between; gap: var(--am-3); font-size: 0.82rem; }
+  .sparkline-value { font-size: 1.4rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .sparkline svg { width: 100%; height: 3rem; overflow: visible; }
+  .sparkline-area { fill: color-mix(in srgb, var(--am-accent) 18%, transparent); }
+  .sparkline-line { fill: none; stroke: var(--am-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 10 · Donut / porcentaje */
+  .donut { --pct: 0; position: relative; display: grid; place-items: center; width: 8rem; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--am-accent) calc(var(--pct) * 1%), var(--am-surface-2) 0); }
+  .donut::before { content: ''; position: absolute; inset: 16%; border: 1px solid var(--am-border); border-radius: 50%; background: var(--am-surface); }
+  .donut-content { position: relative; z-index: 1; display: grid; text-align: center; gap: 0; }
+  .donut-value { font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+  .donut-label { color: var(--am-muted); font-size: 0.68rem; }
+  .donut-row { display: flex; flex-wrap: wrap; gap: var(--am-5); align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill, .bar-col .bar { animation: none; }
+}

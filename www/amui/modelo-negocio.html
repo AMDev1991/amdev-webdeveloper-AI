@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Modelo de negocio, precios, cobro y estrategia de AMUI.">
+  <title>AMUI · Modelo de negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="amui.css">
+  <link rel="stylesheet" href="amui-components.css">
+  <link rel="stylesheet" href="amui-data.css">
+  <style>
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .metric-box { background: var(--am-surface); border: 1px solid var(--am-border); border-radius: var(--am-radius); padding: 1.25rem; }
+    .metric-box strong { display: block; font-size: 2rem; color: var(--am-accent-2); letter-spacing: -.03em; }
+    .metric-box span { color: var(--am-muted); font-size: .85rem; }
+    .hero-legal { padding: 3rem 0 1.5rem; }
+    .section-narrow { max-width: 900px; }
+    .note { border-left: 3px solid var(--am-accent); padding-left: 1rem; color: var(--am-muted); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">am<span>ui</span></a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="index.html">Guía</a>
+        <a href="modelo-negocio.html" aria-current="page">Modelo de negocio</a>
+        <a href="MANUAL_CEO.md">Manual CEO (MD)</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme><span class="am-theme-label">Modo claro</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero hero-legal">
+      <div class="container stack">
+        <span class="badge badge-accent">Estrategia y operación</span>
+        <h1>Modelo de negocio <span>de AMUI</span></h1>
+        <p class="hero-lead">Cómo se crea, cómo se vende, cuánto cuesta, cómo se cobra desde Cuba y qué métricas mirar. Esta página es pública; el manual completo está en <code>MANUAL_CEO.md</code>.</p>
+        <div class="cluster">
+          <a class="btn btn-primary" href="index.html#packs-pro">Ver packs y precios</a>
+          <a class="btn btn-outline" href="PAGOS.md">Cómo pagar</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container section-narrow stack">
+        <h2>Resumen rápido</h2>
+        <div class="metric-grid">
+          <div class="metric-box"><strong>3</strong><span>Packs Pro: USD 3 / 10 / 25</span></div>
+          <div class="metric-box"><strong>60</strong><span>Elementos Pro en total</span></div>
+          <div class="metric-box"><strong>0</strong><span>Dependencias, sin build</span></div>
+          <div class="metric-box"><strong>12</strong><span>Meses de actualizaciones incluidas</span></div>
+        </div>
+
+        <h2 class="mt-6">Propuesta de valor</h2>
+        <p>AMUI lleva el estilo visual de amdev a componentes HTML/CSS/JS listos para copiar. La guía y el CSS mínimo son gratis; los packs Pro entregan versiones avanzadas con más estados, lógica y ejemplos, todo con una clave de acceso privada.</p>
+        <ul class="steps">
+          <li><strong>Gratis</strong> atrae y enseña: guía completa, <code>amui-lite.css</code>, plantillas sencillas.</li>
+          <li><strong>Pro</strong> vende tiempo: 10, 29 o 60 componentes pulidos, licencia comercial, ZIP + clave.</li>
+          <li><strong>Servicio</strong> futuro: personalización y plantillas a medida.</li>
+        </ul>
+
+        <h2 class="mt-6">Precios y anclaje</h2>
+        <div class="compare-wrap">
+          <table class="table compare-table">
+            <thead><tr><th>Pack</th><th>Precio</th><th>Elementos</th><th>Incluye</th></tr></thead>
+            <tbody>
+              <tr><td>Starter Pro</td><td>USD 3</td><td>10</td><td>Interfaz, datos, acciones y negocio básicos</td></tr>
+              <tr><td>Studio Pro</td><td>USD 10</td><td>29</td><td>Todo Starter + 19 componentes avanzados</td></tr>
+              <tr><td>Enterprise Pro</td><td>USD 25</td><td>60</td><td>Todo Studio + 31 exclusivos + plantillas Pro</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Precios de pago único, sin suscripción. Comisiones de pago o cambio las paga el cliente. Actualizaciones menores del mismo pack por 12 meses.</p>
+
+        <h2 class="mt-6">Cómo se cobra (actual)</h2>
+        <p>Las vías están en <a href="PAGOS.md">PAGOS.md</a>:</p>
+        <ol class="steps">
+          <li><strong>Remesa</strong> (Western Union/MoneyGram): el cliente envía a tus datos en Cuba y tú confirmas el MTCN.</li>
+          <li><strong>USDT (TRC20)</strong>: el cliente envía a tu dirección y tú confirmas el hash de transacción.</li>
+        </ol>
+        <p class="note">Stripe y PayPal no están disponibles como cuenta de comercio para residentes en Cuba. Una “tarjeta de amigo” solo funciona si ese amigo cobra en su propia cuenta y asume riesgos (reembolsos, impuestos, congelamientos).</p>
+
+        <h2 class="mt-6">Entrega</h2>
+        <ol class="steps">
+          <li>Cliente arma el pedido en la guía y lo envía por correo.</li>
+          <li>Tú verificas el pago y generas el ZIP con <code>privado/generar_pedido.py</code>.</li>
+          <li>Emites una clave desde <code>servidor/</code> (<code>cli.js</code> o <code>/api/emitir</code>).</li>
+          <li>Envías ZIP + clave + enlace al área privada.</li>
+          <li>Anotas todo en <code>privado/pedidos/registro.csv</code>.</li>
+        </ol>
+
+        <h2 class="mt-6">Quién lo necesita</h2>
+        <ul class="steps">
+          <li>Freelancers que quieren sitios rápidos con estilo consistente.</li>
+          <li>Agencias pequeñas que repiten componentes en varios clientes.</li>
+          <li>Emprendedores que necesitan landing o panel básico sin diseño desde cero.</li>
+          <li>Desarrolladores que prefieren HTML/CSS puro sin build.</li>
+        </ul>
+
+        <h2 class="mt-6">Métricas que debes seguir</h2>
+        <p>La guía puede mostrar un resumen público (valores que tú actualizas a mano). Para control interno usa un dashboard privado. Ideas de indicadores:</p>
+        <div class="metric-grid mt-4">
+          <div class="metric-box"><strong id="m-visitas">—</strong><span>Visitas a la guía (mes)</span></div>
+          <div class="metric-box"><strong id="m-pedidos">—</strong><span>Pedidos enviados</span></div>
+          <div class="metric-box"><strong id="m-ventas">—</strong><span>Ventas confirmadas</span></div>
+          <div class="metric-box"><strong id="m-descargas">—</strong><span>Descargas <code>amui-lite.css</code></span></div>
+        </div>
+        <p class="small muted mt-4">Estos números son placeholders. Conecta Google Analytics o edítalos en el HTML cuando tengas datos reales.</p>
+
+        <div class="callout callout-info mt-6">
+          <strong>Manual completo</strong>
+          <p>El detalle estratégico, evaluación, riesgos y pasos operativos está en <a href="MANUAL_CEO.md">MANUAL_CEO.md</a>. Si quieres, conviértelo a PDF o a una página HTML cuando lo necesites.</p>
+        </div>
+
+        <div class="cluster mt-6">
+          <a class="btn btn-primary" href="index.html#packs-pro">Comprar packs</a>
+          <a class="btn btn-outline" href="index.html">Volver a la guía</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="brand" style="font-size:1rem">am<span>ui</span></span> · Modelo de negocio</p>
+      <p>© <span id="year">2026</span> amdev · <a href="mailto:amdevfrontend@gmail.com">amdevfrontend@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="amui.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    /* Edita estos valores manualmente o con tu sistema de métricas. */
+    window.AMUI_METRICS = { visitas: '—', pedidos: '—', ventas: '—', descargas: '—' };
+    const m = window.AMUI_METRICS;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('m-visitas', m.visitas);
+    set('m-pedidos', m.pedidos);
+    set('m-ventas', m.ventas);
+    set('m-descargas', m.descargas);
+  </script>
+</body>
+</html>

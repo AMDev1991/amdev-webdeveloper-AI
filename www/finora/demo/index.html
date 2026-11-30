@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Finora by amdev — demo funcional de plataforma financiera y operativa offline-first para MIPYMES cubanas.">
+  <title>Finora by amdev · Demo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../../finora-shared/finora-temas.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <div>
+          <strong>Finora</strong>
+          <span class="demo-only">by amdev · demo</span>
+          <span class="final-only">by amdev · producción</span>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegación de la aplicación">
+        <a href="#/dashboard" data-nav="dashboard"><span aria-hidden="true">◧</span> Panel CEO</a>
+
+        <details class="menu-drop">
+          <summary><span aria-hidden="true">▤</span> Operaciones <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-drop-panel">
+            <p class="menu-note">Ventas y stock</p>
+            <a href="#/pos" data-nav="pos">Punto de venta</a>
+            <a href="#/cierre" data-nav="cierre">Cierre de caja</a>
+            <a href="#/inventario" data-nav="inventario">Inventario</a>
+          </div>
+        </details>
+
+        <details class="menu-drop">
+          <summary><span aria-hidden="true">◈</span> Finanzas <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-drop-panel">
+            <p class="menu-note">Control del dueño</p>
+            <a href="#/finanzas" data-nav="finanzas">Activos y pasivos</a>
+            <a href="#/riesgo" data-nav="finanzas">Riesgo y proyección</a>
+            <a href="#/estados" data-nav="estados">Estados financieros</a>
+          </div>
+        </details>
+
+        <details class="menu-drop">
+          <summary><span aria-hidden="true">▲</span> Dirección <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-drop-panel">
+            <p class="menu-note">Visión CEO</p>
+            <a href="#/turnos" data-nav="turnos">Turnos y aporte</a>
+            <a href="#/dashboard" data-nav="dashboard">Indicadores</a>
+            <a href="#/finanzas" data-nav="finanzas">Flujo de caja</a>
+          </div>
+        </details>
+
+        <details class="menu-drop">
+          <summary><span aria-hidden="true">⇅</span> Sistema <span class="caret" aria-hidden="true">▾</span></summary>
+          <div class="menu-drop-panel">
+            <p class="menu-note">Producto y datos</p>
+            <a href="#/datos" data-nav="datos">Datos y respaldo</a>
+            <button type="button" data-theme-open>Cambiar aspecto</button>
+            <button type="button" data-mode-toggle>Ver producto final</button>
+            <a href="../index.html">Sitio de venta</a>
+          </div>
+        </details>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sync-pill"><i></i><span class="demo-only">Modo offline · guardado local</span><span class="final-only">Nodo del Dueño · cifrado E2E</span></div>
+        <small>Desarrollado por amdev<br><span class="demo-only">Alex Moreno · +5354601850</span><span class="final-only">Licencia Profesional activa</span></small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" data-action="toggle-menu" aria-label="Abrir menú">☰</button>
+        <div class="topbar-title">
+          <h1 id="page-title">Panel CEO</h1>
+          <p id="page-subtitle">Tu negocio, bajo control. Incluso sin internet.</p>
+        </div>
+        <div class="topbar-actions" data-mode-switch>
+          <details class="menu-drop topbar-menu">
+            <summary>Módulos <span class="caret" aria-hidden="true">▾</span></summary>
+            <div class="menu-drop-panel">
+              <p class="menu-note">Ir a</p>
+              <a href="#/dashboard" data-nav="dashboard">Panel CEO</a>
+              <a href="#/pos" data-nav="pos">Punto de venta</a>
+              <a href="#/cierre" data-nav="cierre">Cierre de caja</a>
+              <a href="#/inventario" data-nav="inventario">Inventario</a>
+              <a href="#/finanzas" data-nav="finanzas">Finanzas</a>
+              <a href="#/turnos" data-nav="turnos">Turnos y aporte</a>
+              <a href="#/estados" data-nav="estados">Estados</a>
+              <a href="#/datos" data-nav="datos">Datos</a>
+            </div>
+          </details>
+          <div class="mode-switch" role="group" aria-label="Vista del producto">
+            <button type="button" data-mode-choice="demo" aria-pressed="true">Demo</button>
+            <button type="button" data-mode-choice="final" aria-pressed="false">Final</button>
+          </div>
+          <label class="select-wrap">
+            <span class="sr-only">Cajero activo</span>
+            <select id="cashier-select" data-action="change-cashier">
+              <option value="Yanet">Yanet</option>
+              <option value="Carlos">Carlos</option>
+              <option value="Alex">Alex</option>
+            </select>
+          </label>
+          <span class="badge mint final-only">Producción</span>
+          <button class="btn btn-ghost" data-action="export-json">Exportar copia</button>
+          <button class="btn btn-primary" data-action="go-pos">+ Nueva venta</button>
+        </div>
+      </header>
+
+      <section id="view" class="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <input type="file" id="import-file" accept="application/json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../finora-shared/finora-temas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!--
+    ============================================================================
+    ISDE · Entregable web
+    Desarrollado por: Alejandro Moreno Mesa (alias amdev)
+    Teléfono: +5354601850 · Correo: alexmmesa2008@gmail.com
+    Propiedad y autoría: ISDE / Grupo Empresarial del Reciclaje · 2026
+    ============================================================================
+  -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GASO — Control inteligente de combustible para tu flota</title>
+<style>
+.firma-autor{text-align:center;font-size:12px;padding:14px;border-top:1px solid #ddd;margin-top:24px}
+  :root {
+    --bg: #0b1120;
+    --surface: #111c31;
+    --surface-2: #182741;
+    --primary: #f59e0b;
+    --primary-2: #fbbf24;
+    --accent: #38bdf8;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #24344f;
+    --radius: 16px;
+    --green: #22c55e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(circle at 20% -5%, rgba(245,158,11,0.10), transparent 45%),
+      radial-gradient(circle at 90% 5%, rgba(56,189,248,0.08), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.6rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .brand svg { width: 34px; height: 34px; }
+  .brand .name { font-weight: 800; font-size: 1.25rem; letter-spacing: 3px; }
+  .brand .name b { color: var(--primary); }
+  nav ul { display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; }
+  nav a.navlink { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  nav a.navlink:hover { color: var(--primary); }
+  nav .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+  nav .nav-actions .btn { padding: 0.5rem 1rem; font-size: 0.82rem; }
+
+  /* ---------- BOTONES ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 1.7rem; border-radius: var(--radius);
+    font-weight: 700; font-size: 0.92rem; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+  }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #2a1a00; box-shadow: 0 8px 24px rgba(245,158,11,0.25);
+  }
+  .btn-primary:hover { box-shadow: 0 12px 32px rgba(245,158,11,0.45); }
+  .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-accent { background: transparent; color: var(--accent); border-color: rgba(56,189,248,0.5); }
+  .btn-accent:hover { background: rgba(56,189,248,0.1); }
+  .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-green {
+    background: linear-gradient(135deg, var(--green), #16a34a);
+    color: #052e16; box-shadow: 0 8px 24px rgba(34,197,94,0.2);
+  }
+  .btn-green:hover { box-shadow: 0 12px 32px rgba(34,197,94,0.4); }
+
+  /* ---------- HERO ---------- */
+  header.hero {
+    text-align: center;
+    padding: 5rem 2rem 3.5rem;
+  }
+  .hero-logo {
+    width: 120px; height: 120px; margin: 0 auto 1.2rem;
+    filter: drop-shadow(0 10px 28px rgba(245,158,11,0.28));
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  .hero .badge {
+    display: inline-block; background: var(--surface);
+    border: 1px solid var(--border); color: var(--accent);
+    padding: 0.35rem 1rem; border-radius: 999px;
+    font-size: 0.78rem; margin-bottom: 1rem; letter-spacing: 0.8px;
+  }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { max-width: 720px; margin: 0 auto 2rem; color: var(--muted); font-size: 1.05rem; }
+
+  .main-actions {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 0.9rem; margin-bottom: 1.5rem;
+  }
+  .main-actions .btn { min-width: 190px; justify-content: center; }
+
+  /* ---------- SECCIONES ---------- */
+  section { max-width: 1120px; margin: 0 auto; padding: 3.5rem 2rem; }
+  section h2 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+  section h2::after {
+    content: ''; display: block; width: 64px; height: 4px; border-radius: 2px;
+    margin-top: 0.6rem; background: linear-gradient(90deg, var(--primary), transparent);
+  }
+  section .lead { color: var(--muted); max-width: 760px; margin: 1rem 0 2.2rem; }
+
+  /* ---------- GRID CARDS ---------- */
+  .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .card:hover { transform: translateY(-5px); border-color: rgba(245,158,11,0.5); background: var(--surface-2); }
+  .card .icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; color: var(--primary); }
+  .card p { color: var(--muted); font-size: 0.93rem; }
+
+  /* ---------- DOLOR ---------- */
+  .pain-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .pain {
+    background: rgba(248,113,113,0.06);
+    border: 1px solid rgba(248,113,113,0.25);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+  .pain .icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+  .pain h3 { font-size: 1rem; margin-bottom: 0.4rem; color: #fca5a5; }
+  .pain p { color: var(--muted); font-size: 0.9rem; }
+
+  /* ---------- NICHO ---------- */
+  .niche-tag {
+    display: inline-block; background: var(--surface-2);
+    border: 1px solid var(--border); padding: 0.3rem 0.9rem;
+    border-radius: 999px; font-size: 0.8rem; color: var(--accent);
+    margin: 0.25rem 0.25rem 0 0;
+  }
+
+  /* ---------- CASO / PRUEBA SOCIAL ---------- */
+  .case {
+    background: linear-gradient(135deg, var(--surface), var(--surface-2));
+    border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: 2rem;
+  }
+  .case h3 { color: var(--accent); margin-bottom: 0.8rem; }
+  .case p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+  .case .results { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem; }
+  .case .result { }
+  .case .result strong { display: block; font-size: 1.6rem; color: var(--primary); line-height: 1.1; }
+  .case .result span { font-size: 0.82rem; color: var(--muted); }
+
+  /* ---------- POSTS (captación) ---------- */
+  .post {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem; border-left: 4px solid var(--primary);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .post:hover { background: var(--surface-2); border-left-color: var(--accent); }
+  .post .kicker {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent); font-weight: 700;
+  }
+  .post h4 { margin: 0.3rem 0 0.4rem; font-size: 1.05rem; }
+  .post p { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.6rem; }
+  .post a { color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+  .post a:hover { text-decoration: underline; }
+
+  /* ---------- CTA FINAL ---------- */
+  .final-cta {
+    background: linear-gradient(135deg, rgba(245,158,11,0.10), rgba(56,189,248,0.06));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.8rem 2rem;
+    text-align: center;
+  }
+  .final-cta h2 { margin-bottom: 0.6rem; }
+  .final-cta h2::after { margin: 0.6rem auto 0; background: var(--primary); }
+  .final-cta p { color: var(--muted); max-width: 600px; margin: 0.8rem auto 1.8rem; }
+  .final-cta .main-actions { margin-bottom: 0; }
+
+  /* ---------- LOGIN ---------- */
+  .login-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .login-box h3 { margin-bottom: 0.5rem; }
+  .login-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.4rem; }
+  .login-box .main-actions { margin-bottom: 0; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    text-align: center; padding: 2.2rem 2rem;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+  }
+  footer strong { color: var(--primary); }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div style="padding:10px 16px;text-align:center;background:#f59e0b;color:#2a1a00;font:600 13px/1.5 'Segoe UI',sans-serif">
+  Esta es la versión histórica. <a href="index.html" style="color:#2a1a00;text-decoration:underline">Ver el portal GASO actualizado con precios y AMUI →</a>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo GASO">
+      <defs>
+        <linearGradient id="pDrop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+        <linearGradient id="pRing" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0ea5e9"/>
+        </linearGradient>
+      </defs>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="url(#pRing)" stroke-width="6" opacity="0.85"/>
+      <circle cx="60" cy="60" r="54" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 8" opacity="0.5"/>
+      <path d="M60 22 C 60 22, 34 56, 34 72 C 34 86.36, 45.64 98, 60 98 C 74.36 98, 86 86.36, 86 72 C 86 56, 60 22, 60 22 Z" fill="url(#pDrop)"/>
+      <ellipse cx="51" cy="70" rx="7" ry="11" fill="#fff7e0" opacity="0.55"/>
+      <circle cx="60" cy="72" r="14" fill="none" stroke="#0b1120" stroke-width="6"/>
+      <circle cx="60" cy="72" r="14" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.8"/>
+    </svg>
+    <span class="name">GA<b>SO</b></span>
+  </a>
+  <ul>
+    <li><a class="navlink" href="#problema">Problema</a></li>
+    <li><a class="navlink" href="#solucion">Solución</a></li>
+    <li><a class="navlink" href="#nicho">Para quién</a></li>
+    <li><a class="navlink" href="#caso">Caso real</a></li>
+    <li><a class="navlink" href="#recursos">Recursos</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn btn-outline" href="#autenticar">🔐 Autenticar</a>
+    <a class="btn btn-primary" href="#comprar">🛒 Comprar</a>
+  </div>
+</nav>
+
+<!-- ================= HERO (CAPTACIÓN) ================= -->
+<header class="hero" id="top">
+  <svg class="hero-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo GASO">
+    <defs>
+      <linearGradient id="wDrop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+      <linearGradient id="wRing" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0ea5e9"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="54" fill="none" stroke="url(#wRing)" stroke-width="6" opacity="0.85"/>
+    <circle cx="60" cy="60" r="54" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 8" opacity="0.5"/>
+    <path d="M60 22 C 60 22, 34 56, 34 72 C 34 86.36, 45.64 98, 60 98 C 74.36 98, 86 86.36, 86 72 C 86 56, 60 22, 60 22 Z" fill="url(#wDrop)"/>
+    <ellipse cx="51" cy="70" rx="7" ry="11" fill="#fff7e0" opacity="0.55"/>
+    <circle cx="60" cy="72" r="14" fill="none" stroke="#0b1120" stroke-width="6"/>
+    <circle cx="60" cy="72" r="14" fill="none" stroke="#fbbf24" stroke-width="2" opacity="0.8"/>
+  </svg>
+
+  <div class="badge">Control de combustible para flotas</div>
+  <h1>Deja de perder dinero<br>en el combustible de tu flota</h1>
+  <p>
+    GASO pone <b>orden</b> al gasto de gasolina y petróleo de tu empresa: asignaciones,
+    tarjetas, consumos y reportes en un solo panel. Sin hojas de cálculo, sin fugas,
+    sin sorpresas a fin de mes.
+  </p>
+
+  <div class="main-actions">
+    <a class="btn btn-primary" href="#comprar">🛒 Comprar en línea</a>
+    <a class="btn btn-accent" href="#contratar">📋 Contratar servicio</a>
+    <a class="btn btn-outline" href="#autenticar">🔐 Autenticar</a>
+  </div>
+</header>
+
+<!-- ================= PROBLEMA (enganche) ================= -->
+<section id="problema" class="reveal">
+  <h2>Si tienes flota, esto te suena</h2>
+  <p class="lead">
+    La mayoría de las empresas descubre que pierde combustible cuando ya perdió dinero.
+    Estos son los problemas que GASO elimina desde el primer día.
+  </p>
+  <div class="pain-grid">
+    <div class="pain">
+      <span class="icon">💸</span>
+      <h3>Fugas invisibles</h3>
+      <p>Consumos que no cuadran, cargas duplicadas o cupos que se agotan sin explicación.</p>
+    </div>
+    <div class="pain">
+      <span class="icon">📋</span>
+      <h3>Todo en hojas de cálculo</h3>
+      <p>Horas perdidas cuadrando datos a mano, con errores y sin historial confiable.</p>
+    </div>
+    <div class="pain">
+      <span class="icon">🧾</span>
+      <h3>Sin auditoría</h3>
+      <p>No sabes quién cargó qué, cuándo ni en qué vehículo. Imposible reclamar o detectar fraudes.</p>
+    </div>
+    <div class="pain">
+      <span class="icon">📉</span>
+      <h3>Decisiones a ciegas</h3>
+      <p>Sin reportes por vehículo, conductor o sucursal, el gasto crece sin control.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUCIÓN ================= -->
+<section id="solucion" class="reveal">
+  <h2>Lo que GASO pone en tus manos</h2>
+  <p class="lead">
+    Un panel único para tu empresa, con todos los datos de combustible ordenados,
+    seguros y listos para decidir.
+  </p>
+  <div class="grid">
+    <div class="card"><span class="icon">🏢</span><h3>Espacio privado para tu empresa</h3><p>Tu información está aislada. Nadie más ve tus datos, tarjetas ni consumos.</p></div>
+    <div class="card"><span class="icon">💳</span><h3>Tarjetas y saldos bajo control</h3><p>Cada tarjeta con su saldo, estado y movimientos. Sabes exactamente dónde está tu dinero.</p></div>
+    <div class="card"><span class="icon">📥</span><h3>Asignaciones por vehículo y conductor</h3><p>Define cupos semanales o mensuales y consulta el historial completo de cada uno.</p></div>
+    <div class="card"><span class="icon">🧾</span><h3>Cada carga queda registrada</h3><p>Transacciones con detalle, fecha, vehículo y conductor. Trazabilidad total para auditar.</p></div>
+    <div class="card"><span class="icon">📊</span><h3>Reportes que sí sirven</h3><p>Balances, consumo por vehículo, por conductor, por sucursal y auditoría de operaciones.</p></div>
+    <div class="card"><span class="icon">🔒</span><h3>Seguridad desde el diseño</h3><p>Acceso con autenticación, protección de formularios y datos cifrados en tránsito.</p></div>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a class="btn btn-primary" href="#comprar">Quiero verlo en mi empresa →</a>
+  </div>
+</section>
+
+<!-- ================= NICHO ================= -->
+<section id="nicho" class="reveal">
+  <h2>¿Tu empresa entra en GASO?</h2>
+  <p class="lead">
+    GASO está pensado para empresas que mueven vehículos todos los días y necesitan
+    controlar su combustible con orden.
+  </p>
+  <div class="grid">
+    <div class="card"><span class="icon">🚛</span><h3>Transporte y logística</h3><p>Camiones, camionetas y flotas de reparto con consumo diario por ruta.</p></div>
+    <div class="card"><span class="icon">🚌</span><h3>Transporte de pasajeros</h3><p>Autobuses, vans y traslados con asignaciones semanales por unidad.</p></div>
+    <div class="card"><span class="icon">🏗️</span><h3>Construcción y servicios</h3><p>Maquinaria y vehículos de obra con control por proyecto o sucursal.</p></div>
+    <div class="card"><span class="icon">🌾</span><h3>Agroindustria</h3><p>Tractores y flotas rurales que necesitan medir consumo por campaña.</p></div>
+    <div class="card"><span class="icon">🏬</span><h3>Retail y distribución</h3><p>Entregas urbanas con cupos diarios y control de saldos por vehículo.</p></div>
+    <div class="card"><span class="icon">🏢</span><h3>Corporativos con flota</h3><p>Vehículos de gerencia o servicios que necesitan ordenar y auditar el gasto.</p></div>
+  </div>
+  <div style="margin-top:1.4rem;">
+    <span class="niche-tag">Flotas de 10 a 500 vehículos</span>
+    <span class="niche-tag">Operación regional o nacional</span>
+    <span class="niche-tag">Multi-sucursal</span>
+    <span class="niche-tag">Necesidad de auditoría</span>
+    <span class="niche-tag">Control de costos</span>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a class="btn btn-accent" href="#contratar">Solicitar información para mi empresa →</a>
+  </div>
+</section>
+
+<!-- ================= CASO REAL (prueba social) ================= -->
+<section id="caso" class="reveal">
+  <h2>Empresas que ya pusieron orden</h2>
+  <p class="lead">Un caso real de una flota que dejó de perder combustible con GASO.</p>
+  <div class="case">
+    <h3>🚛 Transportes del Valle S.A.</h3>
+    <p>
+      Flota de 25 vehículos y 30 conductores. Antes de GASO llevaban el control en planillas
+      y no podían detectar cargas duplicadas ni consumos anómalos. A los 3 meses de usar GASO:
+    </p>
+    <div class="results">
+      <div class="result"><strong>-32%</strong><span>gasto en combustible</span></div>
+      <div class="result"><strong>-90%</strong><span>tiempo en reportes</span></div>
+      <div class="result"><strong>100%</strong><span>transacciones auditadas</span></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a class="btn btn-primary" href="#comprar">Quiero resultados así en mi flota →</a>
+  </div>
+</section>
+
+<!-- ================= RECURSOS / POSTS (captación) ================= -->
+<section id="recursos" class="reveal">
+  <h2>Recursos para tu flota</h2>
+  <p class="lead">
+    Guías y casos pensados para que tomes la mejor decisión sobre el control de combustible
+    de tu empresa.
+  </p>
+
+  <div class="post">
+    <span class="kicker">Guía gratuita</span>
+    <h4>5 señales de que tu flota está perdiendo combustible (y dinero)</h4>
+    <p>Identifica a tiempo las fugas más comunes antes de que afecten tu presupuesto.</p>
+    <a href="#comprar">Descargar guía y ver la solución →</a>
+  </div>
+
+  <div class="post">
+    <span class="kicker">Caso de éxito</span>
+    <h4>Cómo Transportes del Valle redujo su gasto de combustible en 3 meses</h4>
+    <p>Qué hicieron, qué midieron y qué resultados obtuvieron con GASO.</p>
+    <a href="#contratar">Ver el caso y solicitar información →</a>
+  </div>
+
+  <div class="post">
+    <span class="kicker">Comparativa</span>
+    <h4>Hojas de cálculo vs. GASO: el costo real de controlar el combustible a mano</h4>
+    <p>Tiempo, errores y fraudes: cuánto te cuesta seguir con el método tradicional.</p>
+    <a href="#comprar">Comprar en línea →</a>
+  </div>
+
+  <div class="post">
+    <span class="kicker">Seguridad</span>
+    <h4>Por qué tus datos de combustible deben estar aislados de otras empresas</h4>
+    <p>La diferencia entre compartir una planilla y tener un espacio privado para tu empresa.</p>
+    <a href="#autenticar">Conocer el portal →</a>
+  </div>
+
+  <div class="post">
+    <span class="kicker">Buenas prácticas</span>
+    <h4>Cómo leer tus reportes de consumo y detectar anomalías a tiempo</h4>
+    <p>Una guía práctica para sacar el máximo provecho a tus reportes por vehículo y conductor.</p>
+    <a href="#contratar">Solicitar una demo →</a>
+  </div>
+</section>
+
+<!-- ================= COMPRAR ================= -->
+<section id="comprar" class="reveal">
+  <div class="final-cta">
+    <h2>🛒 Compra en línea y empieza hoy</h2>
+    <p>
+      Elige el plan para tu flota y accede al portal de GASO en minutos.
+      Sin instalaciones, sin complicaciones.
+    </p>
+    <div class="main-actions">
+      <a class="btn btn-primary" href="index.html#precios">Comprar en línea</a>
+      <a class="btn btn-accent" href="#contratar">Prefiero que me contacten</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTRATAR ================= -->
+<section id="contratar" class="reveal" style="padding-top:0;">
+  <div class="final-cta" style="border-color:rgba(56,189,248,0.4);">
+    <h2>📋 Contratar el servicio</h2>
+    <p>
+      Déjanos los datos de tu empresa y te enviamos una propuesta adaptada a tu flota,
+      con módulos, precios y tiempos de implementación.
+    </p>
+    <div class="main-actions">
+      <a class="btn btn-accent" href="mailto:alexmmesa2008@gmail.com?subject=Propuesta%20GASO">Solicitar propuesta</a>
+      <a class="btn btn-outline" href="#comprar">Ver planes en línea</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTENTICAR ================= -->
+<section id="autenticar" class="reveal" style="padding-top:0;">
+  <div class="login-box">
+    <h3>🔐 Acceso de clientes</h3>
+    <p>Si tu empresa ya usa GASO, entra a tu panel de control.</p>
+    <div class="main-actions">
+      <a class="btn btn-green" href="mailto:alexmmesa2008@gmail.com?subject=Acceso%20GASO">Solicitar acceso</a>
+      <a class="btn btn-ghost" href="#contratar">¿Aún no eres cliente? Contratar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <strong>GASO</strong> — Control inteligente de combustible para tu flota<br>
+  Comprar en línea · Contratación · Autenticación
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+
+<footer class="firma-autor">
+  Desarrollado por <strong>Alejandro Moreno Mesa (amdev)</strong> · <a href="tel:+5354601850">+5354601850</a> · <a href="mailto:alexmmesa2008@gmail.com">alexmmesa2008@gmail.com</a>
+</footer>
+</body>
+</html>

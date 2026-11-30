@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolución de problemas con Python | amdev · Módulo para niños</title>
+    <meta name="description" content="Tutorial infantil de Python: resolver problemas paso a paso, fundamentos, estructuras de control, funciones, sistemas, POO y buenas prácticas.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Resolución de problemas con Python | amdev">
+    <meta property="og:description" content="Aprende Python desde cero con un tutorial práctico: algoritmos, funciones, clases, pruebas y buenas prácticas.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-tutorial.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Resolución de problemas con Python",
+      "description": "Tutorial paso a paso de Python para principiantes: fundamentos, diseño de sistemas, programación orientada a objetos y buenas prácticas.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-tutorial.html",
+      "inLanguage": ["es", "en"],
+      "audience": { "@type": "Audience", "audienceType": "Kids and beginners" },
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html#kids" data-en="Kids module" data-es="Módulo para niños">Módulo para niños</a> / <span>Python</span></p>
+                <h1 data-en="Python step by <span>step</span>" data-es="Python paso a <span>paso</span>">Python paso a <span>paso</span></h1>
+                <p class="lead" data-en="A practical tutorial: turn a problem into an algorithm, write it in Python, think about the system behind it and finish with clean, tested code." data-es="Un tutorial práctico: convertir un problema en algoritmo, escribirlo en Python, pensar el sistema que lo sostiene y terminar con código limpio y probado.">
+                    Un tutorial práctico: convertir un problema en algoritmo, escribirlo en Python, pensar el sistema que lo sostiene y terminar con código limpio y probado.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Kids module · 02" data-es="Módulo infantil · 02">Módulo infantil · 02</span>
+                    <span data-en="~90 min" data-es="~90 min">~90 min</span>
+                    <span data-en="Prerequisite: programming logic" data-es="Prerrequisito: lógica de programación">Prerrequisito: lógica de programación</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#metodo" data-en="Start tutorial" data-es="Empezar tutorial">Empezar tutorial</a>
+                    <a class="btn btn-outline" href="python-referencia.html" data-en="Quick reference" data-es="Referencia rápida">Referencia rápida</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#metodo" data-en="1. From problem to algorithm" data-es="1. Del problema al algoritmo">1. Del problema al algoritmo</a></li>
+                    <li><a href="#fundamentos" data-en="2. Your first programs" data-es="2. Tus primeros programas">2. Tus primeros programas</a></li>
+                    <li><a href="#control" data-en="3. Decisions and loops" data-es="3. Decisiones y repeticiones">3. Decisiones y repeticiones</a></li>
+                    <li><a href="#funciones" data-en="4. Functions" data-es="4. Funciones">4. Funciones</a></li>
+                    <li><a href="#sistemas" data-en="5. Thinking in systems" data-es="5. Pensar como un sistema">5. Pensar como un sistema</a></li>
+                    <li><a href="#objetos" data-en="6. Objects and classes" data-es="6. Objetos y clases">6. Objetos y clases</a></li>
+                    <li><a href="#practicas" data-en="7. Good practices" data-es="7. Buenas prácticas">7. Buenas prácticas</a></li>
+                    <li><a href="#proyecto" data-en="8. Mini project" data-es="8. Mini proyecto">8. Mini proyecto</a></li>
+                    <li><a href="#recursos" data-en="9. Official resources" data-es="9. Recursos oficiales">9. Recursos oficiales</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="metodo">
+                    <h2 data-en="1. From problem to algorithm" data-es="1. Del problema al algoritmo">1. Del problema al algoritmo</h2>
+                    <p class="i18n-es">Antes de abrir Python, responde cinco preguntas. Este método evita escribir código que funciona «por casualidad» y luego no saber por qué.</p>
+                    <p class="i18n-en" hidden>Before opening Python, answer five questions. This method stops you from writing code that works “by accident” and then not knowing why.</p>
+                    <ol>
+                        <li class="i18n-es"><strong>Entender:</strong> ¿qué datos entran y qué resultado debe salir?</li>
+                        <li class="i18n-en" hidden><strong>Understand:</strong> what data goes in and what result should come out?</li>
+                        <li class="i18n-es"><strong>Descomponer:</strong> divide el problema en pasos pequeños.</li>
+                        <li class="i18n-en" hidden><strong>Decompose:</strong> split the problem into small steps.</li>
+                        <li class="i18n-es"><strong>Diseñar:</strong> escribe pseudocódigo o dibuja un diagrama.</li>
+                        <li class="i18n-en" hidden><strong>Design:</strong> write pseudocode or draw a flowchart.</li>
+                        <li class="i18n-es"><strong>Codificar:</strong> traduce los pasos a Python.</li>
+                        <li class="i18n-en" hidden><strong>Code:</strong> translate the steps into Python.</li>
+                        <li class="i18n-es"><strong>Probar:</strong> comprueba casos normales, raros e incorrectos.</li>
+                        <li class="i18n-en" hidden><strong>Test:</strong> check normal, edge and wrong cases.</li>
+                    </ol>
+                    <p class="i18n-es">Problema de ejemplo: decidir si una persona puede entrar sola a un parque. La <strong>entrada</strong> es la edad; la <strong>salida</strong> es un mensaje; la <strong>regla</strong> es tener 18 años o más.</p>
+                    <p class="i18n-en" hidden>Example problem: deciding whether someone may enter a park alone. The <strong>input</strong> is the age; the <strong>output</strong> is a message; the <strong>rule</strong> is being 18 or older.</p>
+<pre class="i18n-es"><code>Algoritmo EntradaParque
+    Leer edad
+    Si edad &gt;= 18 Entonces
+        Escribir "Puedes entrar"
+    Sino
+        Escribir "Necesitas acompañante"
+    FinSi
+FinAlgoritmo</code></pre>
+<pre class="i18n-en" hidden><code>Algorithm ParkEntry
+    Read age
+    If age &gt;= 18 Then
+        Print "You can enter"
+    Else
+        Print "You need an adult with you"
+    EndIf
+EndAlgorithm</code></pre>
+                </section>
+
+                <section id="fundamentos">
+                    <h2 data-en="2. Your first programs" data-es="2. Tus primeros programas">2. Tus primeros programas</h2>
+                    <p class="i18n-es">Python se lee casi como lenguaje natural. Una variable es un nombre para guardar un valor; no hace falta declarar su tipo.</p>
+                    <p class="i18n-en" hidden>Python reads almost like natural language. A variable is a name for a stored value; you do not need to declare its type.</p>
+<pre><code>nombre = "Alex"
+edad = 12
+altura = 1.45
+activo = True
+
+print("Hola,", nombre)
+print("Edad:", edad)
+print(type(edad))</code></pre>
+                    <p class="i18n-es">Los tipos básicos son <code>str</code> (texto), <code>int</code> (entero), <code>float</code> (decimal), <code>bool</code> (verdadero/falso) y <code>None</code> (sin valor). Puedes verlos con <code>type()</code>.</p>
+                    <p class="i18n-en" hidden>The basic types are <code>str</code> (text), <code>int</code> (integer), <code>float</code> (decimal), <code>bool</code> (true/false) and <code>None</code> (no value). You can inspect them with <code>type()</code>.</p>
+                    <p class="i18n-es"><code>input()</code> siempre devuelve texto. Si necesitas un número, conviértelo con <code>int()</code> o <code>float()</code>. Las cadenas <code>f</code> permiten meter variables directamente en el texto.</p>
+                    <p class="i18n-en" hidden><code>input()</code> always returns text. If you need a number, convert it with <code>int()</code> or <code>float()</code>. Strings prefixed with <code>f</code> let you insert variables directly into text.</p>
+<pre><code>nombre = input("¿Cómo te llamas? ")
+edad = int(input("¿Cuántos años tienes? "))
+
+print(f"Hola, {nombre}. En 5 años tendrás {edad + 5}.")</code></pre>
+                </section>
+
+                <section id="control">
+                    <h2 data-en="3. Decisions and loops" data-es="3. Decisiones y repeticiones">3. Decisiones y repeticiones</h2>
+                    <p class="i18n-es">Ya conoces la selección y la repetición del módulo de lógica. En Python se escriben con <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code> y <code>while</code>. Los dos puntos y la sangría son obligatorios.</p>
+                    <p class="i18n-en" hidden>You already know selection and repetition from the logic module. In Python they are written with <code>if</code>, <code>elif</code>, <code>else</code>, <code>for</code> and <code>while</code>. Colons and indentation are required.</p>
+<pre><code>edad = int(input("Edad: "))
+
+if edad &lt; 6:
+    precio = 0
+elif edad &lt; 18:
+    precio = 5
+else:
+    precio = 10
+
+print(f"Precio: {precio} euros")</code></pre>
+                    <p class="i18n-es">Un <code>for</code> es ideal cuando sabes cuántas veces se repite algo; un <code>while</code> cuando depende de una condición. <code>break</code> sale del bucle.</p>
+                    <p class="i18n-en" hidden>A <code>for</code> loop is ideal when you know how many times something repeats; a <code>while</code> loop depends on a condition. <code>break</code> exits the loop.</p>
+<pre><code>intentos = 3
+
+while intentos &gt; 0:
+    clave = input("Clave: ")
+
+    if clave == "python":
+        print("Correcto")
+        break
+
+    intentos -= 1
+    print(f"Te quedan {intentos} intentos")</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Cuidado con los bucles infinitos:</strong> si la condición nunca cambia, el programa no termina. Comprueba siempre que dentro del <code>while</code> se modifique alguna variable.</p>
+                        <p class="i18n-en" hidden><strong>Watch out for infinite loops:</strong> if the condition never changes, the program never ends. Always check that something changes inside the <code>while</code>.</p>
+                    </div>
+                </section>
+
+                <section id="funciones">
+                    <h2 data-en="4. Functions" data-es="4. Funciones">4. Funciones</h2>
+                    <p class="i18n-es">Una función es un bloque con nombre que puedes usar muchas veces. Recibe <strong>parámetros</strong>, hace un trabajo y devuelve un <strong>resultado</strong> con <code>return</code>. Así evitas copiar el mismo código.</p>
+                    <p class="i18n-en" hidden>A function is a named block you can reuse. It takes <strong>parameters</strong>, does a job and returns a <strong>result</strong> with <code>return</code>. That stops you from copying the same code.</p>
+<pre><code>def es_par(numero: int) -&gt; bool:
+    """Devuelve True si numero es par."""
+    return numero % 2 == 0
+
+for n in range(1, 6):
+    print(n, "par" if es_par(n) else "impar")</code></pre>
+                    <p class="i18n-es">Las anotaciones <code>: int</code> y <code>-&gt; bool</code> documentan los tipos; Python no las obliga, pero ayudan a leer el código. El texto entre comillas triples es un <em>docstring</em>.</p>
+                    <p class="i18n-en" hidden>The <code>: int</code> and <code>-&gt; bool</code> annotations document types; Python does not enforce them, but they make code easier to read. The triple-quoted text is a <em>docstring</em>.</p>
+                    <p class="i18n-es">Cuando una decisión se repite, conviene aislarla en su propia función:</p>
+                    <p class="i18n-en" hidden>When a decision appears more than once, it is best to isolate it in its own function:</p>
+<pre><code>def calcular_precio(edad: int) -&gt; int:
+    if edad &lt; 6:
+        return 0
+    if edad &lt; 18:
+        return 5
+    return 10
+
+print(calcular_precio(12))
+print(calcular_precio(20))</code></pre>
+                </section>
+
+                <section id="sistemas">
+                    <h2 data-en="5. Thinking in systems" data-es="5. Pensar como un sistema">5. Pensar como un sistema</h2>
+                    <p class="i18n-es">La ingeniería de sistemas no es solo programar: es entender cómo encajan las partes. Un programa pequeño también tiene límites, estado, entradas, salidas y posibles fallos.</p>
+                    <p class="i18n-en" hidden>Systems engineering is not just coding: it is understanding how the parts fit together. Even a small program has boundaries, state, inputs, outputs and possible failures.</p>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Concepto</th><th>En un programa infantil</th></tr></thead>
+                            <tbody>
+                                <tr><td>Límite</td><td>Qué hace el programa y qué no: «calcula precios», no «cobra».</td></tr>
+                                <tr><td>Entrada</td><td>Datos que llegan: teclado, archivo o parámetros.</td></tr>
+                                <tr><td>Proceso</td><td>Reglas que transforman la entrada.</td></tr>
+                                <tr><td>Salida</td><td>Mensaje, archivo o resultado devuelto.</td></tr>
+                                <tr><td>Estado</td><td>Valores que recuerdas mientras el programa corre.</td></tr>
+                                <tr><td>Fallo</td><td>Qué pasa si el usuario escribe texto donde esperabas un número.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Concept</th><th>In a kids program</th></tr></thead>
+                            <tbody>
+                                <tr><td>Boundary</td><td>What the program does and does not do: “calculate prices”, not “take payment”.</td></tr>
+                                <tr><td>Input</td><td>Data that arrives: keyboard, file or parameters.</td></tr>
+                                <tr><td>Process</td><td>Rules that transform the input.</td></tr>
+                                <tr><td>Output</td><td>Message, file or returned result.</td></tr>
+                                <tr><td>State</td><td>Values you remember while the program runs.</td></tr>
+                                <tr><td>Failure</td><td>What happens if the user types text where you expected a number.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">Separar «leer y validar» de «decidir y mostrar» hace el programa más fácil de cambiar. Fíjate en estas dos funciones:</p>
+                    <p class="i18n-en" hidden>Separating “read and validate” from “decide and display” makes a program easier to change. Look at these two functions:</p>
+<pre><code>def leer_edad() -&gt; int:
+    while True:
+        texto = input("Edad (0-120): ")
+
+        if texto.isdigit():
+            edad = int(texto)
+            if 0 &lt;= edad &lt;= 120:
+                return edad
+
+        print("Escribe un número entre 0 y 120.")
+
+
+def mensaje_entrada(edad: int) -&gt; str:
+    if edad &gt;= 18:
+        return "Puedes entrar"
+    return "Necesitas acompañante"
+
+
+edad = leer_edad()
+print(mensaje_entrada(edad))</code></pre>
+                    <p class="i18n-es">Si mañana cambia la regla del parque, solo tocas <code>mensaje_entrada()</code>. Si cambia la forma de pedir datos, solo tocas <code>leer_edad()</code>.</p>
+                    <p class="i18n-en" hidden>If the park rule changes tomorrow, you only touch <code>mensaje_entrada()</code>. If the way you ask for data changes, you only touch <code>leer_edad()</code>.</p>
+                </section>
+
+                <section id="objetos">
+                    <h2 data-en="6. Objects and classes" data-es="6. Objetos y clases">6. Objetos y clases</h2>
+                    <p class="i18n-es">Una <strong>clase</strong> es un molde; un <strong>objeto</strong> es una cosa creada con ese molde. La clase guarda datos (atributos) y acciones (métodos) en el mismo lugar.</p>
+                    <p class="i18n-en" hidden>A <strong>class</strong> is a blueprint; an <strong>object</strong> is a thing built from it. A class keeps data (attributes) and actions (methods) together.</p>
+<pre><code>class Personaje:
+    def __init__(self, nombre: str, vidas: int = 3) -&gt; None:
+        self.nombre = nombre
+        self.vidas = vidas
+
+    def recibir_dano(self, cantidad: int = 1) -&gt; None:
+        self.vidas = max(0, self.vidas - cantidad)
+
+    def esta_vivo(self) -&gt; bool:
+        return self.vidas &gt; 0
+
+    def describir(self) -&gt; str:
+        return f"{self.nombre}: {self.vidas} vidas"
+
+
+heroe = Personaje("Alex")
+heroe.recibir_dano()
+print(heroe.describir())
+print("Sigue en pie:", heroe.esta_vivo())</code></pre>
+                    <p class="i18n-es"><code>__init__</code> prepara el objeto cuando se crea. <code>self</code> representa al objeto mismo: <code>self.vidas</code> son las vidas de ese personaje, no de todos.</p>
+                    <p class="i18n-en" hidden><code>__init__</code> sets up the object when it is created. <code>self</code> means the object itself: <code>self.vidas</code> is that character's lives, not everyone's.</p>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>No todo necesita una clase:</strong> si solo guardas tres datos sin comportamiento, un diccionario o una tupla puede ser suficiente. Usa clases cuando haya datos y acciones relacionadas.</p>
+                        <p class="i18n-en" hidden><strong>Not everything needs a class:</strong> if you only store three values with no behaviour, a dictionary or tuple may be enough. Use classes when data and actions belong together.</p>
+                    </div>
+                </section>
+
+                <section id="practicas">
+                    <h2 data-en="7. Good practices" data-es="7. Buenas prácticas">7. Buenas prácticas</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Nombres claros:</strong> <code>edad</code> y <code>total</code>, no <code>a</code> y <code>x</code>.</li>
+                        <li class="i18n-en" hidden><strong>Clear names:</strong> <code>age</code> and <code>total</code>, not <code>a</code> and <code>x</code>.</li>
+                        <li class="i18n-es"><strong>Funciones pequeñas:</strong> cada función responde a una sola pregunta.</li>
+                        <li class="i18n-en" hidden><strong>Small functions:</strong> each function answers one question.</li>
+                        <li class="i18n-es"><strong>Estilo PEP 8:</strong> cuatro espacios, líneas cortas y nombres en <code>snake_case</code>.</li>
+                        <li class="i18n-en" hidden><strong>PEP 8 style:</strong> four spaces, short lines and <code>snake_case</code> names.</li>
+                        <li class="i18n-es"><strong>Constantes arriba:</strong> <code>PRECIO_NINO = 5</code> mejor que repetir el 5.</li>
+                        <li class="i18n-en" hidden><strong>Constants at the top:</strong> <code>CHILD_PRICE = 5</code> instead of repeating 5.</li>
+                        <li class="i18n-es"><strong>Pruebas simples:</strong> comprueba ejemplos conocidos con <code>assert</code>.</li>
+                        <li class="i18n-en" hidden><strong>Simple tests:</strong> check known examples with <code>assert</code>.</li>
+                    </ul>
+<pre><code>def calcular_precio(edad: int) -&gt; int:
+    if edad &lt; 6:
+        return 0
+    if edad &lt; 18:
+        return 5
+    return 10
+
+
+assert calcular_precio(5) == 0
+assert calcular_precio(12) == 5
+assert calcular_precio(20) == 10
+print("Todas las pruebas pasaron")</code></pre>
+                    <p class="i18n-es">Si una aserción falla, Python muestra un <code>AssertionError</code>. Es una forma rápida de comprobar que un cambio no rompió lo que ya funcionaba.</p>
+                    <p class="i18n-en" hidden>If an assertion fails, Python raises an <code>AssertionError</code>. It is a quick way to check that a change did not break something that already worked.</p>
+                </section>
+
+                <section id="proyecto">
+                    <h2 data-en="8. Mini project" data-es="8. Mini proyecto">8. Mini proyecto</h2>
+                    <p class="i18n-es">Vamos a juntar todo en un juego: adivinar un número secreto del 1 al 20. Primero el plan, después el código.</p>
+                    <p class="i18n-en" hidden>Let's put everything together in a game: guess a secret number from 1 to 20. First the plan, then the code.</p>
+                    <ol>
+                        <li class="i18n-es">Generar un número secreto al azar.</li>
+                        <li class="i18n-en" hidden>Generate a random secret number.</li>
+                        <li class="i18n-es">Pedir un número al jugador y contar los intentos.</li>
+                        <li class="i18n-en" hidden>Ask the player for a number and count attempts.</li>
+                        <li class="i18n-es">Dar una pista: «más alto» o «más bajo».</li>
+                        <li class="i18n-en" hidden>Give a hint: “higher” or “lower”.</li>
+                        <li class="i18n-es">Repetir hasta acertar y mostrar el resultado.</li>
+                        <li class="i18n-en" hidden>Repeat until correct and show the result.</li>
+                    </ol>
+<pre><code>from random import randint
+
+secreto = randint(1, 20)
+intentos = 0
+
+while True:
+    numero = int(input("Adivina (1-20): "))
+    intentos += 1
+
+    if numero &lt; secreto:
+        print("Más alto")
+    elif numero &gt; secreto:
+        print("Más bajo")
+    else:
+        print(f"¡Correcto en {intentos} intentos!")
+        break</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Reto extra:</strong> convierte el juego en una función <code>adivinar(maximo)</code>, guarda el mejor resultado y crea una clase <code>Juego</code> con <code>intentos</code> como atributo. Usa la referencia rápida si necesitas recordar algún comando.</p>
+                        <p class="i18n-en" hidden><strong>Extra challenge:</strong> turn the game into an <code>adivinar(maximo)</code> function, store the best score and create a <code>Juego</code> class with <code>intentos</code> as an attribute. Use the quick reference if you need to recall a command.</p>
+                    </div>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="9. Official resources" data-es="9. Recursos oficiales">9. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://www.python.org/about/gettingstarted/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Getting started" data-es="Python · Primeros pasos">Python · Primeros pasos</strong>
+                            <span data-en="Install Python and run your first program" data-es="Instala Python y ejecuta tu primer programa">Instala Python y ejecuta tu primer programa</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Official tutorial" data-es="Python · Tutorial oficial">Python · Tutorial oficial</strong>
+                            <span data-en="Values, variables, strings and lists" data-es="Valores, variables, cadenas y listas">Valores, variables, cadenas y listas</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Control flow" data-es="Python · Estructuras de control">Python · Estructuras de control</strong>
+                            <span data-en="Conditions, loops, functions and modules" data-es="Condiciones, bucles, funciones y módulos">Condiciones, bucles, funciones y módulos</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Classes" data-es="Python · Clases">Python · Clases</strong>
+                            <span data-en="Official explanation of objects, methods and inheritance" data-es="Explicación oficial de objetos, métodos y herencia">Explicación oficial de objetos, métodos y herencia</span>
+                        </a>
+                        <a class="resource-link" href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer">
+                            <strong>PEP 8</strong>
+                            <span data-en="The official Python style guide" data-es="La guía de estilo oficial de Python">La guía de estilo oficial de Python</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/random.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · random" data-es="Python · random">Python · random</strong>
+                            <span data-en="Reference for random numbers used in the mini project" data-es="Referencia de números aleatorios usada en el mini proyecto">Referencia de números aleatorios usada en el mini proyecto</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="logica-programacion.html" data-en="← Previous: Programming logic" data-es="← Anterior: Lógica de programación">← Anterior: Lógica de programación</a>
+            <a class="pager-next" href="python-referencia.html" data-en="Next: Python reference →" data-es="Siguiente: Referencia de Python →">Siguiente: Referencia de Python →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

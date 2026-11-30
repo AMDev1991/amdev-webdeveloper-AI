@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wdevAI · IDE Web Development + IA by amdev</title>
+    <meta name="description" content="wdevAI: IDE web para desarrollar sitios con HTML, CSS y JavaScript e integrar IA. Editor, vista previa en vivo y asistente inteligente.">
+    <meta name="theme-color" content="#050505">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="wdevAI · Web Dev + AI IDE">
+    <meta property="og:description" content="Editor, vista previa en vivo y asistente IA para construir la web. Creado por amdev.">
+    <meta property="og:image" content="assets/wdevai-logo.svg">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" type="image/svg+xml" href="assets/wdevai-logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/vendor/codemirror/codemirror.min.css">
+    <link rel="stylesheet" href="assets/vendor/codemirror/addon/hint/show-hint.min.css">
+    <link rel="stylesheet" href="assets/vendor/codemirror/addon/lint/lint.min.css">
+    <link rel="stylesheet" href="assets/vendor/codemirror/theme/material-darker.min.css">
+    <link rel="stylesheet" href="assets/ide.css">
+</head>
+<body>
+    <a class="skip-link" href="#editor" data-en="Skip to editor" data-es="Ir al editor">Ir al editor</a>
+
+    <div class="app" id="app">
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn panel-toggle" id="toggle-explorer" type="button" aria-label="Explorador" title="Explorador (Ctrl+B)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4z"/></svg>
+                </button>
+                <div class="brand" aria-label="wdevAI">
+                    <img src="assets/wdevai-logo.svg" alt="" width="34" height="34">
+                    <span class="brand-name">wdev<span>AI</span></span>
+                    <span class="brand-tag" data-en="WEB DEV + AI IDE" data-es="IDE WEB DEV + IA">IDE WEB DEV + IA</span>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <label class="project-name-wrap" for="project-name">
+                    <span class="sr-only" data-en="Project name" data-es="Nombre del proyecto">Nombre del proyecto</span>
+                    <input id="project-name" type="text" value="mi-proyecto" spellcheck="false" autocomplete="off">
+                </label>
+                <span class="save-state" id="save-state" data-en="Saved" data-es="Guardado">Guardado</span>
+            </div>
+
+            <div class="topbar-actions">
+                <button class="btn-ide btn-run" id="run-btn" type="button" title="Ctrl+Enter">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    <span data-en="Run" data-es="Ejecutar">Ejecutar</span>
+                </button>
+                <button class="icon-btn" id="save-btn" type="button" aria-label="Guardar" title="Ctrl+S">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/></svg>
+                </button>
+                <button class="icon-btn" id="export-btn" type="button" aria-label="Exportar proyecto" title="Exportar proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v4h16v-4"/></svg>
+                </button>
+                <button class="icon-btn" id="import-btn" type="button" aria-label="Importar proyecto" title="Importar proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17V5m0 0L8 9m4-4l4 4M4 17v4h16v-4"/></svg>
+                </button>
+                <input id="import-file" type="file" accept="application/json,.json" hidden>
+
+                <span class="topbar-divider" aria-hidden="true"></span>
+
+                <button class="icon-btn ai-toggle" id="toggle-ai" type="button" aria-label="Asistente IA" title="Asistente IA (Ctrl+Shift+A)" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+                </button>
+                <button class="icon-btn" id="templates-btn" type="button" aria-label="Plantillas de proyecto" data-en-title="Project templates" data-es-title="Plantillas de proyecto" title="Plantillas de proyecto">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+                </button>
+                <button class="icon-btn" id="frameworks-btn" type="button" aria-label="Frameworks y backends" data-en-title="Frameworks &amp; backend (Ctrl+Shift+F)" data-es-title="Frameworks y backends (Ctrl+Shift+F)" title="Frameworks y backends (Ctrl+Shift+F)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9zM4 6.5l8 4.5 8-4.5M12 11v9"/></svg>
+                </button>
+                <button class="icon-btn" id="settings-btn" type="button" aria-label="Configuración IA" title="Configuración IA">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM19.4 15l1.6 1.2-2 3.4-1.9-.7a8 8 0 01-2 1.2l-.3 2h-4l-.3-2a8 8 0 01-2-1.2l-1.9.7-2-3.4L6.6 15a8 8 0 010-2L5 11.8l2-3.4 1.9.7a8 8 0 012-1.2L11.2 6h4l.3 2a8 8 0 012 1.2l1.9-.7 2 3.4-1.6 1.2a8 8 0 010 2z"/></svg>
+                </button>
+                <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                    <button type="button" data-lang="en" id="btn-en" aria-pressed="false">EN</button>
+                    <button type="button" data-lang="es" id="btn-es" class="active" aria-pressed="true">ES</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ESPACIO DE TRABAJO -->
+        <div class="workspace">
+            <!-- EXPLORADOR -->
+            <aside class="explorer" id="explorer" aria-label="Explorador de archivos">
+                <div class="panel-heading">
+                    <span data-en="EXPLORER" data-es="EXPLORADOR">EXPLORADOR</span>
+                    <span class="panel-heading-dot" aria-hidden="true"></span>
+                </div>
+                <div class="explorer-project">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4z"/></svg>
+                    <span id="explorer-project-name">mi-proyecto</span>
+                </div>
+                <ul class="file-tree" id="file-tree" role="tree" aria-label="Archivos del proyecto"></ul>
+                <div class="explorer-actions">
+                    <button class="btn-ide btn-small" id="new-file-btn" type="button">
+                        <span aria-hidden="true">＋</span> <span data-en="New file" data-es="Nuevo archivo">Nuevo archivo</span>
+                    </button>
+                    <button class="btn-ide btn-small btn-ghost" id="reset-btn" type="button" data-en="Reset" data-es="Restablecer">Restablecer</button>
+                </div>
+                <div class="explorer-hint" data-en="Files are saved in your browser." data-es="Los archivos se guardan en tu navegador.">Los archivos se guardan en tu navegador.</div>
+            </aside>
+
+            <!-- EDITOR + DOCK -->
+            <main class="main-pane">
+                <div class="tabs-bar">
+                    <div class="tabs" id="tabs" role="tablist" aria-label="Archivos abiertos"></div>
+                    <div class="tabs-actions">
+                        <button class="icon-btn tiny" id="hint-btn" type="button" aria-label="Autocompletar" data-en-title="Autocomplete (Ctrl+Space)" data-es-title="Autocompletar (Ctrl+Space)" title="Autocompletar (Ctrl+Space)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+                        </button>
+                        <button class="icon-btn tiny" id="verify-btn" type="button" aria-label="Verificar código" data-en-title="Check code (Ctrl+Shift+V)" data-es-title="Verificar código (Ctrl+Shift+V)" title="Verificar código (Ctrl+Shift+V)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+                        </button>
+                        <button class="icon-btn tiny" id="debug-btn" type="button" aria-label="Añadir punto de ruptura" data-en-title="Add breakpoint (F9)" data-es-title="Añadir punto de ruptura (F9)" title="Añadir punto de ruptura (F9)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8v8H8zM12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+                        </button>
+                        <button class="icon-btn tiny" id="close-tab-btn" type="button" aria-label="Cerrar pestaña" title="Cerrar pestaña">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="editor-area">
+                    <textarea id="editor" aria-label="Editor de código" spellcheck="false"></textarea>
+                    <div class="editor-empty" id="editor-empty" hidden>
+                        <strong data-en="No open files" data-es="No hay archivos abiertos">No hay archivos abiertos</strong>
+                        <span data-en="Create one from the explorer or import a project." data-es="Crea uno desde el explorador o importa un proyecto.">Crea uno desde el explorador o importa un proyecto.</span>
+                    </div>
+                </div>
+
+                <div class="dock" id="dock">
+                    <div class="dock-header">
+                        <div class="dock-tabs" role="tablist" aria-label="Panel inferior">
+                            <button class="dock-tab active" type="button" data-dock="preview" role="tab" aria-selected="true">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01"/></svg>
+                                <span data-en="Preview" data-es="Vista previa">Vista previa</span>
+                            </button>
+                            <button class="dock-tab" type="button" data-dock="console" role="tab" aria-selected="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l4 5-4 5m7 0h7"/></svg>
+                                <span data-en="Console" data-es="Consola">Consola</span>
+                                <span class="console-count" id="console-count" hidden>0</span>
+                            </button>
+                            <button class="dock-tab" type="button" data-dock="problems" role="tab" aria-selected="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 9v5m0 3h.01"/></svg>
+                                <span data-en="Problems" data-es="Problemas">Problemas</span>
+                                <span class="console-count" id="problems-count" hidden>0</span>
+                            </button>
+                        </div>
+                        <div class="preview-tools" id="preview-tools">
+                            <div class="device-switch" role="group" aria-label="Tamaño de vista previa">
+                                <button type="button" data-device="desktop" class="active" title="Escritorio" aria-label="Escritorio">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM9 20h6m-3-4v4"/></svg>
+                                </button>
+                                <button type="button" data-device="tablet" title="Tablet" aria-label="Tablet">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM11 18h2"/></svg>
+                                </button>
+                                <button type="button" data-device="mobile" title="Móvil" aria-label="Móvil">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8v20H8zM11 19h2"/></svg>
+                                </button>
+                            </div>
+                            <button class="icon-btn tiny" id="reload-preview" type="button" aria-label="Recargar vista previa" title="Recargar">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 5v6h-6"/></svg>
+                            </button>
+                            <button class="icon-btn tiny" id="clear-console" type="button" aria-label="Limpiar panel" data-en-title="Clear panel" data-es-title="Limpiar panel" title="Limpiar panel" hidden>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>
+                            </button>
+                            <button class="icon-btn tiny" id="toggle-dock" type="button" aria-label="Ocultar panel inferior" title="Ocultar / mostrar panel">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dock-body">
+                        <div class="preview-stage" id="preview-stage">
+                            <div class="preview-frame-wrap" id="preview-frame-wrap">
+                                <iframe id="preview" title="Vista previa del proyecto" sandbox="allow-scripts allow-modals allow-popups"></iframe>
+                            </div>
+                        </div>
+                        <div class="console-body" id="console-body" hidden>
+                            <div class="console-placeholder" id="console-placeholder" data-en="Console output from your page will appear here." data-es="Aquí aparecerán los mensajes y errores de tu página.">Aquí aparecerán los mensajes y errores de tu página.</div>
+                            <div id="console-lines" class="console-lines"></div>
+                        </div>
+                        <div class="problems-body" id="problems-body" hidden>
+                            <div class="console-placeholder" id="problems-placeholder" data-en="No issues found in the active file." data-es="No hay incidencias en el archivo activo.">No hay incidencias en el archivo activo.</div>
+                            <div id="problems-lines" class="problems-lines"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- ASISTENTE IA -->
+            <aside class="ai-panel" id="ai-panel" aria-label="Asistente de IA">
+                <div class="ai-header">
+                    <div class="ai-header-title">
+                        <span class="ai-mark" aria-hidden="true">✦</span>
+                        <div>
+                            <strong data-en="AI Assistant" data-es="Asistente IA">Asistente IA</strong>
+                            <small data-en="Web Development + AI" data-es="Desarrollo Web + IA">Desarrollo Web + IA</small>
+                        </div>
+                    </div>
+                    <span class="ai-badge demo" id="ai-badge" data-en="DEMO MODE" data-es="MODO DEMO">MODO DEMO</span>
+                </div>
+
+                <div class="ai-notice" id="ai-notice">
+                    <span data-en="Add your API key in Settings to connect a real model. In demo mode it generates local templates." data-es="Añade tu clave API en Configuración para conectar un modelo real. En modo demo genera plantillas locales.">Añade tu clave API en Configuración para conectar un modelo real. En modo demo genera plantillas locales.</span>
+                    <button type="button" id="ai-notice-settings" data-en="Configure" data-es="Configurar">Configurar</button>
+                </div>
+
+                <div class="quick-prompts" id="quick-prompts">
+                    <button type="button" data-prompt="landing" data-en="Landing page" data-es="Página landing">Página landing</button>
+                    <button type="button" data-prompt="button" data-en="Button + CSS" data-es="Botón + CSS">Botón + CSS</button>
+                    <button type="button" data-prompt="navbar" data-en="Navigation" data-es="Navegación">Navegación</button>
+                    <button type="button" data-prompt="chatbot" data-en="AI chatbot" data-es="Chatbot IA">Chatbot IA</button>
+                    <button type="button" data-prompt="seo" data-en="SEO" data-es="SEO">SEO</button>
+                    <button type="button" data-prompt="explain" data-en="Explain file" data-es="Explicar archivo">Explicar archivo</button>
+                </div>
+
+                <div class="chat" id="chat" role="log" aria-live="polite"></div>
+
+                <form class="ai-form" id="ai-form">
+                    <div class="ai-form-context" id="ai-context"></div>
+                    <div class="ai-input-wrap">
+                        <textarea id="ai-input" rows="2" placeholder="Pregunta o pide código..." data-en-ph="Ask or request code..." data-es-ph="Pregunta o pide código..."></textarea>
+                        <button class="btn-ide btn-send" id="ai-send" type="submit" aria-label="Enviar" title="Enviar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4l4 8-4 8z"/></svg>
+                        </button>
+                    </div>
+                    <div class="ai-form-foot">
+                        <span data-en="Ctrl+Enter to send · Shift+Enter for a new line" data-es="Ctrl+Enter para enviar · Shift+Enter salto de línea">Ctrl+Enter para enviar · Shift+Enter salto de línea</span>
+                    </div>
+                </form>
+            </aside>
+        </div>
+
+        <!-- BARRA DE ESTADO -->
+        <footer class="statusbar">
+            <div class="status-left">
+                <span class="status-item"><span class="status-dot"></span> wdevAI <span class="status-sep">·</span> <span data-en="local project" data-es="proyecto local">proyecto local</span></span>
+                <span class="status-item" id="status-file">index.html</span>
+            </div>
+            <div class="status-right">
+                <span class="status-item" id="status-cursor">Ln 1, Col 1</span>
+                <span class="status-item" id="status-lang">HTML</span>
+                <span class="status-item" id="status-problems">0 · OK</span>
+                <span class="status-item" id="status-ai">DEMO</span>
+                <a class="status-item status-brand" href="https://amdev1991.github.io/amdev-webdeveloper-AI/" target="_blank" rel="noopener noreferrer">by amdev ↗</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <!-- Modal genérico -->
+    <div class="modal-backdrop" id="modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title"></h2>
+                <button class="icon-btn tiny" type="button" id="modal-close" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <script src="assets/vendor/codemirror/codemirror.min.js" defer></script>
+    <script src="assets/vendor/codemirror/mode/xml/xml.min.js" defer></script>
+    <script src="assets/vendor/codemirror/mode/javascript/javascript.min.js" defer></script>
+    <script src="assets/vendor/codemirror/mode/css/css.min.js" defer></script>
+    <script src="assets/vendor/codemirror/mode/htmlmixed/htmlmixed.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/edit/matchbrackets.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/edit/closebrackets.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/hint/show-hint.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/hint/xml-hint.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/hint/html-hint.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/hint/css-hint.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/hint/javascript-hint.min.js" defer></script>
+    <script src="assets/vendor/codemirror/addon/lint/lint.min.js" defer></script>
+
+    <script src="assets/i18n.js" defer></script>
+    <script src="assets/ide.js" defer></script>
+    <script src="assets/extensions.js" defer></script>
+    <script src="assets/frameworks.js" defer></script>
+    <script src="assets/templates.js" defer></script>
+    <script src="assets/ai.js" defer></script>
+</body>
+</html>

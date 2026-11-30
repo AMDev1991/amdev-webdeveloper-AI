@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Landing sencilla para agencia creativa hecha con AMUI.">
+  <title>Norte Estudio · Agencia creativa | AMUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+  <link rel="stylesheet" href="../amui-data.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">n<span>e</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent">Estudio creativo · Barcelona</span>
+          <h1>Marcas con <span>carácter propio</span></h1>
+          <p class="hero-lead">Estrategia, diseño y desarrollo en un solo equipo. Sin intermediarios y con plazos claros.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#contacto">Empezar un proyecto</a>
+            <a class="btn btn-outline" href="#trabajos">Ver trabajos</a>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><strong>12</strong><span>Marcas al año</span></div>
+          <div class="stat"><strong>100%</strong><span>Proyectos propios</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-title"><h2>Nuestros <span>servicios</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><div class="card-icon">◈</div><h3 class="card-title">Identidad</h3><p class="card-text">Naming, logo, paleta y manual de marca.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">▦</div><h3 class="card-title">Diseño web</h3><p class="card-text">Interfaces claras, responsivas y accesibles.</p></div></article>
+          <article class="card"><div class="card-body"><div class="card-icon">⟡</div><h3 class="card-title">Desarrollo</h3><p class="card-text">Webs rápidas y paneles a medida.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trabajos">
+      <div class="container">
+        <div class="section-title"><h2>Trabajos <span>seleccionados</span></h2></div>
+        <div class="gallery">
+          <figure class="figure"><div class="figure-media" role="img" aria-label="Proyecto Aurora">AURORA</div><figcaption><strong>Aurora</strong><span>Identidad y web · 2026</span></figcaption></figure>
+          <figure class="figure"><div class="figure-media" role="img" aria-label="Proyecto Brava">BRAVA</div><figcaption><strong>Brava</strong><span>E-commerce · 2025</span></figcaption></figure>
+          <figure class="figure"><div class="figure-media" role="img" aria-label="Proyecto Lumen">LUMEN</div><figcaption><strong>Lumen</strong><span>SaaS landing · 2025</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proceso">
+      <div class="container">
+        <div class="section-title"><h2>Cómo <span>trabajamos</span></h2></div>
+        <ol class="route">
+          <li class="route-step done"><span class="route-dot">1</span><div><strong>Descubrimiento</strong><small>Una semana para entender el negocio</small></div></li>
+          <li class="route-step active"><span class="route-dot">2</span><div><strong>Diseño</strong><small>Propuestas y revisiones cortas</small></div></li>
+          <li class="route-step"><span class="route-dot">3</span><div><strong>Construcción</strong><small>Código limpio y pruebas</small></div></li>
+          <li class="route-step"><span class="route-dot">4</span><div><strong>Entrega</strong><small>Formación y soporte</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-title"><h2>Cuéntanos tu <span>idea</span></h2></div>
+        <form class="card" style="max-width:36rem">
+          <div class="card-body">
+            <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" placeholder="tu@email.com" required></div>
+            <div class="field"><label for="brief">Brief</label><textarea class="textarea" id="brief" rows="4" placeholder="¿Qué necesitas?"></textarea></div>
+            <button class="btn btn-primary btn-block" type="submit">Enviar brief</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Norte Estudio · Hecho con AMUI</p>
+      <p><a href="index.html">Más plantillas</a></p>
+    </div>
+  </footer>
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

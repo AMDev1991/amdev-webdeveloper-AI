@@ -1,0 +1,16 @@
+# Los ZIPs de los packs Pro nunca se publican.
+*.zip
+privado/packs/*
+!privado/packs/.gitkeep
+privado/pedidos/*
+!privado/pedidos/.gitkeep
+
+# Código Pro, claves y base de datos: solo en local.
+privado/pro/
+servidor/datos/
+servidor/node_modules/
+.env
+
+# Generación de códigos y basura de Python.
+privado/**/*codigos.txt
+__pycache__/

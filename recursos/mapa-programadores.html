@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="Mapa interactivo de niveles, roles, árboles, roadmaps y herramientas del mundo de la programación.">
+<title>Mapa Interactivo del Programador</title>
+<style>
+:root{
+  --bg:#050505; --bg2:#121212; --card:rgba(255,255,255,.05);
+  --card-hover:rgba(255,255,255,.08); --border:rgba(255,255,255,.1);
+  --text:#f5f5f5; --muted:#aaaaaa; --accent:#b91c3c; --accent2:#ff8fa3;
+  --ok:#ff4d6d; --warn:#e31837; --danger:#ff6b83;
+  --shadow:0 20px 50px rgba(0,0,0,.38); --radius:18px;
+}
+[data-theme="light"]{
+  --bg:#ffffff; --bg2:#f5f5f5; --card:#ffffff; --card-hover:#f7f7f7;
+  --border:rgba(0,0,0,.12); --text:#171717; --muted:#666666;
+  --accent:#b91c3c; --accent2:#ff4d6d; --shadow:0 18px 40px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--text); background:var(--bg);
+  font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  transition:background .3s,color .3s;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60vw 50vh at 12% -5%,rgba(227,24,55,.18),transparent 70%),
+    radial-gradient(55vw 45vh at 92% 8%,rgba(255,143,163,.16),transparent 70%),
+    radial-gradient(50vw 50vh at 50% 105%,rgba(255,143,163,.12),transparent 70%);
+}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.25}
+h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.03em}
+h3{font-size:1.1rem}
+p{margin:.4em 0}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+small,.muted{color:var(--muted)}
+code{
+  font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:rgba(227,24,55,.13);border:1px solid var(--border);
+  padding:2px 6px;border-radius:6px;color:var(--accent2)
+}
+.grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- hero ---------- */
+.hero{padding:54px 0 26px;position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent2);border-radius:2px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.05em;margin:14px 0 10px}
+.hero .lead{max-width:720px;color:var(--muted);font-size:1.05rem}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 14px;font-size:.82rem;color:var(--muted)}
+.stat b{color:var(--text);font-size:1rem;margin-right:4px}
+.icon-btn{
+  background:var(--card);border:1px solid var(--border);color:var(--text);
+  width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.05rem;
+  display:grid;place-items:center;transition:.2s
+}
+.icon-btn:hover{background:var(--card-hover);transform:translateY(-2px)}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.btn{
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  padding:10px 16px;border-radius:11px;cursor:pointer;font-weight:600;font-size:.88rem;transition:.2s
+}
+.btn:hover{background:var(--card-hover);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(100deg,var(--accent),#e31837);border-color:transparent;color:#ffffff}
+
+/* ---------- search + tabs ---------- */
+.toolbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--border)}
+.toolbar-inner{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:220px}
+.search input{
+  width:100%;padding:11px 16px 11px 40px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);outline:none;font-size:.92rem
+}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,24,55,.16)}
+.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+#searchCount{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;
+  padding:9px 14px;border-radius:10px;font-size:.86rem;font-weight:600;white-space:nowrap;transition:.2s
+}
+.tab:hover{color:var(--text);background:var(--card)}
+.tab.active{color:var(--text);background:var(--card);border-color:var(--border);box-shadow:0 6px 18px rgba(0,0,0,.14)}
+
+/* ---------- layout ---------- */
+main{padding:22px 0 70px}
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:16px 0 20px}
+.section-head p{color:var(--muted);max-width:640px;margin:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+[hidden]{display:none!important}
+
+/* ---------- jerarquía ---------- */
+.segmented{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px;gap:4px}
+.segmented button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:.82rem}
+.segmented button.active{background:linear-gradient(100deg,var(--accent),#e31837);color:#ffffff}
+.ladder{position:relative;padding-left:26px}
+.ladder::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.level{
+  position:relative;width:100%;text-align:left;cursor:pointer;margin-bottom:10px;
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;
+  color:var(--text);transition:.2s;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center
+}
+.level::before{content:"";position:absolute;left:-22px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--dot,var(--accent));box-shadow:0 0 0 4px color-mix(in srgb,var(--dot,var(--accent)) 20%,transparent)}
+.level:hover{background:var(--card-hover);transform:translateX(4px)}
+.level.active{border-color:var(--dot,var(--accent));background:color-mix(in srgb,var(--dot,var(--accent)) 10%,var(--card))}
+.level .num{font:700 .78rem ui-monospace,monospace;color:var(--muted)}
+.level .name{font-weight:700}
+.level .years{font-size:.75rem;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.detail{position:sticky;top:78px}
+.detail .badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px}
+.detail .quote{font-size:1.18rem;font-weight:700;margin:14px 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--card-hover);border-radius:0 10px 10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.74rem;padding:4px 9px;border-radius:20px;border:1px solid var(--border);background:var(--card-hover);color:var(--muted)}
+.chip.on{color:var(--accent2);border-color:color-mix(in srgb,var(--accent2) 45%,transparent)}
+
+/* ---------- roles ---------- */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter{border:1px solid var(--border);background:var(--card);color:var(--muted);padding:7px 12px;border-radius:20px;cursor:pointer;font-size:.8rem;font-weight:600}
+.filter.active{background:var(--accent);color:#ffffff;border-color:transparent}
+.role-card{cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:8px}
+.role-card:hover{background:var(--card-hover);transform:translateY(-3px)}
+.role-card .ico{font-size:1.7rem}
+.role-card .role-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.role-card .group{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2)}
+.role-card .sum{color:var(--muted);font-size:.88rem;margin:0}
+.role-body{margin-top:12px;border-top:1px dashed var(--border);padding-top:12px;display:none}
+.role-card.open .role-body{display:block}
+.role-body h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin:12px 0 6px}
+.role-body ul{margin:0;padding-left:18px;color:var(--muted);font-size:.86rem}
+.role-body li{margin:3px 0}
+.role-body .tip{background:color-mix(in srgb,var(--warn) 10%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:10px;padding:9px 11px;font-size:.82rem;margin-top:12px}
+
+/* ---------- árboles ---------- */
+.tree ul{list-style:none;margin:0;padding-left:22px;border-left:1px dashed var(--border)}
+.tree>ul{padding-left:0;border:0}
+.tree li{position:relative;margin:7px 0}
+.tree li::before{content:"";position:absolute;left:-22px;top:20px;width:18px;border-top:1px dashed var(--border)}
+.tree>ul>li::before{display:none}
+.tree details>summary{
+  cursor:pointer;list-style:none;padding:9px 13px;border:1px solid var(--border);
+  border-radius:11px;background:var(--card);font-weight:600;display:flex;align-items:center;gap:8px
+}
+.tree details>summary::-webkit-details-marker{display:none}
+.tree details>summary::before{content:"▸";color:var(--accent2);transition:.2s}
+.tree details[open]>summary::before{transform:rotate(90deg)}
+.tree details>summary:hover,.tree details>summary.sel{border-color:var(--accent);background:var(--card-hover)}
+.decision{display:grid;gap:10px}
+.opt{
+  text-align:left;border:1px solid var(--border);background:var(--card);color:var(--text);
+  padding:14px;border-radius:13px;cursor:pointer;transition:.2s;display:flex;gap:12px;align-items:center
+}
+.opt:hover{background:var(--card-hover);transform:translateX(4px);border-color:var(--accent)}
+.opt .e{font-size:1.5rem}
+.opt .t{font-weight:700}
+.opt .d{font-size:.8rem;color:var(--muted)}
+.path{font-size:.85rem;color:var(--muted);margin:4px 0 12px}
+.result{border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);background:color-mix(in srgb,var(--accent2) 9%,transparent);border-radius:14px;padding:16px}
+.result .big{font-size:1.35rem;font-weight:800}
+
+/* ---------- roadmap ---------- */
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.bar{flex:1;min-width:180px;height:10px;background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.phase{position:relative;padding-left:30px;margin-bottom:16px}
+.phase::before{content:"";position:absolute;left:8px;top:10px;bottom:-16px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.phase:last-child::before{display:none}
+.phase::after{content:"";position:absolute;left:2px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent2) 18%,transparent)}
+.check{
+  display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;cursor:pointer;transition:.15s;font-size:.9rem
+}
+.check:hover{background:var(--card-hover)}
+.check input{margin-top:5px;accent-color:var(--accent);width:16px;height:16px;cursor:pointer}
+.check.done label{text-decoration:line-through;color:var(--muted)}
+.check label{cursor:pointer;flex:1}
+.tag{font-size:.66rem;border:1px solid var(--border);border-radius:20px;padding:2px 7px;color:var(--muted);white-space:nowrap}
+
+/* ---------- tabla herramientas ---------- */
+.table-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border)}
+table{border-collapse:collapse;width:100%;min-width:720px;background:var(--card)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);font-size:.86rem}
+th{position:sticky;top:0;background:var(--bg2);font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);z-index:1}
+tbody tr:hover{background:var(--card-hover)}
+td:first-child{font-weight:700}
+.mark{color:var(--ok);font-weight:800}
+.mark.no{color:var(--muted);opacity:.4}
+
+/* ---------- quiz ---------- */
+.quiz-q{font-weight:700;margin:18px 0 10px}
+.quiz-opt{
+  display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--card);
+  color:var(--text);padding:10px 14px;border-radius:10px;cursor:pointer;margin-bottom:7px;transition:.15s
+}
+.quiz-opt:hover{border-color:var(--accent);background:var(--card-hover)}
+.quiz-opt.sel{border-color:var(--accent2);background:color-mix(in srgb,var(--accent2) 10%,transparent)}
+.score{font-size:2.4rem;font-weight:800;line-height:1}
+.result-quiz{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:14px;padding:18px;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+
+/* ---------- recursos ---------- */
+.res{display:flex;gap:12px;align-items:flex-start;transition:.2s}
+.res:hover{background:var(--card-hover);transform:translateY(-2px)}
+.res .e{font-size:1.4rem}
+.res .t{font-weight:700}
+.res .d{color:var(--muted);font-size:.85rem}
+
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--muted);font-size:.82rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:11px;font-weight:700;font-size:.85rem;opacity:0;transition:.3s;z-index:99}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media(max-width:760px){
+  .hero{padding-top:34px}
+  .detail{position:static}
+  .level .years{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body::before,.toolbar,.hero-actions,.icon-btn,.filters,.segmented,.btn{display:none!important}
+  .view{display:block!important;page-break-before:always;margin-bottom:30px}
+  .card{box-shadow:none;background:#ffffff;color:#000000;border-color:#cccccc}
+  body{background:#ffffff;color:#000000}
+}
+
+  /* =========================================================
+     AMDEV · tema unificado para las guías de Recursos
+     Paleta y tipografía tomadas de amdev-webdeveloper-AI.
+     Efectos "terminal" reducidos a detalles sutiles: rejilla
+     tenue, líneas de escaneo muy suaves y un punto de estado.
+     ========================================================= */
+  :root{
+    --bg-dark:#050505;
+    --bg-card:#121212;
+    --bg-panel:#1a1a1a;
+    --bg-code:#0d0d0d;
+    --text-light:#ffffff;
+    --text-body:#d4d4d4;
+    --text-muted:#a0a0a0;
+    --accent-red:#e31837;
+    --accent-pink:#ff4d6d;
+    --accent-link:#ff6b83;
+    --accent-code:#ff8fa3;
+    --border-color:rgba(255,255,255,.1);
+    --font-main:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --danger:#ff4d6d;
+  }
+
+  html{scroll-padding-top:80px}
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg-dark)!important;
+    color:var(--text-body)!important;
+    font-family:var(--font-main)!important;
+    font-size:14px!important;
+    line-height:1.6!important;
+  }
+  body::before{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+    background-image:
+      linear-gradient(rgba(227,24,55,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(227,24,55,.035) 1px,transparent 1px)!important;
+    background-size:42px 42px!important;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    opacity:1!important;
+  }
+  body::after{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:9000!important;pointer-events:none!important;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px)!important;
+    opacity:.14!important;
+    mix-blend-mode:normal!important;
+  }
+  .glow{opacity:.05!important;filter:blur(100px)!important}
+  .glow.a,.glow.g{background:var(--accent-red)!important}
+  .glow.b,.glow.c,.glow.m,.glow.v{background:var(--accent-pink)!important}
+  #matrix,#boot{display:none!important}
+  ::selection{background:var(--accent-red)!important;color:#fff!important}
+
+  a{color:var(--accent-link)!important;text-decoration:none!important}
+  a:hover{color:var(--text-light)!important;text-decoration:none!important}
+  button,input,select,textarea{font-family:var(--font-main)!important}
+  pre,code,kbd,.line,.code,.comment,.prompt-pre,.out,.diagram,.bootline,.termbar .path,.topbar .title,.brand,.tag,.pill,.badge{font-family:var(--font-code)!important}
+
+  h1,h2,h3,h4,.brand,.kicker,.sec-head h2,.section-title{
+    font-family:var(--font-main)!important;font-weight:900!important;letter-spacing:-.4px!important;
+  }
+  h1{text-transform:uppercase!important;font-size:clamp(1.5rem,3.4vw,2.2rem)!important}
+  .hero h1,.course-hero h1{font-size:clamp(1.8rem,5vw,3rem)!important}
+  h2,.sec-head h2{text-transform:uppercase!important;font-size:1.25rem!important}
+  h2::before{content:"# "!important;color:var(--accent-red)!important}
+  .kicker,.eyebrow,.detail .badge,.role-card .group{color:var(--accent-red)!important;letter-spacing:2px!important}
+
+  /* El efecto glitch se sustituye por el degradado de amdev: sin parpadeos */
+  .glitch{
+    background:linear-gradient(135deg,var(--accent-red) 0%,var(--accent-pink) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:transparent!important;
+    text-shadow:none!important;
+  }
+  .glitch::before,.glitch::after{display:none!important;animation:none!important;content:none!important}
+
+  /* Tarjetas, paneles y terminales: superficies limpias, sin neón */
+  .card,.term,.mini,.codewrap,.table-wrap,.table-scroll,.side-box,.side-note,
+  .stat,.titem,.res,.detail,.modal-win,.prompt-pre,.out,.diagram,.quiz-opt,.result,
+  .step,.week,.fact,.role-card,.level,.opt,.panel{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+  .card::before{display:none!important}
+  .card-h,.term .bar,.modal-head,.mini-h,.termbar,.topbar,.side-box,.side-note{
+    background:var(--bg-panel)!important;
+    border-color:var(--border-color)!important;
+    box-shadow:none!important;
+  }
+  .termbar,.topbar{border-radius:10px 10px 0 0!important}
+  .card-h .tag,.card-h .badge,.mini-h,.card-h h3{color:var(--text-muted)!important}
+  .card-b p,.card-b strong,.card-b em,.card-b code.inl,.fact p,.fact p b,
+  .role-card .sum,.role-body ul,.tree li,.path,.check label{color:var(--text-body)!important}
+
+  .card:hover,.term:hover,.role-card:hover,.res:hover,.opt:hover,.level:hover,.mini:hover,
+  .resource-link:hover,.chart-card:hover,.phase:hover{
+    border-color:rgba(227,24,55,.45)!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+    transform:translateY(-2px)!important;
+  }
+
+  /* Resaltado de código sobrio, en tonos rojo/blanco/gris */
+  .t-str{color:#e6e6e6!important}
+  .t-com,.comment{color:#8a8a8a!important;font-style:italic!important}
+  .t-num{color:var(--warn)!important}
+  .t-kw,.t-att,.t-ann,.t-tag,.prompt-pre .k{color:var(--accent-code)!important}
+  .t-fn,.t-api,.code{color:var(--accent-link)!important}
+  .t-pp,.t-type{color:#c9c9c9!important}
+  .diagram,.diagram .c,.hook b{color:var(--accent-red)!important}
+  .diagram .d{color:var(--text-muted)!important}
+  .hook{border-left-color:var(--accent-red)!important;background:rgba(227,24,55,.04)!important}
+  .hook.cy{border-left-color:var(--accent-pink)!important;background:rgba(255,77,109,.04)!important}
+  tbody td:first-child{color:var(--text-light)!important;font-weight:700!important}
+  code{background:rgba(227,24,55,.09)!important;border-color:var(--border-color)!important;color:var(--accent-code)!important}
+  pre code,code.block,td code,.line code{background:none!important;border:0!important;color:inherit!important}
+  .line::before{color:#5a5a5a!important;border-right-color:var(--border-color)!important}
+
+  /* Avisos y notas: mismos colores que los callouts de amdev */
+  .note,.note.info{
+    background:rgba(227,24,55,.07)!important;color:var(--text-body)!important;
+    border:0!important;border-left:4px solid rgba(227,24,55,.65)!important;border-radius:0 8px 8px 0!important;
+  }
+  .note.danger,.danger{
+    background:rgba(227,24,55,.1)!important;color:#ffb3c1!important;
+    border:1px solid rgba(227,24,55,.45)!important;border-left:4px solid var(--accent-red)!important;
+  }
+  .note.ok,.note.tip,.note.gd,.note.cs{
+    background:rgba(34,197,94,.06)!important;color:var(--text-body)!important;
+    border-left-color:#22c55e!important;
+  }
+  .note.danger p:last-child,.note p:last-child{margin-bottom:0}
+
+  /* Pestañas y botones: interacción discreta */
+  .tab,.btn,.filter,.chip,.segmented button,.chk,.icon-btn,.copy,.quiz-opt{
+    background:var(--bg-panel)!important;
+    color:var(--text-muted)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+  .tab.active,.btn.on,.filter.active,.segmented button.active,.chk.sel,.copy.done{
+    background:var(--accent-red)!important;
+    border-color:var(--accent-red)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+    font-weight:700!important;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-pink))!important;border-color:transparent!important;color:#fff!important}
+  .tab:hover,.btn:hover,.filter:hover,.chip:hover,.icon-btn:hover,.copy:hover,.chk:hover{
+    color:#fff!important;background:#2a1016!important;border-color:var(--accent-pink)!important;
+    box-shadow:none!important;text-shadow:none!important;transform:none!important;
+  }
+  .tab{font-family:var(--font-main)!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+
+  .sidebar,.navlist a,.navlist a.cur,.navlist a.active{
+    border-left-color:var(--border-color)!important;color:var(--text-muted)!important;
+  }
+  .navlist a:hover,.navlist a.cur,.navlist a.active{
+    color:var(--text-light)!important;border-left-color:var(--accent-red)!important;background:transparent!important;
+  }
+  .searchbox input,.search input,input[type=search],input[type=text],textarea,select,.out{
+    background:var(--bg-code)!important;border-color:var(--border-color)!important;color:var(--text-light)!important;
+    border-radius:6px!important;
+  }
+  input:focus,textarea:focus,select:focus,.search input:focus{
+    border-color:var(--accent-red)!important;box-shadow:none!important;outline:2px solid rgba(227,24,55,.35)!important;outline-offset:1px!important;
+  }
+  .eyebrow::before,.ladder::before,.phase::before,.bar i{
+    background:linear-gradient(90deg,var(--accent-red),var(--accent-pink))!important;
+  }
+  .eyebrow::before{background:var(--accent-red)!important}
+  .level::before,.phase::after{background:var(--dot,var(--accent-red))!important;box-shadow:0 0 0 3px rgba(227,24,55,.15)!important}
+  .result,.detail .quote,.tree details>summary:hover,.tree details>summary.sel,.level.active{
+    border-color:rgba(227,24,55,.45)!important;background:rgba(227,24,55,.06)!important;
+  }
+  .tree details>summary::before,.detail .badge,.bar-mini i,.hscore b,.pill.b{color:var(--accent-red)!important}
+  .pill.b{border-color:rgba(227,24,55,.4)!important}
+  .stars,.titem b,.pill.c{color:var(--accent-code)!important}
+  .bar-mini{background:#2a2a2a!important}
+  .bar-mini i{background:var(--accent-red)!important}
+  .bar-mini.c i{background:var(--accent-pink)!important}
+  .toast{background:var(--accent-red)!important;color:#fff!important;border-radius:6px!important}
+  kbd{color:var(--accent-code)!important;border-color:var(--border-color)!important}
+  footer{border-top-color:var(--border-color)!important;color:var(--text-muted)!important;background:transparent!important}
+  footer b{color:var(--accent-link)!important}
+
+  /* Tema claro opcional (mapa-programadores) con la misma paleta */
+  html[data-theme="light"]{
+    --bg:#f5f5f5;--bg2:#ededed;--card:#ffffff;--card-hover:#f7f7f7;
+    --border:rgba(0,0,0,.12);--text:#171717;--muted:#666666;
+    --accent:#e31837;--accent2:#ff4d6d;--ok:#15803d;--warn:#b45309;--danger:#e31837;
+    --shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+  html[data-theme="light"] body{background:#f5f5f5!important;color:#2b2b2b!important}
+  html[data-theme="light"] body::after{opacity:.05!important}
+  html[data-theme="light"] body::before{
+    background-image:linear-gradient(rgba(227,24,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(227,24,55,.04) 1px,transparent 1px)!important;
+  }
+  html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] .level,
+  html[data-theme="light"] .role-card,html[data-theme="light"] .opt,html[data-theme="light"] .result,
+  html[data-theme="light"] .promo,html[data-theme="light"] table{
+    background:#ffffff!important;border-color:rgba(0,0,0,.12)!important;
+  }
+  html[data-theme="light"] a{color:#c21835!important}
+  html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#171717!important}
+  html[data-theme="light"] .muted,html[data-theme="light"] .card-b p,html[data-theme="light"] .role-card .sum{color:#666!important}
+  html[data-theme="light"] .tab.active,html[data-theme="light"] .btn.on,html[data-theme="light"] .filter.active{
+    background:#e31837!important;color:#fff!important
+  }
+
+  /* Animaciones mínimas: todo se resuelve en <0.01ms salvo el pulso del estado */
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.18s!important;
+  }
+  @keyframes amdevPulse{0%,100%{opacity:1}50%{opacity:.42}}
+  .status::before,.topbar .status::before,.availability::before{
+    background:#22c55e!important;color:#22c55e!important;
+    box-shadow:0 0 8px rgba(34,197,94,.5)!important;
+    animation:amdevPulse 3s ease-in-out infinite!important;
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .status::before,.topbar .status::before,.availability::before{animation:none!important}
+    #matrix,#boot{display:none!important}
+  }
+
+
+  /* =========================================================
+     AMDEV · cabecera, navegación y footer de amdev-webdeveloper-AI
+     ========================================================= */
+  body{padding-top:76px!important}
+  body::after{z-index:90!important}
+
+  .amdev-skip{
+    position:absolute;left:-999px;top:10px;z-index:1002;
+    background:#ffffff;color:#000000;padding:10px 16px;border-radius:5px;
+    font-weight:700;font-family:var(--font-main);
+  }
+  .amdev-skip:focus{left:10px}
+  #amdev-content{display:block;scroll-margin-top:80px}
+
+  #amdev-header{
+    position:fixed;top:0;left:0;width:100%;padding:15px 0;
+    background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+    z-index:999!important;border-bottom:1px solid var(--border-color);
+  }
+  #amdev-header .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-header .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #amdev-header .logo-container{display:flex;align-items:center;gap:15px}
+  #amdev-header .avatar-header{
+    width:45px;height:45px;border-radius:50%;border:2px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 10px rgba(227,24,55,.5);
+  }
+  #amdev-header .logo-text{
+    font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:baseline;color:var(--text-light);
+  }
+  #amdev-header .logo-text span{color:var(--accent-red)}
+  #amdev-header .menu-toggle{
+    display:none;background:transparent;border:0;color:var(--text-light);
+    font-size:1.6rem;line-height:1;cursor:pointer;padding:6px;
+  }
+  #amdev-header nav ul{display:flex;gap:30px}
+  #amdev-header nav a{
+    font-family:var(--font-main);font-weight:600;font-size:.9rem;
+    text-transform:uppercase;letter-spacing:1px;color:var(--text-light);
+    transition:color .3s;
+  }
+  #amdev-header nav a:hover{color:var(--accent-red)}
+  #amdev-header .lang-switch{
+    display:flex;flex-shrink:0;background:rgba(0,0,0,.8);
+    border:1px solid var(--accent-red);border-radius:5px;overflow:hidden;backdrop-filter:blur(5px);
+  }
+  #amdev-header .lang-switch button{
+    background:transparent;color:var(--text-light);border:none;padding:8px 15px;
+    cursor:pointer;font-weight:700;font-family:var(--font-main);
+    transition:background .3s,color .3s;
+  }
+  #amdev-header .lang-switch button.active{background:var(--accent-red);color:#ffffff}
+  #amdev-header .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* El contenido de cada guía empieza por debajo de la cabecera fija */
+  nav{top:76px!important}
+  .toolbar{top:76px!important}
+  .sidebar{top:150px!important}
+  .detail{top:150px!important}
+  thead th{top:76px!important}
+
+  #amdev-footer{
+    display:block!important;margin-top:60px!important;padding:60px 0 30px!important;
+    background:#000000!important;border-top:1px solid var(--border-color)!important;
+    text-align:center!important;color:var(--text-muted)!important;
+    font-size:.9rem!important;justify-content:initial!important;flex-wrap:initial!important;
+  }
+  #amdev-footer .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-footer .footer-avatar-container{display:flex;justify-content:center;margin-bottom:30px}
+  #amdev-footer .avatar-footer{
+    width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 20px rgba(227,24,55,.4);
+  }
+  #amdev-footer .footer-logo{font-size:2rem;font-weight:900;margin-bottom:20px;color:var(--text-light)}
+  #amdev-footer .footer-logo span{color:var(--accent-red)}
+  #amdev-footer .footer-text{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
+  #amdev-footer .social-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:40px;
+  }
+  #amdev-footer .social-links a{color:var(--text-light);font-size:1rem;transition:color .3s}
+  #amdev-footer .social-links a:hover{color:var(--accent-red)}
+  #amdev-footer .copyright{color:#555;font-size:.8rem;border-top:1px solid #222;padding-top:20px}
+  #amdev-footer .amdev-resource-note{color:var(--text-muted);font-size:.78rem;margin-bottom:26px}
+
+  @media (max-width:900px){
+    #amdev-header .menu-toggle{display:block}
+    #amdev-header nav ul{
+      display:none;position:absolute;top:70px;right:20px;flex-direction:column;gap:18px;
+      background:#121212;padding:20px 26px;border:1px solid var(--border-color);
+      border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+    #amdev-header nav ul.open{display:flex}
+  }
+  @media (max-width:520px){
+    #amdev-header .logo-text{font-size:1.5rem}
+    #amdev-header .lang-switch button{padding:7px 11px;font-size:.8rem}
+    body{padding-top:70px!important}
+    nav,.toolbar{top:70px!important}
+  }
+
+</style>
+</head>
+<body>
+
+<a class="amdev-skip" href="#amdev-content" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+<header id="amdev-header">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+            </picture>
+            <div class="logo-text">amde<span>v</span></div>
+        </div>
+
+        <nav id="amdev-nav" aria-label="Navegación principal">
+            <ul id="amdev-nav-list">
+                <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+            <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" onclick="amdevSetLang('en')" id="amdev-btn-en" aria-label="English" aria-pressed="false">EN</button>
+            <button type="button" onclick="amdevSetLang('es')" id="amdev-btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+
+        <button class="menu-toggle" id="amdev-menu-toggle" type="button" aria-controls="amdev-nav-list" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+    </div>
+</header>
+<span id="amdev-content" tabindex="-1"></span>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <span class="eyebrow">Guía definitiva · edición interactiva</span>
+      <h1>Mapa del <span class="grad">Programador</span></h1>
+      <p class="lead">Niveles, roles, árboles de decisión, roadmaps y herramientas. Todo en una sola página. Haz clic, explora, marca tu progreso y descubre dónde estás.</p>
+      <div class="stats">
+        <span class="stat"><b>9</b>niveles</span>
+        <span class="stat"><b>10</b>especialidades</span>
+        <span class="stat"><b>3</b>árboles</span>
+        <span class="stat"><b>5</b>roadmaps</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="go('jerarquia')">Empezar por la jerarquía →</button>
+        <button class="btn" onclick="go('niveles')">¿Qué nivel soy?</button>
+        <button class="btn" onclick="copiar()">Copiar resumen</button>
+        <button class="btn" onclick="window.print()">Guardar PDF</button>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="search"><span>🔎</span><input id="search" type="search" placeholder="Buscar: react, kubernetes, senior, fullstack, sql…" autocomplete="off"></div>
+    <span id="searchCount"></span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="jerarquia">🏆 Jerarquía</button>
+    <button class="tab" data-view="roles">🧩 Roles</button>
+    <button class="tab" data-view="arboles">🌳 Árboles</button>
+    <button class="tab" data-view="roadmap">🗺️ Roadmaps</button>
+    <button class="tab" data-view="herramientas">🛠️ Herramientas</button>
+    <button class="tab" data-view="niveles">📊 Tu nivel</button>
+    <button class="tab" data-view="recursos">📚 Recursos</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- ============ JERARQUÍA ============ -->
+<section class="view active" id="jerarquia">
+  <div class="section-head">
+    <div><h2>Jerarquía: de abajo arriba</h2><p>Dos carreras paralelas. La rama técnica (IC) y la rama de personas (Management). Un Staff puede influir más que un Manager sin ser su jefe.</p></div>
+    <div class="segmented"><button class="active" data-ladder="ic">Rama técnica (IC)</button><button data-ladder="mgmt">Rama de personas</button></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="ladder" id="ladderIC"></div></div>
+    <div class="card" id="ladderMgmtWrap" hidden><div class="ladder" id="ladderMGMT"></div></div>
+    <div class="card detail" id="levelDetail"></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>CEO vs CTO: la aclaración importante</h3>
+    <div class="grid g2">
+      <div><h4>🧑‍💼 CEO</h4><p class="muted">Responde por el <b>negocio</b>: inversores, producto, revenue, cultura. No es un nivel de programador, es otra profesión. Un dev no "sube" a CEO automáticamente.</p></div>
+      <div><h4>🧑‍💻 CTO</h4><p class="muted">Responde por la <b>tecnología</b>: arquitectura, stack, seguridad, equipo técnico. En startups el fundador técnico suele ser CTO y luego pasa a CEO.</p></div>
+    </div>
+    <div class="tip" style="margin-top:10px;font-size:.85rem;color:var(--warn)">⚠️ <b>Tech Lead</b> no es un nivel, es un rol. Suele ser un Senior o Staff que además lidera. En startups puede serlo alguien con 2 años: mira el <b>scope</b>, no el título.</div>
+  </div>
+</section>
+
+<!-- ============ ROLES ============ -->
+<section class="view" id="roles">
+  <div class="section-head">
+    <div><h2>Especializaciones: el "qué haces"</h2><p>Haz clic en cualquier tarjeta para desplegar su stack, herramientas y roadmap. Usa los filtros para agrupar.</p></div>
+    <span class="muted" id="roleCount"></span>
+  </div>
+  <div class="filters" id="roleFilters"></div>
+  <div class="grid g3" id="roleGrid"></div>
+</section>
+
+<!-- ============ ÁRBOLES ============ -->
+<section class="view" id="arboles">
+  <div class="section-head"><div><h2>Árboles para decidir y crecer</h2><p>Un árbol de decisión, un árbol de habilidades y la conexión entre ambos. Todo clicable.</p></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>🌳 Árbol de decisión</h3>
+      <p class="muted">¿Qué te motiva más? Elige una rama.</p>
+      <div class="path" id="decisionPath">Sin elegir todavía…</div>
+      <div class="decision" id="decisionOpts"></div>
+      <div id="decisionResult" hidden style="margin-top:14px"></div>
+      <button class="btn" style="margin-top:12px" onclick="resetDecision()">Reiniciar</button>
+    </div>
+    <div class="card">
+      <h3>🧬 Skill tree (crecimiento)</h3>
+      <p class="muted">Despliega las ramas y haz clic en un nodo para ver el detalle.</p>
+      <div class="tree" id="skillTree"></div>
+      <div id="skillDetail" class="detail" style="position:static;margin-top:14px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROADMAP ============ -->
+<section class="view" id="roadmap">
+  <div class="section-head">
+    <div><h2>Roadmaps por rol</h2><p>Marca lo que ya dominas. Tu progreso se guarda en este navegador automáticamente.</p></div>
+    <div class="segmented" id="roadmapFilters"></div>
+  </div>
+  <div class="progress-wrap">
+    <span class="muted">Progreso</span><div class="bar"><i id="progressBar"></i></div><b id="progressText" style="font-size:.85rem">0 / 0</b>
+    <button class="btn" onclick="resetProgress()">Reiniciar</button>
+  </div>
+  <div id="roadmapList"></div>
+</section>
+
+<!-- ============ HERRAMIENTAS ============ -->
+<section class="view" id="herramientas">
+  <div class="section-head"><div><h2>Herramientas por nivel</h2><p>Qué se espera que manejes en cada etapa. Pasa el cursor o toca una columna para resaltarla.</p></div></div>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Herramienta / habilidad</th><th>Jr</th><th>Mid</th><th>Sr</th><th>Staff+</th></tr></thead>
+    <tbody id="toolsBody"></tbody>
+  </table></div>
+  <div class="card" style="margin-top:14px">
+    <h3>Frases que delatan tu nivel</h3>
+    <div class="grid g3" id="phraseGrid"></div>
+  </div>
+</section>
+
+<!-- ============ NIVEL ============ -->
+<section class="view" id="niveles">
+  <div class="section-head"><div><h2>¿Qué nivel eres?</h2><p>5 preguntas rápidas. Es una orientación, no un examen: el título depende mucho de la empresa.</p></div></div>
+  <div class="grid g2">
+    <div class="card" id="quizCard"></div>
+    <div class="card detail" id="quizResult"><p class="muted">Responde a la izquierda para ver tu resultado estimado aquí.</p></div>
+  </div>
+</section>
+
+<!-- ============ RECURSOS ============ -->
+<section class="view" id="recursos">
+  <div class="section-head"><div><h2>Recursos recomendados</h2><p>Los mapas y libros que más se usan para recorrer estos caminos.</p></div></div>
+  <div class="grid g2" id="resourceGrid"></div>
+</section>
+
+</main>
+
+<footer id="amdev-footer">
+    <div class="container">
+        <div class="footer-avatar-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer-logo">amde<span>v</span></div>
+        <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+
+        <div class="amdev-resource-note"><span>Hecho como archivo único · funciona sin internet · tus marcas se guardan localmente.</span>
+  <span>Mapa del Programador · 2026</span></div>
+
+        <div class="copyright">
+            <p data-en="&copy; <span id='amdev-year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='amdev-year'>2024</span> amdev. Todos los derechos reservados.">&copy; <span id="amdev-year">2024</span> amdev. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= DATA ================= */
+const levels = [
+  {id:'intern',name:'Intern / Trainee / Becario',years:'0–1',dot:'#a0a0a0',scope:'Aprender con supervisión',desc:'Primer contacto real con un equipo. Tareas guiadas, mucho feedback y foco en entender el flujo de trabajo (Git, tickets, code review).',phrase:'¿Cómo lo hago?',tools:['Git básico','VS Code','DevTools','Postman']},
+  {id:'junior',name:'Junior (Jr)',years:'0–2',dot:'#ff8fa3',scope:'Tareas bien definidas',desc:'Resuelve issues pequeños y acotados. Necesita contexto, pero ya entrega código revisable y aprende del review.',phrase:'¿Cómo lo hago? (pero ya lo intento)',tools:['Git + GitHub','TypeScript básico','Testing inicial','Figma básico']},
+  {id:'mid',name:'Mid / Semi-Senior',years:'2–4',dot:'#ff4d6d',scope:'Funcionalidades completas',desc:'Toma una historia de usuario y la lleva de punta a punta. Ya no pregunta tanto: pregunta mejor.',phrase:'¿Qué tengo que hacer?',tools:['Docker','CI/CD','SQL sólido','Cloud básico']},
+  {id:'senior',name:'Senior (Sr)',years:'4–8',dot:'#e31837',scope:'Diseño, autonomía y mentoría',desc:'Decide cómo se hace, detecta riesgos antes de que pasen, revisa código de otros y eleva al equipo.',phrase:'¿Por qué lo hacemos y qué pasa cuando falla?',tools:['Arquitectura','Observabilidad','Terraform','RFCs']},
+  {id:'staff',name:'Staff / Lead Engineer',years:'8–12',dot:'#b91c3c',scope:'Varios equipos y arquitectura',desc:'Impacto más allá de su equipo. Define estándares, resuelve problemas transversales y lidera sin autoridad formal.',phrase:'¿Qué deberíamos hacer en 6 meses y en 3 equipos?',tools:['Multi-equipo','ADRs','Costes','Mentoría']},
+  {id:'principal',name:'Principal / Distinguished',years:'12+',dot:'#ff6b83',scope:'Estrategia técnica global',desc:'Visión de toda la organización. Decide dirección tecnológica, reduciendo complejidad a gran escala.',phrase:'¿A dónde va la tecnología de la empresa?',tools:['Estrategia','Roadmap técnico','Influencia','Hiring']}
+];
+const mgmtLevels = [
+  {id:'ceo',name:'CEO',years:'—',dot:'#ff6b83',scope:'Negocio y supervivencia',desc:'Inversores, producto, revenue y cultura. Es la cima de la empresa, pero no un nivel de programador.',phrase:'¿Sobrevive y crece la empresa?',tools:['Estrategia','Fundraising','P&L','Producto']},
+  {id:'cto',name:'CTO',years:'—',dot:'#b91c3c',scope:'Estrategia tecnológica',desc:'Dueño del stack, la seguridad y la capacidad de entrega técnica. Reporta al CEO.',phrase:'¿Hacia dónde va la tecnología?',tools:['Visión','Arquitectura','Presupuesto','Talento']},
+  {id:'vp',name:'VP Eng / Director',years:'—',dot:'#e31837',scope:'Múltiples equipos',desc:'Coordina varios equipos, presupuestos, objetivos y cultura de ingeniería.',phrase:'¿Cómo escalamos la organización?',tools:['OKRs','Budget','Hiring','Métricas']},
+  {id:'em',name:'Engineering Manager',years:'—',dot:'#ff4d6d',scope:'Personas y entregas',desc:'1:1s, contratación, clima, estimaciones y eliminar bloqueos. Ya no se mide por su código.',phrase:'¿Quién lo hace, cuándo y con qué moral?',tools:['1:1s','Hiring','Performance','Delivery']},
+  {id:'lead',name:'Tech Lead',years:'—',dot:'#ff8fa3',scope:'Liderazgo técnico de equipo',desc:'Rol, no nivel. Normalmente un Senior o Staff que guía el diseño y acompaña al EM.',phrase:'¿Cómo lo hacemos bien en equipo?',tools:['Diseño','Reviews','Pairing','Planificación']},
+  {id:'ic',name:'Senior IC (base)',years:'4–8',dot:'#a0a0a0',scope:'Ejecución y diseño',desc:'La base de la que salen ambos caminos. Muchos seniors nunca quieren dejar de programar, y está bien.',phrase:'¿Cómo resolvemos esto?',tools:['Código','Diseño','Tests','Mentoría']}
+];
+
+const roles = [
+  {id:'frontend',icon:'🎨',name:'Frontend',group:'web',groupName:'Web',color:'#ff8fa3',sum:'Interfaz, interacción y experiencia de usuario en el navegador.',
+   stack:['HTML semántico · CSS (Flex/Grid) · JS moderno','TypeScript','React / Vue / Angular / Svelte','Estado: Zustand, Redux, Pinia','SSR/SSG: Next, Nuxt, Astro'],
+   tools:['Vite · npm/pnpm','ESLint · Prettier','Vitest · Jest','Playwright · Cypress','Storybook · Figma','Lighthouse · axe'],
+   roadmap:['HTML/CSS responsive y JS del DOM','async/await, fetch y TS','Un framework en profundidad','Tests y accesibilidad WCAG','Performance: Core Web Vitals','Design systems y monorepos'],
+   tip:'No te quedes en "hacer que se vea bonito": el salto a Senior está en rendimiento, accesibilidad y arquitectura de UI.'},
+  {id:'backend',icon:'⚙️',name:'Backend',group:'web',groupName:'Web',color:'#ff4d6d',sum:'Lógica, APIs, datos y sistemas que corren detrás.',
+   stack:['Node/Nest · Python/FastAPI · Java/Spring · Go · Rust · .NET · Laravel','REST · GraphQL · gRPC · WebSockets','PostgreSQL/MySQL · Mongo · Redis','Colas: Kafka, RabbitMQ, SQS','Docker · Kubernetes · Terraform'],
+   tools:['Prisma/TypeORM/Alembic','Postman · Insomnia','Prometheus · Grafana','OpenTelemetry · Sentry','GitHub Actions','AWS / GCP / Azure'],
+   roadmap:['Un lenguaje en profundidad + HTTP','SQL bien: índices, joins, EXPLAIN','Auth: JWT, OAuth2, bcrypt, CORS','Caché, colas e idempotencia','Docker, cloud e IaC','DDD, microservicios y observabilidad'],
+   tip:'Saber SQL de verdad (transacciones e índices) separa a un Mid de un Senior más que cualquier framework.'},
+  {id:'fullstack',icon:'🧱',name:'Fullstack',group:'web',groupName:'Web',color:'#b91c3c',sum:'Producto completo: cliente, servidor, base de datos y despliegue.',
+   stack:['Next.js · Nuxt · Remix · SvelteKit','Django+React · Rails+Hotwire · Laravel+Inertia','Una DB SQL + caché','Auth end-to-end y roles','tRPC / Zod para tipos compartidos'],
+   tools:['Turborepo · Nx','Vercel · Railway · Fly.io','Stripe · Resend','Auth0 · Clerk','Playwright E2E'],
+   roadmap:['Base de frontend + base de backend','Auth, sesiones y permisos','Subida de archivos y emails','Pagos y multitenancy','Monorepo y un solo despliegue','Decidir qué lógica va en cada lado'],
+   tip:'El error clásico: duplicar lógica en cliente y servidor. Define una única fuente de verdad.'},
+  {id:'devops',icon:'☁️',name:'DevOps / SRE / Platform',group:'infra',groupName:'Infra',color:'#e31837',sum:'Infraestructura, despliegues, fiabilidad y costes.',
+   stack:['Linux y redes','Docker · Kubernetes','Terraform · Pulumi · Ansible','Helm · ArgoCD','CI/CD: GitHub Actions, GitLab CI'],
+   tools:['Prometheus · Grafana · Loki','ELK · Datadog','PagerDuty · Opsgenie','AWS/GCP/Azure','Velero · Kyverno'],
+   roadmap:['Linux, bash y redes','Docker y composición','Kubernetes y manifiestos','IaC con Terraform','Observabilidad y SLOs','Incidentes, on-call y FinOps'],
+   tip:'SRE no es "el que reinicia servidores": mide SLOs, automatiza y reduce trabajo manual.'},
+  {id:'data',icon:'📊',name:'Data / ML Engineer',group:'datos',groupName:'Datos',color:'#ff4d6d',sum:'Datos, pipelines, métricas y modelos predictivos.',
+   stack:['SQL avanzado · Python','Spark · dbt · Airflow','Snowflake · BigQuery · Redshift','scikit-learn · PyTorch','MLflow · feature stores'],
+   tools:['Jupyter · pandas','Looker · Power BI','Great Expectations','Docker · Kubernetes','Git LFS / DVC'],
+   roadmap:['SQL y Python sólidos','Modelado de datos','Pipelines con dbt/Airflow','Calidad y testing de datos','ML y MLOps','Costes y gobierno del dato'],
+   tip:'La mayoría del trabajo es limpiar y modelar datos, no entrenar modelos bonitos.'},
+  {id:'mobile',icon:'📱',name:'Mobile',group:'movil',groupName:'Móvil',color:'#ff8fa3',sum:'Apps nativas o multiplataforma para iOS y Android.',
+   stack:['Swift · SwiftUI · UIKit','Kotlin · Jetpack Compose','Flutter/Dart · React Native','Expo','Firebase / Supabase'],
+   tools:['Xcode · Android Studio','App Store / Play Console','Codemagic · Bitrise','Fastlane','TestFlight · Firebase Crashlytics'],
+   roadmap:['Un lenguaje nativo o Flutter','UI, navegación y estado','Persistencia y APIs','Push, deep links y permisos','Publicación en tiendas','Performance y batería'],
+   tip:'En móvil importan mucho el ciclo de vida, la batería y los dispositivos reales; prueba en equipo físico.'},
+  {id:'qa',icon:'🧪',name:'QA / SDET',group:'calidad',groupName:'Calidad',color:'#ff6b83',sum:'Asegurar que el software funciona, automatizando cuando aporta.',
+   stack:['Exploración manual','Playwright · Cypress · Selenium','API testing: Postman, REST Assured','k6 · JMeter','Accesibilidad WCAG'],
+   tools:['Allure · ReportPortal','TestRail · Zephyr','GitHub Actions','Docker','BrowserStack'],
+   roadmap:['Pensamiento de testing y casos borde','Automatización E2E y API','CI integrada','Performance y carga','Accesibilidad','Estrategia y pirámide de tests'],
+   tip:'Automatizar todo es un error: automatiza lo repetitivo, explora lo nuevo.'},
+  {id:'security',icon:'🔐',name:'Security / AppSec',group:'calidad',groupName:'Calidad',color:'#ff6b83',sum:'Encontrar y evitar vulnerabilidades antes de que lleguen a producción.',
+   stack:['OWASP Top 10','Threat modeling','Criptografía aplicada','Sesiones, JWT y CORS','Zero trust'],
+   tools:['Semgrep · SonarQube','OWASP ZAP · Burp','Snyk · Dependabot','Trivy · Grype','SIEM'],
+   roadmap:['OWASP y bugs comunes','SAST/DAST y dependencias','Revisión de código con foco seguro','Pentesting básico','Criptografía y secretos','Cultura y secure by design'],
+   tip:'La seguridad es una propiedad del diseño, no una capa que se añade al final.'},
+  {id:'embedded',icon:'🔌',name:'Embedded / Systems',group:'hardware',groupName:'Hardware',color:'#a0a0a0',sum:'Software que interactúa con hardware y sistemas de bajo nivel.',
+   stack:['C · C++ · Rust','RTOS / FreeRTOS','GPIO, I²C, SPI, UART','Linux embebido','Concurrencia y memoria'],
+   tools:['GDB · OpenOCD','Wireshark','Osciloscopio · lógico','Yocto · Buildroot','Valgrind'],
+   roadmap:['C y punteros con soltura','Electrónica básica','Periféricos y datasheets','RTOS y tiempo real','Depuración con instrumentación','Optimización y fiabilidad'],
+   tip:'Aquí importan los milisegundos y los bytes: mide antes de optimizar.'},
+  {id:'gamedev',icon:'🎮',name:'Game Dev',group:'hardware',groupName:'Otros',color:'#b91c3c',sum:'Motores, gráficos, física y gameplay.',
+   stack:['C++ / C#','Unity · Unreal · Godot','OpenGL / Vulkan / DirectX','Física y animación','Audio y shaders'],
+   tools:['Blender · Maya','Fmod · Wwise','Perforce · Git LFS','Profilers del motor','Consolas SDKs'],
+   roadmap:['Un motor en profundidad','C#/C++ y matemáticas 3D','Gameplay y arquitectura de escenas','Gráficos y shaders','Física y optimización','Publicación y perfiles'],
+   tip:'La optimización manda: un juego que no mantiene FPS no se juega, por muy bonito que sea.'}
+];
+
+const rolesGroups = [
+  {id:'todos',label:'Todos'},{id:'web',label:'Web'},{id:'infra',label:'Infra'},
+  {id:'datos',label:'Datos'},{id:'movil',label:'Móvil'},{id:'calidad',label:'Calidad'},{id:'hardware',label:'Hardware / Otros'}
+];
+
+const decisions = [
+  {e:'🎨',t:'Lo visual e interactivo',d:'UI, diseño, experiencia de usuario',role:'frontend'},
+  {e:'⚙️',t:'Lógica, datos y rendimiento',d:'APIs, bases de datos, sistemas',role:'backend'},
+  {e:'🧱',t:'El producto completo',d:'Quiero entender todas las capas',role:'fullstack'},
+  {e:'☁️',t:'Servidores y despliegues',d:'Infra, incidentes, automatización',role:'devops'},
+  {e:'📊',t:'Datos y predicciones',d:'Métricas, pipelines, modelos',role:'data'},
+  {e:'📱',t:'Apps en el bolsillo',d:'iOS, Android, multiplataforma',role:'mobile'},
+  {e:'🔐',t:'Romper para arreglar',d:'Seguridad y calidad',role:'security'},
+  {e:'🔌',t:'Hardware y bajo nivel',d:'C, Rust, electrónica',role:'embedded'}
+];
+
+const skillTree = {
+  label:'🚀 Fundamentos', detail:'Git + un lenguaje + HTTP + SQL. Sin esto, cualquier especialidad se vuelve frágil. Es el tronco común de todo el mapa.',
+  children:[
+    {label:'🎨 Frontend',detail:'HTML, CSS, JS/TS, framework, tests, accesibilidad y performance.',children:[
+      {label:'UI avanzada',detail:'Design systems, Storybook, animaciones y Core Web Vitals.',children:[]},
+      {label:'SSR / SSG',detail:'Next, Nuxt, Astro. Renderizado en servidor, hidratación y caché.',children:[]}
+    ]},
+    {label:'⚙️ Backend',detail:'Lenguaje, APIs, SQL, caché, colas, auth y observabilidad.',children:[
+      {label:'Datos y colas',detail:'Índices, transacciones, Redis, Kafka, idempotencia.',children:[]},
+      {label:'Arquitectura',detail:'DDD, microservicios, event-driven y API gateway.',children:[]}
+    ]},
+    {label:'🧱 Fullstack',detail:'Une ambas ramas. Criterio para decidir dónde vive cada pieza de lógica.',children:[
+      {label:'Producto end-to-end',detail:'Auth, pagos, emails, roles, subidas y despliegue único.',children:[]}
+    ]},
+    {label:'🌱 Especialización',detail:'DevOps, Data/ML, Mobile, Security, QA, Embedded o Game Dev.',children:[
+      {label:'☁️ DevOps / SRE',detail:'Kubernetes, IaC, observabilidad, SLOs y costes.',children:[]},
+      {label:'📊 Data / ML',detail:'dbt, Airflow, Spark, MLflow y MLOps.',children:[]},
+      {label:'📱 Mobile',detail:'Swift/Kotlin/Flutter, tiendas y performance en dispositivo.',children:[]}
+    ]},
+    {label:'🏆 Senior',detail:'Autonomía, diseño, mentoría, RFCs y pensamiento en sistemas.',children:[
+      {label:'🥇 Staff / Principal',detail:'Multi-equipo, estrategia, estándares e influencia sin autoridad.',children:[
+        {label:'🧑‍💻 CTO',detail:'Estrategia tecnológica de la empresa.',children:[]},
+        {label:'🧑‍💼 CEO',detail:'Rama de negocio: visión, revenue e inversores.',children:[]}
+      ]}
+    ]}
+  ]
+};
+
+const roadmapData = {
+  general:[
+    {years:'0–6 meses',title:'Fundamentos',items:[['Aprender Git y GitHub (commit, branch, merge, PR)','todos'],['Elegir un lenguaje y practicar a diario','todos'],['Entender HTTP, DNS, JSON y APIs','todos'],['SQL básico: SELECT, JOIN, GROUP BY','todos'],['Subir 1 proyecto pequeño a GitHub','todos']]},
+    {years:'6–18 meses',title:'Primer trabajo real',items:[['TypeScript o tipado fuerte','todos'],['Tests unitarios y de integración','todos'],['Docker básico','todos'],['CI/CD con GitHub Actions','todos'],['Desplegar algo real con dominio propio','todos']]},
+    {years:'2–4 años',title:'Consolidación',items:[['SQL avanzado y EXPLAIN','todos'],['Cloud: AWS/GCP/Azure','todos'],['System design básico','todos'],['Observabilidad: logs, métricas, trazas','todos'],['Mentorizar a alguien','todos']]},
+    {years:'4–8 años',title:'Senior',items:[['Diseñar sistemas a escala','todos'],['RFCs / ADRs y decisiones documentadas','todos'],['Liderar un proyecto multi-persona','todos'],['Costes y seguridad en arquitectura','todos']]},
+    {years:'8+ años',title:'Staff / Management',items:[['Influencia multi-equipo','todos'],['Roadmap técnico a 12 meses','todos'],['Hiring y entrevistas','todos'],['Elegir: IC principal o Engineering Manager','todos']]}
+  ],
+  frontend:[
+    {years:'Nivel 1 · Base',title:'HTML, CSS y JS',items:[['HTML semántico y formularios','frontend'],['Flexbox, Grid y responsive','frontend'],['DOM, eventos y async/await','frontend','fullstack'],['fetch y consumo de APIs','frontend','fullstack']]},
+    {years:'Nivel 2 · Framework',title:'TypeScript + framework',items:[['TypeScript (tipos, generics, narrowing)','frontend','fullstack'],['React/Vue/Angular/Svelte en profundidad','frontend','fullstack'],['Estado, router y formularios','frontend','fullstack'],['Vite y build','frontend','fullstack']]},
+    {years:'Nivel 3 · Calidad',title:'Tests y accesibilidad',items:[['Vitest/Jest','frontend'],['Playwright/Cypress E2E','frontend','fullstack'],['Accesibilidad WCAG y axe','frontend'],['ESLint, Prettier y Storybook','frontend']]},
+    {years:'Nivel 4 · Avanzado',title:'Rendimiento y escala',items:[['Core Web Vitals y Lighthouse','frontend'],['SSR/SSG con Next/Nuxt/Astro','frontend','fullstack'],['Design systems','frontend'],['Monorepos y micro-frontends','frontend','fullstack']]}
+  ],
+  backend:[
+    {years:'Nivel 1 · Base',title:'Lenguaje y HTTP',items:[['Un lenguaje en profundidad','backend','fullstack'],['REST, GraphQL, gRPC y WebSockets','backend','fullstack'],['Validación y manejo de errores','backend','fullstack'],['Postman y documentación OpenAPI','backend','fullstack']]},
+    {years:'Nivel 2 · Datos',title:'SQL, NoSQL y caché',items:[['Índices, joins y transacciones','backend','fullstack'],['Migraciones con Prisma/Alembic/Flyway','backend','fullstack'],['Redis y estrategias de caché','backend','fullstack'],['Mongo/DynamoDB cuando aporte','backend']]},
+    {years:'Nivel 3 · Seguridad y async',title:'Producción',items:[['JWT, OAuth2/OIDC, bcrypt','backend','fullstack'],['CORS, OWASP Top 10 y rate limit','backend','fullstack'],['Colas: Kafka/RabbitMQ/SQS','backend'],['Idempotencia y reintentos','backend']]},
+    {years:'Nivel 4 · Escala',title:'Arquitectura',items:[['Docker, cloud e IaC','backend','fullstack'],['Kubernetes y autoescalado','backend'],['DDD y event-driven','backend'],['Observabilidad y costes','backend','fullstack']]}
+  ],
+  devops:[
+    {years:'Nivel 1',title:'Sistemas',items:[['Linux, bash, permisos y redes','devops'],['DNS, TLS, HTTP y certificados','devops'],['Docker y Docker Compose','devops','backend']]},
+    {years:'Nivel 2',title:'Automatización',items:[['GitHub Actions / GitLab CI','devops','backend'],['Terraform e IaC','devops','backend'],['Kubernetes, Helm y manifiestos','devops'],['ArgoCD / GitOps','devops']]},
+    {years:'Nivel 3',title:'Fiabilidad',items:[['Prometheus, Grafana y Loki','devops','backend'],['SLOs, SLIs y error budget','devops'],['Incidentes, postmortems y on-call','devops'],['Backups y restauración','devops']]},
+    {years:'Nivel 4',title:'Plataforma',items:[['Developer experience e internal platform','devops'],['FinOps y coste por equipo','devops'],['Seguridad de supply chain','devops'],['Multi-región y DR','devops']]}
+  ]
+};
+const roadmapLabels = {general:'General / Carrera',frontend:'Frontend',backend:'Backend',devops:'DevOps / SRE'};
+
+const toolsMatrix = [
+  ['Git / GitHub',1,1,1,1],['VS Code / IDE',1,1,1,1],['TypeScript',0,1,1,1],['DevTools / Postman',1,1,1,0],
+  ['ESLint / Prettier',1,1,1,1],['Tests automatizados',0,1,1,1],['SQL avanzado / EXPLAIN',0,1,1,1],['Docker',0,1,1,1],
+  ['CI/CD (GitHub Actions)',0,1,1,1],['Cloud (AWS/GCP/Azure)',0,1,1,1],['Redis / colas',0,1,1,1],['Terraform / IaC',0,0,1,1],
+  ['Kubernetes',0,0,1,1],['Observabilidad / OTel',0,0,1,1],['System design',0,0,1,1],['RFCs / ADRs',0,0,1,1],
+  ['Mentoría',0,0,1,1],['Arquitectura multi-equipo',0,0,0,1],['Costes / FinOps',0,0,0,1],['Estrategia y hiring',0,0,0,1]
+];
+
+const phrases = [
+  {n:'Junior',t:'«¿Cómo lo hago?»',d:'Necesita pasos claros y supervisión. Aprende del review.'},
+  {n:'Mid',t:'«¿Qué tengo que hacer?»',d:'Entiende el problema y entrega la funcionalidad completa.'},
+  {n:'Senior',t:'«¿Por qué y qué si falla?»',d:'Cuestiona el enfoque, prevé riesgos y mentoriza.'},
+  {n:'Staff',t:'«¿Y en 6 meses en 3 equipos?»',d:'Piensa en estándares, costes e influencia transversal.'},
+  {n:'Manager',t:'«¿Quién, cuándo y cómo están?»',d:'Su unidad de medida es el equipo, no su código.'},
+  {n:'CEO',t:'«¿Sobrevive el negocio?»',d:' fuera del ámbito técnico: revenue, producto e inversores.'}
+];
+
+const quiz = [
+  {q:'1. Te dan un issue con pasos claros y un archivo concreto. ¿Qué haces?',a:[['Lo pregunto todo antes de tocar nada',1],['Lo hago y pido review',2],['Lo hago, escribo un test y aviso de un riesgo',3],['Propongo cambiar el enfoque del issue',4]]},
+  {q:'2. Aparece un bug en producción que afecta a pagos. ¿Tu primera reacción?',a:[['Busco quién lo hizo',1],['Arreglo el síntoma rápido',2],['Mitigo, logs, trazas y postmortem',3],['Reviso el diseño del sistema para que no se repita',4]]},
+  {q:'3. ¿Cómo decides la arquitectura de una funcionalidad nueva?',a:[['Sigo lo que hice en el último proyecto',1],['Pregunto a un compañero senior',2],['Escribo una propuesta corta con alternativas',3],['Alineo varios equipos y documento un ADR',4]]},
+  {q:'4. Tu día a día incluye…',a:[['Tareas pequeñas asignadas',1],['Funcionalidades completas',2],['Diseño + mentoría + reviews',3],['Estrategia, estándares y costes multi-equipo',4]]},
+  {q:'5. ¿Qué herramienta te resulta más natural?',a:[['Git básico y DevTools',1],['Docker, CI/CD y SQL',2],['Terraform, observabilidad y RFCs',3],['Roadmap técnico, presupuesto y hiring',4]]}
+];
+const quizLevels = {
+  1:{name:'Intern / Trainee',text:'Estás empezando. Enfócate en fundamentos y en aprender del code review.'},
+  2:{name:'Junior',text:'Ya entregas tareas acotadas. El siguiente salto es resolver funcionalidades completas sin ayuda constante.'},
+  3:{name:'Mid',text:'Funcionalidades de punta a punta. Para ser Senior trabaja diseño, riesgos, tests y mentoría.'},
+  4:{name:'Senior',text:'Autonomía, criterio e impacto en el equipo. El siguiente paso es influir fuera de tu equipo (Staff) o liderar personas (EM).'},
+  5:{name:'Staff / Principal',text:'Impacto organizacional: estrategia, estándares y costes. Si además te atrae el negocio, la rama lleva a CTO/CEO.'}
+};
+
+const resources = [
+  {e:'🗺️',t:'roadmap.sh',d:'Roadmaps visuales y actualizados de frontend, backend, fullstack, devops, data y mucho más.',url:'https://roadmap.sh'},
+  {e:'📐',t:'MDN Web Docs',d:'La referencia definitiva de HTML, CSS y JavaScript. Imprescindible en frontend.',url:'https://developer.mozilla.org'},
+  {e:'⚡',t:'web.dev',d:'Rendimiento, Core Web Vitals, accesibilidad y buenas prácticas de la web moderna.',url:'https://web.dev'},
+  {e:'📘',t:'Designing Data-Intensive Applications',d:'El libro para entender bases de datos, colas, consistencia y sistemas distribuidos.',url:'https://datintensivebook.com'},
+  {e:'🎯',t:'System Design Interview (Alex Xu)',d:'Preparación práctica de entrevistas de diseño para Senior y Staff.',url:'https://www.bytebytego.com'},
+  {e:'🧭',t:'The Staff Engineer’s Path (Will Larson)',d:'Cómo crecer más allá de Senior sin convertirte en manager.',url:'https://staffeng.com'},
+  {e:'🧩',t:'An Elegant Puzzle (Will Larson)',d:'Gestión de ingeniería, organizaciones y escalado de equipos.',url:'https://www.elegantpuzzle.com'},
+  {e:'🛡️',t:'OWASP Top 10',d:'Los diez riesgos de seguridad más críticos en aplicaciones web.',url:'https://owasp.org/www-project-top-ten/'},
+  {e:'💻',t:'Tech Interview Handbook',d:'Práctica de algoritmos, system design y entrevistas técnicas.',url:'https://www.techinterviewhandbook.org'},
+  {e:'☁️',t:'AWS Skill Builder',d:'Cursos oficiales gratuitos de cloud y arquitectura AWS.',url:'https://skillbuilder.aws'}
+];
+
+/* ================= HELPERS ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let currentView='jerarquia';
+
+function toast(msg){
+  const t=$('#toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);
+}
+function go(view){
+  currentView=view;
+  $$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  $$('.view').forEach(v=>v.classList.toggle('active',v.id===view));
+  location.hash=view;
+  applySearch();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function applySearch(){
+  const q=$('#search').value.trim().toLowerCase();
+  const items=$$('.view.active .searchable');
+  let n=0;
+  items.forEach(el=>{
+    const ok=!q||el.textContent.toLowerCase().includes(q);
+    el.hidden=!ok;if(ok)n++;
+  });
+  $('#searchCount').textContent=q?`${n} resultado${n===1?'':'s'}`:'';
+}
+
+/* ================= JERARQUÍA ================= */
+function renderLadder(el,arr){
+  el.innerHTML=arr.map((l,i)=>`<button class="level searchable" data-id="${l.id}" style="--dot:${l.dot}">
+    <span class="num">${String(i+1).padStart(2,'0')}</span>
+    <span><span class="name">${esc(l.name)}</span><br><small>${esc(l.scope)}</small></span>
+    <span class="years">${esc(l.years)}</span></button>`).join('');
+  $$('.level',el).forEach(b=>b.addEventListener('click',()=>selectLevel(b.dataset.id,el)));
+}
+function selectLevel(id,el){
+  const arr=el.id==='ladderIC'?levels:mgmtLevels;
+  const l=arr.find(x=>x.id===id);if(!l)return;
+  $$('.level',el).forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  $('#levelDetail').innerHTML=`
+    <span class="badge" style="color:${l.dot}">Nivel seleccionado · ${esc(l.years)}</span>
+    <h3>${esc(l.name)}</h3>
+    <p>${esc(l.desc)}</p>
+    <div class="quote">“${esc(l.phrase)}”</div>
+    <h4>Qué maneja</h4>
+    <div class="chips">${l.tools.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+  applySearch();
+}
+renderLadder($('#ladderIC'),levels);
+renderLadder($('#ladderMGMT'),mgmtLevels);
+selectLevel('senior',$('#ladderIC'));
+
+$$('.segmented [data-ladder]').forEach(b=>b.addEventListener('click',()=>{
+  $$('.segmented [data-ladder]').forEach(x=>x.classList.toggle('active',x===b));
+  const mgmt=b.dataset.ladder==='mgmt';
+  $('#ladderIC').closest('.card').hidden=mgmt;
+  $('#ladderMgmtWrap').hidden=!mgmt;
+  selectLevel(mgmt?'cto':'senior',$(mgmt?'#ladderMGMT':'#ladderIC'));
+  applySearch();
+}));
+
+/* ================= ROLES ================= */
+let roleFilter='todos';
+$('#roleFilters').innerHTML=rolesGroups.map(g=>`<button class="filter ${g.id==='todos'?'active':''}" data-g="${g.id}">${g.label}</button>`).join('');
+$('#roleGrid').innerHTML=roles.map(r=>`<article class="card role-card searchable" data-id="${r.id}" data-group="${r.group}">
+  <div class="role-top"><span class="ico">${r.icon}</span><span class="group" style="color:${r.color}">${r.groupName}</span></div>
+  <h3>${esc(r.name)}</h3><p class="sum">${esc(r.sum)}</p>
+  <div class="chips">${r.stack.slice(0,3).map(s=>`<span class="chip">${esc(s.split('·')[0].trim().slice(0,26))}</span>`).join('')}</div>
+  <div class="role-body">
+    <h4>Stack</h4><ul>${r.stack.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>Herramientas</h4><ul>${r.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>Roadmap</h4><ul>${r.roadmap.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="tip">💡 ${esc(r.tip)}</div>
+  </div>
+</article>`).join('');
+$$('.role-card').forEach(c=>c.addEventListener('click',()=>{
+  c.classList.toggle('open');
+  if(c.classList.contains('open')) $$('.role-card.open').forEach(o=>{if(o!==c)o.classList.remove('open')});
+  setTimeout(applySearch,0);
+}));
+$$('#roleFilters .filter').forEach(b=>b.addEventListener('click',()=>{
+  roleFilter=b.dataset.g;
+  $$('#roleFilters .filter').forEach(x=>x.classList.toggle('active',x===b));
+  let n=0;
+  $$('.role-card').forEach(c=>{
+    const ok=roleFilter==='todos'||c.dataset.group===roleFilter;
+    c.hidden=!ok;if(ok)n++;
+  });
+  $('#roleCount').textContent=`${n} especialidades`;
+  applySearch();
+}));
+$('#roleCount').textContent=`${roles.length} especialidades`;
+
+/* ================= ÁRBOLES ================= */
+$('#decisionOpts').innerHTML=decisions.map((d,i)=>`<button class="opt searchable" data-i="${i}">
+  <span class="e">${d.e}</span><span><span class="t">${esc(d.t)}</span><br><span class="d">${esc(d.d)}</span></span></button>`).join('');
+$$('.opt').forEach(b=>b.addEventListener('click',()=>{
+  const d=decisions[b.dataset.i],r=roles.find(x=>x.id===d.role);
+  $('#decisionPath').innerHTML=`Rama elegida: <b>${esc(d.t)}</b> → <span class="grad">${esc(r.name)}</span>`;
+  $('#decisionResult').hidden=false;
+  $('#decisionResult').className='result searchable';
+  $('#decisionResult').innerHTML=`<div class="big">${r.icon} ${esc(r.name)}</div>
+    <p class="muted">${esc(r.sum)}</p>
+    <div class="chips">${r.stack.slice(0,4).map(s=>`<span class="chip">${esc(s.split('·')[0].trim().slice(0,28))}</span>`).join('')}</div>
+    <button class="btn" style="margin-top:12px" onclick="go('roles');setTimeout(()=>{const c=document.querySelector('.role-card[data-id=&quot;${r.id}&quot;]');if(c){c.click();c.scrollIntoView({behavior:'smooth',block:'center'})}},250)">Ver detalle completo →</button>`;
+  applySearch();
+}));
+function resetDecision(){$('#decisionPath').textContent='Sin elegir todavía…';$('#decisionResult').hidden=true;applySearch()}
+
+function treeHTML(node,depth=0){
+  const kids=node.children.length?`<ul>${node.children.map(c=>treeHTML(c,depth+1)).join('')}</ul>`:'';
+  return `<li><details ${depth<1?'open':''}><summary data-node="${esc(node.label)}">${esc(node.label)}</summary>${kids}</details></li>`;
+}
+$('#skillTree').innerHTML=`<ul>${treeHTML(skillTree)}</ul>`;
+function findNode(node,label){
+  if(node.label===label)return node;
+  for(const c of node.children){const f=findNode(c,label);if(f)return f}
+  return null;
+}
+$$('#skillTree summary').forEach(s=>s.addEventListener('click',()=>{
+  const n=findNode(skillTree,s.dataset.node);if(!n)return;
+  $$('#skillTree summary').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');
+  $('#skillDetail').innerHTML=`<span class="badge">Nodo del skill tree</span><h3>${esc(n.label)}</h3><p>${esc(n.detail)}</p>
+    ${n.children.length?`<div class="chips">${n.children.map(c=>`<span class="chip">${esc(c.label)}</span>`).join('')}</div>`:'<small>Nodo hoja: ya puedes profundizar en este tema.</small>'}`;
+}));
+$('#skillDetail').innerHTML=`<span class="badge">Nodo del skill tree</span><h3>${esc(skillTree.label)}</h3><p>${esc(skillTree.detail)}</p>`;
+
+/* ================= ROADMAP ================= */
+let roadmapFilter='general';
+$('#roadmapFilters').innerHTML=Object.keys(roadmapData).map(k=>`<button class="${k==='general'?'active':''}" data-r="${k}">${roadmapLabels[k]}</button>`).join('');
+function keyOf(item){return 'progmap:'+item.join('|').replace(/[^a-zA-Z0-9]/g,'')}
+function renderRoadmap(){
+  const data=roadmapData[roadmapFilter];
+  $('#roadmapList').innerHTML=data.map((p,pi)=>`<div class="phase">
+    <div class="card" style="padding:14px 18px">
+      <div class="role-top"><span><small style="color:var(--accent2);font-weight:700">${esc(p.years)}</small></span><h3 style="margin:0">${esc(p.title)}</h3></div>
+      <div style="margin-top:8px">${p.items.map(it=>`<div class="check searchable">
+        <input type="checkbox" id="${keyOf(it)}" ${localStorage.getItem(keyOf(it))?'checked':''}>
+        <label for="${keyOf(it)}">${esc(it[0])}</label>
+        ${it.slice(1).map(t=>`<span class="tag">${esc(roadmapLabels[t]||t)}</span>`).join('')}
+      </div>`).join('')}</div>
+    </div></div>`).join('');
+  $$('#roadmapList input').forEach(i=>i.addEventListener('change',()=>{
+    if(i.checked)localStorage.setItem(i.id,'1');else localStorage.removeItem(i.id);
+    updateProgress();applySearch();
+  }));
+  updateProgress();applySearch();
+}
+function updateProgress(){
+  const boxes=$$('#roadmapList input'),done=boxes.filter(b=>b.checked).length;
+  boxes.forEach(b=>b.closest('.check').classList.toggle('done',b.checked));
+  $('#progressBar').style.width=(boxes.length?done/boxes.length*100:0)+'%';
+  $('#progressText').textContent=`${done} / ${boxes.length}`;
+}
+$('#roadmapFilters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  roadmapFilter=b.dataset.r;
+  $$('#roadmapFilters button').forEach(x=>x.classList.toggle('active',x===b));
+  renderRoadmap();
+}));
+function resetProgress(){
+  Object.keys(localStorage).filter(k=>k.startsWith('progmap:')).forEach(k=>localStorage.removeItem(k));
+  renderRoadmap();toast('Progreso reiniciado');
+}
+renderRoadmap();
+
+/* ================= HERRAMIENTAS ================= */
+$('#toolsBody').innerHTML=toolsMatrix.map(row=>`<tr class="searchable"><td>${esc(row[0])}</td>${row.slice(1).map(v=>`<td><span class="mark ${v?'':'no'}">${v?'✓':'—'}</span></td>`).join('')}</tr>`).join('');
+$('#phraseGrid').innerHTML=phrases.map(p=>`<div class="card searchable" style="box-shadow:none"><small style="color:var(--accent2);font-weight:700">${esc(p.n)}</small><h3>${esc(p.t)}</h3><p class="muted" style="font-size:.86rem">${esc(p.d)}</p></div>`).join('');
+
+/* ================= QUIZ ================= */
+let answers=Array(quiz.length).fill(0);
+function renderQuiz(){
+  $('#quizCard').innerHTML=`<h3>5 preguntas · 2 minutos</h3>`+quiz.map((q,i)=>`<div>
+    <div class="quiz-q">${esc(q.q)}</div>
+    ${q.a.map((a,j)=>`<button class="quiz-opt ${answers[i]===a[1]?'sel':''}" data-i="${i}" data-s="${a[1]}">${esc(a[0])}</button>`).join('')}
+  </div>`).join('')+`<button class="btn" id="clearQuiz" style="margin-top:12px">Limpiar respuestas</button>`;
+  $$('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
+    answers[b.dataset.i]=+b.dataset.s;renderQuiz();calcQuiz();
+  }));
+  $('#clearQuiz').addEventListener('click',()=>{answers=Array(quiz.length).fill(0);renderQuiz();
+    $('#quizResult').innerHTML='<p class="muted">Responde a la izquierda para ver tu resultado estimado aquí.</p>';});
+}
+function calcQuiz(){
+  if(answers.some(a=>!a)){
+    $('#quizResult').innerHTML='<p class="muted">Responde a la izquierda para ver tu resultado estimado aquí.</p>';return;
+  }
+  const total=answers.reduce((a,b)=>a+b,0);
+  const score=Math.max(1,Math.min(5,Math.round((total-5)/3)+1));
+  const l=quizLevels[score];
+  $('#quizResult').innerHTML=`<span class="badge">Resultado orientativo</span>
+    <div class="score grad">${score}/5</div><h3>${esc(l.name)}</h3><p>${esc(l.text)}</p>
+    <div class="chips"><span class="chip">Puntuación: ${total}/20</span><span class="chip">El título depende de la empresa</span></div>
+    <button class="btn" style="margin-top:14px" onclick="go('jerarquia')">Ver la jerarquía →</button>`;
+}
+renderQuiz();
+
+/* ================= RECURSOS ================= */
+$('#resourceGrid').innerHTML=resources.map(r=>`<a class="card res searchable" href="${r.url}" target="_blank" rel="noopener">
+  <span class="e">${r.e}</span><span><span class="t">${esc(r.t)}</span><br><span class="d">${esc(r.d)}</span></span>
+</a>`).join('');
+
+/* ================= BUSCADOR / TABS / TEMA ================= */
+$('#search').addEventListener('input',applySearch);
+$$('.tab').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+$('#themeBtn').addEventListener('click',()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  $('#themeBtn').textContent=next==='dark'?'🌙':'☀️';
+  localStorage.setItem('progmap:theme',next);
+});
+if(localStorage.getItem('progmap:theme')==='light'){
+  document.documentElement.dataset.theme='light';$('#themeBtn').textContent='☀️';
+}
+function copiar(){
+  const txt=`MAPA DEL PROGRAMADOR\n\nJERARQUÍA (IC): Intern → Junior → Mid → Senior → Staff/Lead → Principal/Distinguished\nMANAGEMENT: Tech Lead → Engineering Manager → Director/VP → CTO → CEO\n\nROLES: Frontend · Backend · Fullstack · DevOps/SRE · Data/ML · Mobile · QA · Security · Embedded · Game Dev\n\nREGLAS: Junior pregunta cómo; Mid qué; Senior por qué y si falla; Staff a 6 meses y 3 equipos; CEO por el negocio.\n\nRecurso clave: https://roadmap.sh`;
+  navigator.clipboard.writeText(txt).then(()=>toast('Resumen copiado al portapapeles')).catch(()=>toast('No se pudo copiar'));
+}
+const hash=location.hash.slice(1);
+if(hash&&$('#'+hash).classList.contains('view'))go(hash);
+</script>
+
+<script>
+/* Cabecera/footer de amdev: idioma, año y menú móvil (sin dependencias) */
+(function () {
+    var btnEn = document.getElementById('amdev-btn-en');
+    var btnEs = document.getElementById('amdev-btn-es');
+
+    function updateYear() {
+        document.querySelectorAll('#amdev-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    }
+
+    window.amdevSetLang = function (lang, save) {
+        document.documentElement.lang = lang;
+        if (btnEn && btnEs) {
+            btnEn.classList.toggle('active', lang === 'en');
+            btnEs.classList.toggle('active', lang === 'es');
+            btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+            btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        }
+        document.querySelectorAll('.amdev-skip[data-en], #amdev-header [data-en], #amdev-footer [data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+        });
+        updateYear();
+        if (save !== false) {
+            try { localStorage.setItem('amdev-lang', lang); } catch (e) {}
+        }
+    };
+
+    var saved = 'es';
+    try { saved = localStorage.getItem('amdev-lang') || 'es'; } catch (e) {}
+    window.amdevSetLang(saved, false);
+
+    var menuBtn = document.getElementById('amdev-menu-toggle');
+    var navList = document.getElementById('amdev-nav-list');
+    if (menuBtn && navList) {
+        function closeMenu() {
+            navList.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function () {
+            var open = navList.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        navList.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

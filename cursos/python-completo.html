@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso completo de Python | amdev · Rutas completas</title>
+    <meta name="description" content="Curso completo y actualizado de Python 3: tipos, control de flujo, funciones, colecciones, POO, generadores, asyncio, pruebas y proyecto final CLI, con ejemplos originales.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso completo de Python | amdev">
+    <meta property="og:description" content="Ruta completa de Python moderno (3.11+): de los fundamentos al proyecto final, con ejemplos originales y documentación oficial.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-completo.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Curso completo de Python",
+      "description": "Ruta completa de Python 3 moderno: fundamentos, estructuras de datos, programación orientada a objetos, concurrencia, pruebas y proyecto final de línea de comandos.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/python-completo.html",
+      "inLanguage": ["es", "en"],
+      "audience": { "@type": "Audience", "audienceType": "Beginners to intermediate learners" },
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html" data-en="Complete tracks" data-es="Rutas completas">Rutas completas</a> / <span>Python</span></p>
+                <h1 data-en="Complete <span>Python</span> course" data-es="Curso completo de <span>Python</span>">Curso completo de <span>Python</span></h1>
+                <p class="lead" data-en="A complete path through modern Python: from values and control flow to objects, generators, concurrency, tests and a real command-line project." data-es="Una ruta completa por el Python moderno: de los valores y el control de flujo a los objetos, generadores, concurrencia, pruebas y un proyecto real de línea de comandos.">
+                    Una ruta completa por el Python moderno: de los valores y el control de flujo a los objetos, generadores, concurrencia, pruebas y un proyecto real de línea de comandos.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Complete tracks · 01" data-es="Rutas completas · 01">Rutas completas · 01</span>
+                    <span data-en="~4 h" data-es="~4 h">~4 h</span>
+                    <span data-en="Modern Python (3.11+)" data-es="Python 3 moderno (3.11+)">Python 3 moderno (3.11+)</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start course" data-es="Empezar curso">Empezar curso</a>
+                    <a class="btn btn-outline" href="python-tutorial.html" data-en="Kids tutorial" data-es="Tutorial infantil">Tutorial infantil</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice de la guía">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. Philosophy and setup" data-es="1. Filosofía y entorno">1. Filosofía y entorno</a></li>
+                    <li><a href="#tipos" data-en="2. Types, variables and operators" data-es="2. Tipos, variables y operadores">2. Tipos, variables y operadores</a></li>
+                    <li><a href="#cadenas" data-en="3. Input, output and strings" data-es="3. Entrada/salida y cadenas">3. Entrada/salida y cadenas</a></li>
+                    <li><a href="#control" data-en="4. Control flow" data-es="4. Control de flujo">4. Control de flujo</a></li>
+                    <li><a href="#funciones" data-en="5. Functions and scope" data-es="5. Funciones y alcance">5. Funciones y alcance</a></li>
+                    <li><a href="#colecciones" data-en="6. Collections" data-es="6. Colecciones">6. Colecciones</a></li>
+                    <li><a href="#comprensiones" data-en="7. Comprehensions" data-es="7. Comprensiones">7. Comprensiones</a></li>
+                    <li><a href="#excepciones" data-en="8. Errors and exceptions" data-es="8. Errores y excepciones">8. Errores y excepciones</a></li>
+                    <li><a href="#archivos" data-en="9. Files, JSON and CSV" data-es="9. Archivos, JSON y CSV">9. Archivos, JSON y CSV</a></li>
+                    <li><a href="#modulos" data-en="10. Modules and packages" data-es="10. Módulos y paquetes">10. Módulos y paquetes</a></li>
+                    <li><a href="#poo" data-en="11. OOP: classes and objects" data-es="11. POO: clases y objetos">11. POO: clases y objetos</a></li>
+                    <li><a href="#herencia" data-en="12. Inheritance and composition" data-es="12. Herencia y composición">12. Herencia y composición</a></li>
+                    <li><a href="#dataclasses" data-en="13. Dataclasses and special methods" data-es="13. Dataclasses y métodos especiales">13. Dataclasses y métodos especiales</a></li>
+                    <li><a href="#generadores" data-en="14. Iterators and generators" data-es="14. Iteradores y generadores">14. Iteradores y generadores</a></li>
+                    <li><a href="#orden-superior" data-en="15. Higher-order functions" data-es="15. Funciones de orden superior">15. Funciones de orden superior</a></li>
+                    <li><a href="#asyncio" data-en="16. Concurrency and asyncio" data-es="16. Concurrencia y asyncio">16. Concurrencia y asyncio</a></li>
+                    <li><a href="#pruebas" data-en="17. Testing and debugging" data-es="17. Pruebas y depuración">17. Pruebas y depuración</a></li>
+                    <li><a href="#proyecto" data-en="18. Best practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</a></li>
+                    <li><a href="#recursos" data-en="19. Official resources" data-es="19. Recursos oficiales">19. Recursos oficiales</a></li>
+                    <li><a href="#bibliografia" data-en="20. Bibliography" data-es="20. Bibliografía">20. Bibliografía</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. Philosophy and setup" data-es="1. Filosofía y entorno">1. Filosofía y entorno</h2>
+                    <p class="i18n-es">Python prioriza la legibilidad: «lo simple es mejor que lo complejo». Empieza con un intérprete reciente y un entorno aislado por proyecto.</p>
+                    <p class="i18n-en" hidden>Python favours readability: “simple is better than complex”. Start with a recent interpreter and an isolated environment per project.</p>
+<pre><code>import sys
+
+if sys.version_info &lt; (3, 11):
+    raise SystemExit("Necesitas Python 3.11 o superior")
+print(f"Entorno listo: {sys.version.split()[0]}")</code></pre>
+                </section>
+
+                <section id="tipos">
+                    <h2 data-en="2. Types, variables and operators" data-es="2. Tipos, variables y operadores">2. Tipos, variables y operadores</h2>
+                    <p class="i18n-es">Una variable es un nombre ligado a un objeto. Los tipos básicos son <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code> y <code>None</code>; las anotaciones documentan, pero no imponen, el tipo.</p>
+                    <p class="i18n-en" hidden>A variable is a name bound to an object. The core types are <code>str</code>, <code>int</code>, <code>float</code>, <code>bool</code> and <code>None</code>; annotations document the type but do not enforce it.</p>
+<pre><code>from decimal import Decimal
+
+nombre: str = "Ada"
+edad: int = 36
+precio: Decimal = Decimal("19.99")
+print(f"{nombre}: {edad} años, total {precio * 2}")
+print(7 // 2, 7 % 2, 2 ** 10, edad &gt;= 18)</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Dinero con decimales:</strong> <code>0.1 + 0.2</code> no es exactamente <code>0.3</code> en coma flotante binaria. Usa <code>Decimal("0.1")</code> para importes.</p>
+                        <p class="i18n-en" hidden><strong>Money needs decimals:</strong> <code>0.1 + 0.2</code> is not exactly <code>0.3</code> in binary floating point. Use <code>Decimal("0.1")</code> for amounts.</p>
+                    </div>
+                </section>
+
+                <section id="cadenas">
+                    <h2 data-en="3. Input, output and strings" data-es="3. Entrada/salida y cadenas">3. Entrada/salida y cadenas</h2>
+                    <p class="i18n-es"><code>input()</code> devuelve texto: limpia con <code>strip()</code> y convierte con <code>int()</code> o <code>float()</code>. Las cadenas <code>f</code> admiten formatos como <code>.2f</code>, y los métodos <code>split()</code> y <code>join()</code> transforman cadenas.</p>
+                    <p class="i18n-en" hidden><code>input()</code> returns text: clean it with <code>strip()</code> and convert with <code>int()</code> or <code>float()</code>. <code>f</code>-strings support formats such as <code>.2f</code>, while <code>split()</code> and <code>join()</code> transform text.</p>
+<pre><code>usuario = input("Tu nombre: ").strip()
+nota = float(input("Nota: "))
+print(f"Hola, {usuario.title()}: {nota:.2f}")
+print("  python,TEXTO  ".strip().lower())
+print(", ".join(["leer", "escribir", "probar"]))</code></pre>
+                </section>
+
+                <section id="control">
+                    <h2 data-en="4. Control flow" data-es="4. Control de flujo">4. Control de flujo</h2>
+                    <p class="i18n-es">Los dos puntos y la sangría delimitan los bloques. <code>if</code> decide, <code>for</code> recorre un iterable y <code>while</code> se repite mientras la condición sea cierta; <code>break</code> y <code>continue</code> alteran el flujo.</p>
+                    <p class="i18n-en" hidden>Colons and indentation delimit blocks. <code>if</code> decides, <code>for</code> walks an iterable and <code>while</code> repeats while a condition holds; <code>break</code> and <code>continue</code> alter the flow.</p>
+<pre><code>def clasificar(nota: int) -&gt; str:
+    if not 0 &lt;= nota &lt;= 100:
+        raise ValueError("Nota inválida")
+    if nota &gt;= 90:
+        return "Excelente"
+    if nota &gt;= 60:
+        return "Aprobado"
+    return "Pendiente"
+
+for nota in (100, 75, 42):
+    print(nota, clasificar(nota))
+
+intentos = 0
+while intentos &lt; 3:
+    intentos += 1
+    if intentos != 2:
+        print(f"Intento {intentos}")</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Bucles con <code>else</code>:</strong> el <code>else</code> de un <code>for</code> se ejecuta solo si no hubo <code>break</code>; coloca ahí el mensaje de «no encontrado».</p>
+                        <p class="i18n-en" hidden><strong>Loops with <code>else</code>:</strong> a <code>for</code> loop's <code>else</code> runs only if there was no <code>break</code>; put the “not found” message there.</p>
+                    </div>
+                </section>
+
+                <section id="funciones">
+                    <h2 data-en="5. Functions and scope" data-es="5. Funciones y alcance">5. Funciones y alcance</h2>
+                    <p class="i18n-es">Una función agrupa una responsabilidad y devuelve un resultado con <code>return</code>. Los valores por defecto se evalúan una sola vez: nunca uses una lista mutable como defecto. Las variables locales viven dentro de la función.</p>
+                    <p class="i18n-en" hidden>A function groups one responsibility and returns a result with <code>return</code>. Defaults are evaluated once: never use a mutable list as a default. Local variables live inside the function.</p>
+<pre><code>from collections.abc import Callable
+
+def aplicar(valores: list[int], funcion: Callable[[int], int]) -&gt; list[int]:
+    return [funcion(valor) for valor in valores]
+
+def factorial(n: int) -&gt; int:
+    if n &lt; 0:
+        raise ValueError("n debe ser no negativo")
+    return 1 if n in (0, 1) else n * factorial(n - 1)
+
+print(aplicar([1, 2, 3], lambda x: x * x), factorial(5))</code></pre>
+                </section>
+
+                <section id="colecciones">
+                    <h2 data-en="6. Collections" data-es="6. Colecciones">6. Colecciones</h2>
+                    <p class="i18n-es">La estructura correcta simplifica el algoritmo: lista para secuencias, diccionario para claves, conjunto para pertenencia y tupla para registros inmutables. <code>Counter</code> y <code>deque</code> cubren casos frecuentes.</p>
+                    <p class="i18n-en" hidden>The right data structure simplifies the algorithm: lists for sequences, dictionaries for keys, sets for membership and tuples for immutable records. <code>Counter</code> and <code>deque</code> cover common cases.</p>
+<pre><code>from collections import Counter, deque
+
+tareas = ["leer", "escribir", "leer"]
+print(Counter(tareas).most_common())
+cola = deque(["a", "b"])
+cola.append("c")
+print(cola.popleft(), list(cola))
+persona = {"nombre": "Ada", "rol": "dev"}
+print(persona.get("edad", "sin dato"))
+print({clave: valor.upper() for clave, valor in persona.items()})
+print({1, 2, 2, 3})</code></pre>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Estructura</th><th>Cuándo usarla</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>list</code></td><td>Orden importa y la colección cambia.</td></tr>
+                                <tr><td><code>tuple</code></td><td>Registro corto que no debe cambiar.</td></tr>
+                                <tr><td><code>dict</code></td><td>Buscar por clave y asociar datos.</td></tr>
+                                <tr><td><code>set</code></td><td>Quitar duplicados y probar pertenencia.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Structure</th><th>When to use it</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>list</code></td><td>Order matters and the collection changes.</td></tr>
+                                <tr><td><code>tuple</code></td><td>A short record that should not change.</td></tr>
+                                <tr><td><code>dict</code></td><td>Look up by key and associate data.</td></tr>
+                                <tr><td><code>set</code></td><td>Remove duplicates and test membership.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="comprensiones">
+                    <h2 data-en="7. Comprehensions" data-es="7. Comprensiones">7. Comprensiones</h2>
+                    <p class="i18n-es">Una comprensión construye una colección con <code>[expresión for elemento in iterable if condición]</code>. Las llaves crean diccionarios o conjuntos; los paréntesis crean un generador perezoso. Si necesitas varios bucles o condiciones, un bucle claro es mejor.</p>
+                    <p class="i18n-en" hidden>A comprehension builds a collection with <code>[expression for item in iterable if condition]</code>. Braces create dictionaries or sets; parentheses create a lazy generator. With several loops or conditions, a clear loop is better.</p>
+<pre><code>pares = [n for n in range(1, 11) if n % 2 == 0]
+cuadrados = {n: n * n for n in pares}
+mayores = (n for n in cuadrados.values() if n &gt; 20)
+print("Pares:", pares)
+print("Cuadrados:", cuadrados)
+print("Grandes:", list(mayores))</code></pre>
+                </section>
+
+                <section id="excepciones">
+                    <h2 data-en="8. Errors and exceptions" data-es="8. Errores y excepciones">8. Errores y excepciones</h2>
+                    <p class="i18n-es">Un error de sintaxis detiene el programa antes de ejecutarlo; una excepción ocurre durante la ejecución. Captura solo lo que sepas gestionar: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code> y <code>FileNotFoundError</code> son las más habituales.</p>
+                    <p class="i18n-en" hidden>A syntax error stops the program before it runs; an exception happens during execution. Catch only what you can handle: <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code> and <code>FileNotFoundError</code> are the most common.</p>
+<pre><code>def dividir(a: float, b: float) -&gt; float:
+    try:
+        return a / b
+    except ZeroDivisionError as exc:
+        raise ValueError("El divisor no puede ser cero") from exc
+
+try:
+    print(dividir(10, 0))
+except ValueError as exc:
+    print("Error controlado:", exc)
+else:
+    print("Sin errores")
+finally:
+    print("Operación terminada")</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Conserva la causa:</strong> <code>raise ... from exc</code> mantiene el error original en la traza. Necesitas este enfoque cuando conviertes un error de bajo nivel en uno con significado para tu aplicación.</p>
+                        <p class="i18n-en" hidden><strong>Preserve the cause:</strong> <code>raise ... from exc</code> keeps the original error in the traceback. Use it when you turn a low-level error into one meaningful for your application.</p>
+                    </div>
+                </section>
+
+                <section id="archivos">
+                    <h2 data-en="9. Files, JSON and CSV" data-es="9. Archivos, JSON y CSV">9. Archivos, JSON y CSV</h2>
+                    <p class="i18n-es"><code>pathlib.Path</code> expresa rutas sin concatenar cadenas. Abre archivos con <code>with</code> y declara siempre la codificación. JSON conserva estructuras; CSV es ideal para tablas planas.</p>
+                    <p class="i18n-en" hidden><code>pathlib.Path</code> expresses paths without string concatenation. Open files with <code>with</code> and always state the encoding. JSON preserves structures; CSV suits flat tables.</p>
+<pre><code>import csv
+import json
+from pathlib import Path
+
+directorio = Path("datos")
+directorio.mkdir(exist_ok=True)
+archivo = directorio / "tareas.json"
+tareas = [{"id": 1, "titulo": "Estudiar", "hecha": False}]
+archivo.write_text(json.dumps(tareas, ensure_ascii=False), encoding="utf-8")
+print(json.loads(archivo.read_text(encoding="utf-8")))
+with (directorio / "tareas.csv").open("w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=["id", "titulo", "hecha"])
+    writer.writeheader()
+    writer.writerows(tareas)</code></pre>
+                </section>
+
+                <section id="modulos">
+                    <h2 data-en="10. Modules and packages" data-es="10. Módulos y paquetes">10. Módulos y paquetes</h2>
+                    <p class="i18n-es">Un archivo <code>.py</code> es un módulo; una carpeta con <code>__init__.py</code> es un paquete. Los imports definen el espacio de nombres: importa lo que uses y evita <code>import *</code>.</p>
+                    <p class="i18n-en" hidden>A <code>.py</code> file is a module; a folder with <code>__init__.py</code> is a package. Imports define the namespace: import what you use and avoid <code>import *</code>.</p>
+<pre><code># archivo: utilidades/texto.py
+
+def normalizar(texto: str) -&gt; str:
+    """Une espacios y deja el texto en minúsculas."""
+    return " ".join(texto.split()).casefold()
+
+if __name__ == "__main__":
+    print(normalizar("  HOLA   mundo  "))</code></pre>
+                </section>
+
+                <section id="poo">
+                    <h2 data-en="11. OOP: classes and objects" data-es="11. POO: clases y objetos">11. POO: clases y objetos</h2>
+                    <p class="i18n-es">Una clase define estado (atributos) y comportamiento (métodos). <code>self</code> es la instancia concreta y <code>__init__</code> la inicializa. Usa atributos de instancia cuando cada objeto tenga sus propios datos.</p>
+                    <p class="i18n-en" hidden>A class defines state (attributes) and behaviour (methods). <code>self</code> is the concrete instance and <code>__init__</code> initialises it. Use instance attributes when each object owns its data.</p>
+<pre><code>class Tarea:
+    def __init__(self, titulo: str) -&gt; None:
+        self.titulo = titulo
+        self.hecha = False
+
+    def completar(self) -&gt; None:
+        self.hecha = True
+
+    def __str__(self) -&gt; str:
+        marca = "x" if self.hecha else " "
+        return f"[{marca}] {self.titulo}"
+
+tarea = Tarea("Escribir el informe")
+tarea.completar()
+print(tarea)</code></pre>
+                </section>
+
+                <section id="herencia">
+                    <h2 data-en="12. Inheritance and composition" data-es="12. Herencia y composición">12. Herencia y composición</h2>
+                    <p class="i18n-es">La herencia modela «es un»: una clase especializa a otra. La composición modela «tiene un»: un objeto usa otro sin depender de su jerarquía. Programa hacia el contrato, no hacia la implementación.</p>
+                    <p class="i18n-en" hidden>Inheritance models “is a”: a class specialises another. Composition models “has a”: one object uses another without depending on its hierarchy. Program to the contract, not the implementation.</p>
+<pre><code>from abc import ABC, abstractmethod
+
+class Notificador(ABC):
+    @abstractmethod
+    def enviar(self, mensaje: str) -&gt; None: ...
+
+class Consola(Notificador):
+    def enviar(self, mensaje: str) -&gt; None:
+        print(f"→ {mensaje}")
+
+class ServicioTareas:
+    def __init__(self, notificador: Notificador) -&gt; None:
+        self.notificador = notificador
+
+    def avisar(self, titulo: str) -&gt; None:
+        self.notificador.enviar(f"Tarea lista: {titulo}")
+
+ServicioTareas(Consola()).avisar("Revisar pruebas")</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Composición primero:</strong> cambiar <code>Consola</code> por un notificador de correo no obliga a tocar <code>ServicioTareas</code>. La herencia conviene cuando hay una relación real de especialización.</p>
+                        <p class="i18n-en" hidden><strong>Composition first:</strong> swapping <code>Consola</code> for an email notifier does not require touching <code>ServicioTareas</code>. Inheritance fits when there is a real specialisation relationship.</p>
+                    </div>
+                </section>
+
+                <section id="dataclasses">
+                    <h2 data-en="13. Dataclasses and special methods" data-es="13. Dataclasses y métodos especiales">13. Dataclasses y métodos especiales</h2>
+                    <p class="i18n-es"><code>@dataclass</code> genera <code>__init__</code>, <code>__repr__</code> y comparaciones. Usa <code>field(default_factory=...)</code> para valores mutables y <code>__post_init__</code> para validar. Los métodos especiales conectan tus objetos con <code>len()</code>, <code>sorted()</code> y los operadores.</p>
+                    <p class="i18n-en" hidden><code>@dataclass</code> generates <code>__init__</code>, <code>__repr__</code> and comparisons. Use <code>field(default_factory=...)</code> for mutable defaults and <code>__post_init__</code> to validate. Special methods connect your objects to <code>len()</code>, <code>sorted()</code> and operators.</p>
+<pre><code>from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+@dataclass
+class Tarea:
+    titulo: str
+    prioridad: int = 3
+    etiquetas: list[str] = field(default_factory=list)
+
+    def __post_init__(self) -&gt; None:
+        if not 1 &lt;= self.prioridad &lt;= 5:
+            raise ValueError("Prioridad entre 1 y 5")
+
+    def __lt__(self, other: Tarea) -&gt; bool:
+        return self.prioridad &lt; other.prioridad
+
+print(sorted([Tarea("B", 2), Tarea("A", 1)]))</code></pre>
+                </section>
+
+                <section id="generadores">
+                    <h2 data-en="14. Iterators and generators" data-es="14. Iteradores y generadores">14. Iteradores y generadores</h2>
+                    <p class="i18n-es">Un iterador produce valores con <code>next()</code>. Una función con <code>yield</code> es un generador: calcula cada valor cuando se pide, sin materializar toda la secuencia. Los generadores se consumen una sola vez: usa <code>list(flujo)</code> si necesitas varias pasadas.</p>
+                    <p class="i18n-en" hidden>An iterator produces values with <code>next()</code>. A function using <code>yield</code> is a generator: it computes each value on demand instead of materialising the whole sequence. Generators are consumed once: use <code>list(flujo)</code> for multiple passes.</p>
+<pre><code>from collections.abc import Iterator
+from itertools import islice
+
+def pares(limite: int) -&gt; Iterator[int]:
+    for numero in range(limite):
+        if numero % 2 == 0:
+            yield numero
+
+flujo = pares(10)
+print(next(flujo), next(flujo))
+print("Tres más:", list(islice(flujo, 3)))
+
+def lineas_largas(ruta: str, minimo: int = 10) -&gt; Iterator[str]:
+    with open(ruta, encoding="utf-8") as archivo:
+        for linea in archivo:
+            if len(linea.strip()) &gt;= minimo:
+                yield linea.strip()</code></pre>
+                </section>
+
+                <section id="orden-superior">
+                    <h2 data-en="15. Higher-order functions" data-es="15. Funciones de orden superior">15. Funciones de orden superior</h2>
+                    <p class="i18n-es">Una función de orden superior recibe o devuelve funciones: <code>map</code>, <code>filter</code> y <code>reduce</code> son clásicos. Un decorador envuelve otra función para añadir comportamiento; <code>wraps</code> conserva su nombre y documentación.</p>
+                    <p class="i18n-en" hidden>A higher-order function takes or returns functions: <code>map</code>, <code>filter</code> and <code>reduce</code> are classic examples. A decorator wraps another function to add behaviour; <code>wraps</code> preserves its name and docstring.</p>
+<pre><code>from functools import reduce, wraps
+
+valores = [1, 2, 3, 4]
+print(list(map(lambda n: n * 2, valores)))
+print(list(filter(lambda n: n % 2 == 0, valores)))
+print(reduce(lambda acc, n: acc + n, valores, 0))
+
+def repetir(veces: int):
+    def decorador(func):
+        @wraps(func)
+        def envolvente(*args, **kwargs):
+            for _ in range(veces):
+                resultado = func(*args, **kwargs)
+            return resultado
+
+        return envolvente
+
+    return decorador
+
+@repetir(3)
+def saludar(nombre: str) -&gt; str:
+    return f"Hola, {nombre}"
+
+print(saludar("Ada"))</code></pre>
+                </section>
+
+                <section id="asyncio">
+                    <h2 data-en="16. Concurrency and asyncio" data-es="16. Concurrencia y asyncio">16. Concurrencia y asyncio</h2>
+                    <p class="i18n-es"><code>asyncio</code> alterna tareas en un hilo mientras esperan E/S. Para E/S bloqueante de librerías clásicas usa <code>threading</code>; para cálculo intensivo, <code>multiprocessing</code>. La regla de oro: no bloquees el bucle de eventos.</p>
+                    <p class="i18n-en" hidden><code>asyncio</code> interleaves tasks in one thread while they wait on I/O. Use <code>threading</code> for blocking I/O in classic libraries and <code>multiprocessing</code> for CPU-heavy work. Golden rule: never block the event loop.</p>
+<pre><code>import asyncio
+from collections.abc import Sequence
+
+async def descargar(nombre: str, retardo: float) -&gt; str:
+    await asyncio.sleep(retardo)
+    return f"{nombre}: listo"
+
+async def main(nombres: Sequence[str]) -&gt; None:
+    tareas = [asyncio.create_task(descargar(n, 0.1)) for n in nombres]
+    for tarea in asyncio.as_completed(tareas):
+        print(await tarea)
+
+asyncio.run(main(["a", "b", "c"]))</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>No llames código síncrono lento</strong> dentro de una corrutina: detiene todas las tareas. Envía ese trabajo a un hilo con <code>asyncio.to_thread()</code> o usa una biblioteca asíncrona.</p>
+                        <p class="i18n-en" hidden><strong>Do not call slow synchronous code</strong> inside a coroutine: it stops every task. Move that work to a thread with <code>asyncio.to_thread()</code> or use an async library.</p>
+                    </div>
+                </section>
+
+                <section id="pruebas">
+                    <h2 data-en="17. Testing and debugging" data-es="17. Pruebas y depuración">17. Pruebas y depuración</h2>
+                    <p class="i18n-es"><code>unittest</code> organiza pruebas en clases con métodos <code>test_*</code>. Cubre casos normales, bordes y errores. Ejecuta con <code>python -m unittest -v</code>; si algo falla, <code>breakpoint()</code> abre el depurador para inspeccionar variables.</p>
+                    <p class="i18n-en" hidden><code>unittest</code> organises tests in classes with <code>test_*</code> methods. Cover normal cases, boundaries and errors. Run it with <code>python -m unittest -v</code>; if something fails, <code>breakpoint()</code> opens the debugger to inspect variables.</p>
+<pre><code>import unittest
+
+def es_primo(n: int) -&gt; bool:
+    if n &lt; 2:
+        return False
+    for divisor in range(2, int(n ** 0.5) + 1):
+        if n % divisor == 0:
+            return False
+    return True
+
+class TestEsPrimo(unittest.TestCase):
+    def test_numeros_conocidos(self) -&gt; None:
+        self.assertTrue(es_primo(7))
+        self.assertFalse(es_primo(9))
+
+    def test_casos_borde(self) -&gt; None:
+        self.assertFalse(es_primo(1))
+        self.assertTrue(es_primo(2))
+
+if __name__ == "__main__":
+    unittest.main()</code></pre>
+                </section>
+
+                <section id="proyecto">
+                    <h2 data-en="18. Best practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</h2>
+                    <p class="i18n-es">Cerramos con un gestor de tareas CLI: <code>argparse</code> para los comandos, <code>dataclass</code> para el modelo y JSON para persistir. Prueba <code>python tareas.py anadir "Estudiar"</code>, <code>listar</code> y <code>terminar 1</code>.</p>
+                    <p class="i18n-en" hidden>We close with a CLI task manager: <code>argparse</code> for commands, <code>dataclass</code> for the model and JSON for persistence. Try <code>python tareas.py anadir "Estudiar"</code>, <code>listar</code> and <code>terminar 1</code>.</p>
+<pre><code>import argparse
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+ARCHIVO = Path("tareas.json")
+
+@dataclass
+class Tarea:
+    id: int
+    titulo: str
+    hecha: bool = False
+
+def cargar() -&gt; list[Tarea]:
+    if not ARCHIVO.exists():
+        return []
+    datos = json.loads(ARCHIVO.read_text(encoding="utf-8"))
+    return [Tarea(**registro) for registro in datos]
+
+def guardar(tareas: list[Tarea]) -&gt; None:
+    datos = [asdict(tarea) for tarea in tareas]
+    ARCHIVO.write_text(json.dumps(datos, ensure_ascii=False), encoding="utf-8")
+
+def siguiente_id(tareas: list[Tarea]) -&gt; int:
+    return max((tarea.id for tarea in tareas), default=0) + 1
+
+def main() -&gt; None:
+    parser = argparse.ArgumentParser(description="Gestor de tareas CLI")
+    sub = parser.add_subparsers(dest="accion", required=True)
+    anadir = sub.add_parser("anadir")
+    anadir.add_argument("titulo")
+    sub.add_parser("listar")
+    terminar = sub.add_parser("terminar")
+    terminar.add_argument("id", type=int)
+    args = parser.parse_args()
+    tareas = cargar()
+
+    if args.accion == "anadir":
+        tareas.append(Tarea(siguiente_id(tareas), args.titulo))
+    elif args.accion == "terminar":
+        for tarea in tareas:
+            if tarea.id == args.id:
+                tarea.hecha = True
+    else:
+        for tarea in tareas:
+            marca = "x" if tarea.hecha else " "
+            print(f"{tarea.id}. [{marca}] {tarea.titulo}")
+        return
+
+    guardar(tareas)
+    print("Cambios guardados.")
+
+if __name__ == "__main__":
+    main()</code></pre>
+                    <h3 data-en="Good-practice checklist" data-es="Checklist de buenas prácticas">Checklist de buenas prácticas</h3>
+                    <ul>
+                        <li class="i18n-es"><strong>Nombres descriptivos</strong> en <code>snake_case</code>, sin abreviaturas crípticas.</li>
+                        <li class="i18n-en" hidden><strong>Descriptive names</strong> in <code>snake_case</code>, no cryptic abbreviations.</li>
+                        <li class="i18n-es"><strong>Funciones cortas</strong>, una responsabilidad y docstring útil.</li>
+                        <li class="i18n-en" hidden><strong>Short functions</strong>, one responsibility and a useful docstring.</li>
+                        <li class="i18n-es"><strong>Anotaciones de tipo</strong> en la interfaz pública, revisadas con un verificador estático.</li>
+                        <li class="i18n-en" hidden><strong>Type annotations</strong> on the public interface, checked with a static checker.</li>
+                        <li class="i18n-es"><strong>Errores explícitos:</strong> valida la entrada y no silencies excepciones con <code>pass</code>.</li>
+                        <li class="i18n-en" hidden><strong>Explicit errors:</strong> validate input and never silence exceptions with <code>pass</code>.</li>
+                        <li class="i18n-es"><strong>Pruebas automáticas</strong> de casos normales, bordes y fallos antes de entregar.</li>
+                        <li class="i18n-en" hidden><strong>Automated tests</strong> for normal, boundary and failure cases before delivery.</li>
+                        <li class="i18n-es"><strong>Estilo PEP 8:</strong> cuatro espacios, líneas cortas e imports ordenados.</li>
+                        <li class="i18n-en" hidden><strong>PEP 8 style:</strong> four spaces, short lines and ordered imports.</li>
+                    </ul>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Reto extra:</strong> añade el subcomando <code>buscar</code>, pruebas <code>unittest</code> para <code>siguiente_id()</code> y separa modelo, almacenamiento y CLI en módulos distintos.</p>
+                        <p class="i18n-en" hidden><strong>Extra challenge:</strong> add a <code>buscar</code> subcommand, <code>unittest</code> tests for <code>siguiente_id()</code>, and split the model, storage and CLI into separate modules.</p>
+                    </div>
+                </section>
+
+                <section id="recursos">
+                    <h2 data-en="19. Official resources" data-es="19. Recursos oficiales">19. Recursos oficiales</h2>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Official tutorial" data-es="Python · Tutorial oficial">Python · Tutorial oficial</strong>
+                            <span data-en="The official step-by-step introduction" data-es="La introducción oficial paso a paso">La introducción oficial paso a paso</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/controlflow.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Control flow" data-es="Python · Control de flujo">Python · Control de flujo</strong>
+                            <span data-en="Conditions, loops, functions and modules" data-es="Condiciones, bucles, funciones y módulos">Condiciones, bucles, funciones y módulos</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/tutorial/classes.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · Classes" data-es="Python · Clases">Python · Clases</strong>
+                            <span data-en="Objects, methods, inheritance and iterators" data-es="Objetos, métodos, herencia e iteradores">Objetos, métodos, herencia e iteradores</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/pathlib.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · pathlib" data-es="Python · pathlib">Python · pathlib</strong>
+                            <span data-en="Object-oriented filesystem paths" data-es="Rutas de archivos orientadas a objetos">Rutas de archivos orientadas a objetos</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/dataclasses.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · dataclasses" data-es="Python · dataclasses">Python · dataclasses</strong>
+                            <span data-en="Data classes and field defaults" data-es="Clases de datos y valores por defecto">Clases de datos y valores por defecto</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/typing.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · typing" data-es="Python · typing">Python · typing</strong>
+                            <span data-en="Type hints for modern Python" data-es="Anotaciones de tipo para Python moderno">Anotaciones de tipo para Python moderno</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/unittest.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · unittest" data-es="Python · unittest">Python · unittest</strong>
+                            <span data-en="The standard-library testing framework" data-es="El framework de pruebas de la biblioteca estándar">El framework de pruebas de la biblioteca estándar</span>
+                        </a>
+                        <a class="resource-link" href="https://docs.python.org/es/3/library/asyncio.html" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Python · asyncio" data-es="Python · asyncio">Python · asyncio</strong>
+                            <span data-en="Coroutines, tasks and the event loop" data-es="Corrutinas, tareas y el bucle de eventos">Corrutinas, tareas y el bucle de eventos</span>
+                        </a>
+                        <a class="resource-link" href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener noreferrer">
+                            <strong>PEP 8</strong>
+                            <span data-en="The official Python style guide" data-es="La guía de estilo oficial de Python">La guía de estilo oficial de Python</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section id="bibliografia">
+                    <h2 data-en="20. Bibliography" data-es="20. Bibliografía">20. Bibliografía</h2>
+                    <p class="i18n-es">La progresión didáctica se inspira en el enfoque de los libros de Deitel: fundamentos, estructuras y sistemas completos. Los textos y ejemplos de esta página son 100 % originales y no reproducen contenido de esas obras.</p>
+                    <p class="i18n-en" hidden>The teaching progression is inspired by the approach of Deitel books: fundamentals, data structures and complete systems. The text and examples here are 100 % original and do not reproduce content from those books.</p>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://deitel.com/python-for-programmers-2e" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Deitel · Python for Programmers, 2e" data-es="Deitel · Python for Programmers, 2.ª edición">Deitel · Python for Programmers, 2.ª edición</strong>
+                            <span data-en="Official page of the book" data-es="Página oficial de la obra">Página oficial de la obra</span>
+                        </a>
+                        <a class="resource-link" href="https://deitel.com/books" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Deitel · Python: How to Program" data-es="Deitel · Python: How to Program">Deitel · Python: How to Program</strong>
+                            <span data-en="Official Deitel book catalogue" data-es="Catálogo oficial de libros de Deitel">Catálogo oficial de libros de Deitel</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="python-referencia.html" data-en="← Quick reference" data-es="← Referencia rápida">← Referencia rápida</a>
+            <a class="pager-next" href="cpp-completo.html" data-en="Next: C++ →" data-es="Siguiente: C++ →">Siguiente: C++ →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

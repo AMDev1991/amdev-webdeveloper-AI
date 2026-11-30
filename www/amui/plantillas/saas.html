@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plantilla Pro de producto SaaS hecha con AMUI.">
+  <title>Lumen · SaaS | AMUI Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+  <link rel="stylesheet" href="../amui-data.css">
+  <link rel="stylesheet" href="../amui-interactive.css">
+  <link rel="stylesheet" href="../amui-store.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">l<span>m</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#features">Funciones</a>
+        <a href="#demo">Demo</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <a class="btn btn-primary btn-sm pro-btn" href="#precios">Empezar gratis</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">Nuevo · espacios de trabajo</span>
+          <h1>Tu equipo, <span>en la misma página</span></h1>
+          <p class="hero-lead">Lumen reúne proyectos, documentos y decisiones en un solo lugar. Sin migraciones dolorosas ni curvas de aprendizaje de semanas.</p>
+          <div class="cluster">
+            <a class="btn btn-primary btn-lg pro-btn" href="#precios">Crear cuenta gratis</a>
+            <a class="btn btn-outline btn-lg" href="#demo">Ver cómo funciona</a>
+          </div>
+          <p class="small muted">Sin tarjeta · Configuración en 3 minutos · Cancela cuando quieras</p>
+        </div>
+        <div class="schema pro-card">
+          <div class="schema-head"><strong>vista general</strong><code>2026/Q4</code></div>
+          <div class="schema-body">
+            <div class="bar-chart">
+              <div class="bar-row"><span class="bar-label">Activos</span><span class="bar-track"><span class="bar-fill" style="--value:72%"></span></span><span class="bar-value">72%</span></div>
+              <div class="bar-row"><span class="bar-label">Tareas</span><span class="bar-track"><span class="bar-fill" style="--value:48%"></span></span><span class="bar-value">48%</span></div>
+              <div class="bar-row"><span class="bar-label">Entregas</span><span class="bar-track"><span class="bar-fill" style="--value:91%"></span></span><span class="bar-value">91%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-title"><h2>Todo lo <span>necesario</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card pro-card"><div class="card-body"><div class="card-icon">⌁</div><h3 class="card-title">Sincronización real</h3><p class="card-text">Cambios al instante en todos los dispositivos del equipo.</p></div></article>
+          <article class="card pro-card"><div class="card-body"><div class="card-icon">⌕</div><h3 class="card-title">Búsqueda global</h3><p class="card-text">Encuentra cualquier decisión con <kbd>⌘K</kbd> desde donde estés.</p></div></article>
+          <article class="card pro-card"><div class="card-body"><div class="card-icon">◫</div><h3 class="card-title">Permisos finos</h3><p class="card-text">Cada persona ve solo lo que debe ver.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-title"><h2>Vista <span>interna</span></h2></div>
+        <div class="tabs" data-am-tabs>
+          <div class="tab-list" role="tablist">
+            <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="tab-proyectos">Proyectos</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-equipo">Equipo</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="tab-actividad">Actividad</button>
+          </div>
+          <div class="tab-panel" id="tab-proyectos" role="tabpanel">
+            <div class="progress" style="--value:72%"><div class="progress-bar"></div></div>
+            <p class="small muted mt-4">wdevAI · 72% completado · 14 de 20 tareas cerradas</p>
+          </div>
+          <div class="tab-panel" id="tab-equipo" role="tabpanel" hidden>
+            <div class="avatar-stack" aria-label="Equipo">
+              <span class="avatar">AM<span class="avatar-status" aria-hidden="true"></span></span>
+              <span class="avatar">WD</span>
+              <span class="avatar is-muted">GA</span>
+              <span class="avatar is-muted">+3</span>
+            </div>
+            <p class="small muted mt-4">6 personas activas esta semana</p>
+          </div>
+          <div class="tab-panel" id="tab-actividad" role="tabpanel" hidden>
+            <ul class="list-group">
+              <li class="list-group-item">María publicó <strong>wdevAI v2</strong> <small>hace 2 h</small></li>
+              <li class="list-group-item">Carlos cerró 4 tareas <small>hace 5 h</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-title"><h2>Planes <span>sencillos</span></h2></div>
+        <div class="price-grid">
+          <div class="price-card">
+            <span class="price-name">Free</span>
+            <div class="price-amount"><strong>0</strong><span>USD / siempre</span></div>
+            <p>Para probar el producto con calma.</p>
+            <ul class="pack-list"><li>3 proyectos</li><li>2 personas</li><li>Soporte por email</li></ul>
+            <button class="btn btn-outline pro-btn" type="button" data-am-toast="Cuenta Free creada">Empezar</button>
+          </div>
+          <div class="price-card is-featured pro-card">
+            <span class="price-card-flag">Recomendado</span>
+            <span class="price-name">Equipo</span>
+            <div class="price-amount"><strong>19</strong><span>USD / mes</span></div>
+            <p>Para equipos que ya trabajan juntos cada día.</p>
+            <ul class="pack-list"><li>Proyectos ilimitados</li><li>20 personas</li><li>Búsqueda y permisos</li></ul>
+            <button class="btn btn-primary pro-btn" type="button" data-am-toast="Prueba de 14 días activada">Probar 14 días</button>
+          </div>
+          <div class="price-card">
+            <span class="price-name">Empresa</span>
+            <div class="price-amount"><strong>49</strong><span>USD / mes</span></div>
+            <p>Para organizaciones con requisitos propios.</p>
+            <ul class="pack-list"><li>Todo lo del plan Equipo</li><li>Personas ilimitadas</li><li>SSO y soporte prioritario</li></ul>
+            <button class="btn btn-outline pro-btn" type="button" data-am-toast="Te contactaremos pronto">Hablar con ventas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-title"><h2>Preguntas <span>frecuentes</span></h2></div>
+        <div class="accordion" style="max-width:48rem">
+          <details class="accordion-item" open><summary>¿Puedo cambiar de plan después?</summary><div class="accordion-body">Sí. Puedes subir o bajar de plan cuando quieras, sin coste de cambio.</div></details>
+          <details class="accordion-item"><summary>¿Mis datos quedan en mi cuenta?</summary><div class="accordion-body">Sí. Puedes exportarlos en cualquier momento en JSON o CSV.</div></details>
+          <details class="accordion-item"><summary>¿Necesito instalar algo?</summary><div class="accordion-body">No. Todo funciona en el navegador.</div></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Lumen · Plantilla Pro de AMUI</p>
+      <p><a href="index.html">Más plantillas</a></p>
+    </div>
+  </footer>
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

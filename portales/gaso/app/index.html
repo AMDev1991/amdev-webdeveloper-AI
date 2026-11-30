@@ -1,0 +1,40 @@
+<!doctype html>
+<!--
+  ISDE · Gaso — plataforma web
+  Desarrollado por: Alejandro Moreno Mesa (alias amdev)
+  Teléfono: +5354601850 · Correo: alexmmesa2008@gmail.com
+  Propiedad y autoría: ISDE / Grupo Empresarial del Reciclaje · 2026
+-->
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050505">
+  <title>Gaso · ISDE</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="amui/amui.css">
+  <link rel="stylesheet" href="amui/amui-components.css">
+  <link rel="stylesheet" href="amui/amui-data.css">
+  <link rel="stylesheet" href="app.css?v=20261130b">
+</head>
+<body>
+  <noscript><div class="container py-4"><div class="alert alert-warning">Gaso necesita JavaScript para funcionar en este navegador.</div></div></noscript>
+  <div id="root"></div>
+
+  <script>
+    window.GASO_API_BASE = window.GASO_API_BASE || '../api/v1';
+  </script>
+  <script src="vendor/react.production.min.js"></script>
+  <script src="vendor/react-dom.production.min.js"></script>
+  <script src="vendor/babel.min.js"></script>
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="config.js?v=20261130b"></script>
+  <script src="api.js?v=20261130b"></script>
+  <script type="text/babel" data-presets="env,react" src="App.jsx?v=20261130b"></script>
+</body>
+</html>

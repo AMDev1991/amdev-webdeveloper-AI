@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<title>BACKEND // ROADMAP & CURSO COMPLETO — HACKER MODE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505;
+    --bg2:#050505;
+    --panel:#121212;
+    --panel2:#121212;
+    --line:#262626;
+    --line2:#332026;
+    --green:#e31837;
+    --cyan:#ff4d6d;
+    --magenta:#ff4d6d;
+    --amber:#f59e0b;
+    --red:#ff4d6d;
+    --txt:#d4d4d4;
+    --dim:#8a8a8a;
+    --mono:"JetBrains Mono","Share Tech Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:var(--mono);
+    font-size:14px;
+    line-height:1.65;
+    overflow-x:hidden;
+  }
+  /* background grid + scanlines */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-2;
+    background-image:
+      linear-gradient(rgba(255,77,109,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,77,109,.05) 1px, transparent 1px);
+    background-size:40px 40px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.95), rgba(0,0,0,.2));
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:999;pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 2px, rgba(0,0,0,.14) 3px, rgba(0,0,0,0) 4px);
+    opacity:.45;
+  }
+  .glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.12;pointer-events:none}
+  .glow.g{width:560px;height:560px;top:-180px;left:-140px;background:var(--green)}
+  .glow.c{width:560px;height:560px;bottom:-220px;right:-140px;background:var(--cyan)}
+  .glow.m{width:420px;height:420px;top:35%;left:45%;background:var(--magenta);opacity:.06}
+
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{color:var(--green);text-decoration:underline}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:20px 18px 90px}
+
+  /* NAV */
+  .topbar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:12px 14px;border:1px solid var(--line);border-bottom:none;
+    background:#0d0d0d;border-radius:10px 10px 0 0;
+  }
+  .dots{display:flex;gap:8px}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .dot.r{background:#ff4d6d}.dot.y{background:#f59e0b}.dot.g{background:#22c55e}
+  .topbar .title{color:var(--dim);font-size:12px;letter-spacing:.5px}
+  .topbar .title b{color:var(--cyan);font-weight:600}
+  .topbar .status{margin-left:auto;color:var(--green);font-size:11px;letter-spacing:1.5px}
+  .topbar .status::before{content:"● ";animation:blink 1.2s steps(1) infinite}
+
+  /* HERO */
+  .hero{
+    border:1px solid var(--line);border-top:none;
+    background:linear-gradient(160deg, rgba(227,24,55,.05), rgba(255,77,109,.03) 60%, rgba(255,77,109,.02));
+    padding:44px 28px 34px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"BACKEND.EXE";
+    position:absolute;right:18px;top:14px;font-size:11px;letter-spacing:3px;color:rgba(255,77,109,.18);
+  }
+  .hero::after{
+    content:"{ }";
+    position:absolute;right:22px;bottom:-10px;font-size:140px;font-weight:800;
+    color:rgba(227,24,55,.04);pointer-events:none;line-height:1;
+  }
+  .kicker{color:var(--magenta);font-size:11px;letter-spacing:4px;text-transform:uppercase;margin-bottom:10px}
+  .glitch{
+    position:relative;display:inline-block;
+    font-size:clamp(30px, 6.5vw, 64px);line-height:1.05;font-weight:800;
+    color:var(--green);text-shadow:0 0 18px rgba(227,24,55,.18);letter-spacing:-1.5px;
+  }
+  .glitch::before,.glitch::after{
+    content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden;
+  }
+  .glitch::before{color:var(--cyan);clip-path:inset(0 0 62% 0);animation:gl1 3.2s infinite linear alternate-reverse}
+  .glitch::after{color:var(--magenta);clip-path:inset(58% 0 0 0);animation:gl2 2.6s infinite linear alternate-reverse}
+  .hero-sub{max-width:860px;margin:18px 0 0;color:var(--dim);font-size:13px}
+  .hero-sub em{color:var(--cyan);font-style:normal}
+  .hero-sub strong{color:var(--amber);font-weight:600}
+  .bootline{margin-top:22px;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line2);
+    color:var(--txt);font-size:11px;letter-spacing:1px;background:rgba(255,77,109,.03);
+  }
+  .pill .dotmini{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+
+  /* LAYOUT */
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin-top:26px;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}}
+
+  /* SIDEBAR */
+  .sidebar{
+    position:sticky;top:14px;border:1px solid var(--line);background:var(--panel);padding:16px;
+  }
+  .sidebar h3{font-size:11px;letter-spacing:3px;color:var(--magenta);margin-bottom:14px}
+  .navlist{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .navlist a{
+    display:block;padding:10px 10px;border:1px solid transparent;color:var(--dim);font-size:12px;
+    transition:.18s;
+  }
+  .navlist a:hover{border-color:var(--line2);color:var(--cyan);background:rgba(255,77,109,.04);text-decoration:none}
+  .navlist a .n{color:var(--green);margin-right:8px}
+  .side-note{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);
+  }
+  .side-note b{color:var(--amber);font-weight:600}
+
+  /* SECTIONS */
+  .content{min-width:0}
+  section.block{margin-bottom:42px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head .num{color:var(--magenta);font-size:12px;letter-spacing:2px}
+  .sec-head h2{font-size:18px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;font-weight:700}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+  .card{
+    border:1px solid var(--line);background:var(--panel);margin-bottom:16px;position:relative;
+  }
+  .card::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .card-h{
+    padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(255,77,109,.03);
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .card-h .tag{color:var(--magenta);font-size:10px;letter-spacing:2px}
+  .card-h h3{font-size:13px;color:var(--txt);font-weight:600}
+  .card-h .badge{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);padding:3px 8px;letter-spacing:1px}
+  .card-b{padding:16px}
+  .card-b p{color:var(--dim);font-size:12.5px;margin-bottom:12px}
+  .card-b p:last-child{margin-bottom:0}
+  .card-b strong{color:var(--amber);font-weight:600}
+  .card-b em{color:var(--cyan);font-style:normal}
+
+  .list{list-style:none;padding-left:0;margin:10px 0}
+  .list li{padding:6px 0 6px 18px;position:relative;color:var(--txt);font-size:12.5px;border-bottom:1px dashed rgba(18,18,18,.6)}
+  .list li:last-child{border-bottom:none}
+  .list li::before{content:">";position:absolute;left:2px;color:var(--green)}
+
+  /* CODE */
+  .codewrap{position:relative;border:1px solid #262626;background:#050505;margin:12px 0}
+  .copy{
+    position:absolute;right:8px;top:8px;z-index:3;
+    background:#1a1a1a;border:1px solid var(--line);color:var(--dim);
+    font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:4px 9px;cursor:pointer;
+  }
+  .copy:hover{color:var(--green);border-color:var(--green)}
+  .copy.done{color:#04120a;background:var(--green);border-color:var(--green)}
+  pre{margin:0;padding:14px 14px 14px 0;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.75}
+  .line{display:block;padding-left:54px;position:relative;white-space:pre}
+  .line::before{
+    content:attr(data-n);position:absolute;left:0;width:42px;text-align:right;
+    color:#3a3a3a;user-select:none;border-right:1px solid #262626;padding-right:10px;
+  }
+  .t-str{color:#e6e6e6}.t-com{color:#666666;font-style:italic}.t-num{color:#f59e0b}
+  .t-kw{color:var(--magenta)}.t-fn{color:var(--cyan)}.t-tag{color:var(--red)}
+
+  .note{
+    border-left:2px solid var(--amber);background:rgba(245,158,11,.05);
+    padding:10px 13px;margin-top:12px;font-size:12px;color:#c9a26a;
+  }
+  .note.ok{border-color:var(--green);background:rgba(227,24,55,.04);color:#d4d4d4}
+  .note.danger{border-color:var(--red);background:rgba(255,77,109,.06);color:#ffb3c1}
+
+  /* TABLE */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+  th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #262626;vertical-align:top}
+  thead th{background:#121212;color:var(--cyan);font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+  tbody tr:hover{background:rgba(255,77,109,.035)}
+  tbody td:first-child{color:var(--green);font-weight:600;white-space:nowrap}
+
+  /* PLAN WEEKS */
+  .weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .week{
+    border:1px solid var(--line);background:var(--panel2);padding:16px;position:relative;
+  }
+  .week::after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 18px 18px 0;border-color:transparent var(--line) transparent transparent}
+  .week .wtag{color:var(--magenta);font-size:10px;letter-spacing:2px}
+  .week h4{color:var(--green);font-size:14px;margin:8px 0 10px}
+  .week ul{list-style:none;padding:0}
+  .week li{font-size:12px;color:var(--txt);padding:4px 0 4px 14px;position:relative}
+  .week li::before{content:"-";position:absolute;left:2px;color:var(--cyan)}
+
+  /* FOOTER */
+  footer{
+    margin-top:50px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--dim);font-size:11px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  }
+  footer b{color:var(--green);font-weight:600}
+
+  /* ANIM */
+  @keyframes blink{50%{opacity:.2}}
+  @keyframes gl1{0%,92%{transform:translate(0)}94%{transform:translate(-3px,1px)}96%{transform:translate(3px,-1px)}100%{transform:translate(0)}}
+  @keyframes gl2{0%,90%{transform:translate(0)}93%{transform:translate(3px,-1px)}97%{transform:translate(-3px,1px)}100%{transform:translate(0)}}
+
+  @media(max-width:600px){
+    .hero{padding:30px 18px}
+    .hero::after{display:none}
+    .line{padding-left:44px}
+    .line::before{width:34px;padding-right:8px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* =========================================================
+     AMDEV · tema unificado para las guías de Recursos
+     Paleta y tipografía tomadas de amdev-webdeveloper-AI.
+     Efectos "terminal" reducidos a detalles sutiles: rejilla
+     tenue, líneas de escaneo muy suaves y un punto de estado.
+     ========================================================= */
+  :root{
+    --bg-dark:#050505;
+    --bg-card:#121212;
+    --bg-panel:#1a1a1a;
+    --bg-code:#0d0d0d;
+    --text-light:#ffffff;
+    --text-body:#d4d4d4;
+    --text-muted:#a0a0a0;
+    --accent-red:#e31837;
+    --accent-pink:#ff4d6d;
+    --accent-link:#ff6b83;
+    --accent-code:#ff8fa3;
+    --border-color:rgba(255,255,255,.1);
+    --font-main:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --danger:#ff4d6d;
+  }
+
+  html{scroll-padding-top:80px}
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg-dark)!important;
+    color:var(--text-body)!important;
+    font-family:var(--font-main)!important;
+    font-size:14px!important;
+    line-height:1.6!important;
+  }
+  body::before{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+    background-image:
+      linear-gradient(rgba(227,24,55,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(227,24,55,.035) 1px,transparent 1px)!important;
+    background-size:42px 42px!important;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    opacity:1!important;
+  }
+  body::after{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:9000!important;pointer-events:none!important;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px)!important;
+    opacity:.14!important;
+    mix-blend-mode:normal!important;
+  }
+  .glow{opacity:.05!important;filter:blur(100px)!important}
+  .glow.a,.glow.g{background:var(--accent-red)!important}
+  .glow.b,.glow.c,.glow.m,.glow.v{background:var(--accent-pink)!important}
+  #matrix,#boot{display:none!important}
+  ::selection{background:var(--accent-red)!important;color:#fff!important}
+
+  a{color:var(--accent-link)!important;text-decoration:none!important}
+  a:hover{color:var(--text-light)!important;text-decoration:none!important}
+  button,input,select,textarea{font-family:var(--font-main)!important}
+  pre,code,kbd,.line,.code,.comment,.prompt-pre,.out,.diagram,.bootline,.termbar .path,.topbar .title,.brand,.tag,.pill,.badge{font-family:var(--font-code)!important}
+
+  h1,h2,h3,h4,.brand,.kicker,.sec-head h2,.section-title{
+    font-family:var(--font-main)!important;font-weight:900!important;letter-spacing:-.4px!important;
+  }
+  h1{text-transform:uppercase!important;font-size:clamp(1.5rem,3.4vw,2.2rem)!important}
+  .hero h1,.course-hero h1{font-size:clamp(1.8rem,5vw,3rem)!important}
+  h2,.sec-head h2{text-transform:uppercase!important;font-size:1.25rem!important}
+  h2::before{content:"# "!important;color:var(--accent-red)!important}
+  .kicker,.eyebrow,.detail .badge,.role-card .group{color:var(--accent-red)!important;letter-spacing:2px!important}
+
+  /* El efecto glitch se sustituye por el degradado de amdev: sin parpadeos */
+  .glitch{
+    background:linear-gradient(135deg,var(--accent-red) 0%,var(--accent-pink) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:transparent!important;
+    text-shadow:none!important;
+  }
+  .glitch::before,.glitch::after{display:none!important;animation:none!important;content:none!important}
+
+  /* Tarjetas, paneles y terminales: superficies limpias, sin neón */
+  .card,.term,.mini,.codewrap,.table-wrap,.table-scroll,.side-box,.side-note,
+  .stat,.titem,.res,.detail,.modal-win,.prompt-pre,.out,.diagram,.quiz-opt,.result,
+  .step,.week,.fact,.role-card,.level,.opt,.panel{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+  .card::before{display:none!important}
+  .card-h,.term .bar,.modal-head,.mini-h,.termbar,.topbar,.side-box,.side-note{
+    background:var(--bg-panel)!important;
+    border-color:var(--border-color)!important;
+    box-shadow:none!important;
+  }
+  .termbar,.topbar{border-radius:10px 10px 0 0!important}
+  .card-h .tag,.card-h .badge,.mini-h,.card-h h3{color:var(--text-muted)!important}
+  .card-b p,.card-b strong,.card-b em,.card-b code.inl,.fact p,.fact p b,
+  .role-card .sum,.role-body ul,.tree li,.path,.check label{color:var(--text-body)!important}
+
+  .card:hover,.term:hover,.role-card:hover,.res:hover,.opt:hover,.level:hover,.mini:hover,
+  .resource-link:hover,.chart-card:hover,.phase:hover{
+    border-color:rgba(227,24,55,.45)!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+    transform:translateY(-2px)!important;
+  }
+
+  /* Resaltado de código sobrio, en tonos rojo/blanco/gris */
+  .t-str{color:#e6e6e6!important}
+  .t-com,.comment{color:#8a8a8a!important;font-style:italic!important}
+  .t-num{color:var(--warn)!important}
+  .t-kw,.t-att,.t-ann,.t-tag,.prompt-pre .k{color:var(--accent-code)!important}
+  .t-fn,.t-api,.code{color:var(--accent-link)!important}
+  .t-pp,.t-type{color:#c9c9c9!important}
+  .diagram,.diagram .c,.hook b{color:var(--accent-red)!important}
+  .diagram .d{color:var(--text-muted)!important}
+  .hook{border-left-color:var(--accent-red)!important;background:rgba(227,24,55,.04)!important}
+  .hook.cy{border-left-color:var(--accent-pink)!important;background:rgba(255,77,109,.04)!important}
+  tbody td:first-child{color:var(--text-light)!important;font-weight:700!important}
+  code{background:rgba(227,24,55,.09)!important;border-color:var(--border-color)!important;color:var(--accent-code)!important}
+  pre code,code.block,td code,.line code{background:none!important;border:0!important;color:inherit!important}
+  .line::before{color:#5a5a5a!important;border-right-color:var(--border-color)!important}
+
+  /* Avisos y notas: mismos colores que los callouts de amdev */
+  .note,.note.info{
+    background:rgba(227,24,55,.07)!important;color:var(--text-body)!important;
+    border:0!important;border-left:4px solid rgba(227,24,55,.65)!important;border-radius:0 8px 8px 0!important;
+  }
+  .note.danger,.danger{
+    background:rgba(227,24,55,.1)!important;color:#ffb3c1!important;
+    border:1px solid rgba(227,24,55,.45)!important;border-left:4px solid var(--accent-red)!important;
+  }
+  .note.ok,.note.tip,.note.gd,.note.cs{
+    background:rgba(34,197,94,.06)!important;color:var(--text-body)!important;
+    border-left-color:#22c55e!important;
+  }
+  .note.danger p:last-child,.note p:last-child{margin-bottom:0}
+
+  /* Pestañas y botones: interacción discreta */
+  .tab,.btn,.filter,.chip,.segmented button,.chk,.icon-btn,.copy,.quiz-opt{
+    background:var(--bg-panel)!important;
+    color:var(--text-muted)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+  .tab.active,.btn.on,.filter.active,.segmented button.active,.chk.sel,.copy.done{
+    background:var(--accent-red)!important;
+    border-color:var(--accent-red)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+    font-weight:700!important;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-pink))!important;border-color:transparent!important;color:#fff!important}
+  .tab:hover,.btn:hover,.filter:hover,.chip:hover,.icon-btn:hover,.copy:hover,.chk:hover{
+    color:#fff!important;background:#2a1016!important;border-color:var(--accent-pink)!important;
+    box-shadow:none!important;text-shadow:none!important;transform:none!important;
+  }
+  .tab{font-family:var(--font-main)!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+
+  .sidebar,.navlist a,.navlist a.cur,.navlist a.active{
+    border-left-color:var(--border-color)!important;color:var(--text-muted)!important;
+  }
+  .navlist a:hover,.navlist a.cur,.navlist a.active{
+    color:var(--text-light)!important;border-left-color:var(--accent-red)!important;background:transparent!important;
+  }
+  .searchbox input,.search input,input[type=search],input[type=text],textarea,select,.out{
+    background:var(--bg-code)!important;border-color:var(--border-color)!important;color:var(--text-light)!important;
+    border-radius:6px!important;
+  }
+  input:focus,textarea:focus,select:focus,.search input:focus{
+    border-color:var(--accent-red)!important;box-shadow:none!important;outline:2px solid rgba(227,24,55,.35)!important;outline-offset:1px!important;
+  }
+  .eyebrow::before,.ladder::before,.phase::before,.bar i{
+    background:linear-gradient(90deg,var(--accent-red),var(--accent-pink))!important;
+  }
+  .eyebrow::before{background:var(--accent-red)!important}
+  .level::before,.phase::after{background:var(--dot,var(--accent-red))!important;box-shadow:0 0 0 3px rgba(227,24,55,.15)!important}
+  .result,.detail .quote,.tree details>summary:hover,.tree details>summary.sel,.level.active{
+    border-color:rgba(227,24,55,.45)!important;background:rgba(227,24,55,.06)!important;
+  }
+  .tree details>summary::before,.detail .badge,.bar-mini i,.hscore b,.pill.b{color:var(--accent-red)!important}
+  .pill.b{border-color:rgba(227,24,55,.4)!important}
+  .stars,.titem b,.pill.c{color:var(--accent-code)!important}
+  .bar-mini{background:#2a2a2a!important}
+  .bar-mini i{background:var(--accent-red)!important}
+  .bar-mini.c i{background:var(--accent-pink)!important}
+  .toast{background:var(--accent-red)!important;color:#fff!important;border-radius:6px!important}
+  kbd{color:var(--accent-code)!important;border-color:var(--border-color)!important}
+  footer{border-top-color:var(--border-color)!important;color:var(--text-muted)!important;background:transparent!important}
+  footer b{color:var(--accent-link)!important}
+
+  /* Tema claro opcional (mapa-programadores) con la misma paleta */
+  html[data-theme="light"]{
+    --bg:#f5f5f5;--bg2:#ededed;--card:#ffffff;--card-hover:#f7f7f7;
+    --border:rgba(0,0,0,.12);--text:#171717;--muted:#666666;
+    --accent:#e31837;--accent2:#ff4d6d;--ok:#15803d;--warn:#b45309;--danger:#e31837;
+    --shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+  html[data-theme="light"] body{background:#f5f5f5!important;color:#2b2b2b!important}
+  html[data-theme="light"] body::after{opacity:.05!important}
+  html[data-theme="light"] body::before{
+    background-image:linear-gradient(rgba(227,24,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(227,24,55,.04) 1px,transparent 1px)!important;
+  }
+  html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] .level,
+  html[data-theme="light"] .role-card,html[data-theme="light"] .opt,html[data-theme="light"] .result,
+  html[data-theme="light"] .promo,html[data-theme="light"] table{
+    background:#ffffff!important;border-color:rgba(0,0,0,.12)!important;
+  }
+  html[data-theme="light"] a{color:#c21835!important}
+  html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#171717!important}
+  html[data-theme="light"] .muted,html[data-theme="light"] .card-b p,html[data-theme="light"] .role-card .sum{color:#666!important}
+  html[data-theme="light"] .tab.active,html[data-theme="light"] .btn.on,html[data-theme="light"] .filter.active{
+    background:#e31837!important;color:#fff!important
+  }
+
+  /* Animaciones mínimas: todo se resuelve en <0.01ms salvo el pulso del estado */
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.18s!important;
+  }
+  @keyframes amdevPulse{0%,100%{opacity:1}50%{opacity:.42}}
+  .status::before,.topbar .status::before,.availability::before{
+    background:#22c55e!important;color:#22c55e!important;
+    box-shadow:0 0 8px rgba(34,197,94,.5)!important;
+    animation:amdevPulse 3s ease-in-out infinite!important;
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .status::before,.topbar .status::before,.availability::before{animation:none!important}
+    #matrix,#boot{display:none!important}
+  }
+
+
+  /* =========================================================
+     AMDEV · cabecera, navegación y footer de amdev-webdeveloper-AI
+     ========================================================= */
+  body{padding-top:76px!important}
+  body::after{z-index:90!important}
+
+  .amdev-skip{
+    position:absolute;left:-999px;top:10px;z-index:1002;
+    background:#ffffff;color:#000000;padding:10px 16px;border-radius:5px;
+    font-weight:700;font-family:var(--font-main);
+  }
+  .amdev-skip:focus{left:10px}
+  #amdev-content{display:block;scroll-margin-top:80px}
+
+  #amdev-header{
+    position:fixed;top:0;left:0;width:100%;padding:15px 0;
+    background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+    z-index:999!important;border-bottom:1px solid var(--border-color);
+  }
+  #amdev-header .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-header .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #amdev-header .logo-container{display:flex;align-items:center;gap:15px}
+  #amdev-header .avatar-header{
+    width:45px;height:45px;border-radius:50%;border:2px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 10px rgba(227,24,55,.5);
+  }
+  #amdev-header .logo-text{
+    font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:baseline;color:var(--text-light);
+  }
+  #amdev-header .logo-text span{color:var(--accent-red)}
+  #amdev-header .menu-toggle{
+    display:none;background:transparent;border:0;color:var(--text-light);
+    font-size:1.6rem;line-height:1;cursor:pointer;padding:6px;
+  }
+  #amdev-header nav ul{display:flex;gap:30px}
+  #amdev-header nav a{
+    font-family:var(--font-main);font-weight:600;font-size:.9rem;
+    text-transform:uppercase;letter-spacing:1px;color:var(--text-light);
+    transition:color .3s;
+  }
+  #amdev-header nav a:hover{color:var(--accent-red)}
+  #amdev-header .lang-switch{
+    display:flex;flex-shrink:0;background:rgba(0,0,0,.8);
+    border:1px solid var(--accent-red);border-radius:5px;overflow:hidden;backdrop-filter:blur(5px);
+  }
+  #amdev-header .lang-switch button{
+    background:transparent;color:var(--text-light);border:none;padding:8px 15px;
+    cursor:pointer;font-weight:700;font-family:var(--font-main);
+    transition:background .3s,color .3s;
+  }
+  #amdev-header .lang-switch button.active{background:var(--accent-red);color:#ffffff}
+  #amdev-header .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* El contenido de cada guía empieza por debajo de la cabecera fija */
+  nav{top:76px!important}
+  .toolbar{top:76px!important}
+  .sidebar{top:150px!important}
+  .detail{top:150px!important}
+  thead th{top:76px!important}
+
+  #amdev-footer{
+    display:block!important;margin-top:60px!important;padding:60px 0 30px!important;
+    background:#000000!important;border-top:1px solid var(--border-color)!important;
+    text-align:center!important;color:var(--text-muted)!important;
+    font-size:.9rem!important;justify-content:initial!important;flex-wrap:initial!important;
+  }
+  #amdev-footer .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-footer .footer-avatar-container{display:flex;justify-content:center;margin-bottom:30px}
+  #amdev-footer .avatar-footer{
+    width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 20px rgba(227,24,55,.4);
+  }
+  #amdev-footer .footer-logo{font-size:2rem;font-weight:900;margin-bottom:20px;color:var(--text-light)}
+  #amdev-footer .footer-logo span{color:var(--accent-red)}
+  #amdev-footer .footer-text{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
+  #amdev-footer .social-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:40px;
+  }
+  #amdev-footer .social-links a{color:var(--text-light);font-size:1rem;transition:color .3s}
+  #amdev-footer .social-links a:hover{color:var(--accent-red)}
+  #amdev-footer .copyright{color:#555;font-size:.8rem;border-top:1px solid #222;padding-top:20px}
+  #amdev-footer .amdev-resource-note{color:var(--text-muted);font-size:.78rem;margin-bottom:26px}
+
+  @media (max-width:900px){
+    #amdev-header .menu-toggle{display:block}
+    #amdev-header nav ul{
+      display:none;position:absolute;top:70px;right:20px;flex-direction:column;gap:18px;
+      background:#121212;padding:20px 26px;border:1px solid var(--border-color);
+      border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+    #amdev-header nav ul.open{display:flex}
+  }
+  @media (max-width:520px){
+    #amdev-header .logo-text{font-size:1.5rem}
+    #amdev-header .lang-switch button{padding:7px 11px;font-size:.8rem}
+    body{padding-top:70px!important}
+    nav,.toolbar{top:70px!important}
+  }
+
+</style>
+</head>
+<body>
+
+<a class="amdev-skip" href="#amdev-content" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+<header id="amdev-header">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+            </picture>
+            <div class="logo-text">amde<span>v</span></div>
+        </div>
+
+        <nav id="amdev-nav" aria-label="Navegación principal">
+            <ul id="amdev-nav-list">
+                <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+            <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" onclick="amdevSetLang('en')" id="amdev-btn-en" aria-label="English" aria-pressed="false">EN</button>
+            <button type="button" onclick="amdevSetLang('es')" id="amdev-btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+
+        <button class="menu-toggle" id="amdev-menu-toggle" type="button" aria-controls="amdev-nav-list" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+    </div>
+</header>
+<span id="amdev-content" tabindex="-1"></span>
+
+<div class="glow g"></div><div class="glow c"></div><div class="glow m"></div>
+
+<div class="wrap">
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <div class="title">root@backend-lab:~/<b>roadmap_curso</b>/index.html</div>
+    <div class="status">ONLINE</div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="kicker">// misión: pasar de perdido en php → backend developer</p>
+    <h1 class="glitch" data-text="BACKEND // ROADMAP + CURSO">BACKEND // ROADMAP + CURSO</h1>
+    <p class="hero-sub">
+      Guía completa y práctica para aprender <em>rápido</em>: fundamentos de ingeniería, lógica de programación,
+      <strong>PHP moderno</strong>, desarrollo web/backend, bases de datos, APIs y un proyecto guía.
+      Estilo <em>tech/hacker</em>, directo al grano, pensado para construir cosas reales.
+    </p>
+    <div class="bootline">
+      <span class="pill"><span class="dotmini"></span> PHP 8+</span>
+      <span class="pill"><span class="dotmini"></span> LÓGICA</span>
+      <span class="pill"><span class="dotmini"></span> GIT</span>
+      <span class="pill"><span class="dotmini"></span> SQL/PDO</span>
+      <span class="pill"><span class="dotmini"></span> LARAVEL</span>
+      <span class="pill"><span class="dotmini"></span> APIs REST</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h3>// NAVEGACIÓN</h3>
+      <ul class="navlist">
+        <li><a href="#inicio"><span class="n">00.</span>Inicio rápido</a></li>
+        <li><a href="#ingenieria"><span class="n">01.</span>Fundamentos de ingeniería</a></li>
+        <li><a href="#logica"><span class="n">02.</span>Lógica de programación</a></li>
+        <li><a href="#php"><span class="n">03.</span>PHP moderno</a></li>
+        <li><a href="#web"><span class="n">04.</span>PHP en la web + BD</a></li>
+        <li><a href="#backend-moderno"><span class="n">05.</span>Backend moderno (APIs)</a></li>
+        <li><a href="#proyecto"><span class="n">06.</span>Proyecto guía</a></li>
+        <li><a href="#plan"><span class="n">07.</span>Plan 4 semanas</a></li>
+        <li><a href="#consejos"><span class="n">08.</span>Consejos pro</a></li>
+      </ul>
+      <div class="side-note">
+        <b>Regla de oro:</b> lee poco, escribe mucho. Cada concepto = mini ejercicio. Sube todo a GitHub.
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">      <!-- 00 INICIO -->
+      <section class="block" id="inicio">
+        <div class="sec-head"><span class="num">00</span><h2>Inicio rápido</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#BOOT</span><h3>Cómo usar este curso/roadmap</h3><span class="badge">START HERE</span></div>
+          <div class="card-b">
+            <p>Objetivo: <strong>construir cosas que corran en la web</strong> lo antes posible. No memorices sin practicar.</p>
+            <ul class="list">
+              <li>Ritmo sugerido: <strong>60–90 minutos/día</strong>.</li>
+              <li>Regla de oro: <strong>lee poco, escribe mucho</strong>. Cada concepto = mini ejercicio.</li>
+              <li>Herramientas mínimas: <strong>PHP 8.2+</strong>, VS Code, terminal, Git, navegador.</li>
+              <li>Entorno rápido: <strong>Laravel Sail (Docker)</strong> o <strong>XAMPP/Laragon</strong> al inicio; luego Docker/Sail.</li>
+              <li>Proyecto guía: <strong>API de Tareas (To-Do) + Auth + Base de Datos + Deploy</strong>.</li>
+            </ul>
+            <div class="note ok">Tip: crea un repo desde el día 1 llamado <strong>php-backend-roadmap</strong> y sube avances constantemente.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 INGENIERIA -->
+      <section class="block" id="ingenieria">
+        <div class="sec-head"><span class="num">01</span><h2>Fundamentos de ingeniería</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#CORE</span><h3>Base para no improvisar</h3><span class="badge">FOUNDATIONS</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><strong>Qué es backend:</strong> recibe peticiones HTTP, aplica reglas, consulta/guarda datos, responde JSON/HTML.</li>
+              <li><strong>Web HTTP:</strong> cliente → HTTP (GET/POST/PUT/PATCH/DELETE) → servidor → respuesta (200,201,400,401,403,404,500).</li>
+              <li><strong>Git:</strong> init, add, commit, branch, merge, push. Commits pequeños y claros.</li>
+              <li><strong>Estructura:</strong> separar rutas, lógica y datos. No todo en un archivo.</li>
+              <li><strong>Entornos:</strong> local vs producción. Usa <strong>.env</strong> y nunca subas secretos al repo.</li>
+              <li><strong>Buenas prácticas:</strong> nombres claros, funciones pequeñas, evitar duplicación con criterio, manejar errores.</li>
+              <li><strong>Calidad mínima:</strong> logs, validación de entradas, seguridad básica (no confiar en el usuario).</li>
+            </ul>
+            <div class="note">Ejercicio rápido: crea el repo <strong>php-backend-roadmap</strong> y un <strong>README.md</strong> con tu plan semanal.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 LOGICA -->
+      <section class="block" id="logica">
+        <div class="sec-head"><span class="num">02</span><h2>Lógica de programación</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#LOGIC</span><h3>Piensa antes de escribir código</h3><span class="badge">MUST HAVE</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><strong>Variables y tipos:</strong> números, texto, booleanos.</li>
+              <li><strong>Operadores:</strong> aritméticos, comparación, lógicos.</li>
+              <li><strong>Condicionales:</strong> if/else, switch.</li>
+              <li><strong>Bucles:</strong> for, while, foreach.</li>
+              <li><strong>Funciones:</strong> parámetros, retorno, scope.</li>
+              <li><strong>Estructuras:</strong> arrays/listas y arrays asociativos (clave/valor).</li>
+              <li><strong>Algoritmos simples:</strong> buscar, filtrar, contar, ordenar (primero a mano).</li>
+              <li><strong>Debug:</strong> leer errores, usar <em>var_dump/dd</em>, razonar paso a paso.</li>
+            </ul>
+
+            <p style="margin-top:14px"><strong>Ejercicios (hazlos en PHP o pseudocódigo):</strong></p>
+            <ul class="list">
+              <li>Dado un array de números, devuelve suma y promedio.</li>
+              <li>Dado un array de usuarios <code style="color:var(--amber)">['nombre','edad']</code>, filtra mayores de 18.</li>
+              <li>Cuenta palabras en un texto usando un array asociativo.</li>
+              <li>FizzBuzz del 1 al 100.</li>
+              <li>Valida “formulario”: email no vacío y contiene <code style="color:var(--amber)">@</code>; password mínimo 8 caracteres.</li>
+            </ul>
+
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code><span class="line" data-n="1"><span class="t-com">// Ejemplo: suma y promedio (PHP)</span></span>
+<span class="line" data-n="2"><span class="t-kw">&lt;?php</span></span>
+<span class="line" data-n="3"><span class="t-kw">declare</span>(strict_types=<span class="t-num">1</span>);</span>
+<span class="line" data-n="4"></span>
+<span class="line" data-n="5"><span class="t-kw">function</span> <span class="t-fn">stats</span>(<span class="t-kw">array</span> $nums): <span class="t-kw">array</span> {</span>
+<span class="line" data-n="6">  <span class="t-kw">if</span> (count($nums) === <span class="t-num">0</span>) <span class="t-kw">return</span> [<span class="t-str">'suma'</span>=&gt;<span class="t-num">0</span>, <span class="t-str">'promedio'</span>=&gt;<span class="t-num">0</span>];</span>
+<span class="line" data-n="7">  $suma = <span class="t-fn">array_sum</span>($nums);</span>
+<span class="line" data-n="8">  <span class="t-kw">return</span> [<span class="t-str">'suma'</span>=&gt;$suma, <span class="t-str">'promedio'</span>=&gt;$suma / <span class="t-fn">count</span>($nums)];</span>
+<span class="line" data-n="9">}</span>
+<span class="line" data-n="10"></span>
+<span class="line" data-n="11"><span class="t-fn">print_r</span>(<span class="t-fn">stats</span>([<span class="t-num">10</span>, <span class="t-num">20</span>, <span class="t-num">30</span>]));</span></code></pre></div>
+          </div>
+        </div>
+      </section>
+      <!-- 03 PHP -->
+      <section class="block" id="php">
+        <div class="sec-head"><span class="num">03</span><h2>PHP moderno</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#PHP8</span><h3>Fundamentos + estilo actual</h3><span class="badge">MODERN PHP</span></div>
+          <div class="card-b">
+            <p>Aprende PHP 8+ con buenas prácticas. Evita el estilo antiguo “mezclado sin estructura” como meta final.</p>
+            <ul class="list">
+              <li><strong>Sintaxis y tipos:</strong> usa <code style="color:var(--amber)">declare(strict_types=1);</code>.</li>
+              <li><strong>Arrays útiles:</strong> <code style="color:var(--amber)">array_map</code>, <code style="color:var(--amber)">array_filter</code>, <code style="color:var(--amber)">array_reduce</code> (cuando aplique).</li>
+              <li><strong>Errores:</strong> excepciones con <code style="color:var(--amber)">try/catch</code>.</li>
+              <li><strong>Includes:</strong> <code style="color:var(--amber)">require</code>/<code style="color:var(--amber)">include</code> y luego autoload.</li>
+            </ul>
+
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code><span class="line" data-n="1"><span class="t-kw">&lt;?php</span></span>
+<span class="line" data-n="2"><span class="t-kw">declare</span>(strict_types=<span class="t-num">1</span>);</span>
+<span class="line" data-n="3"></span>
+<span class="line" data-n="4"><span class="t-kw">function</span> <span class="t-fn">sumar</span>(<span class="t-kw">int</span> $a, <span class="t-kw">int</span> $b): <span class="t-kw">int</span> {</span>
+<span class="line" data-n="5">  <span class="t-kw">return</span> $a + $b;</span>
+<span class="line" data-n="6">}</span>
+<span class="line" data-n="7"></span>
+<span class="line" data-n="8"><span class="t-fn">echo</span> <span class="t-fn">sumar</span>(<span class="t-num">2</span>, <span class="t-num">3</span>); <span class="t-com">// 5</span></span></code></pre></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#OOP</span><h3>POO mínima para frameworks</h3><span class="badge">NEEDED</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li>Clases, propiedades, métodos.</li>
+              <li>Constructor y visibilidad (<code style="color:var(--amber)">public/private/protected</code>).</li>
+              <li>Namespaces y autoload (PSR-4, Composer).</li>
+              <li>Interfaces y composición (lo justo para entender Laravel/Symfony).</li>
+            </ul>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code><span class="line" data-n="1"><span class="t-kw">&lt;?php</span></span>
+<span class="line" data-n="2"><span class="t-kw">declare</span>(strict_types=<span class="t-num">1</span>);</span>
+<span class="line" data-n="3"></span>
+<span class="line" data-n="4"><span class="t-kw">final class</span> Task {</span>
+<span class="line" data-n="5">  <span class="t-kw">public function</span> <span class="t-fn">__construct</span>(</span>
+<span class="line" data-n="6">    <span class="t-kw">public int</span> $id,</span>
+<span class="line" data-n="7">    <span class="t-kw">public string</span> $title,</span>
+<span class="line" data-n="8">    <span class="t-kw">public bool</span> $done = <span class="t-kw">false</span>,</span>
+<span class="line" data-n="9">  ) {}</span>
+<span class="line" data-n="10">}</span></code></pre></div>
+            <div class="note">Ejercicio: crea una clase <strong>Task</strong> y un <strong>TaskRepository</strong> en memoria (array) con <em>add</em>, <em>all</em>, <em>markDone</em>.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#COMPOSER</span><h3>Composer (imprescindible)</h3><span class="badge">TOOLING</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><code style="color:var(--amber)">composer init</code>, <code style="color:var(--amber)">composer install</code>, <code style="color:var(--amber)">composer require</code>.</li>
+              <li>Autoload y paquetes. Aprende a leer <code style="color:var(--amber)">composer.json</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 WEB + BD -->
+      <section class="block" id="web">
+        <div class="sec-head"><span class="num">04</span><h2>PHP en la web + bases de datos</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#HTTP</span><h3>Paso A: PHP + HTTP básico</h3><span class="badge">WEB BASICS</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li>Entiende <code style="color:var(--amber)">$_GET</code>, <code style="color:var(--amber)">$_POST</code>, <code style="color:var(--amber)">$_SERVER</code>.</li>
+              <li>Formularios HTML → PHP.</li>
+              <li>Headers y respuestas básicas.</li>
+              <li>Sesiones/cookies (concepto).</li>
+            </ul>
+            <div class="note">Ejercicio: formulario “crear tarea” que guarda en un archivo JSON y lista tareas (persistencia simple).</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#SQL</span><h3>Paso B: Base de datos</h3><span class="badge">DATA</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li>SQL básico: <strong>SELECT, INSERT, UPDATE, DELETE, WHERE</strong>, JOIN básico.</li>
+              <li>Conexión con <strong>PDO</strong> (preparado, seguro).</li>
+              <li>Migraciones (concepto).</li>
+            </ul>
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code><span class="line" data-n="1"><span class="t-com">// Ejemplo PDO (simplificado)</span></span>
+<span class="line" data-n="2"><span class="t-kw">$pdo</span> = <span class="t-kw">new</span> <span class="t-fn">PDO</span>(<span class="t-str">'mysql:host=127.0.0.1;dbname=todo;charset=utf8mb4'</span>, <span class="t-str">'user'</span>, <span class="t-str">'pass'</span>);</span>
+<span class="line" data-n="3"><span class="t-kw">$stmt</span> = <span class="t-kw">$pdo</span>-&gt;<span class="t-fn">prepare</span>(<span class="t-str">'SELECT id, title, done FROM tasks WHERE done = :done'</span>);</span>
+<span class="line" data-n="4"><span class="t-kw">$stmt</span>-&gt;<span class="t-fn">execute</span>([<span class="t-str">'done'</span>=&gt;<span class="t-num">0</span>]);</span>
+<span class="line" data-n="5"><span class="t-kw">$tasks</span> = <span class="t-kw">$stmt</span>-&gt;<span class="t-fn">fetchAll</span>(PDO::FETCH_ASSOC);</span></code></pre></div>
+            <div class="note">Ejercicio: pasa tu To-Do de JSON a <strong>MySQL/PostgreSQL</strong> usando PDO.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><span class="tag">#FRAMEWORK</span><h3>Paso C: Framework moderno</h3><span class="badge">RECOMMENDED</span></div>
+          <div class="card-b">
+            <p>Para backend real en PHP hoy, lo más común es <strong>Laravel</strong>. Alternativas: Symfony (más enterprise) o Slim (APIs pequeñas).</p>
+            <p><strong>Ruta rápida Laravel:</strong></p>
+            <ul class="list">
+              <li>Instalar Laravel + Sail.</li>
+              <li>Rutas y controladores.</li>
+              <li>Blade básico (opcional) o API JSON directo.</li>
+              <li>Migraciones y Eloquent ORM.</li>
+              <li>Validación (Form Requests o <code style="color:var(--amber)">validate</code>).</li>
+              <li>Auth (Breeze/Jetstream o Sanctum para API).</li>
+              <li>API REST: Resources, JSON, status codes.</li>
+              <li>Testing básico (Feature tests).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- 05 BACKEND MODERNO -->
+      <section class="block" id="backend-moderno">
+        <div class="sec-head"><span class="num">05</span><h2>Backend moderno (web actual)</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#API</span><h3>Conceptos que debes dominar</h3><span class="badge">MODERN WEB</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><strong>REST APIs:</strong> recursos, verbos HTTP, JSON, códigos de estado correctos.</li>
+              <li><strong>JSON</strong> como formato estándar de intercambio.</li>
+              <li><strong>Auth moderna:</strong> sesiones vs tokens (JWT concepto) vs Sanctum/Passport (según caso).</li>
+              <li><strong>CORS</strong> cuando un frontend separado consume tu API.</li>
+              <li><strong>Buenas prácticas API:</strong> validación, paginación, filtros, errores consistentes.</li>
+              <li><strong>Pruebas:</strong> Postman/Insomnia (al inicio). Luego tests automatizados.</li>
+              <li><strong>Deploy básico:</strong> <code style="color:var(--amber)">.env</code>, config/cache en Laravel, Nginx+PHP-FPM o plataformas (Railway/Render/Fly.io/VPS).</li>
+            </ul>
+
+            <div class="table-wrap" style="margin-top:14px">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Método</th>
+                    <th>Uso típico</th>
+                    <th>Ejemplo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>GET</td>
+                    <td>Leer/listar recursos</td>
+                    <td><code>GET /api/tasks</code></td>
+                  </tr>
+                  <tr>
+                    <td>POST</td>
+                    <td>Crear recurso</td>
+                    <td><code>POST /api/tasks</code></td>
+                  </tr>
+                  <tr>
+                    <td>PUT/PATCH</td>
+                    <td>Actualizar recurso</td>
+                    <td><code>PATCH /api/tasks/1</code></td>
+                  </tr>
+                  <tr>
+                    <td>DELETE</td>
+                    <td>Eliminar recurso</td>
+                    <td><code>DELETE /api/tasks/1</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="note ok">En APIs, responde siempre JSON y usa códigos HTTP correctos (200,201,400,401,403,404,422,500).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 PROYECTO -->
+      <section class="block" id="proyecto">
+        <div class="sec-head"><span class="num">06</span><h2>Proyecto guía (portafolio real)</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#BUILD</span><h3>Construye por etapas y súbelo a Git</h3><span class="badge">HANDS-ON</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li><strong>Etapa 1:</strong> To-Do en JSON (GET/POST) sin framework.</li>
+              <li><strong>Etapa 2:</strong> To-Do con PDO + MySQL/Postgres (CRUD completo).</li>
+              <li><strong>Etapa 3:</strong> Migrar a Laravel: rutas/controladores, validación, migraciones, Eloquent, CRUD API.</li>
+              <li><strong>Etapa 4:</strong> Auth (registro/login) y tareas por usuario.</li>
+              <li><strong>Etapa 5:</strong> API limpia (Resources), paginación, errores JSON consistentes, tests básicos.</li>
+              <li><strong>Extra:</strong> Docker, colas (concepto), logs, deploy.</li>
+            </ul>
+
+            <div class="codewrap"><button class="copy">COPIAR</button><pre><code><span class="line" data-n="1"><span class="t-com"># Endpoints objetivo (Etapa 3+)</span></span>
+<span class="line" data-n="2">GET    /api/tasks</span>
+<span class="line" data-n="3">POST   /api/tasks</span>
+<span class="line" data-n="4">GET    /api/tasks/{id}</span>
+<span class="line" data-n="5">PATCH  /api/tasks/{id}</span>
+<span class="line" data-n="6">DELETE /api/tasks/{id}</span></code></pre></div>
+            <div class="note">Con esto ya tienes un portafolio mínimo creíble para backend junior.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 PLAN -->
+      <section class="block" id="plan">
+        <div class="sec-head"><span class="num">07</span><h2>Plan 4 semanas (rápido)</h2></div>
+        <div class="weeks">
+          <div class="week">
+            <div class="wtag">WEEK 01</div>
+            <h4>Fundamentos</h4>
+            <ul>
+              <li>Git + flujo básico</li>
+              <li>Lógica de programación</li>
+              <li>PHP básico + Composer</li>
+              <li>To-Do en memoria/JSON</li>
+            </ul>
+          </div>
+          <div class="week">
+            <div class="wtag">WEEK 02</div>
+            <h4>Web + Datos</h4>
+            <ul>
+              <li>HTTP, formularios</li>
+              <li>PDO + SQL</li>
+              <li>To-Do con base de datos</li>
+            </ul>
+          </div>
+          <div class="week">
+            <div class="wtag">WEEK 03</div>
+            <h4>Laravel API</h4>
+            <ul>
+              <li>Rutas/controladores</li>
+              <li>Eloquent + migraciones</li>
+              <li>Validación + CRUD API</li>
+            </ul>
+          </div>
+          <div class="week">
+            <div class="wtag">WEEK 04</div>
+            <h4>Pro level</h4>
+            <ul>
+              <li>Auth + endpoints protegidos</li>
+              <li>Tests básicos</li>
+              <li>Deploy simple</li>
+              <li>README de portafolio</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 CONSEJOS -->
+      <section class="block" id="consejos">
+        <div class="sec-head"><span class="num">08</span><h2>Consejos pro</h2></div>
+        <div class="card">
+          <div class="card-h"><span class="tag">#HINTS</span><h3>Para no quedarte perdido</h3><span class="badge">REAL TALK</span></div>
+          <div class="card-b">
+            <ul class="list">
+              <li>Si algo falla, lee el error completo y busca la causa (no adivines).</li>
+              <li>Commits pequeños: <code style="color:var(--amber)">feat: crear endpoint tareas</code>.</li>
+              <li>Prefiere práctica corta + código sobre videos largos sin escribir.</li>
+              <li>Cuando uses Laravel, consulta la documentación oficial de lo que estás implementando.</li>
+              <li>Aprende a usar <strong>Postman/Insomnia</strong> desde temprano.</li>
+            </ul>
+            <div class="note danger">No intentes aprender todo “perfecto” antes de hacer proyectos. Construye, rompe, arregla, repite.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer id="amdev-footer">
+    <div class="container">
+        <div class="footer-avatar-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer-logo">amde<span>v</span></div>
+        <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+
+        <div class="amdev-resource-note"><div>> BACKEND_ROADMAP // generado para ti</div>
+        <div>Hecho con <b>modo hacker</b> · PHP • Lógica • Ingeniería • APIs</div></div>
+
+        <div class="copyright">
+            <p data-en="&copy; <span id='amdev-year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='amdev-year'>2024</span> amdev. Todos los derechos reservados.">&copy; <span id="amdev-year">2024</span> amdev. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', async function(){
+      var wrap = btn.closest('.codewrap');
+      var lines = wrap.querySelectorAll('.line');
+      var text = Array.from(lines).map(function(l){ return l.textContent; }).join('\n');
+      try{
+        await navigator.clipboard.writeText(text);
+        var old = btn.textContent;
+        btn.textContent = 'COPIADO';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1200);
+      }catch(e){
+        btn.textContent = 'ERROR';
+        setTimeout(function(){ btn.textContent = 'COPIAR'; }, 1200);
+      }
+    });
+  });
+</script>
+
+<script>
+/* Cabecera/footer de amdev: idioma, año y menú móvil (sin dependencias) */
+(function () {
+    var btnEn = document.getElementById('amdev-btn-en');
+    var btnEs = document.getElementById('amdev-btn-es');
+
+    function updateYear() {
+        document.querySelectorAll('#amdev-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    }
+
+    window.amdevSetLang = function (lang, save) {
+        document.documentElement.lang = lang;
+        if (btnEn && btnEs) {
+            btnEn.classList.toggle('active', lang === 'en');
+            btnEs.classList.toggle('active', lang === 'es');
+            btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+            btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        }
+        document.querySelectorAll('.amdev-skip[data-en], #amdev-header [data-en], #amdev-footer [data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+        });
+        updateYear();
+        if (save !== false) {
+            try { localStorage.setItem('amdev-lang', lang); } catch (e) {}
+        }
+    };
+
+    var saved = 'es';
+    try { saved = localStorage.getItem('amdev-lang') || 'es'; } catch (e) {}
+    window.amdevSetLang(saved, false);
+
+    var menuBtn = document.getElementById('amdev-menu-toggle');
+    var navList = document.getElementById('amdev-nav-list');
+    if (menuBtn && navList) {
+        function closeMenu() {
+            navList.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function () {
+            var open = navList.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        navList.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>

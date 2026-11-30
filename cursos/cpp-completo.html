@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso completo de C++ | amdev · Rutas completas</title>
+    <meta name="description" content="Curso completo y actualizado de C++20 en español e inglés: compilación, tipos, RAII, clases, plantillas, STL, excepciones, concurrencia y proyecto final.">
+    <meta name="theme-color" content="#050505">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Curso completo de C++ | amdev · Rutas completas">
+    <meta property="og:description" content="Aprende C++20 desde cero: fundamentos, programación orientada a objetos, STL, punteros inteligentes y un proyecto CLI de diario de gastos.">
+    <meta property="og:image" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/assets/hero.webp">
+    <meta property="og:url" content="https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/cpp-completo.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "Curso completo de C++ (C++20)",
+      "description": "Ruta completa de C++20 en español e inglés: del primer programa a la concurrencia, con un proyecto final de diario de gastos.",
+      "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/cursos/cpp-completo.html",
+      "inLanguage": ["es", "en"],
+      "provider": { "@type": "Person", "name": "amdev", "url": "https://AMDev1991.github.io/amdev-webdeveloper-AI/" }
+    }
+    </script>
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <a class="logo-container" href="../" aria-label="amdev · Inicio">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </a>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero">
+            <div class="container">
+                <p class="breadcrumb"><a href="../" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Courses" data-es="Cursos">Cursos</a> / <a href="index.html#completos" data-en="Complete tracks" data-es="Rutas completas">Rutas completas</a> / <span>C++</span></p>
+                <h1 data-en="Complete <span>C++</span>" data-es="Curso completo de <span>C++</span>">Curso completo de <span>C++</span></h1>
+                <p class="lead" data-en="A full C++20 path: compilation, types, memory ownership, classes, templates, the STL, exceptions, concurrency and a final command-line project." data-es="Una ruta completa de C++20: compilación, tipos, propiedad de la memoria, clases, plantillas, STL, excepciones, concurrencia y un proyecto final de línea de comandos.">
+                    Una ruta completa de C++20: compilación, tipos, propiedad de la memoria, clases, plantillas, STL, excepciones, concurrencia y un proyecto final de línea de comandos.
+                </p>
+                <div class="course-meta">
+                    <span data-en="Full track · 02" data-es="Rutas completas · 02">Rutas completas · 02</span>
+                    <span data-en="~5 h" data-es="~5 h">~5 h</span>
+                    <span data-en="C++20 / C++17" data-es="C++20 / C++17">C++20 / C++17</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#intro" data-en="Start course" data-es="Empezar curso">Empezar curso</a>
+                    <a class="btn btn-outline" href="https://isocpp.org/" target="_blank" rel="noopener noreferrer" data-en="ISO C++" data-es="ISO C++">ISO C++</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container course-layout">
+            <aside class="course-sidebar" aria-label="Índice del curso">
+                <h2 data-en="On this page" data-es="En esta página">En esta página</h2>
+                <ul>
+                    <li><a href="#intro" data-en="1. What is C++ and compilation" data-es="1. Qué es C++ y compilación">1. Qué es C++ y compilación</a></li>
+                    <li><a href="#primero" data-en="2. Your first program" data-es="2. Primer programa">2. Primer programa</a></li>
+                    <li><a href="#tipos" data-en="3. Types, variables and auto" data-es="3. Tipos, variables y auto">3. Tipos, variables y auto</a></li>
+                    <li><a href="#operadores" data-en="4. Operators and conversions" data-es="4. Operadores y conversiones">4. Operadores y conversiones</a></li>
+                    <li><a href="#control" data-en="5. Control flow" data-es="5. Control de flujo">5. Control de flujo</a></li>
+                    <li><a href="#funciones" data-en="6. Functions and references" data-es="6. Funciones y referencias">6. Funciones y referencias</a></li>
+                    <li><a href="#datos" data-en="7. Arrays, string and vector" data-es="7. Arrays, std::string y std::vector">7. Arrays, std::string y std::vector</a></li>
+                    <li><a href="#punteros" data-en="8. Pointers and references" data-es="8. Punteros y referencias">8. Punteros y referencias</a></li>
+                    <li><a href="#raii" data-en="9. RAII and smart pointers" data-es="9. RAII y punteros inteligentes">9. RAII y punteros inteligentes</a></li>
+                    <li><a href="#clases" data-en="10. Structs and classes" data-es="10. Estructuras y clases">10. Estructuras y clases</a></li>
+                    <li><a href="#ciclo" data-en="11. Constructors, destructors and rule of five" data-es="11. Constructores, destructores y regla de cinco">11. Constructores, destructores y regla de cinco</a></li>
+                    <li><a href="#herencia" data-en="12. Inheritance and polymorphism" data-es="12. Herencia y polimorfismo">12. Herencia y polimorfismo</a></li>
+                    <li><a href="#plantillas" data-en="13. Templates and concepts" data-es="13. Plantillas y conceptos">13. Plantillas y conceptos</a></li>
+                    <li><a href="#stl" data-en="14. STL: containers, iterators, algorithms" data-es="14. STL: contenedores, iteradores y algoritmos">14. STL: contenedores, iteradores y algoritmos</a></li>
+                    <li><a href="#excepciones" data-en="15. Exceptions" data-es="15. Excepciones">15. Excepciones</a></li>
+                    <li><a href="#archivos" data-en="16. I/O and files" data-es="16. E/S y archivos">16. E/S y archivos</a></li>
+                    <li><a href="#concurrencia" data-en="17. Basic concurrency" data-es="17. Concurrencia básica">17. Concurrencia básica</a></li>
+                    <li><a href="#proyecto" data-en="18. Good practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</a></li>
+                    <li><a href="#bibliografia" data-en="19. Bibliography and resources" data-es="19. Bibliografía y recursos">19. Bibliografía y recursos</a></li>
+                </ul>
+            </aside>
+
+            <article class="course-content">
+                <section id="intro">
+                    <h2 data-en="1. What is C++ and compilation" data-es="1. Qué es C++ y compilación">1. Qué es C++ y compilación</h2>
+                    <p class="i18n-es">C++ es un lenguaje <strong>compilado</strong>, de tipado estático y multiparadigma: procedimental, orientado a objetos, genérico y funcional. C++20 (ISO/IEC 14882:2020) añadió conceptos, rangos, módulos, corrutinas y <code>std::format</code>.</p>
+                    <p class="i18n-en" hidden>C++ is a <strong>compiled</strong>, statically typed, multi-paradigm language: procedural, object-oriented, generic and functional. C++20 (ISO/IEC 14882:2020) added concepts, ranges, modules, coroutines and <code>std::format</code>.</p>
+<pre><code>g++ -std=c++20 -Wall -Wextra -pedantic app.cpp -o app
+./app
+clang++ -std=c++20 -Wall -Wextra -pedantic app.cpp -o app</code></pre>
+                    <p class="i18n-es">Con CMake, declara <code>cmake_minimum_required(VERSION 3.20)</code>, <code>set(CMAKE_CXX_STANDARD 20)</code>, <code>set(CMAKE_CXX_STANDARD_REQUIRED ON)</code> y <code>add_executable(app app.cpp)</code>.</p>
+                    <p class="i18n-en" hidden>With CMake, declare <code>cmake_minimum_required(VERSION 3.20)</code>, <code>set(CMAKE_CXX_STANDARD 20)</code>, <code>set(CMAKE_CXX_STANDARD_REQUIRED ON)</code> and <code>add_executable(app app.cpp)</code>.</p>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Compila con avisos:</strong> <code>-Wall -Wextra -pedantic</code> hace visibles muchos descuidos; añade <code>-Werror</code> en integración continua si quieres que cualquier aviso falle la compilación.</p>
+                        <p class="i18n-en" hidden><strong>Compile with warnings:</strong> <code>-Wall -Wextra -pedantic</code> exposes many mistakes; add <code>-Werror</code> in CI if any warning should fail the build.</p>
+                    </div>
+                </section>
+
+                <section id="primero">
+                    <h2 data-en="2. Your first program" data-es="2. Primer programa">2. Primer programa</h2>
+                    <p class="i18n-es">Todo ejecutable necesita <code>main</code>. El encabezado <code>&lt;iostream&gt;</code> aporta los flujos estándar y <code>std::cout</code> escribe en la salida estándar.</p>
+                    <p class="i18n-en" hidden>Every executable needs <code>main</code>. The <code>&lt;iostream&gt;</code> header provides the standard streams, and <code>std::cout</code> writes to standard output.</p>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; "Hola, C++20\n";
+    return 0;
+}</code></pre>
+                    <p class="i18n-es"><code>\n</code> inserta una nueva línea sin vaciar el búfer; <code>std::endl</code> también lo vacía y suele ser innecesario. Devolver <code>0</code> informa de éxito al sistema operativo.</p>
+                    <p class="i18n-en" hidden><code>\n</code> inserts a new line without flushing; <code>std::endl</code> also flushes and is usually unnecessary. Returning <code>0</code> reports success to the OS.</p>
+                </section>
+
+                <section id="tipos">
+                    <h2 data-en="3. Types, variables and auto" data-es="3. Tipos, variables y auto">3. Tipos, variables y auto</h2>
+                    <p class="i18n-es">Cada objeto tiene un tipo conocido en compilación. <code>auto</code> lo deduce a partir del inicializador; no lo vuelve dinámico.</p>
+                    <p class="i18n-en" hidden>Every object has a type known at compile time. <code>auto</code> deduces it from the initializer; it does not make it dynamic.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;type_traits&gt;
+
+int main() {
+    int edad = 27;
+    std::string nombre = "Alex";
+    auto total = edad * 2;
+    static_assert(std::is_same_v&lt;decltype(total), int&gt;);
+    std::cout &lt;&lt; nombre &lt;&lt; ' ' &lt;&lt; total &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">Usa <code>const</code> para lo que no cambia y <code>constexpr</code> para valores calculables en compilación. <code>decltype(x)</code> consulta el tipo sin evaluar la expresión.</p>
+                    <p class="i18n-en" hidden>Use <code>const</code> for what never changes and <code>constexpr</code> for compile-time values. <code>decltype(x)</code> queries the type without evaluating the expression.</p>
+                </section>
+
+                <section id="operadores">
+                    <h2 data-en="4. Operators and conversions" data-es="4. Operadores y conversiones">4. Operadores y conversiones</h2>
+                    <p class="i18n-es">Los operadores se pueden sobrecargar, y las conversiones explícitas con <code>static_cast</code> hacen visible la intención.</p>
+                    <p class="i18n-en" hidden>Operators can be overloaded, and explicit <code>static_cast</code> conversions make the intent visible.</p>
+<pre><code>#include &lt;compare&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    int a = 7, b = 3;
+    std::cout &lt;&lt; a / b &lt;&lt; ' ' &lt;&lt; a % b &lt;&lt; '\n';
+    double c = static_cast&lt;double&gt;(a) / b;
+    auto orden = a &lt;=&gt; b;
+    if (auto n = static_cast&lt;int&gt;(c); orden &gt; 0) {
+        std::cout &lt;&lt; "n = " &lt;&lt; n &lt;&lt; '\n';
+    }
+}</code></pre>
+                    <p class="i18n-es">El operador nave <code>&lt;=&gt;</code> devuelve una ordenación comparable con cero. La inicialización con llaves <code>{}</code> prohíbe conversiones con pérdida de datos.</p>
+                    <p class="i18n-en" hidden>The spaceship operator <code>&lt;=&gt;</code> returns an ordering comparable with zero. Brace initialization <code>{}</code> forbids narrowing conversions.</p>
+                </section>
+
+                <section id="control">
+                    <h2 data-en="5. Control flow" data-es="5. Control de flujo">5. Control de flujo</h2>
+                    <p class="i18n-es">Las decisiones usan <code>if</code> y <code>switch</code>; las repeticiones, <code>for</code>, <code>while</code> y <code>do-while</code>. Desde C++17 puedes declarar una variable dentro de <code>if</code> o <code>switch</code>.</p>
+                    <p class="i18n-en" hidden>Decisions use <code>if</code> and <code>switch</code>; repetition uses <code>for</code>, <code>while</code> and <code>do-while</code>. Since C++17 you can declare a variable inside <code>if</code> or <code>switch</code>.</p>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    for (int i = 1; i &lt;= 4; ++i) {
+        if (i % 2 == 0) continue;
+        std::cout &lt;&lt; i &lt;&lt; ' ';
+    }
+    int intentos = 3;
+    while (intentos &gt; 0) --intentos;
+    switch (intentos) {
+        case 0: std::cout &lt;&lt; "fin\n"; break;
+        default: std::cout &lt;&lt; "otro\n";
+    }
+}</code></pre>
+                    <p class="i18n-es"><code>continue</code> salta a la siguiente iteración y <code>break</code> sale del bucle o del <code>switch</code>.</p>
+                    <p class="i18n-en" hidden><code>continue</code> jumps to the next iteration and <code>break</code> leaves the loop or <code>switch</code>.</p>
+                </section>
+
+                <section id="funciones">
+                    <h2 data-en="6. Functions and references" data-es="6. Funciones y referencias">6. Funciones y referencias</h2>
+                    <p class="i18n-es">Un parámetro puede ir por valor, por referencia o por referencia constante. Usa referencia para modificar el argumento o evitar una copia costosa.</p>
+                    <p class="i18n-en" hidden>A parameter can be passed by value, by reference or by const reference. Use a reference to modify the argument or avoid an expensive copy.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string_view&gt;
+
+void saludar(std::string_view nombre) {
+    std::cout &lt;&lt; "Hola, " &lt;&lt; nombre &lt;&lt; '\n';
+}
+
+bool dividir(int a, int b, int&amp; cociente) {
+    if (b == 0) return false;
+    cociente = a / b;
+    return true;
+}
+
+int main() {
+    int cociente = 0;
+    if (dividir(10, 3, cociente)) std::cout &lt;&lt; cociente &lt;&lt; '\n';
+    saludar("Alex");
+}</code></pre>
+                    <p class="i18n-es">Pasa por valor los tipos pequeños, por <code>const&amp;</code> los objetos grandes de solo lectura y por referencia mutable los que debes cambiar. <code>constexpr</code> permite evaluar una función en compilación; <code>std::string_view</code> es una vista no propietaria.</p>
+                    <p class="i18n-en" hidden>Pass small types by value, large read-only objects by <code>const&amp;</code> and mutable objects by reference. <code>constexpr</code> allows compile-time evaluation; <code>std::string_view</code> is a non-owning view.</p>
+                </section>
+
+                <section id="datos">
+                    <h2 data-en="7. Arrays, string and vector" data-es="7. Arrays, std::string y std::vector">7. Arrays, <code>std::string</code> y <code>std::vector</code></h2>
+                    <p class="i18n-es"><code>std::array</code> tiene tamaño fijo en compilación, <code>std::vector</code> crece dinámicamente y <code>std::string</code> gestiona texto. Los tres poseen su memoria.</p>
+                    <p class="i18n-en" hidden><code>std::array</code> has a compile-time fixed size, <code>std::vector</code> grows dynamically and <code>std::string</code> manages text. All three own their memory.</p>
+<pre><code>#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::array&lt;int, 4&gt; notas{ 8, 9, 7, 10 };
+    std::string nombre = "Alex";
+    nombre += " Moreno";
+    std::vector&lt;double&gt; gastos{ 12.5, 8.0 };
+    gastos.push_back(5.75);
+    for (const auto&amp; nota : notas) std::cout &lt;&lt; nota &lt;&lt; ' ';
+    std::cout &lt;&lt; '\n' &lt;&lt; nombre &lt;&lt; ' ' &lt;&lt; gastos.size() &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">Evita los arrays crudos <code>T[]</code> y <code>new[]</code>: estos tipos ofrecen <code>size()</code>, recorrido con rango y seguridad ante excepciones.</p>
+                    <p class="i18n-en" hidden>Avoid raw arrays <code>T[]</code> and <code>new[]</code>: these types provide <code>size()</code>, range traversal and exception safety.</p>
+                </section>
+
+                <section id="punteros">
+                    <h2 data-en="8. Pointers and references" data-es="8. Punteros y referencias">8. Punteros y referencias</h2>
+                    <p class="i18n-es">Un puntero guarda una dirección, puede ser nulo y cambiar de destino. Una referencia es un alias de un objeto existente: se inicializa una vez y no se reasigna.</p>
+                    <p class="i18n-en" hidden>A pointer stores an address, may be null and can point elsewhere. A reference is an alias for an existing object: initialized once, never reseated.</p>
+<pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int valor = 10;
+    int* p = &amp;valor;
+    int&amp; alias = valor;
+    *p = 20;
+    alias += 1;
+    std::cout &lt;&lt; valor &lt;&lt; ' ' &lt;&lt; *p &lt;&lt; ' ' &lt;&lt; alias &lt;&lt; '\n';
+    int numeros[3]{ 1, 2, 3 };
+    int* actual = numeros;
+    while (actual != numeros + 3) std::cout &lt;&lt; *actual++ &lt;&lt; ' ';
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Peligros:</strong> desreferenciar <code>nullptr</code>, usar un puntero a un objeto destruido o salir del array da comportamiento indefinido. El puntero crudo sirve para observar, no para poseer memoria.</p>
+                        <p class="i18n-en" hidden><strong>Dangers:</strong> dereferencing <code>nullptr</code>, using a pointer to a destroyed object or going past an array causes undefined behaviour. Raw pointers observe; they do not own memory.</p>
+                    </div>
+                </section>
+
+                <section id="raii">
+                    <h2 data-en="9. RAII and smart pointers" data-es="9. RAII y punteros inteligentes">9. RAII y punteros inteligentes</h2>
+                    <p class="i18n-es">RAII liga la vida del recurso a la vida del objeto: el constructor adquiere y el destructor libera. Así el código es seguro ante excepciones sin <code>try/finally</code>.</p>
+                    <p class="i18n-en" hidden>RAII ties a resource's lifetime to an object's lifetime: the constructor acquires, the destructor releases. That is exception-safe without <code>try/finally</code>.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct Registro { std::string etiqueta; };
+
+int main() {
+    auto unico = std::make_unique&lt;Registro&gt;();
+    unico-&gt;etiqueta = "temporal";
+    auto compartido = std::make_shared&lt;std::vector&lt;int&gt;&gt;();
+    compartido-&gt;push_back(1);
+    auto otro = compartido;
+    std::cout &lt;&lt; unico-&gt;etiqueta &lt;&lt; ' ' &lt;&lt; otro-&gt;size() &lt;&lt; '\n';
+    std::weak_ptr&lt;std::vector&lt;int&gt;&gt; observador = compartido;
+    if (auto bloqueado = observador.lock()) std::cout &lt;&lt; bloqueado-&gt;size() &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es"><code>std::unique_ptr</code> implica propiedad exclusiva, <code>std::shared_ptr</code> usa conteo de referencias y <code>std::weak_ptr</code> observa sin alargar la vida. Prefiere el más simple que sirva.</p>
+                    <p class="i18n-en" hidden><code>std::unique_ptr</code> means exclusive ownership, <code>std::shared_ptr</code> uses reference counting and <code>std::weak_ptr</code> observes without extending lifetime. Prefer the simplest that works.</p>
+                </section>
+
+                <section id="clases">
+                    <h2 data-en="10. Structs and classes" data-es="10. Estructuras y clases">10. Estructuras y clases</h2>
+                    <p class="i18n-es"><code>struct</code> y <code>class</code> son casi iguales; solo difieren en visibilidad por defecto: <code>public</code> y <code>private</code> respectivamente.</p>
+                    <p class="i18n-en" hidden><code>struct</code> and <code>class</code> are almost the same; they differ only in default access: <code>public</code> and <code>private</code> respectively.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+
+struct Punto { double x = 0.0; double y = 0.0; };
+
+class Cuenta {
+public:
+    explicit Cuenta(std::string titular) : titular_(std::move(titular)) {}
+    void ingresar(double cantidad) { saldo_ += cantidad; }
+    double saldo() const { return saldo_; }
+    const std::string&amp; titular() const { return titular_; }
+private:
+    std::string titular_;
+    double saldo_ = 0.0;
+};
+
+int main() {
+    Cuenta cuenta("Alex");
+    cuenta.ingresar(25.0);
+    std::cout &lt;&lt; cuenta.titular() &lt;&lt; ": " &lt;&lt; cuenta.saldo() &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">Los métodos <code>const</code> prometen no modificar el objeto y se pueden llamar sobre referencias constantes. El sufijo <code>_</code> es una convención, no una regla del lenguaje.</p>
+                    <p class="i18n-en" hidden><code>const</code> member functions promise not to modify the object and work on const references. The <code>_</code> suffix is a convention, not a language rule.</p>
+                </section>
+
+                <section id="ciclo">
+                    <h2 data-en="11. Constructors, destructors and rule of five" data-es="11. Constructores, destructores y regla de cinco">11. Constructores, destructores y regla de cinco</h2>
+                    <p class="i18n-es">Si una clase posee un recurso crudo, debe definir bien copia y movimiento: son los cinco miembros especiales. El ejemplo usa memoria dinámica para hacer visible el problema.</p>
+                    <p class="i18n-en" hidden>If a class owns a raw resource, it must define copy and move correctly: the five special members. The example uses dynamic memory to make the problem visible.</p>
+<pre><code>#include &lt;algorithm&gt;
+#include &lt;cstddef&gt;
+#include &lt;utility&gt;
+
+class Buffer {
+public:
+    explicit Buffer(std::size_t n) : datos_(new int[n]{}), tamano_(n) {}
+    ~Buffer() { delete[] datos_; }
+    Buffer(const Buffer&amp; otro) : Buffer(otro.tamano_) {
+        std::copy(otro.datos_, otro.datos_ + tamano_, datos_);
+    }
+    Buffer&amp; operator=(const Buffer&amp; otro) {
+        if (this != &amp;otro) { Buffer copia(otro); intercambiar(copia); }
+        return *this;
+    }
+    Buffer(Buffer&amp;&amp; otro) noexcept
+        : datos_(otro.datos_), tamano_(otro.tamano_) {
+        otro.datos_ = nullptr; otro.tamano_ = 0;
+    }
+    Buffer&amp; operator=(Buffer&amp;&amp; otro) noexcept {
+        if (this != &amp;otro) {
+            delete[] datos_; datos_ = otro.datos_; tamano_ = otro.tamano_;
+            otro.datos_ = nullptr; otro.tamano_ = 0;
+        }
+        return *this;
+    }
+    void intercambiar(Buffer&amp; otro) noexcept {
+        std::swap(datos_, otro.datos_); std::swap(tamano_, otro.tamano_);
+    }
+private:
+    int* datos_ = nullptr;
+    std::size_t tamano_ = 0;
+};</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Regla de cero:</strong> guarda los datos en <code>std::vector</code> o <code>std::string</code> y deja al compilador generar los cinco miembros. Escribe esta maquinaria solo en clases de bajo nivel.</p>
+                        <p class="i18n-en" hidden><strong>Rule of zero:</strong> store data in <code>std::vector</code> or <code>std::string</code> and let the compiler generate all five members. Write this machinery only for low-level classes.</p>
+                    </div>
+                </section>
+
+                <section id="herencia">
+                    <h2 data-en="12. Inheritance and polymorphism" data-es="12. Herencia y polimorfismo">12. Herencia y polimorfismo</h2>
+                    <p class="i18n-es">La herencia modela una relación «es un». Una función <code>virtual</code> permite que una llamada a través de la clase base llegue a la implementación derivada.</p>
+                    <p class="i18n-en" hidden>Inheritance models an «is a» relationship. A <code>virtual</code> function lets a call through the base class reach the derived implementation.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;memory&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+class Forma {
+public:
+    virtual ~Forma() = default;
+    virtual double area() const = 0;
+    virtual std::string nombre() const { return "forma"; }
+};
+
+class Circulo : public Forma {
+public:
+    explicit Circulo(double radio) : radio_(radio) {}
+    double area() const override { return 3.14159 * radio_ * radio_; }
+    std::string nombre() const override { return "circulo"; }
+private:
+    double radio_;
+};
+
+int main() {
+    std::vector&lt;std::unique_ptr&lt;Forma&gt;&gt; formas;
+    formas.push_back(std::make_unique&lt;Circulo&gt;(2.0));
+    for (const auto&amp; f : formas) std::cout &lt;&lt; f-&gt;nombre() &lt;&lt; ": " &lt;&lt; f-&gt;area() &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">El destructor base debe ser <code>virtual</code> si borras derivados mediante puntero base. <code>= 0</code> crea una función pura virtual y <code>override</code> hace que el compilador detecte firmas erróneas.</p>
+                    <p class="i18n-en" hidden>The base destructor must be <code>virtual</code> if you delete derived objects through a base pointer. <code>= 0</code> creates a pure virtual function and <code>override</code> catches wrong signatures.</p>
+                </section>
+
+                <section id="plantillas">
+                    <h2 data-en="13. Templates and concepts" data-es="13. Plantillas y conceptos">13. Plantillas y conceptos</h2>
+                    <p class="i18n-es">Una plantilla genera código en compilación para cada tipo. Los <em>concepts</em> de C++20 expresan requisitos sobre esos tipos y mejoran los mensajes de error.</p>
+                    <p class="i18n-en" hidden>A template generates code at compile time for each type. C++20 <em>concepts</em> express requirements on those types and improve error messages.</p>
+<pre><code>#include &lt;concepts&gt;
+#include &lt;iostream&gt;
+#include &lt;type_traits&gt;
+#include &lt;vector&gt;
+
+template &lt;typename T&gt;
+concept Numerico = std::is_arithmetic_v&lt;T&gt;;
+
+template &lt;Numerico T&gt;
+T maxima(const std::vector&lt;T&gt;&amp; valores) {
+    T mejor = valores.front();
+    for (const T&amp; valor : valores) if (valor &gt; mejor) mejor = valor;
+    return mejor;
+}
+
+int main() {
+    std::vector&lt;int&gt; numeros{ 3, 9, 4 };
+    std::cout &lt;&lt; maxima(numeros) &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">Las plantillas se definen en encabezados porque el compilador necesita la definición completa. C++20 también ofrece plantillas variádicas y <code>auto</code> como parámetro.</p>
+                    <p class="i18n-en" hidden>Templates live in headers because the compiler needs the full definition. C++20 also offers variadic templates and <code>auto</code> parameters.</p>
+                </section>
+
+                <section id="stl">
+                    <h2 data-en="14. STL: containers, iterators, algorithms" data-es="14. STL: contenedores, iteradores y algoritmos">14. STL: contenedores, iteradores y algoritmos</h2>
+                    <p class="i18n-es">La STL separa <strong>contenedores</strong>, <strong>iteradores</strong> y <strong>algoritmos</strong>, de modo que el mismo algoritmo sirve para muchos contenedores.</p>
+                    <p class="i18n-en" hidden>The STL separates <strong>containers</strong>, <strong>iterators</strong> and <strong>algorithms</strong>, so the same algorithm works with many containers.</p>
+<pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::vector&lt;int&gt; datos{ 7, 2, 9, 4, 2 };
+    auto it = std::find(datos.begin(), datos.end(), 9);
+    if (it != datos.end()) std::cout &lt;&lt; it - datos.begin() &lt;&lt; '\n';
+    std::sort(datos.begin(), datos.end());
+    auto [primero, ultimo] = std::equal_range(datos.begin(), datos.end(), 2);
+    std::cout &lt;&lt; "repetidos: " &lt;&lt; ultimo - primero &lt;&lt; '\n';
+    std::cout &lt;&lt; "suma: " &lt;&lt; std::accumulate(datos.begin(), datos.end(), 0) &lt;&lt; '\n';
+}</code></pre>
+                    <div class="table-wrap i18n-es">
+                        <table>
+                            <thead><tr><th>Contenedor</th><th>Uso recomendado</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>std::vector</code></td><td>Secuencia contigua; acceso rápido por índice.</td></tr>
+                                <tr><td><code>std::array</code></td><td>Tamaño fijo conocido en compilación.</td></tr>
+                                <tr><td><code>std::deque</code></td><td>Inserciones en ambos extremos.</td></tr>
+                                <tr><td><code>std::list</code></td><td>Inserciones en medio con iteradores estables.</td></tr>
+                                <tr><td><code>std::map</code> / <code>std::set</code></td><td>Claves ordenadas; búsqueda logarítmica.</td></tr>
+                                <tr><td><code>std::unordered_map</code></td><td>Acceso medio de tiempo constante.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-wrap i18n-en" hidden>
+                        <table>
+                            <thead><tr><th>Container</th><th>Recommended use</th></tr></thead>
+                            <tbody>
+                                <tr><td><code>std::vector</code></td><td>Contiguous sequence; fast indexed access.</td></tr>
+                                <tr><td><code>std::array</code></td><td>Fixed size known at compile time.</td></tr>
+                                <tr><td><code>std::deque</code></td><td>Insertions at both ends.</td></tr>
+                                <tr><td><code>std::list</code></td><td>Middle insertions with stable iterators.</td></tr>
+                                <tr><td><code>std::map</code> / <code>std::set</code></td><td>Ordered keys; logarithmic lookup.</td></tr>
+                                <tr><td><code>std::unordered_map</code></td><td>Average constant-time access.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="i18n-es">Con <code>std::ranges</code> de C++20 puedes componer vistas como <code>datos | std::views::filter(...)</code> sin contenedores intermedios.</p>
+                    <p class="i18n-en" hidden>With C++20 <code>std::ranges</code> you can compose views like <code>data | std::views::filter(...)</code> without intermediate containers.</p>
+                </section>
+
+                <section id="excepciones">
+                    <h2 data-en="15. Exceptions" data-es="15. Excepciones">15. Excepciones</h2>
+                    <p class="i18n-es">Una excepción transfiere el control al <code>catch</code> más cercano. Se lanzan objetos derivados de <code>std::exception</code> y se capturan por referencia constante.</p>
+                    <p class="i18n-en" hidden>An exception transfers control to the nearest <code>catch</code>. You throw objects derived from <code>std::exception</code> and catch them by const reference.</p>
+<pre><code>#include &lt;iostream&gt;
+#include &lt;stdexcept&gt;
+
+double dividir(double a, double b) {
+    if (b == 0.0) throw std::domain_error("division por cero");
+    return a / b;
+}
+
+int main() {
+    try {
+        std::cout &lt;&lt; dividir(10.0, 2.0) &lt;&lt; '\n';
+        std::cout &lt;&lt; dividir(1.0, 0.0) &lt;&lt; '\n';
+    } catch (const std::exception&amp; error) {
+        std::cerr &lt;&lt; "Error: " &lt;&lt; error.what() &lt;&lt; '\n';
+    }
+}</code></pre>
+                    <p class="i18n-es">Gracias a RAII los recursos se liberan al desenrollar la pila. No lances excepciones desde destructores ni las uses para decisiones normales.</p>
+                    <p class="i18n-en" hidden>Thanks to RAII, resources are released during stack unwinding. Do not throw from destructors or use exceptions for ordinary decisions.</p>
+                </section>
+
+                <section id="archivos">
+                    <h2 data-en="16. I/O and files" data-es="16. E/S y archivos">16. E/S y archivos</h2>
+                    <p class="i18n-es"><code>std::cin</code>, <code>std::cout</code> y <code>std::cerr</code> cubren la consola; <code>std::ifstream</code> y <code>std::ofstream</code> cubren archivos con la misma interfaz.</p>
+                    <p class="i18n-en" hidden><code>std::cin</code>, <code>std::cout</code> and <code>std::cerr</code> cover the console; <code>std::ifstream</code> and <code>std::ofstream</code> cover files with the same interface.</p>
+<pre><code>#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::ofstream salida("notas.txt");
+    if (!salida) return 1;
+    salida &lt;&lt; "Tema: C++20\n" &lt;&lt; "Nota: 9\n";
+    salida.close();
+
+    std::ifstream entrada("notas.txt");
+    std::string linea;
+    while (std::getline(entrada, linea)) std::cout &lt;&lt; linea &lt;&lt; '\n';
+}</code></pre>
+                    <p class="i18n-es">Comprueba siempre el estado del flujo. Para construir texto en memoria usa <code>std::stringstream</code>; C++20 añade <code>std::format</code>, sujeto al soporte del compilador.</p>
+                    <p class="i18n-en" hidden>Always check stream state. To build text in memory use <code>std::stringstream</code>; C++20 adds <code>std::format</code>, subject to compiler support.</p>
+                </section>
+
+                <section id="concurrencia">
+                    <h2 data-en="17. Basic concurrency" data-es="17. Concurrencia básica">17. Concurrencia básica</h2>
+                    <p class="i18n-es"><code>std::thread</code> ejecuta una función en otro hilo. Todo hilo debe terminar con <code>join()</code> o <code>detach()</code>; los datos compartidos necesitan un <code>std::mutex</code>.</p>
+                    <p class="i18n-en" hidden><code>std::thread</code> runs a function on another thread. Every thread must end with <code>join()</code> or <code>detach()</code>; shared data needs a <code>std::mutex</code>.</p>
+<pre><code>#include &lt;chrono&gt;
+#include &lt;iostream&gt;
+#include &lt;mutex&gt;
+#include &lt;thread&gt;
+#include &lt;vector&gt;
+
+int main() {
+    std::mutex salida_mutex;
+    std::vector&lt;std::thread&gt; hilos;
+    for (int id = 1; id &lt;= 4; ++id) {
+        hilos.emplace_back([id, &amp;salida_mutex] {
+            std::this_thread::sleep_for(std::chrono::milliseconds(10 * id));
+            std::lock_guard&lt;std::mutex&gt; bloqueo(salida_mutex);
+            std::cout &lt;&lt; "hilo " &lt;&lt; id &lt;&lt; " listo\n";
+        });
+    }
+    for (auto&amp; hilo : hilos) hilo.join();
+}</code></pre>
+                    <div class="callout warning">
+                        <p class="i18n-es"><strong>Carreras de datos:</strong> dos hilos escribiendo el mismo objeto sin sincronizar dan comportamiento indefinido. C++20 ofrece <code>std::jthread</code>, que se une automáticamente y admite <code>std::stop_token</code>.</p>
+                        <p class="i18n-en" hidden><strong>Data races:</strong> two threads writing the same object without synchronization cause undefined behaviour. C++20 offers <code>std::jthread</code>, which joins automatically and supports <code>std::stop_token</code>.</p>
+                    </div>
+                </section>
+
+                <section id="proyecto">
+                    <h2 data-en="18. Good practices and final project" data-es="18. Buenas prácticas y proyecto final">18. Buenas prácticas y proyecto final</h2>
+                    <ul>
+                        <li class="i18n-es"><strong>Compila estricto:</strong> <code>-Wall -Wextra -pedantic</code> y, si puedes, <code>-fsanitize=address,undefined</code>.</li>
+                        <li class="i18n-en" hidden><strong>Compile strictly:</strong> <code>-Wall -Wextra -pedantic</code> and, when possible, <code>-fsanitize=address,undefined</code>.</li>
+                        <li class="i18n-es"><strong>RAII y regla de cero:</strong> que los tipos de la biblioteca posean la memoria.</li>
+                        <li class="i18n-en" hidden><strong>RAII and rule of zero:</strong> let library types own memory.</li>
+                        <li class="i18n-es"><strong>Const-correctness:</strong> marca <code>const</code> lo que no se modifica.</li>
+                        <li class="i18n-en" hidden><strong>Const-correctness:</strong> mark what is not modified as <code>const</code>.</li>
+                        <li class="i18n-es"><strong>Vistas antes que copias:</strong> <code>std::string_view</code> y <code>std::span</code> (C++20).</li>
+                        <li class="i18n-en" hidden><strong>Views over copies:</strong> <code>std::string_view</code> and <code>std::span</code> (C++20).</li>
+                        <li class="i18n-es"><strong>Encabezados limpios:</strong> evita <code>using namespace std;</code> en un <code>.hpp</code>.</li>
+                        <li class="i18n-en" hidden><strong>Clean headers:</strong> avoid <code>using namespace std;</code> in a <code>.hpp</code> file.</li>
+                        <li class="i18n-es"><strong>Prueba casos límite:</strong> cero, negativos, archivo ausente y entrada mal formada.</li>
+                        <li class="i18n-en" hidden><strong>Test edge cases:</strong> zero, negatives, missing file and malformed input.</li>
+                    </ul>
+                    <p class="i18n-es">Proyecto final: un CLI de diario de gastos en <code>app.cpp</code>. Persiste cada gasto en <code>gastos.csv</code>, lo recupera al iniciar y ofrece <code>anadir</code>, <code>listar</code> y <code>total</code>.</p>
+                    <p class="i18n-en" hidden>Final project: an expense-diary CLI in <code>app.cpp</code>. It persists each expense in <code>gastos.csv</code>, reloads it on startup and offers <code>anadir</code> (add), <code>listar</code> (list) and <code>total</code>.</p>
+<pre><code>#include &lt;charconv&gt;
+#include &lt;fstream&gt;
+#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+#include &lt;optional&gt;
+#include &lt;string&gt;
+#include &lt;string_view&gt;
+#include &lt;system_error&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+struct Gasto {
+    std::string fecha;
+    std::string categoria;
+    double importe = 0.0;
+};
+
+std::optional&lt;double&gt; a_numero(std::string_view texto) {
+    double valor = 0.0;
+    auto [fin, error] = std::from_chars(texto.data(), texto.data() + texto.size(), valor);
+    if (error != std::errc{} || fin != texto.data() + texto.size()) return std::nullopt;
+    return valor;
+}
+
+class Diario {
+public:
+    void cargar(std::string_view ruta) {
+        std::ifstream archivo{std::string(ruta)};
+        std::string linea;
+        while (std::getline(archivo, linea)) {
+            auto p1 = linea.find(';');
+            auto p2 = linea.find(';', p1 + 1);
+            if (p1 == std::string::npos || p2 == std::string::npos) continue;
+            auto importe = a_numero(std::string_view(linea).substr(p2 + 1));
+            if (importe) gastos_.push_back({linea.substr(0, p1),
+                                           linea.substr(p1 + 1, p2 - p1 - 1), *importe});
+        }
+    }
+    void anadir(Gasto gasto) { gastos_.push_back(std::move(gasto)); }
+    double total() const {
+        return std::accumulate(gastos_.begin(), gastos_.end(), 0.0,
+            [](double suma, const Gasto&amp; g) { return suma + g.importe; });
+    }
+    void listar() const {
+        for (const Gasto&amp; g : gastos_) {
+            std::cout &lt;&lt; g.fecha &lt;&lt; "  " &lt;&lt; std::left &lt;&lt; std::setw(12)
+                      &lt;&lt; g.categoria &lt;&lt; "  " &lt;&lt; std::fixed &lt;&lt; std::setprecision(2)
+                      &lt;&lt; g.importe &lt;&lt; '\n';
+        }
+    }
+    bool guardar(std::string_view ruta) const {
+        std::ofstream archivo{std::string(ruta)};
+        if (!archivo) return false;
+        for (const Gasto&amp; g : gastos_)
+            archivo &lt;&lt; g.fecha &lt;&lt; ';' &lt;&lt; g.categoria &lt;&lt; ';' &lt;&lt; g.importe &lt;&lt; '\n';
+        return static_cast&lt;bool&gt;(archivo);
+    }
+private:
+    std::vector&lt;Gasto&gt; gastos_;
+};
+
+int main(int argc, char* argv[]) {
+    if (argc &lt; 2) {
+        std::cerr &lt;&lt; "Uso: app anadir FECHA CATEGORIA IMPORTE | app listar | app total\n";
+        return 1;
+    }
+    constexpr std::string_view ruta = "gastos.csv";
+    Diario diario;
+    diario.cargar(ruta);
+    std::string_view comando = argv[1];
+    if (comando == "anadir" &amp;&amp; argc == 5) {
+        auto importe = a_numero(argv[4]);
+        if (!importe || *importe &lt; 0.0) return 1;
+        diario.anadir({argv[2], argv[3], *importe});
+        return diario.guardar(ruta) ? 0 : 1;
+    }
+    if (comando == "listar") diario.listar();
+    else if (comando == "total") std::cout &lt;&lt; "Total: " &lt;&lt; diario.total() &lt;&lt; '\n';
+    else return 1;
+}</code></pre>
+<pre><code>g++ -std=c++20 -Wall -Wextra -pedantic app.cpp -o app
+./app anadir 2026-11-29 comida 12.50
+./app listar
+./app total</code></pre>
+                    <div class="callout tip">
+                        <p class="i18n-es"><strong>Extensión:</strong> valida la fecha con <code>std::chrono</code>, agrupa por categoría con <code>std::map</code> y sustituye el CSV por SQLite. Añade un <code>assert</code> sobre <code>total()</code> tras insertar dos gastos.</p>
+                        <p class="i18n-en" hidden><strong>Extension:</strong> validate dates with <code>std::chrono</code>, group by category with <code>std::map</code> and replace the CSV with SQLite. Add an <code>assert</code> on <code>total()</code> after inserting two expenses.</p>
+                    </div>
+                </section>
+
+                <section id="bibliografia">
+                    <h2 data-en="19. Bibliography and resources" data-es="19. Bibliografía y recursos">19. Bibliografía y recursos</h2>
+                    <p class="i18n-es">El contenido es original. Su progresión didáctica —de los fundamentos a la orientación a objetos, plantillas y STL— se inspira en la tradición docente de los libros de Deitel, citados con sus enlaces oficiales.</p>
+                    <p class="i18n-en" hidden>The content is original. Its teaching progression —from fundamentals to object orientation, templates and the STL— is inspired by the Deitel books, cited with their official links.</p>
+                    <ul>
+                        <li class="i18n-es">Deitel, P. J. y Deitel, H. M., <em>C++: How to Program — An Objects-Natural Approach</em>, 11.ª ed. <a href="https://deitel.com/c-plus-plus-how-to-program-an-objects-natural-approach-11-e/" target="_blank" rel="noopener noreferrer">Página oficial del libro</a>.</li>
+                        <li class="i18n-en" hidden>Deitel, P. J. and Deitel, H. M., <em>C++: How to Program — An Objects-Natural Approach</em>, 11th ed. <a href="https://deitel.com/c-plus-plus-how-to-program-an-objects-natural-approach-11-e/" target="_blank" rel="noopener noreferrer">Official book page</a>.</li>
+                        <li class="i18n-es">Deitel, P. J. y Deitel, H. M., catálogo de títulos de programación. <a href="https://deitel.com/books" target="_blank" rel="noopener noreferrer">Deitel Books</a>.</li>
+                        <li class="i18n-en" hidden>Deitel, P. J. and Deitel, H. M., programming book catalog. <a href="https://deitel.com/books" target="_blank" rel="noopener noreferrer">Deitel Books</a>.</li>
+                    </ul>
+                    <div class="resource-list">
+                        <a class="resource-link" href="https://isocpp.org/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="ISO C++" data-es="ISO C++">ISO C++</strong><span data-en="News, standards and official FAQ" data-es="Noticias, estándares y FAQ oficial">Noticias, estándares y FAQ oficial</span>
+                        </a>
+                        <a class="resource-link" href="https://eel.is/c++draft/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="C++ draft standard" data-es="Borrador del estándar C++">Borrador del estándar C++</strong><span data-en="Working draft of the ISO C++ standard" data-es="Borrador de trabajo del estándar ISO C++">Borrador de trabajo del estándar ISO C++</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/cpp/" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Microsoft C++ documentation" data-es="Documentación de C++ de Microsoft">Documentación de C++ de Microsoft</strong><span data-en="Language guide, tutorials and reference" data-es="Guía del lenguaje, tutoriales y referencia">Guía del lenguaje, tutoriales y referencia</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/standard-library/cpp-standard-library-overview?view=msvc-170" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="C++ Standard Library overview" data-es="Resumen de la biblioteca estándar C++">Resumen de la biblioteca estándar C++</strong><span data-en="Containers, algorithms and iterators" data-es="Contenedores, algoritmos e iteradores">Contenedores, algoritmos e iteradores</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/cpp/smart-pointers-modern-cpp?view=msvc-170" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Smart pointers in modern C++" data-es="Punteros inteligentes en C++ moderno">Punteros inteligentes en C++ moderno</strong><span data-en="Ownership and reference counting" data-es="Propiedad y conteo de referencias">Propiedad y conteo de referencias</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/cpp/templates-cpp?view=msvc-170" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Templates in C++" data-es="Plantillas en C++">Plantillas en C++</strong><span data-en="Function and class templates" data-es="Plantillas de función y de clase">Plantillas de función y de clase</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/cpp/try-throw-and-catch-statements-cpp?view=msvc-170" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="Exceptions: try, throw and catch" data-es="Excepciones: try, throw y catch">Excepciones: try, throw y catch</strong><span data-en="Handling errors with exceptions" data-es="Gestión de errores con excepciones">Gestión de errores con excepciones</span>
+                        </a>
+                        <a class="resource-link" href="https://learn.microsoft.com/es-es/cpp/standard-library/mutex?view=msvc-170" target="_blank" rel="noopener noreferrer">
+                            <strong data-en="std::mutex reference" data-es="Referencia de std::mutex">Referencia de std::mutex</strong><span data-en="Mutual exclusion primitives" data-es="Primitivas de exclusión mutua">Primitivas de exclusión mutua</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <nav class="container course-pager" aria-label="Navegación entre cursos">
+            <a href="python-completo.html" data-en="← Previous: Python" data-es="← Anterior: Python">← Anterior: Python</a>
+            <a class="pager-next" href="csharp-completo.html" data-en="Next: C# →" data-es="Siguiente: C# →">Siguiente: C# →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js" defer></script>
+</body>
+</html>

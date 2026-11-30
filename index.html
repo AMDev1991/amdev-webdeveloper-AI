@@ -58,6 +58,7 @@
                     <li><a href="#services" data-en="Services" data-es="Servicios">Servicios</a></li>
                     <li><a href="#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
                     <li><a href="#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
                     <li><a href="#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
                 </ul>
             </nav>
@@ -148,21 +149,21 @@
             <div class="container">
                 <h2 class="section-title" data-en="Recent <span>Work</span>" data-es="Trabajo <span>Reciente</span>">Trabajo <span>Reciente</span></h2>
                 <div class="portfolio-grid">
-                    <article class="project-card" tabindex="0">
-                        <img src="assets/project-cnxs.svg" alt="Vista previa de CNXS v2" loading="lazy" decoding="async" width="800" height="450">
+                    <a class="project-card" href="www/amui.html" aria-label="Abrir portal de AMUI">
+                        <img src="assets/project-amui.svg" alt="Vista previa de AMUI" loading="lazy" decoding="async" width="800" height="450">
                         <div class="project-overlay">
-                            <h4>CNXS v2</h4>
-                            <p data-en="PHP + MySQL · Multi-company panel" data-es="PHP + MySQL · Panel multiempresa">PHP + MySQL · Panel multiempresa</p>
+                            <h4>AMUI</h4>
+                            <p data-en="CSS framework · Own components · No build" data-es="Framework CSS · Componentes propios · Sin build">Framework CSS · Componentes propios · Sin build</p>
                         </div>
-                    </article>
+                    </a>
 
-                    <article class="project-card" tabindex="0">
+                    <a class="project-card" href="www/index.html" aria-label="Abrir portal de GASO">
                         <img src="assets/project-gaso.svg" alt="Vista previa de GASO" loading="lazy" decoding="async" width="800" height="450">
                         <div class="project-overlay">
                             <h4>GASO</h4>
                             <p data-en="Fuel control · Inventory + map" data-es="Control de combustible · Inventario + mapa">Control de combustible · Inventario + mapa</p>
                         </div>
-                    </article>
+                    </a>
 
                     <article class="project-card" tabindex="0">
                         <img src="assets/project-node-ai.svg" alt="Vista previa de Node AI" loading="lazy" decoding="async" width="800" height="450">
@@ -172,13 +173,13 @@
                         </div>
                     </article>
 
-                    <article class="project-card" tabindex="0">
-                        <img src="assets/project-isde.svg" alt="Vista previa de la web ISDE" loading="lazy" decoding="async" width="800" height="450">
+                    <a class="project-card" href="www/wdevai.html" aria-label="Abrir portal de wdevAI">
+                        <img src="assets/project-wdevai.svg" alt="Vista previa de wdevAI" loading="lazy" decoding="async" width="800" height="450">
                         <div class="project-overlay">
-                            <h4>Web ISDE</h4>
-                            <p data-en="Institutional portal · SEO ready" data-es="Portal institucional · Optimizado para SEO">Portal institucional · Optimizado para SEO</p>
+                            <h4>wdevAI</h4>
+                            <p data-en="Web IDE · Live preview · AI assistant" data-es="IDE web · Vista previa en vivo · Asistente IA">IDE web · Vista previa en vivo · Asistente IA</p>
                         </div>
-                    </article>
+                    </a>
 
                     <article class="project-card" tabindex="0">
                         <img src="assets/project-suite.svg" alt="Vista previa de Suite Enero" loading="lazy" decoding="async" width="800" height="450">
@@ -187,6 +188,14 @@
                             <p data-en="Pre-sales · Quotes and proposals" data-es="Preventa · Fichas y propuestas">Preventa · Fichas y propuestas</p>
                         </div>
                     </article>
+
+                    <a class="project-card" href="www/finora.html" aria-label="Abrir portal de Finora">
+                        <img src="assets/project-finora.svg" alt="Vista previa de Finora" loading="lazy" decoding="async" width="800" height="450">
+                        <div class="project-overlay">
+                            <h4>Finora</h4>
+                            <p data-en="Offline-first web app · POS and finance" data-es="Web app offline-first · POS y finanzas">Web app offline-first · POS y finanzas</p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
@@ -195,8 +204,8 @@
         <section id="courses" class="courses">
             <div class="container">
                 <h2 class="section-title" data-en="Free <span>Courses</span>" data-es="Cursos <span>gratuitos</span>">Cursos <span>gratuitos</span></h2>
-                <p class="courses-intro" data-en="Five reference guides to learn how to build websites: from structure to components. Based on official documentation, with examples and links to go deeper." data-es="Cinco guías de referencia para aprender a construir webs: desde la estructura hasta los componentes. Basadas en documentación oficial, con ejemplos y enlaces para profundizar.">
-                    Cinco guías de referencia para aprender a construir webs: desde la estructura hasta los componentes. Basadas en documentación oficial, con ejemplos y enlaces para profundizar.
+                <p class="courses-intro" data-en="Five web guides, three complete language tracks inspired by Deitel, and a kids programming module. Official sources, original examples and links to go deeper." data-es="Cinco guías web, tres rutas completas de lenguajes inspiradas en Deitel y un módulo de programación para niños. Fuentes oficiales, ejemplos originales y enlaces para profundizar.">
+                    Cinco guías web, tres rutas completas de lenguajes inspiradas en Deitel y un módulo de programación para niños. Fuentes oficiales, ejemplos originales y enlaces para profundizar.
                 </p>
 
                 <div class="course-card-grid">
@@ -244,10 +253,38 @@
                         </p>
                         <a class="btn" href="cursos/react.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
                     </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">06 · Kids</span>
+                        <h3 data-en="Programming for kids" data-es="Programación para niños">Programación para niños</h3>
+                        <p data-en="Logic, flowcharts and Python through three step-by-step guides with official sources." data-es="Lógica, diagramas de flujo y Python en tres guías paso a paso con fuentes oficiales.">
+                            Lógica, diagramas de flujo y Python en tres guías paso a paso con fuentes oficiales.
+                        </p>
+                        <a class="btn" href="cursos/index.html#kids" data-en="See module" data-es="Ver módulo">Ver módulo</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">07 · Rutas</span>
+                        <h3 data-en="Complete language tracks" data-es="Rutas completas de lenguajes">Rutas completas de lenguajes</h3>
+                        <p data-en="Updated Python, C++ and C# courses with a Deitel-style progression and original examples." data-es="Cursos actualizados de Python, C++ y C# con progresión estilo Deitel y ejemplos originales.">
+                            Cursos actualizados de Python, C++ y C# con progresión estilo Deitel y ejemplos originales.
+                        </p>
+                        <a class="btn" href="cursos/index.html#completos" data-en="See tracks" data-es="Ver rutas">Ver rutas</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">08 · Recursos</span>
+                        <h3 data-en="Guides &amp; cheatsheets" data-es="Guías y cheatsheets">Guías y cheatsheets</h3>
+                        <p data-en="Ten resources: PHP, backend, Godot, GDScript, C#, AI agents, interactive maps and phpMyAdmin docs." data-es="Diez recursos: PHP, backend, Godot, GDScript, C#, agentes IA, mapas interactivos y documentación de phpMyAdmin.">
+                            Diez recursos: PHP, backend, Godot, GDScript, C#, agentes IA, mapas interactivos y documentación de phpMyAdmin.
+                        </p>
+                        <a class="btn" href="recursos/index.html" data-en="Browse resources" data-es="Ver recursos">Ver recursos</a>
+                    </article>
                 </div>
 
                 <div class="tech-strip">
                     <a class="btn btn-outline" href="cursos/index.html" data-en="All courses" data-es="Ver todos los cursos">Ver todos los cursos</a>
+                    <a class="btn btn-outline" href="recursos/index.html" data-en="Resources" data-es="Ver recursos">Ver recursos</a>
                 </div>
             </div>
         </section>

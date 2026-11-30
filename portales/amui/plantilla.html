@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Describe esta página en 150 caracteres.">
+  <title>Mi nueva página | amdev</title>
+
+  <!-- 1. Tu tipografía (opcional) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <!-- 2. AMUI: CSS base + componentes extra (opcional) -->
+  <link rel="stylesheet" href="amui.css">
+  <link rel="stylesheet" href="amui-components.css">
+  <link rel="stylesheet" href="amui-data.css"> <!-- gráficos y datos, opcional -->
+  <link rel="stylesheet" href="amui-interactive.css"> <!-- 35 elementos interactivos, opcional -->
+  <link rel="stylesheet" href="amui-store.css"> <!-- tienda y anuncios, opcional -->
+  <!-- Los módulos Pro se entregan en el ZIP privado tras la compra. -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">amde<span>v</span></a>
+
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#inicio" aria-current="page">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema">
+          <span class="am-theme-label">Modo claro</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">Disponible para nuevos proyectos</span>
+          <h1>Construyendo el futuro con <span>código e IA</span></h1>
+          <p class="hero-lead">Explica aquí en una frase qué haces y para quién.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#contacto">Contactarme</a>
+            <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><strong>10+</strong><span>Proyectos</span></div>
+          <div class="stat"><strong>5</strong><span>Cursos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-title"><h2>Mis <span>servicios</span></h2></div>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-body">
+              <div class="card-icon">💻</div>
+              <h3 class="card-title">Desarrollo web</h3>
+              <p class="card-text">Sitios rápidos, responsivos y accesibles.</p>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#contacto">Más info</a></div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <div class="card-icon">🤖</div>
+              <h3 class="card-title">Integración de IA</h3>
+              <p class="card-text">Chatbots y automatizaciones con API.</p>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#contacto">Más info</a></div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <div class="card-icon">🚀</div>
+              <h3 class="card-title">SEO y velocidad</h3>
+              <p class="card-text">Core Web Vitals y HTML limpio.</p>
+            </div>
+            <div class="card-footer"><a class="btn btn-outline btn-sm" href="#contacto">Más info</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container">
+        <div class="section-title"><h2>Hablemos de <span>tu proyecto</span></h2></div>
+        <form class="card" style="max-width:36rem">
+          <div class="card-body">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input class="input" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" name="email" type="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="field">
+              <label for="mensaje">Mensaje</label>
+              <textarea class="textarea" id="mensaje" name="mensaje" placeholder="Cuéntame qué necesitas"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> amdev</p>
+      <p>Hecho con AMUI</p>
+    </div>
+  </footer>
+
+  <!-- 3. JS opcional: tema, menú, copiar código y tienda -->
+  <script src="amui.js"></script>
+  <script src="amui-store.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

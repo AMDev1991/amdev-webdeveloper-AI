@@ -392,6 +392,13 @@
             cursor: default;
         }
 
+        a.project-card {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
         .project-card img {
             width: 100%;
             height: 100%;
@@ -935,6 +942,80 @@
 
         .course-pager a:hover { color: var(--accent-red); }
         .course-pager .pager-next { margin-left: auto; text-align: right; }
+
+        /* --- RUTAS COMPLETAS Y MÓDULO PARA NIÑOS --- */
+        .routes-module {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+            background: radial-gradient(circle at 15% 20%, rgba(227, 24, 55, 0.09), var(--bg-dark) 55%);
+        }
+
+        .routes-module .course-card-tag { color: #ffb3c1; border-color: #ffb3c1; }
+
+        .kids-module {
+            padding: 80px 0;
+            border-top: 1px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(227, 24, 55, 0.06), var(--bg-dark) 55%);
+        }
+
+        .kids-badge,
+        .routes-badge {
+            display: inline-block;
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            border: 1px solid var(--accent-red);
+            border-radius: 999px;
+            color: var(--accent-red);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .kids-module .course-card-tag { color: #ff8fa3; border-color: #ff8fa3; }
+
+        .flowchart {
+            background: #0d0d0d;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0 24px;
+            overflow-x: auto;
+            text-align: center;
+        }
+
+        .flowchart svg {
+            width: 100%;
+            min-width: 620px;
+            height: auto;
+        }
+
+        .flowchart text {
+            font-family: var(--font-main);
+            font-size: 14px;
+            fill: #ffffff;
+            text-anchor: middle;
+        }
+
+        .flowchart .flow-shape {
+            fill: #151515;
+            stroke: #ff8fa3;
+            stroke-width: 2;
+        }
+
+        .flowchart .flow-decision {
+            fill: #1a1014;
+            stroke: var(--accent-red);
+            stroke-width: 2;
+        }
+
+        .flowchart .flow-arrow {
+            stroke: #c9c9c9;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .flowchart .flow-head { fill: #c9c9c9; }
 
         @media (max-width: 900px) {
             .course-hero { padding: 130px 0 45px; }

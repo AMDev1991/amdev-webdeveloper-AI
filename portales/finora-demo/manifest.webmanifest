@@ -1,0 +1,12 @@
+{
+  "name": "Finora by amdev · Demo",
+  "short_name": "Finora",
+  "description": "Demo offline-first de plataforma financiera y operativa para MIPYMES cubanas.",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#0b1220",
+  "lang": "es",
+  "icons": []
+}

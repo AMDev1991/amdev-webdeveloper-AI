@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Vista previa del proyecto AMUI">
+  <defs>
+    <linearGradient id="bg-amui" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#121212"/><stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="red-amui" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e31837"/><stop offset="1" stop-color="#ff4d6d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg-amui)"/>
+  <circle cx="690" cy="70" r="150" fill="#e31837" opacity=".10"/>
+  <rect x="32" y="28" width="736" height="52" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <circle cx="58" cy="54" r="7" fill="url(#red-amui)"/>
+  <text x="78" y="61" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="20" font-weight="900">am<tspan fill="#e31837">ui</tspan></text>
+  <text x="608" y="61" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="13">CSS FRAMEWORK</text>
+
+  <rect x="32" y="98" width="230" height="320" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="56" y="136" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">Componentes</text>
+  <rect x="56" y="156" width="182" height="34" rx="6" fill="url(#red-amui)" opacity=".9"/>
+  <text x="112" y="178" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="12" font-weight="700">Botón</text>
+  <rect x="56" y="202" width="182" height="34" rx="6" fill="#ffffff10" stroke="#ffffff22"/>
+  <text x="106" y="224" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="12">Outline</text>
+  <rect x="56" y="252" width="86" height="28" rx="14" fill="#ffffff14"/>
+  <rect x="150" y="252" width="88" height="28" rx="14" fill="url(#red-amui)" opacity=".25" stroke="#e31837" stroke-opacity=".5"/>
+  <rect x="56" y="300" width="182" height="8" rx="4" fill="#ffffff14"/>
+  <rect x="56" y="300" width="128" height="8" rx="4" fill="url(#red-amui)"/>
+  <rect x="56" y="328" width="182" height="62" rx="8" fill="#ffffff08" stroke="#ffffff14"/>
+  <rect x="72" y="346" width="90" height="8" rx="4" fill="#ffffff26"/>
+  <rect x="72" y="362" width="140" height="8" rx="4" fill="#ffffff14"/>
+
+  <rect x="282" y="98" width="486" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="310" y="136" fill="url(#red-amui)" font-family="Montserrat,Arial,sans-serif" font-size="15" font-weight="700">FRAMEWORK CSS PROPIO</text>
+  <text x="310" y="164" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="13">Tokens · Componentes · Interactivos · Sin build</text>
+  <rect x="310" y="188" width="110" height="36" rx="8" fill="#ffffff0d" stroke="#ffffff1a"/>
+  <text x="332" y="211" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700">amui.css</text>
+  <rect x="432" y="188" width="136" height="36" rx="8" fill="#ffffff0d" stroke="#ffffff1a"/>
+  <text x="448" y="211" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700">components</text>
+  <rect x="580" y="188" width="120" height="36" rx="8" fill="#ffffff0d" stroke="#ffffff1a"/>
+  <text x="602" y="211" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700">interactive</text>
+
+  <rect x="282" y="268" width="236" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="310" y="304" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">Modo claro / oscuro</text>
+  <rect x="310" y="326" width="180" height="38" rx="19" fill="#ffffff10" stroke="#ffffff1a"/>
+  <circle cx="334" cy="345" r="13" fill="url(#red-amui)"/>
+  <rect x="360" y="339" width="50" height="6" rx="3" fill="#ffffff26"/>
+  <rect x="420" y="339" width="50" height="6" rx="3" fill="#ffffff14"/>
+  <text x="310" y="390" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="12">Variables CSS · localStorage</text>
+
+  <rect x="532" y="268" width="236" height="150" rx="10" fill="#1a1a1a" stroke="#ffffff1a"/>
+  <text x="560" y="304" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="13" font-weight="700">Sin dependencias</text>
+  <text x="560" y="334" fill="#a0a0a0" font-family="Montserrat,Arial,sans-serif" font-size="12">HTML · CSS · JS propio</text>
+  <rect x="560" y="356" width="74" height="30" rx="6" fill="url(#red-amui)" opacity=".18" stroke="#e31837" stroke-opacity=".45"/>
+  <text x="576" y="375" fill="#ff4d6d" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700">amdev</text>
+</svg>

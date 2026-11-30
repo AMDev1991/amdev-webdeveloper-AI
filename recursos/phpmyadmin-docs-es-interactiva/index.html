@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Documentación interactiva de phpMyAdmin en español: navegación, búsqueda, notas, progreso y cuestionarios.">
+  <meta name="theme-color" content="#050505">
+  <title>Documentación interactiva de phpMyAdmin · Español</title>
+  <link rel="icon" href="../../assets/ico.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- AMUI: tokens y componentes base de amdev. No se modifica el framework. -->
+  <link rel="stylesheet" href="amui.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../index.html" aria-label="amdev">
+        <picture>
+          <source srcset="../../assets/ico.webp" type="image/webp">
+          <img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="34" height="34">
+        </picture>
+        <span>amde<span>v</span></span>
+      </a>
+
+      <nav id="nav-menu" class="nav-links" aria-label="Navegación principal">
+        <ul>
+          <li><a href="../../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+          <li><a href="../../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+          <li><a href="../../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+          <li><a href="../../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+          <li><a href="../index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+          <li><a href="../../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+        <button class="menu-toggle btn btn-ghost btn-sm" type="button" aria-controls="nav-menu" aria-expanded="false">
+          <span aria-hidden="true">☰</span>
+          <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <header class="topbar">
+      <button id="menuBtn" class="icon-btn" aria-label="Abrir menú" title="Menú">☰</button>
+      <a class="brand" href="#/" aria-label="Ir al inicio">
+        <span class="brand-mark">p</span>
+        <span class="brand-text">
+          <strong>phpMyAdmin</strong>
+          <small>Documentación interactiva · Español</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button id="searchBtn" class="top-btn" title="Buscar en toda la documentación (/)">
+          <span class="ico">⌕</span><span class="lbl">Buscar</span><kbd>/</kbd>
+        </button>
+        <button id="quizTopBtn" class="top-btn" title="Pon a prueba tus conocimientos">
+          <span class="ico">✦</span><span class="lbl">Quiz</span>
+        </button>
+        <button id="themeBtn" class="icon-btn" title="Cambiar tema" aria-label="Cambiar tema">🌙</button>
+        <button id="helpBtn" class="icon-btn" title="Atajos de teclado (?)" aria-label="Ayuda">?</button>
+      </div>
+      <div class="read-progress" title="Progreso de lectura"><div id="progressBar"></div></div>
+    </header>
+
+    <div class="layout">
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-head">
+          <span>Contenidos</span>
+          <button id="sidebarClose" class="icon-btn" aria-label="Cerrar menú">×</button>
+        </div>
+        <div class="nav-filter-wrap">
+          <input id="navFilter" type="search" placeholder="Filtrar capítulos…" autocomplete="off" aria-label="Filtrar capítulos">
+        </div>
+        <nav id="navTree" class="nav-tree" aria-label="Capítulos"></nav>
+        <div class="sidebar-foot">
+          <div class="foot-progress"><div id="footProgressBar"></div></div>
+          <small id="progressText">0 de 0 capítulos leídos</small>
+          <button id="resetBtn" class="link-btn" title="Borrar progreso y notas guardadas">Reiniciar progreso</button>
+        </div>
+      </aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <main id="main" class="content" tabindex="-1"></main>
+
+      <aside id="tocPanel" class="toc-panel">
+        <div class="toc-title">En esta página</div>
+        <nav id="toc" class="toc-list" aria-label="Índice de la página"></nav>
+        <button id="tocTop" class="link-btn" title="Volver arriba">↑ Volver arriba</button>
+      </aside>
+    </div>
+  </div>
+
+  <div id="searchModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="searchModal"></div>
+    <div class="modal-box search-box" role="dialog" aria-modal="true" aria-label="Buscar en la documentación">
+      <div class="search-input-row">
+        <span class="ico">⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar en toda la documentación…" autocomplete="off">
+        <button class="icon-btn" data-close="searchModal" aria-label="Cerrar">×</button>
+      </div>
+      <div id="searchHint" class="search-hint">Escribe al menos 2 caracteres. Prueba con «cookie», «backup», «permisos» o «Docker».</div>
+      <div id="searchResults" class="search-results"></div>
+      <div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navegar</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Esc</kbd> cerrar</span></div>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="helpModal"></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Atajos de teclado">
+      <div class="modal-head"><h2>Atajos de teclado</h2><button class="icon-btn" data-close="helpModal" aria-label="Cerrar">×</button></div>
+      <div class="shortcuts">
+        <div><kbd>/</kbd><span>Abrir búsqueda global</span></div>
+        <div><kbd>Esc</kbd><span>Cerrar ventanas / menú</span></div>
+        <div><kbd>←</kbd><span>Capítulo anterior</span></div>
+        <div><kbd>→</kbd><span>Capítulo siguiente</span></div>
+        <div><kbd>h</kbd><span>Ir al inicio</span></div>
+        <div><kbd>?</kbd><span>Mostrar esta ayuda</span></div>
+        <div><kbd>n</kbd><span>Abrir mis notas de la página</span></div>
+      </div>
+      <p class="modal-note">Los atajos no se activan mientras escribas en un campo de texto.</p>
+    </div>
+  </div>
+
+  <div id="quizModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="quizModal"></div>
+    <div class="modal-box quiz-box" role="dialog" aria-modal="true" aria-label="Cuestionario">
+      <div class="modal-head"><h2>Cuestionario rápido</h2><button class="icon-btn" data-close="quizModal" aria-label="Cerrar">×</button></div>
+      <div id="quizBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-avatar-container">
+        <picture>
+          <source srcset="../../assets/ico.webp" type="image/webp">
+          <img src="../../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="64" height="64" loading="lazy">
+        </picture>
+      </div>
+      <div class="footer-brand">amde<span>v</span></div>
+      <p class="muted" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+      <p class="copyright" data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+        &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+      </p>
+      <p class="copyright small">Documentación oficial de phpMyAdmin · <a href="https://docs.phpmyadmin.net/es/latest/" target="_blank" rel="noopener">fuente original</a></p>
+    </div>
+  </footer>
+
+  <script src="../../assets/site.js"></script>
+  <script src="docs-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plantilla Pro de panel interno hecha con AMUI.">
+  <title>Panel · AMUI Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+  <link rel="stylesheet" href="../amui-data.css">
+  <link rel="stylesheet" href="../amui-interactive.css">
+  <link rel="stylesheet" href="../amui-store.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">p<span>n</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación principal">
+        <a href="#resumen" aria-current="page">Resumen</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#informes">Informes</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-primary btn-sm pro-btn" type="button" data-am-command-open="#panel-command">Buscar… <kbd>⌘K</kbd></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="section" id="resumen">
+      <div class="section-title"><h2>Buenos días, <span>Ana</span></h2></div>
+      <p class="section-intro">Aquí tienes el estado del equipo hoy, 30 de noviembre.</p>
+
+      <div class="chart-grid">
+        <div class="stat pro-card"><strong>14</strong><span>Proyectos activos</span></div>
+        <div class="stat pro-card"><strong>87%</strong><span>Entregas a tiempo</span></div>
+        <div class="stat pro-card"><strong>6</strong><span>Personas conectadas</span></div>
+        <div class="stat pro-card"><strong>3</strong><span>Avisos pendientes</span></div>
+      </div>
+
+      <div class="chart-grid mt-6">
+        <div class="chart-card pro-card">
+          <h3>Carga por área</h3>
+          <div class="bar-chart">
+            <div class="bar-row"><span class="bar-label">Web</span><span class="bar-track"><span class="bar-fill" style="--value:64%"></span></span><span class="bar-value">64%</span></div>
+            <div class="bar-row"><span class="bar-label">Datos</span><span class="bar-track"><span class="bar-fill" style="--value:81%"></span></span><span class="bar-value">81%</span></div>
+            <div class="bar-row"><span class="bar-label">Soporte</span><span class="bar-track"><span class="bar-fill" style="--value:43%"></span></span><span class="bar-value">43%</span></div>
+          </div>
+        </div>
+        <div class="chart-card pro-card">
+          <h3>Avance global</h3>
+          <div class="donut" style="--pct:74"><div class="donut-content"><span class="donut-value">74%</span><span class="donut-label">Completado</span></div></div>
+        </div>
+        <div class="chart-card pro-card">
+          <h3>Actividad reciente</h3>
+          <ol class="route">
+            <li class="route-step done"><span class="route-dot">✓</span><div><strong>wdevAI v2 publicado</strong><small>Hace 2 horas</small></div></li>
+            <li class="route-step active"><span class="route-dot">2</span><div><strong>Revisión de GASO</strong><small>Hoy, 16:00</small></div></li>
+            <li class="route-step"><span class="route-dot">3</span><div><strong>Entrega finora</strong><small>15 de diciembre</small></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proyectos">
+      <div class="section-title"><h2>Proyectos <span>recientes</span></h2></div>
+      <div class="data-table pro-card" data-am-table>
+        <div class="data-table-head">
+          <input class="input pro-input" type="search" data-am-table-search placeholder="Filtrar proyectos…" aria-label="Filtrar proyectos">
+          <span class="badge" data-am-table-count>5/5 filas</span>
+          <button class="btn btn-outline btn-sm" type="button" data-am-toast="Nuevo proyecto creado">+ Nuevo</button>
+        </div>
+        <div class="table-wrap" style="border:0;border-radius:0">
+          <table class="table pro-table">
+            <thead><tr>
+              <th><button type="button" data-am-table-sort="0">Proyecto ↕</button></th>
+              <th><button type="button" data-am-table-sort="1">Responsable ↕</button></th>
+              <th><button type="button" data-am-table-sort="2">Estado ↕</button></th>
+            </tr></thead>
+            <tbody>
+              <tr><td>wdevAI</td><td>Ana M.</td><td><span class="badge badge-accent">Activo</span></td></tr>
+              <tr><td>GASO</td><td>Carlos N.</td><td><span class="badge badge-accent">Activo</span></td></tr>
+              <tr><td>finora</td><td>Gabriela A.</td><td><span class="badge">Revisión</span></td></tr>
+              <tr><td>amframe</td><td>Lucía R.</td><td><span class="badge">Cerrado</span></td></tr>
+              <tr><td>AMDEV</td><td>Ana M.</td><td><span class="badge">Cerrado</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="section-title"><h2>Equipo <span>conectado</span></h2></div>
+      <div class="chart-grid">
+        <div class="chart-card pro-card"><div class="avatar-stack"><span class="avatar">AM<span class="avatar-status" aria-hidden="true"></span></span><span class="avatar">WD<span class="avatar-status" aria-hidden="true"></span></span><span class="avatar">GA<span class="avatar-status" aria-hidden="true"></span></span><span class="avatar is-muted">+3</span></div><p class="small muted mt-4">6 personas disponibles</p></div>
+        <div class="chart-card pro-card"><h3>Tarea de la semana</h3><div class="check-list" data-am-checklist><label class="list-check"><input type="checkbox" checked> Revisar wdevAI</label><label class="list-check"><input type="checkbox"> Preparar GASO</label><label class="list-check"><input type="checkbox"> Cerrar facturas</label></div><span class="small muted mt-4" data-am-check-count></span></div>
+      </div>
+    </section>
+
+    <section class="section" id="informes">
+      <div class="section-title"><h3>Último <span>informe</span></h3></div>
+      <div class="callout pro-card"><strong>Resumen de noviembre</strong><p>14 entregas, 2 incidencias resueltas y un 8% más de velocidad media.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Panel interno · Plantilla Pro de AMUI</p>
+      <p><a href="index.html">Más plantillas</a></p>
+    </div>
+  </footer>
+
+  <div class="command-overlay" id="panel-command" data-am-command>
+    <div class="command" role="dialog" aria-modal="true" aria-label="Buscar en el panel">
+      <input class="command-input" data-am-command-input type="search" placeholder="Buscar proyecto, persona o informe…">
+      <div class="command-list">
+        <button class="command-item" type="button" data-am-command-item>wdevAI <kbd>W</kbd></button>
+        <button class="command-item" type="button" data-am-command-item>GASO <kbd>G</kbd></button>
+        <button class="command-item" type="button" data-am-command-item>Informe de noviembre <kbd>I</kbd></button>
+        <p class="command-empty" hidden>Sin resultados</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

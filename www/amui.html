@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AMUI by amdev: framework CSS sin npm ni build. Tokens, componentes, layout y 35 interactivos. Packs Pro desde USD 3.">
+  <meta name="theme-color" content="#050505">
+  <title>AMUI by amdev — El framework CSS de la suite amdev</title>
+  <link rel="canonical" href="https://amdev1991.github.io/amdev-webdeveloper-AI/www/amui.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AMUI by amdev">
+  <meta property="og:title" content="AMUI by amdev — Diseña con el estilo amdev sin build">
+  <meta property="og:description" content="Un solo CSS, tokens propios, componentes listos y 35 elementos interactivos. Con licencias Pro de pago único.">
+  <meta property="og:url" content="https://amdev1991.github.io/amdev-webdeveloper-AI/www/amui.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="amui/amui.css">
+  <link rel="stylesheet" href="amui/amui-components.css">
+  <link rel="stylesheet" href="amui/amui-data.css">
+  <link rel="stylesheet" href="amui/amui-interactive.css">
+  <link rel="stylesheet" href="amui/amui-store.css">
+
+  <style>
+    .mock-token { display: grid; gap: .4rem; padding: var(--am-4); border: 1px solid var(--am-border); border-radius: var(--am-radius); background: var(--am-bg); }
+    .mock-token code { color: var(--am-accent-2); }
+    .swatches { display: flex; gap: var(--am-2); }
+    .swatches i { width: 2.25rem; height: 2.25rem; border-radius: var(--am-radius-sm); border: 1px solid var(--am-border); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Volver al portal GASO">am<span>ui</span> <small class="muted">by amdev</small></a>
+
+      <nav class="nav-links" id="menu" aria-label="Navegación de portales">
+        <a href="index.html">GASO</a>
+        <a href="wdevai.html">wdevAI</a>
+        <a href="finora.html">Finora</a>
+        <a href="#inicio" aria-current="page">AMUI</a>
+        <a href="amui/index.html">Abrir guía</a>
+        <span>Modelo de negocio (privado)</span>
+        <a href="../suit/index.html">Presentaciones</a>
+        <a href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="promo-ticker" aria-label="Novedades de AMUI">
+    <span class="promo-ticker-label">Nuevo</span>
+    <div class="promo-ticker-viewport">
+      <div class="promo-ticker-track">
+        <span class="promo-ticker-item"><strong>35 interactivos</strong> sin dependencias → <a href="#caracteristicas">ver detalle</a></span>
+        <span class="promo-ticker-item"><strong>Enterprise Pro</strong> · 60 elementos por USD 25 → <a href="#precios">ver packs</a></span>
+        <span class="promo-ticker-item"><strong>wdevAI</strong> ya incluye AMUI en sus plantillas → <a href="wdevai.html">ver portal</a></span>
+        <span class="promo-ticker-item"><strong>Modo claro y oscuro</strong> con un botón → <a href="amui/index.html">probar guía</a></span>
+        <span class="promo-ticker-item"><strong>35 interactivos</strong> sin dependencias → <a href="#caracteristicas">ver detalle</a></span>
+        <span class="promo-ticker-item"><strong>Enterprise Pro</strong> · 60 elementos por USD 25 → <a href="#precios">ver packs</a></span>
+        <span class="promo-ticker-item"><strong>wdevAI</strong> ya incluye AMUI en sus plantillas → <a href="wdevai.html">ver portal</a></span>
+        <span class="promo-ticker-item"><strong>Modo claro y oscuro</strong> con un botón → <a href="amui/index.html">probar guía</a></span>
+      </div>
+    </div>
+    <button class="btn-close promo-ticker-close" type="button" data-am-promo-close aria-label="Cerrar anuncio"></button>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">CSS · componentes · interactivo · sin npm</span>
+          <h1>El estilo <span>amdev</span>, en un archivo CSS</h1>
+          <p class="hero-lead">
+            AMUI es el framework que da identidad a toda la suite: tokens negros y rojos, tipografía Montserrat,
+            componentes consistentes y interactividad real sin build. Enlazas, usas y publicas.
+          </p>
+          <p class="small muted">
+            Guía pública gratuita. Packs <strong>Pro de pago único</strong> desde <strong>USD 3</strong>,
+            con plantillas, ejemplos y módulos ampliados.
+          </p>
+          <div class="cluster">
+            <a class="btn btn-primary btn-lg" href="amui/index.html">Abrir guía AMUI ↗</a>
+            <a class="btn btn-outline btn-lg" href="amui/plantilla.html">Ver plantilla ↗</a>
+            <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones ↗</a>
+          </div>
+        </div>
+        <div class="mock-token" aria-hidden="true">
+          <span class="mock-bar"><i></i><i></i><i></i><em>amui.css · tokens</em></span>
+          <code>:root { --am-bg: #050505; --am-accent: #e31837; }</code>
+          <div class="swatches">
+            <i style="background:#050505"></i><i style="background:#121212"></i>
+            <i style="background:#e31837"></i><i style="background:#ff4d6d"></i>
+          </div>
+          <div class="grid grid-2">
+            <div class="stat"><strong>5</strong><span>hojas base</span></div>
+            <div class="stat"><strong>35</strong><span>interactivos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="caracteristicas">
+      <div class="container">
+        <div class="section-title"><h2>Qué trae <span>AMUI</span></h2></div>
+        <p class="section-intro">Cinco hojas CSS con @layer, un JS pequeño para tema, menú, reveal y floating, y módulos Pro opcionales.</p>
+        <div class="grid grid-3">
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🎨</div><h3 class="card-title">Tokens propios</h3><p class="card-text">Color, tipografía, radios, sombras y espaciado centralizados en <code>--am-*</code>.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🧱</div><h3 class="card-title">Componentes</h3><p class="card-text">Botones, tarjetas, badges, callouts, tablas, progress, code-block y navegación.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📐</div><h3 class="card-title">Layout listo</h3><p class="card-text"><code>container</code>, <code>grid</code>, <code>stack</code>, <code>cluster</code>, <code>hero-grid</code> y <code>section</code>.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">📊</div><h3 class="card-title">Datos</h3><p class="card-text">Barras, gráficos y tablas con el mismo lenguaje visual.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">⚡</div><h3 class="card-title">35 interactivos</h3><p class="card-text">Acordeones, pestañas, modales, tooltips, carruseles y más. Sin librerías externas.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🛒</div><h3 class="card-title">Tienda estática</h3><p class="card-text">Packs Pro, carrito en localStorage e instrucciones de pago documentadas.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🌗</div><h3 class="card-title">Claro y oscuro</h3><p class="card-text">Un botón con <code>data-am-theme</code> cambia todo el tema y recuerda la preferencia.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">♿</div><h3 class="card-title">Accesible</h3><p class="card-text">Skip link, foco visible, ARIA en menú, progress y controles interactivos.</p></div></article>
+          <article class="card" data-am-reveal><div class="card-body"><div class="card-icon">🧩</div><h3 class="card-title">Hecho para la suite</h3><p class="card-text">GASO, wdevAI y Finora comparten este sistema. Una sola identidad en todos los portales.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="empezar">
+      <div class="container">
+        <div class="section-title"><h2>Empieza en <span>30 segundos</span></h2></div>
+        <div class="grid grid-2">
+          <div class="code-block"><pre>&lt;link rel="stylesheet" href="amui/amui.css"&gt;
+&lt;link rel="stylesheet" href="amui/amui-components.css"&gt;
+&lt;link rel="stylesheet" href="amui/amui-interactive.css"&gt;
+&lt;script src="amui/amui.js"&gt;&lt;/script&gt;</pre></div>
+          <div class="stack">
+            <div class="callout callout-info"><strong>1 · Enlaza</strong><p>Copia la carpeta <code>amui/</code> junto a tu HTML.</p></div>
+            <div class="callout callout-info"><strong>2 · Usa clases</strong><p><code>btn btn-primary</code>, <code>card</code>, <code>grid grid-3</code>, <code>section</code>.</p></div>
+            <div class="callout callout-info"><strong>3 · Publica</strong><p>Sin npm, sin build y sin CDN en ejecución.</p></div>
+          </div>
+        </div>
+        <div class="cluster mt-6">
+          <a class="btn btn-primary" href="amui/index.html">Leer documentación ↗</a>
+          <a class="btn btn-outline" href="amui/plantilla.html">Descargar plantilla ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-title"><h2>Packs <span>Pro</span></h2></div>
+        <p class="section-intro">Pago único por pack. La guía pública y los archivos base siguen siendo gratuitos.</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="price-name">Base</span>
+            <div class="price-amount"><strong>0</strong><span>USD</span></div>
+            <p>Documentación, tokens y componentes esenciales.</p>
+            <ul class="pack-list">
+              <li>Guía y plantilla pública</li>
+              <li>5 hojas CSS base</li>
+              <li>AMUI JS</li>
+              <li>Actualizaciones de la guía</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="amui/index.html">Usar gratis ↗</a>
+          </article>
+
+          <article class="price-card is-featured">
+            <span class="price-card-flag">Más usado</span>
+            <span class="price-name">Starter Pro</span>
+            <div class="price-amount"><strong>3</strong><span>USD</span></div>
+            <p>10 elementos Pro para proyectos personales.</p>
+            <ul class="pack-list">
+              <li>10 elementos Pro</li>
+              <li>Plantillas de ejemplo</li>
+              <li>Actualizaciones 6 meses</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="mailto:alexmmesa2008@gmail.com?subject=AMUI%20Starter%20Pro">Comprar Starter</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-name">Studio Pro</span>
+            <div class="price-amount"><strong>10</strong><span>USD</span></div>
+            <p>29 elementos Pro para estudios y equipos pequeños.</p>
+            <ul class="pack-list">
+              <li>29 elementos Pro</li>
+              <li>Plantillas y ejemplos</li>
+              <li>Actualizaciones 12 meses</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="mailto:alexmmesa2008@gmail.com?subject=AMUI%20Studio%20Pro">Comprar Studio</a>
+          </article>
+
+          <article class="price-card">
+            <span class="price-name">Enterprise Pro</span>
+            <div class="price-amount"><strong>25</strong><span>USD</span></div>
+            <p>60 elementos Pro para productos y clientes.</p>
+            <ul class="pack-list">
+              <li>60 elementos Pro</li>
+              <li>Uso en proyectos de cliente</li>
+              <li>Actualizaciones 12 meses</li>
+              <li>Soporte prioritario</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="mailto:alexmmesa2008@gmail.com?subject=AMUI%20Enterprise%20Pro">Comprar Enterprise</a>
+          </article>
+        </div>
+        <div class="grid grid-2 mt-6">
+          <div class="callout"><strong>Formas de pago</strong><p>Remesa o USDT. Las instrucciones están en <a href="amui/PAGOS.md">PAGOS.md</a>. Tras el pago se entrega el ZIP privado con los módulos Pro.</p></div>
+          <div class="callout callout-warn"><strong>Licencia</strong><p>Consulta términos y atribución en <a href="amui/legal/LICENCIA.md">LICENCIA.md</a> y condiciones en <a href="amui/legal/TERMINOS.md">TERMINOS.md</a>. Los packs Pro se entregan a la dirección declarada al comprar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="acceso">
+      <div class="container">
+        <div class="section-title"><h2>Ruta de <span>acceso</span></h2></div>
+        <ol class="route">
+          <li class="route-step done"><span class="route-dot">1</span><div><strong>Leer la guía</strong><small>Gratis y pública</small></div></li>
+          <li class="route-step active"><span class="route-dot">2</span><div><strong>Probar plantilla</strong><small>Cópiala y pégala</small></div></li>
+          <li class="route-step"><span class="route-dot">3</span><div><strong>Elegir pack</strong><small>Base o Pro de pago único</small></div></li>
+          <li class="route-step"><span class="route-dot">4</span><div><strong>Publicar</strong><small>Con wdevAI o tu servidor</small></div></li>
+        </ol>
+        <div class="cluster mt-6">
+          <a class="btn btn-primary" href="amui/index.html">Abrir guía ↗</a>
+          <a class="btn btn-outline" href="wdevai.html">Construir con wdevAI</a>
+          <a class="btn btn-ghost" href="../suit/index.html">Ver presentaciones</a>
+          <a class="btn btn-ghost" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portales">
+      <div class="container">
+        <div class="section-title"><h2>El ecosistema <span>amdev</span></h2></div>
+        <div class="grid grid-4">
+          <a class="card" href="index.html"><div class="card-body"><span class="badge">Flotas</span><h3 class="card-title">GASO</h3><p class="card-text">Combustible bajo control.</p></div></a>
+          <a class="card" href="wdevai.html"><div class="card-body"><span class="badge">IDE</span><h3 class="card-title">wdevAI</h3><p class="card-text">Construye con IA.</p></div></a>
+          <a class="card" href="finora.html"><div class="card-body"><span class="badge">Offline-first</span><h3 class="card-title">Finora</h3><p class="card-text">Finanzas para MIPYMES.</p></div></a>
+          <a class="card" href="amui.html"><div class="card-body"><span class="badge badge-accent">Estás aquí</span><h3 class="card-title">AMUI</h3><p class="card-text">Componentes sin build.</p></div></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="stack">
+        <p><strong>AMUI by amdev</strong> — El framework CSS de la suite amdev.</p>
+        <p class="small muted">Desarrollado por <strong>Alejandro Moreno Mesa (amdev)</strong> · <a href="tel:+5354601850">+5354601850</a> · <a href="mailto:alexmmesa2008@gmail.com">alexmmesa2008@gmail.com</a></p>
+      </div>
+      <div class="cluster">
+        <a class="btn btn-ghost btn-sm" href="../index.html">Web amdev</a>
+        <a class="btn btn-ghost btn-sm" href="../suit/index.html">Presentaciones</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/AMDev1991" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="amui/amui.js"></script>
+  <script src="amui/amui-store.js"></script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Presentación de la suite de productos de amdev: AMUI, wdevAI, Finora y GASO.">
+<meta name="theme-color" content="#050505">
+<title>amdev · Suite de producto</title>
+<style>
+/* ============================================================
+   amdev · presentación de suite
+   Archivo único: sin fuentes, imágenes ni scripts externos.
+   ============================================================ */
+:root{
+  --bg:#050505;
+  --surface:#0d0d0f;
+  --surface-2:#151518;
+  --fg:#ffffff;
+  --muted:#a0a0a0;
+  --dim:#6e6e75;
+  --red:#e31837;
+  --red-2:#ff4d6d;
+  --green:#22c55e;
+  --border:rgba(255,255,255,.11);
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:Montserrat,"Segoe UI",system-ui,-apple-system,sans-serif;
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 480px at 88% -12%,rgba(227,24,55,.13),transparent 62%),
+    radial-gradient(700px 420px at -8% 105%,rgba(227,24,55,.07),transparent 60%);
+}
+button{font:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red-2);outline-offset:3px}
+
+/* ---------- CHROME ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:30; height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:0 clamp(16px,4vw,44px);
+  background:linear-gradient(180deg,rgba(5,5,5,.96),rgba(5,5,5,.64));
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.5px;font-size:1rem}
+.brand-mark{
+  width:26px;height:26px;display:grid;place-items:center;border-radius:6px;
+  background:var(--red);color:#fff;font-size:.78rem;font-weight:900;
+  box-shadow:0 0 22px rgba(227,24,55,.35);
+}
+.brand span.sub{color:var(--dim);font-weight:600;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  min-width:34px;height:34px;padding:0 10px;border-radius:7px;
+  border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  font-size:.68rem;font-weight:800;letter-spacing:.06em;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.icon-btn:hover{color:#fff;border-color:rgba(227,24,55,.65);background:rgba(227,24,55,.1)}
+.icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#lang-btn{color:var(--red-2);border-color:rgba(227,24,55,.4)}
+
+.footer{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;height:58px;
+  display:flex;align-items:center;gap:14px;
+  padding:0 clamp(16px,4vw,44px);
+  background:linear-gradient(0deg,rgba(5,5,5,.97),rgba(5,5,5,.62));
+  border-top:1px solid var(--border);backdrop-filter:blur(10px);
+}
+.progress-track{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.07)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red-2));transition:width .3s ease}
+.nav-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center;
+  transition:border-color .15s,background .15s;
+}
+.nav-btn:hover{border-color:var(--red);background:rgba(227,24,55,.13)}
+.nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dots{display:flex;align-items:center;gap:6px;flex:1;justify-content:center}
+.dot{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#34343a;cursor:pointer;transition:background .2s,width .2s}
+.dot:hover{background:var(--muted)}
+.dot.active{width:22px;border-radius:5px;background:var(--red)}
+.counter{font-family:var(--mono);font-size:.68rem;color:var(--muted);white-space:nowrap}
+.counter strong{color:#fff}
+.hint{font-size:.62rem;color:var(--dim);white-space:nowrap}
+
+/* ---------- DECK ---------- */
+.deck{position:relative;z-index:1;width:100%;height:100vh;height:100dvh;overflow:hidden}
+.slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  padding:78px clamp(20px,6vw,84px) 74px;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);
+  transition:opacity .3s ease,transform .3s ease,visibility .3s;
+  overflow-y:auto;scrollbar-width:thin;scrollbar-color:#333 transparent;
+}
+.slide.active{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+
+/* ---------- TYPOGRAPHY ---------- */
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--red-2);font-weight:700;
+}
+.kicker::before{content:"";width:20px;height:1px;background:var(--red)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.4rem,6vw,5.2rem);line-height:1.03;letter-spacing:-.055em;font-weight:900;margin-bottom:20px}
+h2{font-size:clamp(1.8rem,4.2vw,3.2rem);line-height:1.08;letter-spacing:-.04em;font-weight:900;margin-bottom:14px}
+h3{font-size:.98rem;line-height:1.25;font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+p{color:var(--muted);line-height:1.65;font-size:clamp(.86rem,1.15vw,1rem)}
+.hl{color:var(--red-2)}
+.lead{max-width:720px;font-size:clamp(.95rem,1.5vw,1.15rem);color:#c9c9cf}
+.small{font-size:.74rem;color:var(--dim);line-height:1.55}
+.mono{font-family:var(--mono)}
+.green{color:var(--green)}
+.red{color:var(--red-2)}
+
+/* ---------- COMPONENTS ---------- */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pill{
+  padding:7px 12px;border:1px solid var(--border);border-radius:999px;
+  font-family:var(--mono);font-size:.63rem;letter-spacing:.05em;color:#c9c9cf;background:rgba(255,255,255,.025);
+}
+.pill.on{border-color:rgba(227,24,55,.5);color:var(--red-2);background:rgba(227,24,55,.09)}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,5vw,68px);align-items:center}
+.card{
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);border-radius:12px;padding:18px;
+}
+.card.accent{border-color:rgba(227,24,55,.4);background:linear-gradient(160deg,rgba(227,24,55,.12),var(--surface))}
+.card-num{font-family:var(--mono);font-size:.64rem;color:var(--red-2);letter-spacing:.1em;margin-bottom:10px}
+.card p{font-size:.79rem;margin-bottom:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red-2);border:1px solid rgba(227,24,55,.35);border-radius:4px;padding:3px 6px;margin-bottom:10px}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.checks li{position:relative;padding-left:20px;color:#c9c9cf;font-size:.81rem;line-height:1.5}
+.checks li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.checks li.done::before{background:var(--green)}
+
+.stat-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{flex:1 1 130px;border-left:2px solid var(--red);padding-left:14px}
+.stat b{display:block;font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.05em;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:.69rem;color:var(--dim);line-height:1.4}
+
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45}
+th{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td:first-child{color:#fff;font-weight:700}
+
+/* ---------- MOCK WINDOWS ---------- */
+.mock{
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  background:#0a0a0c;box-shadow:0 24px 70px rgba(0,0,0,.55);
+  font-size:.72rem;
+}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.mock-bar i{width:8px;height:8px;border-radius:50%;background:#3a3a40;display:block}
+.mock-bar i:first-child{background:var(--red)}
+.mock-bar em{font-style:normal;font-family:var(--mono);font-size:.6rem;color:var(--dim);margin-left:8px}
+.mock-body{padding:14px}
+.code{font-family:var(--mono);font-size:.68rem;line-height:1.85;color:#c9c9cf;white-space:pre-wrap}
+.code .k{color:var(--red-2)}
+.code .s{color:#8ddb9a}
+.code .c{color:#5f6068}
+.code .f{color:#e5c07b}
+
+.ui-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:8px 13px;border-radius:7px;font-size:.69rem;font-weight:800;
+  border:1px solid var(--border);background:var(--surface-2);color:#fff;
+}
+.btn.primary{background:var(--red);border-color:var(--red)}
+.btn.ghost{background:transparent}
+.badge{font-family:var(--mono);font-size:.58rem;padding:4px 7px;border-radius:4px;background:rgba(227,24,55,.14);color:var(--red-2);border:1px solid rgba(227,24,55,.3)}
+.badge.ok{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.3);color:var(--green)}
+.bar{height:6px;border-radius:99px;background:#222228;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--red-2));border-radius:99px}
+.bar.green i{background:var(--green)}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.7rem}
+.kv span{color:var(--dim)}
+.kv b{font-family:var(--mono);font-weight:600}
+.mock-table{width:100%;font-family:var(--mono);font-size:.62rem;border-collapse:collapse}
+.mock-table td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--muted)}
+.mock-table td:last-child{text-align:right;color:#fff}
+
+.cover-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid var(--border);font-size:.72rem;color:var(--dim)}
+.cover-meta b{display:block;color:#fff;font-size:.82rem;margin-bottom:3px}
+
+/* ---------- HELP ---------- */
+.help{
+  position:fixed;inset:0;z-index:50;display:none;place-items:center;
+  background:rgba(0,0,0,.82);backdrop-filter:blur(6px);padding:20px;
+}
+.help.open{display:grid}
+.help-card{max-width:520px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.help-card h3{font-size:1.1rem;margin-bottom:14px}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:.75rem;color:var(--muted)}
+kbd{font-family:var(--mono);font-size:.65rem;background:var(--surface-2);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:2px 6px;color:#fff}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr;gap:22px}
+  .split .mock{max-width:620px}
+  .slide{padding:76px 20px 70px;justify-content:flex-start}
+  .hint{display:none}
+  .brand span.sub{display:none}
+}
+@media (max-width:560px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .topbar{height:56px}
+  .footer{height:52px}
+  .slide{padding:70px 16px 64px}
+  .icon-btn span.txt{display:none}
+  .dots{gap:4px}
+  .dot{width:6px;height:6px}
+  .dot.active{width:14px}
+  .help-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+@media print{
+  @page{size:landscape;margin:12mm}
+  body{overflow:visible;background:#fff;color:#111}
+  body::before,.topbar,.footer,.help{display:none!important}
+  .deck{height:auto;overflow:visible}
+  .slide{position:relative;inset:auto;display:flex!important;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;min-height:170mm;padding:10mm}
+  .card,.mock{background:#f6f6f7;border-color:#ccc;box-shadow:none}
+  h1,h2,h3,.hl,.card p,p,.kicker,.small{color:#111}
+  .badge,.pill{border-color:#bbb;color:#333}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#s1" aria-label="amdev">
+    <span class="brand-mark">a</span>
+    <span>amdev</span>
+    <span class="sub" data-es="Suite de producto" data-en="Product suite">Suite de producto</span>
+  </a>
+  <div class="top-actions">
+    <button class="icon-btn" id="lang-btn" type="button" title="Cambiar idioma / Switch language" aria-label="Cambiar idioma">EN</button>
+    <button class="icon-btn" id="full-btn" type="button" title="Pantalla completa" aria-label="Pantalla completa">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+    <button class="icon-btn" id="print-btn" type="button" title="Imprimir / PDF" aria-label="Imprimir">
+      <svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M6 15h12v6H6z"/></svg>
+    </button>
+    <button class="icon-btn" id="help-btn" type="button" title="Ayuda" aria-label="Ayuda">?</button>
+  </div>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- 01 · PORTADA -->
+  <section class="slide active" id="s1">
+    <div class="wrap">
+      <p class="kicker" data-es="amdev · Alex M. Mesa" data-en="amdev · Alex M. Mesa">amdev · Alex M. Mesa</p>
+      <h1><span data-es="Herramientas que" data-en="Tools that">Herramientas que</span><br><span class="hl" data-es="se usan de verdad" data-en="actually get used">se usan de verdad</span></h1>
+      <p class="lead" data-es="Cuatro productos propios, una misma idea: quitar fricción al trabajo digital. Diseño, código, operación y control con identidad amdev."
+         data-en="Four products of our own, one idea: remove friction from digital work. Design, code, operations and control with the amdev identity.">
+        Cuatro productos propios, una misma idea: quitar fricción al trabajo digital. Diseño, código, operación y control con identidad amdev.
+      </p>
+      <div class="pills">
+        <span class="pill on">AMUI</span><span class="pill on">wdevAI</span><span class="pill on">Finora</span><span class="pill on">GASO</span>
+      </div>
+      <div class="cover-meta">
+        <div><b data-es="Enfoque" data-en="Focus">Enfoque</b><span data-es="Producto propio · sin dependencias innecesarias" data-en="Own product · no needless dependencies">Producto propio · sin dependencias innecesarias</span></div>
+        <div><b data-es="Entrega" data-en="Delivery">Entrega</b><span data-es="HTML estático · sin build cuando es posible" data-en="Static HTML · no build when possible">HTML estático · sin build cuando es posible</span></div>
+        <div><b data-es="Contacto" data-en="Contact">Contacto</b><span>alexmmesa2008@gmail.com · +53 5460 1850</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · MAPA DE SUITE -->
+  <section class="slide" id="s2">
+    <div class="wrap">
+      <p class="kicker" data-es="01 · La suite" data-en="01 · The suite">01 · La suite</p>
+      <h2 data-es="Cuatro productos, un ecosistema" data-en="Four products, one ecosystem">Cuatro productos, un ecosistema</h2>
+      <p class="lead" data-es="Cada pieza resuelve una etapa distinta y puede venderse por separado. Juntas forman un stack completo creado por amdev."
+         data-en="Each piece solves a different stage and can be sold on its own. Together they form a complete stack built by amdev.">
+        Cada pieza resuelve una etapa distinta y puede venderse por separado. Juntas forman un stack completo creado por amdev.
+      </p>
+      <div class="grid g4" style="margin-top:26px">
+        <article class="card accent">
+          <span class="card-num">01 / DESIGN</span><h3>AMUI</h3>
+          <p data-es="El lenguaje visual de amdev convertido en CSS reutilizable, componentes y tienda."
+             data-en="The amdev visual language turned into reusable CSS, components and a store.">El lenguaje visual de amdev convertido en CSS reutilizable, componentes y tienda.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">02 / BUILD</span><h3>wdevAI</h3>
+          <p data-es="IDE web con editor, vista previa en vivo, consola, frameworks locales y asistente IA."
+             data-en="Web IDE with editor, live preview, console, local frameworks and AI assistant.">IDE web con editor, vista previa en vivo, consola, frameworks locales y asistente IA.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">03 / OPERATE</span><h3>Finora</h3>
+          <p data-es="Venta, caja, inventario y finanzas para MIPYMES que trabajan sin internet."
+             data-en="Sales, cash, inventory and finance for small businesses working offline.">Venta, caja, inventario y finanzas para MIPYMES que trabajan sin internet.</p>
+        </article>
+        <article class="card">
+          <span class="card-num">04 / CONTROL</span><h3>GASO</h3>
+          <p data-es="Control multitenant de combustible, flota, cupos, tarjetas y auditoría."
+             data-en="Multi-tenant control of fuel, fleet, quotas, cards and auditing.">Control multitenant de combustible, flota, cupos, tarjetas y auditoría.</p>
+        </article>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>4</b><span data-es="productos propios" data-en="own products">productos propios</span></div>
+        <div class="stat"><b>0</b><span data-es="dependencias críticas en AMUI y wdevAI" data-en="critical dependencies in AMUI and wdevAI">dependencias críticas en AMUI y wdevAI</span></div>
+        <div class="stat"><b>100%</b><span data-es="identidad visual amdev" data-en="amdev visual identity">identidad visual amdev</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · AMUI QUÉ ES -->
+  <section class="slide" id="s3">
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-es="02 · AMUI" data-en="02 · AMUI">02 · AMUI</p>
+        <h2 data-es="El estilo de amdev, en una hoja de CSS" data-en="The amdev style, in one CSS file">El estilo de amdev, en una hoja de CSS</h2>
+        <p data-es="Un framework CSS propio: tokens, botones, tarjetas, formularios y tablas. Añade solo los módulos que necesitas, sin npm ni build."
+           data-en="An in-house CSS framework: tokens, buttons, cards, forms and tables. Add only the modules you need, with no npm or build step.">
+          Un framework CSS propio: tokens, botones, tarjetas, formularios y tablas. Añade solo los módulos que necesitas, sin npm ni build.
+        </p>
+        <div class="stat-row">
+          <div class="stat"><b>35</b><span data-es="interactivos documentados" data-en="documented interactives">interactivos documentados</span></div>
+          <div class="stat"><b>10</b><span data-es="componentes de datos" data-en="data components">componentes de datos</span></div>
+          <div class="stat"><b>2</b><span data-es="temas: oscuro y claro" data-en="themes: dark and light">temas: oscuro y claro</span></div>
+        </div>
+        <ul class="checks">
+          <li data-es="Base + components + data + interactive + lite + store" data-en="Base + components + data + interactive + lite + store">Base + components + data + interactive + lite + store</li>
+          <li data-es="Componentes con datos: gráficos, esquemas, rutas, donuts y SVG inline" data-en="Data components: charts, schemas, routes, donuts and inline SVG">Componentes con datos: gráficos, esquemas, rutas, donuts y SVG inline</li>
+          <li data-es="Uso comercial ilimitado en proyectos propios y de clientes" data-en="Unlimited commercial use in your own and client projects">Uso comercial ilimitado en proyectos propios y de clientes</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><em>AMUI · componentes</em></div>
+        <div class="mock-body">
+          <div class="ui-row" style="margin-bottom:14px">
+            <span class="btn primary" data-es="Botón principal" data-en="Primary button">Botón principal</span>
+            <span class="btn ghost" data-es="Secundario" data-en="Secondary">Secundario</span>
+            <span class="badge">BADGE</span><span class="badge ok">OK</span>
+          </div>
+          <div class="card" style="padding:14px;margin-bottom:14px">
+            <span class="tag" data-es="Tarjeta" data-en="Card">Tarjeta</span>
+            <h3 data-es="Diseño consistente" data-en="Consistent design">Diseño consistente</h3>
+            <p style="font-size:.7rem;margin:0" data-es="Mismos tokens en todos los productos." data-en="The same tokens across every product.">Mismos tokens en todos los productos.</p>
+          </div>
+          <div class="kv"><span>--am-accent</span><b class="red">#e31837</b></div>
+          <div class="kv"><span>--am-bg</span><b>#050505</b></div>
+          <div class="kv"><span>--am-success</span><b class="green">#22c55e</b></div>
+          <div style="margin-top:14px"><div class="bar"><i style="width:78%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · AMUI NEGOCIO -->
+  <section class="slide" id="s4">
+    <div class="wrap">
+      <p class="kicker" data-es="02 · AMUI · modelo" data-en="02 · AMUI · business model">02 · AMUI · modelo</p>
+      <h2 data-es="Gratis para crecer, Pro para escalar" data-en="Free to grow, Pro to scale">Gratis para crecer, Pro para escalar</h2>
+      <p class="lead" data-es="La base y los 35 interactivos atraen tráfico; los packs Pro entregan versiones ampliadas con estados, accesibilidad y documentación."
+         data-en="The base and the 35 interactives bring traffic in; the Pro packs ship extended versions with states, accessibility and documentation.">
+        La base y los 35 interactivos atraen tráfico; los packs Pro entregan versiones ampliadas con estados, accesibilidad y documentación.
+      </p>
+      <div class="grid g3" style="margin-top:24px">
+        <article class="card"><span class="tag">STARTER PRO</span><h3>USD 3 · 10 elementos</h3><p data-es="Entrada sin fricción para freelancers y proyectos pequeños." data-en="Frictionless entry for freelancers and small projects.">Entrada sin fricción para freelancers y proyectos pequeños.</p></article>
+        <article class="card accent"><span class="tag" data-es="MÁS RECOMENDADO" data-en="MOST RECOMMENDED">MÁS RECOMENDADO</span><h3>USD 10 · 29 elementos</h3><p data-es="Para agencias y equipos que construyen muchos sitios." data-en="For agencies and teams shipping many sites.">Para agencias y equipos que construyen muchos sitios.</p></article>
+        <article class="card"><span class="tag">ENTERPRISE PRO</span><h3>USD 25 · 60 elementos</h3><p data-es="Paneles internos, SaaS y ancla de valor de la gama." data-en="Internal dashboards, SaaS and the range's value anchor.">Paneles internos, SaaS y ancla de valor de la gama.</p></article>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>1</b><span data-es="pago único, sin suscripción" data-en="one-time payment, no subscription">pago único, sin suscripción</span></div>
+        <div class="stat"><b>12</b><span data-es="meses de actualizaciones menores" data-en="months of minor updates">meses de actualizaciones menores</span></div>
+        <div class="stat"><b>ZIP</b><span data-es="entrega con licencia, factura y ejemplo" data-en="delivery with license, invoice and example">entrega con licencia, factura y ejemplo</span></div>
+      </div>
+      <p class="small" style="margin-top:18px" data-es="Tienda estática: carrito, pedido por email y acceso por clave. El cobro se gestiona fuera del navegador."
+         data-en="Static store: cart, email order and key-based access. Payment is handled outside the browser.">
+        Tienda estática: carrito, pedido por email y acceso por clave. El cobro se gestiona fuera del navegador.
+      </p>
+    </div>
+  </section>
+
+  <!-- 05 · WDEVAI IDE -->
+  <section class="slide" id="s5">
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-es="03 · wdevAI" data-en="03 · wdevAI">03 · wdevAI</p>
+        <h2 data-es="Un IDE web que no depende de nadie" data-en="A web IDE that depends on no one">Un IDE web que no depende de nadie</h2>
+        <p data-es="HTML, CSS y JavaScript se editan y se ven al instante. Editor, consola, asistente IA y librerías servidas desde la propia carpeta."
+           data-en="HTML, CSS and JavaScript are edited and seen instantly. Editor, console, AI assistant and libraries served from its own folder.">
+          HTML, CSS y JavaScript se editan y se ven al instante. Editor, consola, asistente IA y librerías servidas desde la propia carpeta.
+        </p>
+        <ul class="checks">
+          <li data-es="CodeMirror local con resaltado, autocompletado y verificación propia" data-en="Local CodeMirror with highlighting, autocomplete and our own checks">CodeMirror local con resaltado, autocompletado y verificación propia</li>
+          <li data-es="Vista previa en vivo y consola con errores y stack" data-en="Live preview and console with errors and stack traces">Vista previa en vivo y consola con errores y stack</li>
+          <li data-es="React, Vue, Alpine, HTMX, Tailwind, Bootstrap y jQuery sin CDN" data-en="React, Vue, Alpine, HTMX, Tailwind, Bootstrap and jQuery with no CDN">React, Vue, Alpine, HTMX, Tailwind, Bootstrap y jQuery sin CDN</li>
+          <li data-es="Seis plantillas: AMUI, React ×2, Vue, Alpine y HTMX + API" data-en="Six templates: AMUI, React ×2, Vue, Alpine and HTMX + API">Seis plantillas: AMUI, React ×2, Vue, Alpine y HTMX + API</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><em>wdevAI · app.jsx</em></div>
+        <div class="mock-body code"><span class="c">// Panel con React + AMUI</span>
+<span class="k">function</span> <span class="f">MetricCard</span>(props) {
+  <span class="k">return</span> (
+    &lt;<span class="f">article</span> className=<span class="s">"card"</span>&gt;
+      &lt;<span class="f">strong</span>&gt;{props.value}&lt;/<span class="f">strong</span>&gt;
+    &lt;/<span class="f">article</span>&gt;
+  );
+}
+<span class="k">const</span> root = ReactDOM.createRoot(
+  document.getElementById(<span class="s">'root'</span>)
+);
+root.render(&lt;<span class="f">App</span> /&gt;);</div>
+        <div class="mock-bar" style="border-top:1px solid var(--border);border-bottom:0"><em data-es="Consola · listo" data-en="Console · ready">Consola · listo</em></div>
+        <div class="mock-body" style="padding-top:0"><div class="kv"><span>▶ Ejecutar</span><b class="green">OK</b></div><div class="kv"><span data-es="Problemas" data-en="Problems">Problemas</span><b>0</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · WDEVAI FLUJO -->
+  <section class="slide" id="s6">
+    <div class="wrap">
+      <p class="kicker" data-es="03 · wdevAI · flujo" data-en="03 · wdevAI · workflow">03 · wdevAI · flujo</p>
+      <h2 data-es="De la idea al HTML único" data-en="From idea to a single HTML file">De la idea al HTML único</h2>
+      <div class="grid g4" style="margin-top:22px">
+        <article class="card"><span class="card-num">01</span><h3 data-es="Elegir plantilla" data-en="Pick a template">Elegir plantilla</h3><p data-es="Una base real: landing, dashboard o catálogo." data-en="A real starting point: landing, dashboard or catalog.">Una base real: landing, dashboard o catálogo.</p></article>
+        <article class="card"><span class="card-num">02</span><h3 data-es="Editar con IA" data-en="Edit with AI">Editar con IA</h3><p data-es="Modo demo local o API OpenAI-compatible; aplica el código al archivo." data-en="Local demo mode or OpenAI-compatible API; apply code to the file.">Modo demo local o API OpenAI-compatible; aplica el código al archivo.</p></article>
+        <article class="card"><span class="card-num">03</span><h3 data-es="Verificar y depurar" data-en="Check and debug">Verificar y depurar</h3><p data-es="Problemas, autocompletado del proyecto y errores en consola." data-en="Problems, project-aware autocomplete and console errors.">Problemas, autocompletado del proyecto y errores en consola.</p></article>
+        <article class="card accent"><span class="card-num">04</span><h3 data-es="Publicar" data-en="Publish">Publicar</h3><p data-es="Descarga un HTML autocontenido con CSS y JS incrustados." data-en="Download a self-contained HTML with CSS and JS inlined.">Descarga un HTML autocontenido con CSS y JS incrustados.</p></article>
+      </div>
+      <div class="mock" style="margin-top:20px" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><em data-es="Atajos reales" data-en="Real shortcuts">Atajos reales</em></div>
+        <div class="mock-body"><div class="code"><span class="s">Ctrl/Cmd + Enter</span>  <span class="c">→ ejecutar</span>
+<span class="s">Ctrl/Cmd + Space</span>  <span class="c">→ autocompletar</span>
+<span class="s">Ctrl/Cmd + Shift + V</span>  <span class="c">→ verificar</span>
+<span class="s">Ctrl/Cmd + Shift + F</span>  <span class="c">→ frameworks</span>
+<span class="s">F9</span>  <span class="c">→ breakpoint</span></div></div>
+      </div>
+      <p class="small" style="margin-top:14px" data-es="La API REST simulada responde fetch y XHR dentro de la vista previa, así que HTMX también funciona sin servidor."
+         data-en="The simulated REST API answers fetch and XHR inside the preview, so HTMX works without a server too.">
+        La API REST simulada responde fetch y XHR dentro de la vista previa, así que HTMX también funciona sin servidor.
+      </p>
+    </div>
+  </section>
+
+  <!-- 07 · FINORA PRODUCTO -->
+  <section class="slide" id="s7">
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-es="04 · Finora" data-en="04 · Finora">04 · Finora</p>
+        <h2 data-es="Vender y saber los números, sin internet" data-en="Sell and know your numbers, offline">Vender y saber los números, sin internet</h2>
+        <p data-es="Plataforma financiera y operativa para MIPYMES cubanas. La demo funciona abriendo un archivo: sin instalación, servidor ni telemetría."
+           data-en="Finance and operations platform for Cuban small businesses. The demo runs by opening one file: no install, server or telemetry.">
+          Plataforma financiera y operativa para MIPYMES cubanas. La demo funciona abriendo un archivo: sin instalación, servidor ni telemetría.
+        </p>
+        <ul class="checks">
+          <li data-es="Panel CEO: KPIs, ventas de 7 días, alertas y patrimonio" data-en="CEO panel: KPIs, 7-day sales, alerts and equity">Panel CEO: KPIs, ventas de 7 días, alertas y patrimonio</li>
+          <li data-es="POS multimoneda, pago combinado y vuelta" data-en="Multi-currency POS, combined payments and change">POS multimoneda, pago combinado y vuelta</li>
+          <li data-es="Cierre de caja, inventario, turnos y aporte" data-en="Cash closing, inventory, shifts and contribution">Cierre de caja, inventario, turnos y aporte</li>
+          <li data-es="Estados financieros y exportación CSV/JSON" data-en="Financial statements and CSV/JSON export">Estados financieros y exportación CSV/JSON</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><em>Finora · Punto de venta</em></div>
+        <div class="mock-body">
+          <div class="kv"><span data-es="Producto" data-en="Product">Producto</span><b data-es="Café · 2 uds." data-en="Coffee · 2 pcs">Café · 2 uds.</b></div>
+          <div class="kv"><span data-es="Pago" data-en="Payment">Pago</span><b>CUP + USD</b></div>
+          <div class="kv"><span data-es="Vuelta" data-en="Change">Vuelta</span><b>35,00</b></div>
+          <div class="kv"><span data-es="Total" data-en="Total">Total</span><b class="red">1 245,00 CUP</b></div>
+          <div style="margin:14px 0"><span class="badge ok" data-es="STOCK OK" data-en="STOCK OK">STOCK OK</span> <span class="badge" data-es="SIN RED" data-en="OFFLINE">SIN RED</span></div>
+          <div class="ui-row"><span class="btn primary" data-es="Cobrar" data-en="Charge">Cobrar</span><span class="btn ghost" data-es="Cerrar caja" data-en="Close register">Cerrar caja</span></div>
+          <div style="margin-top:16px"><div class="bar green"><i style="width:92%"></i></div><p class="small" style="margin:7px 0 0" data-es="Datos guardados en el dispositivo" data-en="Data stored on the device">Datos guardados en el dispositivo</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · FINORA ARQUITECTURA -->
+  <section class="slide" id="s8">
+    <div class="wrap">
+      <p class="kicker" data-es="04 · Finora · núcleo" data-en="04 · Finora · core">04 · Finora · núcleo</p>
+      <h2 data-es="Privacidad por diseño, reglas separadas de la interfaz" data-en="Privacy by design, rules separated from the UI">Privacidad por diseño, reglas separadas de la interfaz</h2>
+      <div class="grid g2" style="margin-top:22px">
+        <article class="card accent">
+          <span class="tag">finora-core</span>
+          <h3 data-es="TypeScript estricto, cero dependencias de ejecución" data-en="Strict TypeScript, zero runtime dependencies">TypeScript estricto, cero dependencias de ejecución</h3>
+          <ul class="checks">
+            <li data-es="Ventas, inventario, caja, finanzas y estados como módulos puros" data-en="Sales, inventory, cash, finance and statements as pure modules">Ventas, inventario, caja, finanzas y estados como módulos puros</li>
+            <li data-es="PBKDF2 + AES-GCM con frase que solo conoce el dueño" data-en="PBKDF2 + AES-GCM with a phrase only the owner knows">PBKDF2 + AES-GCM con frase que solo conoce el dueño</li>
+            <li data-es="Registro de auditoría inmutable y exportación abierta" data-en="Immutable audit trail and open export">Registro de auditoría inmutable y exportación abierta</li>
+            <li data-es="El Índice de Aporte propone incentivos; nunca los aprueba" data-en="The Contribution Index suggests incentives; it never approves them">El Índice de Aporte propone incentivos; nunca los aprueba</li>
+          </ul>
+        </article>
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <h3 data-es="Hoja de ruta" data-en="Roadmap">Hoja de ruta</h3>
+            <ul class="checks">
+              <li class="done" data-es="F0 · entrevistas, piloto y cierre legal" data-en="F0 · interviews, pilot and legal closure">F0 · entrevistas, piloto y cierre legal</li>
+              <li class="done" data-es="F1 · demo funcional y reglas de negocio con pruebas" data-en="F1 · working demo and tested business rules">F1 · demo funcional y reglas de negocio con pruebas</li>
+              <li data-es="F2 · Nodo del Dueño y sincronización cifrada" data-en="F2 · Owner Node and encrypted sync">F2 · Nodo del Dueño y sincronización cifrada</li>
+              <li data-es="F3 · Android (Capacitor) y escritorio (Tauri)" data-en="F3 · Android (Capacitor) and desktop (Tauri)">F3 · Android (Capacitor) y escritorio (Tauri)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 data-es="Estado comercial" data-en="Commercial status">Estado comercial</h3>
+            <p data-es="Demo de producción comercial en validación. Licencia por negocio; cobro y contrato documentados antes de distribuir."
+               data-en="Commercial production demo in validation. Per-business license; payment and contract documented before distribution.">
+              Demo de producción comercial en validación. Licencia por negocio; cobro y contrato documentados antes de distribuir.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · GASO PRODUCTO -->
+  <section class="slide" id="s9">
+    <div class="wrap split">
+      <div>
+        <p class="kicker" data-es="05 · GASO" data-en="05 · GASO">05 · GASO</p>
+        <h2 data-es="Combustible, flota y cupos bajo control" data-en="Fuel, fleet and quotas under control">Combustible, flota y cupos bajo control</h2>
+        <p data-es="Aplicación web multitenant para gestionar consumo de combustible por empresa, vehículo y conductor, con trazabilidad de cada operación."
+           data-en="Multi-tenant web app to manage fuel consumption by company, vehicle and driver, with traceability for every operation.">
+          Aplicación web multitenant para gestionar consumo de combustible por empresa, vehículo y conductor, con trazabilidad de cada operación.
+        </p>
+        <ul class="checks">
+          <li data-es="Aislamiento total: cada tenant ve solo sus datos" data-en="Full isolation: each tenant sees only its own data">Aislamiento total: cada tenant ve solo sus datos</li>
+          <li data-es="Tarjetas, asignaciones, transacciones y tarifas" data-en="Cards, allocations, transactions and rates">Tarjetas, asignaciones, transacciones y tarifas</li>
+          <li data-es="Reportes por vehículo, conductor, empresa y auditoría" data-en="Reports by vehicle, driver, company and audit">Reportes por vehículo, conductor, empresa y auditoría</li>
+          <li data-es="PHP MVC + MySQL, acceso web sin instalaciones" data-en="PHP MVC + MySQL, web access with no installs">PHP MVC + MySQL, acceso web sin instalaciones</li>
+        </ul>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><em>GASO · dashboard</em></div>
+        <div class="mock-body">
+          <div class="ui-row" style="justify-content:space-between;margin-bottom:12px"><span class="badge" data-es="TENANT · TRANSPORTES DEL VALLE" data-en="TENANT · TRANSPORTES DEL VALLE">TENANT · TRANSPORTES DEL VALLE</span><span class="badge ok" data-es="EN LÍNEA" data-en="ONLINE">EN LÍNEA</span></div>
+          <table class="mock-table">
+            <tr><td data-es="Vehículo" data-en="Vehicle">Vehículo</td><td data-es="Consumo" data-en="Usage">Consumo</td><td data-es="Cupo" data-en="Quota">Cupo</td></tr>
+            <tr><td>CAM-014</td><td>320 L</td><td>400 L</td></tr>
+            <tr><td>CAM-027</td><td>285 L</td><td>350 L</td></tr>
+            <tr><td>CAM-031</td><td>410 L</td><td>400 L</td></tr>
+          </table>
+          <div style="margin:14px 0 6px"><div class="kv"><span data-es="Saldo del mes" data-en="Monthly balance">Saldo del mes</span><b>12 480 L</b></div><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="ui-row"><span class="btn primary" data-es="Nueva asignación" data-en="New allocation">Nueva asignación</span><span class="btn ghost" data-es="Ver auditoría" data-en="View audit">Ver auditoría</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 · GASO VALOR -->
+  <section class="slide" id="s10">
+    <div class="wrap">
+      <p class="kicker" data-es="05 · GASO · valor" data-en="05 · GASO · value">05 · GASO · valor</p>
+      <h2 data-es="Menos hojas de cálculo, más evidencia" data-en="Fewer spreadsheets, more evidence">Menos hojas de cálculo, más evidencia</h2>
+      <div class="grid g3" style="margin-top:24px">
+        <article class="card"><span class="tag" data-es="SEGURIDAD" data-en="SECURITY">SEGURIDAD</span><h3 data-es="Sesiones, roles y CSRF" data-en="Sessions, roles and CSRF">Sesiones, roles y CSRF</h3><p data-es="Autenticación protegida y permisos por rol para operadores y administradores." data-en="Protected authentication and role-based permissions for operators and admins.">Autenticación protegida y permisos por rol para operadores y administradores.</p></article>
+        <article class="card"><span class="tag" data-es="AUTOMATIZACIÓN" data-en="AUTOMATION">AUTOMATIZACIÓN</span><h3 data-es="Tarifas al día" data-en="Always-current rates">Tarifas al día</h3><p data-es="Scripts programados actualizan precios y asignaciones sin trabajo manual." data-en="Scheduled scripts update prices and allocations with no manual work.">Scripts programados actualizan precios y asignaciones sin trabajo manual.</p></article>
+        <article class="card accent"><span class="tag" data-es="AUDITORÍA" data-en="AUDIT">AUDITORÍA</span><h3 data-es="Cada movimiento queda registrado" data-en="Every movement is recorded">Cada movimiento queda registrado</h3><p data-es="Consumos, recargas y cupos consultables por empresa, vehículo y conductor." data-en="Fuel-ups, refills and quotas queryable by company, vehicle and driver.">Consumos, recargas y cupos consultables por empresa, vehículo y conductor.</p></article>
+      </div>
+      <div class="grid g2" style="margin-top:16px">
+        <div class="card"><h3 data-es="Caso de uso" data-en="Use case">Caso de uso</h3><p data-es="Transportes del Valle S.A.: flota, conductores y tarjetas centralizados; balances y consumo por unidad listos para auditoría."
+             data-en="Transportes del Valle S.A.: fleet, drivers and cards centralized; balances and per-unit consumption ready for audit.">
+          Transportes del Valle S.A.: flota, conductores y tarjetas centralizados; balances y consumo por unidad listos para auditoría.
+        </p></div>
+        <div class="card"><h3 data-es="Por qué importa" data-en="Why it matters">Por qué importa</h3><p data-es="Menos fraude por cupos y tarjetas, menos tiempo reconciliando datos y una fuente única de verdad para el área operativa."
+             data-en="Less fraud through quota and card controls, less time reconciling data and one source of truth for operations.">
+          Menos fraude por cupos y tarjetas, menos tiempo reconciliando datos y una fuente única de verdad para el área operativa.
+        </p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · ENCAJE -->
+  <section class="slide" id="s11">
+    <div class="wrap">
+      <p class="kicker" data-es="06 · Conjunto" data-en="06 · Together">06 · Conjunto</p>
+      <h2 data-es="Un stack con una sola voz" data-en="One stack, one voice">Un stack con una sola voz</h2>
+      <p class="lead" data-es="Mismos colores, mismos componentes y la misma obsesión: que lo entregado funcione el primer día."
+         data-en="Same colors, same components and the same obsession: what we deliver works on day one.">
+        Mismos colores, mismos componentes y la misma obsesión: que lo entregado funcione el primer día.
+      </p>
+      <div class="mock" style="margin-top:22px" aria-hidden="true">
+        <table>
+          <thead><tr>
+            <th data-es="Producto" data-en="Product">Producto</th>
+            <th data-es="Para quién" data-en="For whom">Para quién</th>
+            <th data-es="Entrega" data-en="Delivery">Entrega</th>
+            <th data-es="Estado" data-en="Status">Estado</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>AMUI</td><td data-es="Freelancers y agencias" data-en="Freelancers and agencies">Freelancers y agencias</td><td data-es="CSS + packs Pro" data-en="CSS + Pro packs">CSS + packs Pro</td><td class="green" data-es="En venta" data-en="On sale">En venta</td></tr>
+            <tr><td>wdevAI</td><td data-es="Quienes construyen en el navegador" data-en="People building in the browser">Quienes construyen en el navegador</td><td data-es="IDE + HTML único" data-en="IDE + single HTML">IDE + HTML único</td><td class="green" data-es="Funcional" data-en="Working">Funcional</td></tr>
+            <tr><td>Finora</td><td data-es="MIPYMES cubanas" data-en="Cuban small businesses">MIPYMES cubanas</td><td data-es="Demo → PWA y apps" data-en="Demo → PWA and apps">Demo → PWA y apps</td><td data-es="Validación F0/F1" data-en="F0/F1 validation">Validación F0/F1</td></tr>
+            <tr><td>GASO</td><td data-es="Transportistas y flotas" data-en="Carriers and fleets">Transportistas y flotas</td><td data-es="App web multitenant" data-en="Multi-tenant web app">App web multitenant</td><td data-es="Desplegada" data-en="Deployed">Desplegada</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:14px" data-es="Cada producto se puede mostrar, probar y comprar por separado; el combo reduce el coste de adoptar la identidad amdev."
+         data-en="Each product can be demoed, tested and bought separately; the combo lowers the cost of adopting the amdev identity.">
+        Cada producto se puede mostrar, probar y comprar por separado; el combo reduce el coste de adoptar la identidad amdev.
+      </p>
+    </div>
+  </section>
+
+  <!-- 12 · CIERRE -->
+  <section class="slide" id="s12">
+    <div class="wrap">
+      <p class="kicker" data-es="07 · Siguiente paso" data-en="07 · Next step">07 · Siguiente paso</p>
+      <h1><span data-es="Probémoslo" data-en="Let's try it">Probémoslo</span> <span class="hl" data-es="juntos" data-en="together">juntos</span></h1>
+      <p class="lead" data-es="Dime qué producto te interesa y preparo una demo enfocada en tu caso: una landing con AMUI, un proyecto en wdevAI, el piloto de Finora o una vista de GASO."
+         data-en="Tell me which product you care about and I'll prepare a demo for your case: an AMUI landing, a wdevAI project, the Finora pilot or a GASO walkthrough.">
+        Dime qué producto te interesa y preparo una demo enfocada en tu caso: una landing con AMUI, un proyecto en wdevAI, el piloto de Finora o una vista de GASO.
+      </p>
+      <div class="pills">
+        <a class="pill on" href="mailto:alexmmesa2008@gmail.com?subject=Demo%20suite%20amdev">✉ alexmmesa2008@gmail.com</a>
+        <a class="pill" href="https://wa.me/54601850?text=Hola%20amdev%2C%20quiero%20ver%20una%20demo%20de%20la%20suite" target="_blank" rel="noopener">WhatsApp · +53 5460 1850</a>
+        <a class="pill" href="https://github.com/AMDev1991" target="_blank" rel="noopener">GitHub · AMDev1991</a>
+        <a class="pill" href="../www/index.html">Portal GASO ↗</a>
+        <a class="pill" href="../www/wdevai.html">Portal wdevAI ↗</a>
+        <a class="pill" href="../www/finora.html">Portal Finora ↗</a>
+        <a class="pill" href="../www/amui.html">Portal AMUI ↗</a>
+      </div>
+      <div class="cover-meta">
+        <div><b>amdev</b><span data-es="Web Developer + IA" data-en="Web Developer + AI">Web Developer + IA</span></div>
+        <div><b data-es="Presentación" data-en="Deck">Presentación</b><span data-es="Un archivo · sin conexión requerida" data-en="One file · no connection needed">Un archivo · sin conexión requerida</span></div>
+        <div><b>2026</b><span data-es="Hecho con código e IA" data-en="Built with code and AI">Hecho con código e IA</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+  <button class="nav-btn" id="prev" type="button" aria-label="Anterior">
+    <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="dots" id="dots" aria-label="Diapositivas"></div>
+  <button class="nav-btn" id="next" type="button" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="counter"><strong id="current">01</strong> / <span id="total">12</span></div>
+  <div class="hint" data-es="← → navegar · ? ayuda · F pantalla completa" data-en="← → navigate · ? help · F fullscreen">← → navegar · ? ayuda · F pantalla completa</div>
+</footer>
+
+<div class="help" id="help" role="dialog" aria-modal="true" aria-label="Ayuda">
+  <div class="help-card">
+    <h3 data-es="Controles de la presentación" data-en="Presentation controls">Controles de la presentación</h3>
+    <div class="help-grid">
+      <div><kbd>→</kbd> / <kbd>Espacio</kbd> <span data-es="Siguiente" data-en="Next">Siguiente</span></div>
+      <div><kbd>←</kbd> <span data-es="Anterior" data-en="Previous">Anterior</span></div>
+      <div><kbd>Inicio</kbd> / <kbd>Fin</kbd> <span data-es="Primera / última" data-en="First / last">Primera / última</span></div>
+      <div><kbd>F</kbd> <span data-es="Pantalla completa" data-en="Fullscreen">Pantalla completa</span></div>
+      <div><kbd>E</kbd> <span data-es="ES / EN" data-en="ES / EN">ES / EN</span></div>
+      <div><kbd>P</kbd> <span data-es="Imprimir o guardar PDF" data-en="Print or save PDF">Imprimir o guardar PDF</span></div>
+    </div>
+    <p class="small" style="margin:18px 0 0" data-es="También puedes deslizar en móvil o hacer clic en los puntos inferiores."
+       data-en="You can also swipe on mobile or click the dots at the bottom.">También puedes deslizar en móvil o hacer clic en los puntos inferiores.</p>
+    <div style="margin-top:18px"><button class="btn primary" id="help-close" type="button" data-es="Cerrar" data-en="Close">Cerrar</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsBox = document.getElementById('dots');
+  var progress = document.getElementById('progress');
+  var currentLabel = document.getElementById('current');
+  var help = document.getElementById('help');
+  var langBtn = document.getElementById('lang-btn');
+  var index = 0;
+  var touchX = null;
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function applyLang(lang) {
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-es][data-en]'), function (node) {
+      var value = node.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+      if (value !== null) node.textContent = value;
+    });
+    langBtn.textContent = lang === 'en' ? 'ES' : 'EN';
+    try { localStorage.setItem('amdev-suite-lang', lang); } catch (e) {}
+  }
+
+  function show(next) {
+    index = Math.max(0, Math.min(slides.length - 1, next));
+    slides.forEach(function (slide, i) { slide.classList.toggle('active', i === index); });
+    Array.prototype.forEach.call(dotsBox.children, function (dot, i) {
+      dot.classList.toggle('active', i === index);
+      dot.setAttribute('aria-current', i === index ? 'true' : 'false');
+    });
+    currentLabel.textContent = pad(index + 1);
+    progress.style.width = ((index + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#s' + (index + 1)); } catch (e) {}
+    var active = slides[index];
+    if (active.scrollTop) active.scrollTop = 0;
+  }
+
+  slides.forEach(function (_, i) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Diapositiva ' + (i + 1));
+    dot.addEventListener('click', function () { show(i); });
+    dotsBox.appendChild(dot);
+  });
+  document.getElementById('total').textContent = pad(slides.length);
+
+  document.getElementById('prev').addEventListener('click', function () { show(index - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(index + 1); });
+
+  langBtn.addEventListener('click', function () {
+    applyLang(document.documentElement.lang === 'en' ? 'es' : 'en');
+  });
+
+  function toggleHelp(force) {
+    var open = typeof force === 'boolean' ? force : !help.classList.contains('open');
+    help.classList.toggle('open', open);
+  }
+  document.getElementById('help-btn').addEventListener('click', function () { toggleHelp(true); });
+  document.getElementById('help-close').addEventListener('click', function () { toggleHelp(false); });
+  help.addEventListener('click', function (event) { if (event.target === help) toggleHelp(false); });
+
+  function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    } catch (e) {}
+  }
+  document.getElementById('full-btn').addEventListener('click', toggleFullscreen);
+  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var key = event.key;
+    if (key === 'Escape') { toggleHelp(false); return; }
+    if (help.classList.contains('open')) return;
+    if (key === 'ArrowRight' || key === 'PageDown' || key === ' ' || key === 'Spacebar') { event.preventDefault(); show(index + 1); }
+    else if (key === 'ArrowLeft' || key === 'PageUp') { event.preventDefault(); show(index - 1); }
+    else if (key === 'Home') { event.preventDefault(); show(0); }
+    else if (key === 'End') { event.preventDefault(); show(slides.length - 1); }
+    else if (key === '?' || key === '¿') { toggleHelp(); }
+    else if (key === 'f' || key === 'F') { toggleFullscreen(); }
+    else if (key === 'e' || key === 'E') { applyLang(document.documentElement.lang === 'en' ? 'es' : 'en'); }
+    else if (key === 'p' || key === 'P') { window.print(); }
+  });
+
+  document.getElementById('deck').addEventListener('touchstart', function (event) {
+    touchX = event.changedTouches[0].screenX;
+  }, { passive: true });
+  document.getElementById('deck').addEventListener('touchend', function (event) {
+    if (touchX === null) return;
+    var delta = event.changedTouches[0].screenX - touchX;
+    if (Math.abs(delta) > 50) show(index + (delta < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  var initial = 0;
+  var match = /^#s(\d+)$/.exec(window.location.hash || '');
+  if (match) initial = Math.max(0, Math.min(slides.length - 1, Number(match[1]) - 1));
+  var saved = null;
+  try { saved = localStorage.getItem('amdev-suite-lang'); } catch (e) {}
+  applyLang(saved === 'en' || saved === 'es' ? saved : 'es');
+  show(initial);
+})();
+</script>
+</body>
+</html>

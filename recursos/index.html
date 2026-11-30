@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recursos | amdev · Alex M. Mesa</title>
+    <meta name="description" content="Guías, cheatsheets y mapas interactivos de amdev: PHP, backend, Godot, GDScript, C#, IA en terminal y comparativas de sistemas.">
+    <meta name="theme-color" content="#050505">
+
+    <link rel="icon" type="image/webp" href="../assets/ico.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+    <a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+                </picture>
+                <div class="logo-text">amde<span>v</span></div>
+            </div>
+
+            <nav id="nav-menu" aria-label="Navegación principal">
+                <ul>
+                    <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                    <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                    <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                    <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+                    <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                    <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Idioma / Language">
+                <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+                <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-controls="nav-menu" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+                <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="course-hero" id="inicio">
+            <div class="container">
+                <p class="breadcrumb"><a href="../index.html" data-en="Home" data-es="Inicio">Inicio</a> / <span data-en="Resources" data-es="Recursos">Recursos</span></p>
+                <h1 data-en="Practical <span>resources</span>" data-es="Recursos <span>prácticos</span>">Recursos <span>prácticos</span></h1>
+                <p class="lead" data-en="Single-file guides, cheatsheets and interactive maps built for quick consultation. Same amdev design, no external dependencies and smooth navigation across the site." data-es="Guías de archivo único, cheatsheets y mapas interactivos pensados para consultar rápido. Mismo diseño de amdev, sin dependencias externas y navegación fluida por todo el sitio.">
+                    Guías de archivo único, cheatsheets y mapas interactivos pensados para consultar rápido. Mismo diseño de amdev, sin dependencias externas y navegación fluida por todo el sitio.
+                </p>
+                <div class="course-meta">
+                    <span data-en="10 guides" data-es="10 guías">10 guías</span>
+                    <span data-en="Single-file HTML" data-es="HTML de archivo único">HTML de archivo único</span>
+                    <span data-en="Offline friendly" data-es="Funcionan sin internet">Funcionan sin internet</span>
+                </div>
+                <div class="course-hero-actions">
+                    <a class="btn" href="#guides" data-en="Browse guides" data-es="Ver guías">Ver guías</a>
+                    <a class="btn btn-outline" href="../cursos/index.html" data-en="All courses" data-es="Ver todos los cursos">Ver todos los cursos</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses" id="guides">
+            <div class="container">
+                <h2 class="section-title" data-en="Available <span>guides</span>" data-es="Guías <span>disponibles</span>">Guías <span>disponibles</span></h2>
+                <p class="courses-intro" data-en="Each guide keeps its own examples, tables and interactive filters. Use the header to jump back to the home page, the courses or the contact section at any time." data-es="Cada guía conserva sus ejemplos, tablas y filtros interactivos. Usa la cabecera para volver al inicio, a los cursos o al contacto en cualquier momento.">
+                    Cada guía conserva sus ejemplos, tablas y filtros interactivos. Usa la cabecera para volver al inicio, a los cursos o al contacto en cualquier momento.
+                </p>
+
+                <div class="course-card-grid">
+                    <article class="course-card">
+                        <span class="course-card-tag">01 · Cheatsheet</span>
+                        <h3 data-en="Functions &amp; parameters" data-es="Funciones y parámetros">Funciones y parámetros</h3>
+                        <p data-en="Quick reference for functions, arguments, scope and default values." data-es="Referencia rápida de funciones, argumentos, ámbito y valores por defecto.">
+                            Referencia rápida de funciones, argumentos, ámbito y valores por defecto.
+                        </p>
+                        <a class="btn" href="funciones_parametros_tech.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">02 · Frontend</span>
+                        <h3 data-en="Frameworks &amp; props" data-es="Frameworks y props">Frameworks y props</h3>
+                        <p data-en="Comparison of component models, props and data flow across frameworks." data-es="Comparativa de modelos de componentes, props y flujo de datos entre frameworks.">
+                            Comparativa de modelos de componentes, props y flujo de datos entre frameworks.
+                        </p>
+                        <a class="btn" href="frameworks_props_tech.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">03 · PHP</span>
+                        <h3 data-en="Complete PHP backend course" data-es="Curso completo de PHP backend">Curso completo de PHP backend</h3>
+                        <p data-en="From syntax to PDO, sessions and a complete backend project." data-es="Desde la sintaxis hasta PDO, sesiones y un proyecto backend completo.">
+                            Desde la sintaxis hasta PDO, sesiones y un proyecto backend completo.
+                        </p>
+                        <a class="btn" href="curso_php_backend_completo.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">04 · Backend</span>
+                        <h3 data-en="Backend roadmap" data-es="Roadmap de backend">Roadmap de backend</h3>
+                        <p data-en="Step-by-step path: logic, PHP, APIs, databases and engineering practices." data-es="Ruta paso a paso: lógica, PHP, APIs, bases de datos y prácticas de ingeniería.">
+                            Ruta paso a paso: lógica, PHP, APIs, bases de datos y prácticas de ingeniería.
+                        </p>
+                        <a class="btn" href="roadmap_backend_curso.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">05 · Godot</span>
+                        <h3 data-en="GDScript guide" data-es="Guía de GDScript">Guía de GDScript</h3>
+                        <p data-en="Complete GDScript reference with searchable sections and local examples." data-es="Referencia completa de GDScript con secciones buscables y ejemplos locales.">
+                            Referencia completa de GDScript con secciones buscables y ejemplos locales.
+                        </p>
+                        <a class="btn" href="godot_gdscript_guia.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">06 · Godot</span>
+                        <h3 data-en="C# for Godot guide" data-es="Guía de C# para Godot">Guía de C# para Godot</h3>
+                        <p data-en="C# reference tailored to Godot: nodes, signals, types and a mini project." data-es="Referencia de C# adaptada a Godot: nodos, señales, tipos y un mini proyecto.">
+                            Referencia de C# adaptada a Godot: nodos, señales, tipos y un mini proyecto.
+                        </p>
+                        <a class="btn" href="godot_csharp_guia.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">07 · Carrera</span>
+                        <h3 data-en="Developer map" data-es="Mapa del programador">Mapa del programador</h3>
+                        <p data-en="Interactive levels, roles, decision trees, roadmaps and tool comparisons." data-es="Niveles, roles, árboles de decisión, roadmaps y comparativa de herramientas interactivos.">
+                            Niveles, roles, árboles de decisión, roadmaps y comparativa de herramientas interactivos.
+                        </p>
+                        <a class="btn" href="mapa-programadores.html" data-en="Open map" data-es="Ver mapa">Ver mapa</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">08 · IA</span>
+                        <h3 data-en="AI agents in terminal" data-es="Agentes IA en terminal">Agentes IA en terminal</h3>
+                        <p data-en="Ranking, harnesses, MCP, hooks, terminals and copy-ready prompts." data-es="Ranking, harnesses, MCP, hooks, terminales y prompts listos para copiar.">
+                            Ranking, harnesses, MCP, hooks, terminales y prompts listos para copiar.
+                        </p>
+                        <a class="btn" href="guia-ia-terminal-hack.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">09 · Sistemas</span>
+                        <h3 data-en="Linux Mint Zena vs Windows 11" data-es="Linux Mint Zena vs Windows 11">Linux Mint Zena vs Windows 11</h3>
+                        <p data-en="Official-source comparison for desktop, Docker, WSL2 and backends." data-es="Comparativa con fuentes oficiales para escritorio, Docker, WSL2 y backends.">
+                            Comparativa con fuentes oficiales para escritorio, Docker, WSL2 y backends.
+                        </p>
+                        <a class="btn" href="guia-linux-mint-22.3-zena-vs-windows-11-backends.html" data-en="Open guide" data-es="Ver guía">Ver guía</a>
+                    </article>
+
+                    <article class="course-card">
+                        <span class="course-card-tag">10 · Bases de datos</span>
+                        <h3 data-en="phpMyAdmin interactive docs" data-es="Documentación interactiva de phpMyAdmin">Documentación interactiva de phpMyAdmin</h3>
+                        <p data-en="Official Spanish docs with search, notes, reading progress, quiz and AMUI theme built in." data-es="Documentación oficial en español con búsqueda, notas, progreso de lectura, quiz y tema AMUI integrado.">
+                            Documentación oficial en español con búsqueda, notas, progreso de lectura, quiz y tema AMUI integrado.
+                        </p>
+                        <a class="btn" href="phpmyadmin-docs-es-interactiva/index.html" data-en="Open docs" data-es="Ver documentación">Ver documentación</a>
+                    </article>
+                </div>
+
+                <div class="tech-strip">
+                    <a class="btn btn-outline" href="../cursos/index.html" data-en="All courses" data-es="Ver todos los cursos">Ver todos los cursos</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-avatar-container">
+                <picture>
+                    <source srcset="../assets/ico.webp" type="image/webp">
+                    <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+                </picture>
+            </div>
+
+            <div class="footer-logo">amde<span>v</span></div>
+            <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+
+            <div class="copyright">
+                <p data-en="&copy; <span id='year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='year'>2024</span> amdev. Todos los derechos reservados.">
+                    &copy; <span id="year">2024</span> amdev. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

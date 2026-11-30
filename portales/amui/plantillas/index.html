@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo de plantillas de ejemplo de AMUI.">
+  <title>Plantillas · AMUI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../amui.css">
+  <link rel="stylesheet" href="../amui-components.css">
+  <link rel="stylesheet" href="../amui-data.css">
+  <link rel="stylesheet" href="../amui-interactive.css">
+  <link rel="stylesheet" href="../amui-store.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">am<span>ui</span></a>
+      <nav class="nav-links" id="menu" aria-label="Navegación">
+        <a href="#sencillas">Sencillas</a>
+        <a href="#pro">Pro</a>
+        <a href="../index.html#pack-final">Packs</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" data-am-theme aria-label="Cambiar tema"><span class="am-theme-label">Modo claro</span></button>
+        <button class="btn btn-ghost btn-sm" type="button" data-am-menu="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="stack">
+          <span class="badge badge-accent badge-dot">6 plantillas listas para copiar</span>
+          <h1>Elige un punto de <span>partida</span></h1>
+          <p class="hero-lead">Tres sitios sencillos para freelancers y tres bases Pro para empresas. Todas usan AMUI sin npm ni build.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="#sencillas">Ver sencillas</a>
+            <a class="btn btn-outline" href="#pro">Ver Pro</a>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="stat"><strong>3</strong><span>Para freelancers</span></div>
+          <div class="stat"><strong>3</strong><span>Para empresas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sencillas">
+      <div class="container">
+        <div class="section-title"><h2>Plantillas <span>sencillas</span></h2></div>
+        <p class="section-intro">Ideales para un freelance o un proyecto estático. Una sola página, contenido directo y carga inmediata.</p>
+        <div class="grid grid-3">
+          <a class="card" href="freelancer.html">
+            <div class="card-body"><div class="card-icon">🧑‍💻</div><h3 class="card-title">Freelancer</h3><p class="card-text">Portfolio personal con servicios, proyectos y contacto.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+          <a class="card" href="agencia.html">
+            <div class="card-body"><div class="card-icon">🎨</div><h3 class="card-title">Agencia</h3><p class="card-text">Landing de estudio creativo con trabajos y proceso.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+          <a class="card" href="consultoria.html">
+            <div class="card-body"><div class="card-icon">📊</div><h3 class="card-title">Consultoría</h3><p class="card-text">Servicios profesionales, metodología y testimonios.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pro">
+      <div class="container">
+        <div class="section-title"><h2>Plantillas <span>Pro</span></h2></div>
+        <p class="section-intro">Pensadas para empresas: más secciones, datos, paneles y estados interactivos.</p>
+        <div class="grid grid-3">
+          <a class="card pro-card" href="saas.html">
+            <div class="card-body"><div class="card-icon">🚀</div><span class="pro-badge">Pro</span><h3 class="card-title">SaaS</h3><p class="card-text">Producto digital con features, precios y FAQ.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+          <a class="card pro-card" href="empresa.html">
+            <div class="card-body"><div class="card-icon">🏢</div><span class="pro-badge">Pro</span><h3 class="card-title">Empresa</h3><p class="card-text">Corporativo con métricas, clientes y equipo.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+          <a class="card pro-card" href="panel.html">
+            <div class="card-body"><div class="card-icon">📈</div><span class="pro-badge">Pro</span><h3 class="card-title">Panel</h3><p class="card-text">Dashboard interno con gráficos y tabla filtrable.</p></div>
+            <div class="card-footer"><span class="btn btn-outline btn-sm">Abrir plantilla →</span></div>
+          </a>
+        </div>
+        <div class="callout mt-6">
+          <strong>¿Quieres la versión editable?</strong>
+          <p>Las plantillas Pro están incluidas en el pack Enterprise. También se pueden comprar por separado desde la sección de plantillas de la guía.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> amdev · Plantillas AMUI</p>
+      <p><a href="../index.html">Volver a la guía</a></p>
+    </div>
+  </footer>
+  <script src="../amui.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

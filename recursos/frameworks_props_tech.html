@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
+<title>PROPS // FRAMEWORKS — Cheatsheet Hacker</title>
+<style>
+  :root{
+    --bg:#050505;
+    --bg2:#050505;
+    --panel:#050505;
+    --line:#1a1a1a;
+    --violet:#ff6b83;
+    --cyan:#ff4d6d;
+    --pink:#ff4d6d;
+    --lime:#ff8fa3;
+    --amber:#f59e0b;
+    --txt:#d4d4d4;
+    --dim:#8a8a8a;
+    --mono:"JetBrains Mono","Fira Code","SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:var(--mono);font-size:14px;line-height:1.6;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;
+    background-image:
+      linear-gradient(rgba(227,24,55,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,77,109,.04) 1px,transparent 1px);
+    background-size:46px 46px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.95),rgba(0,0,0,.12));
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:99;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 3px,rgba(0,0,0,0) 4px);
+    opacity:.45;
+  }
+  .glow{position:fixed;z-index:-1;width:560px;height:560px;border-radius:50%;filter:blur(130px);opacity:.14;pointer-events:none}
+  .glow.a{top:-200px;left:-140px;background:var(--violet)}
+  .glow.b{bottom:-240px;right:-160px;background:var(--cyan)}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:26px 20px 80px}
+
+  /* terminal */
+  .termbar{
+    display:flex;align-items:center;gap:10px;background:#0d0d0d;
+    border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;padding:10px 14px;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;box-shadow:0 0 8px currentColor}
+  .dot.r{background:#ff4d6d;color:#ff4d6d}
+  .dot.y{background:#f59e0b;color:#f59e0b}
+  .dot.g{background:#22c55e;color:#22c55e}
+  .termbar .path{color:var(--dim);font-size:12px;margin-left:8px}
+  .termbar .path b{color:var(--cyan);font-weight:400}
+  .termbar .status{margin-left:auto;color:var(--lime);font-size:11px;letter-spacing:1px}
+  .termbar .status::before{content:"● ";animation:blink 1.4s steps(1) infinite}
+
+  /* hero */
+  .hero{
+    border:1px solid var(--line);border-top:none;
+    background:linear-gradient(160deg,rgba(227,24,55,.06),rgba(255,77,109,.03));
+    padding:38px 30px 30px;position:relative;overflow:hidden;
+  }
+  .hero::after{content:"{}";position:absolute;right:26px;top:14px;font-size:96px;color:rgba(227,24,55,.05);font-weight:700;pointer-events:none}
+  .kicker{color:var(--pink);font-size:12px;letter-spacing:4px;text-transform:uppercase;margin:0 0 8px}
+  .glitch{
+    position:relative;display:inline-block;margin:0;font-size:clamp(28px,6vw,56px);
+    line-height:1.05;font-weight:800;color:var(--violet);
+    text-shadow:0 0 16px rgba(227,24,55,.18);letter-spacing:-1px;
+  }
+  .glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+  .glitch::before{color:var(--cyan);clip-path:inset(0 0 62% 0);animation:gl1 3.2s infinite linear alternate-reverse}
+  .glitch::after{color:var(--pink);clip-path:inset(58% 0 0 0);animation:gl2 2.6s infinite linear alternate-reverse}
+  .sub{color:var(--dim);max-width:760px;margin:16px 0 0;font-size:13px}
+  .sub em{color:var(--cyan);font-style:normal}
+  .bootline{margin-top:22px;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden}
+  .bootline .ok{color:var(--lime)}
+  .type{display:inline-block;overflow:hidden;white-space:nowrap;width:0;border-right:2px solid var(--amber);
+    animation:typing 2.4s steps(48,end) forwards,caret .7s step-end infinite;color:var(--amber)}
+
+  section{margin-top:42px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head h2{margin:0;font-size:17px;color:var(--cyan);letter-spacing:1px;text-transform:uppercase}
+  .sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-head .num{color:var(--pink);font-size:12px}
+
+  /* tabs */
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tab{
+    background:#050505;color:var(--dim);border:1px solid var(--line);
+    padding:9px 15px;font-family:var(--mono);font-size:12px;letter-spacing:.5px;cursor:pointer;transition:.18s;
+  }
+  .tab:hover{color:var(--txt);border-color:var(--violet);transform:translateY(-1px)}
+  .tab.active{color:#1a1a1a;background:var(--violet);border-color:var(--violet);font-weight:700;box-shadow:0 0 18px rgba(227,24,55,.18)}
+  .tab:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+
+  /* cards */
+  .card{background:var(--panel);border:1px solid var(--line);margin-bottom:16px;position:relative}
+  .card::before{content:"";position:absolute;left:-1px;top:-1px;width:26px;height:2px;background:var(--violet);box-shadow:0 0 10px var(--violet)}
+  .card-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(227,24,55,.035)}
+  .card-h .tag{color:var(--pink);font-size:11px;letter-spacing:1px}
+  .card-h h3{margin:0;font-size:13px;font-weight:600;color:var(--txt)}
+  .card-h .badge{margin-left:auto;font-size:10px;color:var(--dim);border:1px solid var(--line);padding:2px 7px;letter-spacing:1px}
+  .card-b{padding:14px 16px}
+  .card-b p{margin:0 0 12px;font-size:12px;color:var(--dim)}
+  .card-b p b{color:var(--amber);font-weight:500}
+  .note{border-left:2px solid var(--amber);background:rgba(245,158,11,.05);padding:10px 13px;margin-top:12px;font-size:12px;color:#c9a26a}
+  .note.danger{border-color:#ff4d6d;background:rgba(255,77,109,.06);color:#ffb3c1}
+  .note.info{border-color:var(--cyan);background:rgba(255,77,109,.05);color:#d4d4d4}
+
+  /* code */
+  .codewrap{position:relative;border:1px solid #1a1a1a;background:#050505}
+  .copy{position:absolute;right:8px;top:8px;z-index:3;background:#1a1a1a;border:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:1px;padding:4px 9px;cursor:pointer}
+  .copy:hover{color:var(--violet);border-color:var(--violet)}
+  .copy.done{color:#1a1a1a;background:var(--lime);border-color:var(--lime)}
+  pre{margin:0;padding:16px 16px 16px 0;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.75}
+  code{display:block;min-width:max-content}
+  .line{display:block;position:relative;padding-left:58px;white-space:pre}
+  .line::before{content:attr(data-n);position:absolute;left:0;width:44px;text-align:right;color:#2a2a2a;user-select:none;border-right:1px solid #1a1a1a;padding-right:10px}
+  .t-str{color:#e6e6e6}
+  .t-com{color:#5a5a5a;font-style:italic}
+  .t-num{color:var(--amber)}
+  .t-api{color:var(--violet)}
+  .t-kw{color:var(--pink)}
+  .t-fn{color:var(--cyan)}
+
+  /* table */
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--panel)}
+  table{border-collapse:collapse;width:100%;min-width:1050px;font-size:12px}
+  th,td{padding:11px 13px;text-align:left;border-bottom:1px solid #1a1a1a;vertical-align:top}
+  thead th{background:#1a1a1a;color:var(--cyan);font-size:11px;letter-spacing:1px;text-transform:uppercase;position:sticky;top:0}
+  tbody tr:hover{background:rgba(227,24,55,.04)}
+  tbody td:first-child{color:var(--lime);font-weight:700;white-space:nowrap}
+  td code{color:var(--amber);font-size:11.5px;display:inline}
+
+  /* gallery */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+  .mini{background:var(--panel);border:1px solid var(--line)}
+  .mini-h{padding:9px 13px;border-bottom:1px solid var(--line);font-size:12px;color:var(--violet);letter-spacing:1px;display:flex;justify-content:space-between}
+  .mini-h span{color:var(--dim);font-size:10px}
+  .mini pre{padding:12px 12px 12px 0;font-size:12px}
+
+  /* decision cards */
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .fact{background:var(--panel);border:1px solid var(--line);padding:16px}
+  .fact h4{margin:0 0 8px;color:var(--pink);font-size:12px;letter-spacing:1px}
+  .fact p{margin:0;font-size:12px;color:var(--dim)}
+  .fact p b{color:var(--txt);font-weight:600}
+
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:11px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+  footer b{color:var(--lime);font-weight:400}
+
+  @keyframes blink{50%{opacity:.15}}
+  @keyframes typing{to{width:100%}}
+  @keyframes caret{50%{border-right:2px solid transparent}}
+  @keyframes gl1{0%,92%{transform:translate(0)}94%{transform:translate(-3px,1px)}96%{transform:translate(3px,-1px)}100%{transform:translate(0)}}
+  @keyframes gl2{0%,90%{transform:translate(0)}93%{transform:translate(3px,-1px)}97%{transform:translate(-3px,1px)}100%{transform:translate(0)}}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media(max-width:600px){
+    .wrap{padding:14px 11px 60px}
+    .hero{padding:26px 18px}
+    .hero::after{display:none}
+    .line{padding-left:44px}
+    .line::before{width:34px;padding-right:7px}
+    .tab{padding:7px 10px;font-size:11px}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.type{width:auto}}
+
+  /* =========================================================
+     AMDEV · tema unificado para las guías de Recursos
+     Paleta y tipografía tomadas de amdev-webdeveloper-AI.
+     Efectos "terminal" reducidos a detalles sutiles: rejilla
+     tenue, líneas de escaneo muy suaves y un punto de estado.
+     ========================================================= */
+  :root{
+    --bg-dark:#050505;
+    --bg-card:#121212;
+    --bg-panel:#1a1a1a;
+    --bg-code:#0d0d0d;
+    --text-light:#ffffff;
+    --text-body:#d4d4d4;
+    --text-muted:#a0a0a0;
+    --accent-red:#e31837;
+    --accent-pink:#ff4d6d;
+    --accent-link:#ff6b83;
+    --accent-code:#ff8fa3;
+    --border-color:rgba(255,255,255,.1);
+    --font-main:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --font-code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --ok:#22c55e;
+    --warn:#f59e0b;
+    --danger:#ff4d6d;
+  }
+
+  html{scroll-padding-top:80px}
+  html{scroll-behavior:smooth}
+
+  body{
+    background:var(--bg-dark)!important;
+    color:var(--text-body)!important;
+    font-family:var(--font-main)!important;
+    font-size:14px!important;
+    line-height:1.6!important;
+  }
+  body::before{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+    background-image:
+      linear-gradient(rgba(227,24,55,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(227,24,55,.035) 1px,transparent 1px)!important;
+    background-size:42px 42px!important;
+    -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.85),rgba(0,0,0,.12))!important;
+    opacity:1!important;
+  }
+  body::after{
+    content:""!important;
+    position:fixed!important;inset:0!important;z-index:9000!important;pointer-events:none!important;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0,rgba(0,0,0,.10) 1px,transparent 1px,transparent 3px)!important;
+    opacity:.14!important;
+    mix-blend-mode:normal!important;
+  }
+  .glow{opacity:.05!important;filter:blur(100px)!important}
+  .glow.a,.glow.g{background:var(--accent-red)!important}
+  .glow.b,.glow.c,.glow.m,.glow.v{background:var(--accent-pink)!important}
+  #matrix,#boot{display:none!important}
+  ::selection{background:var(--accent-red)!important;color:#fff!important}
+
+  a{color:var(--accent-link)!important;text-decoration:none!important}
+  a:hover{color:var(--text-light)!important;text-decoration:none!important}
+  button,input,select,textarea{font-family:var(--font-main)!important}
+  pre,code,kbd,.line,.code,.comment,.prompt-pre,.out,.diagram,.bootline,.termbar .path,.topbar .title,.brand,.tag,.pill,.badge{font-family:var(--font-code)!important}
+
+  h1,h2,h3,h4,.brand,.kicker,.sec-head h2,.section-title{
+    font-family:var(--font-main)!important;font-weight:900!important;letter-spacing:-.4px!important;
+  }
+  h1{text-transform:uppercase!important;font-size:clamp(1.5rem,3.4vw,2.2rem)!important}
+  .hero h1,.course-hero h1{font-size:clamp(1.8rem,5vw,3rem)!important}
+  h2,.sec-head h2{text-transform:uppercase!important;font-size:1.25rem!important}
+  h2::before{content:"# "!important;color:var(--accent-red)!important}
+  .kicker,.eyebrow,.detail .badge,.role-card .group{color:var(--accent-red)!important;letter-spacing:2px!important}
+
+  /* El efecto glitch se sustituye por el degradado de amdev: sin parpadeos */
+  .glitch{
+    background:linear-gradient(135deg,var(--accent-red) 0%,var(--accent-pink) 100%)!important;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;color:transparent!important;
+    text-shadow:none!important;
+  }
+  .glitch::before,.glitch::after{display:none!important;animation:none!important;content:none!important}
+
+  /* Tarjetas, paneles y terminales: superficies limpias, sin neón */
+  .card,.term,.mini,.codewrap,.table-wrap,.table-scroll,.side-box,.side-note,
+  .stat,.titem,.res,.detail,.modal-win,.prompt-pre,.out,.diagram,.quiz-opt,.result,
+  .step,.week,.fact,.role-card,.level,.opt,.panel{
+    background:var(--bg-card)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:10px!important;
+    box-shadow:none!important;
+  }
+  .card::before{display:none!important}
+  .card-h,.term .bar,.modal-head,.mini-h,.termbar,.topbar,.side-box,.side-note{
+    background:var(--bg-panel)!important;
+    border-color:var(--border-color)!important;
+    box-shadow:none!important;
+  }
+  .termbar,.topbar{border-radius:10px 10px 0 0!important}
+  .card-h .tag,.card-h .badge,.mini-h,.card-h h3{color:var(--text-muted)!important}
+  .card-b p,.card-b strong,.card-b em,.card-b code.inl,.fact p,.fact p b,
+  .role-card .sum,.role-body ul,.tree li,.path,.check label{color:var(--text-body)!important}
+
+  .card:hover,.term:hover,.role-card:hover,.res:hover,.opt:hover,.level:hover,.mini:hover,
+  .resource-link:hover,.chart-card:hover,.phase:hover{
+    border-color:rgba(227,24,55,.45)!important;
+    box-shadow:0 8px 20px rgba(0,0,0,.35)!important;
+    transform:translateY(-2px)!important;
+  }
+
+  /* Resaltado de código sobrio, en tonos rojo/blanco/gris */
+  .t-str{color:#e6e6e6!important}
+  .t-com,.comment{color:#8a8a8a!important;font-style:italic!important}
+  .t-num{color:var(--warn)!important}
+  .t-kw,.t-att,.t-ann,.t-tag,.prompt-pre .k{color:var(--accent-code)!important}
+  .t-fn,.t-api,.code{color:var(--accent-link)!important}
+  .t-pp,.t-type{color:#c9c9c9!important}
+  .diagram,.diagram .c,.hook b{color:var(--accent-red)!important}
+  .diagram .d{color:var(--text-muted)!important}
+  .hook{border-left-color:var(--accent-red)!important;background:rgba(227,24,55,.04)!important}
+  .hook.cy{border-left-color:var(--accent-pink)!important;background:rgba(255,77,109,.04)!important}
+  tbody td:first-child{color:var(--text-light)!important;font-weight:700!important}
+  code{background:rgba(227,24,55,.09)!important;border-color:var(--border-color)!important;color:var(--accent-code)!important}
+  pre code,code.block,td code,.line code{background:none!important;border:0!important;color:inherit!important}
+  .line::before{color:#5a5a5a!important;border-right-color:var(--border-color)!important}
+
+  /* Avisos y notas: mismos colores que los callouts de amdev */
+  .note,.note.info{
+    background:rgba(227,24,55,.07)!important;color:var(--text-body)!important;
+    border:0!important;border-left:4px solid rgba(227,24,55,.65)!important;border-radius:0 8px 8px 0!important;
+  }
+  .note.danger,.danger{
+    background:rgba(227,24,55,.1)!important;color:#ffb3c1!important;
+    border:1px solid rgba(227,24,55,.45)!important;border-left:4px solid var(--accent-red)!important;
+  }
+  .note.ok,.note.tip,.note.gd,.note.cs{
+    background:rgba(34,197,94,.06)!important;color:var(--text-body)!important;
+    border-left-color:#22c55e!important;
+  }
+  .note.danger p:last-child,.note p:last-child{margin-bottom:0}
+
+  /* Pestañas y botones: interacción discreta */
+  .tab,.btn,.filter,.chip,.segmented button,.chk,.icon-btn,.copy,.quiz-opt{
+    background:var(--bg-panel)!important;
+    color:var(--text-muted)!important;
+    border:1px solid var(--border-color)!important;
+    border-radius:6px!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+  }
+  .tab.active,.btn.on,.filter.active,.segmented button.active,.chk.sel,.copy.done{
+    background:var(--accent-red)!important;
+    border-color:var(--accent-red)!important;
+    color:#fff!important;
+    box-shadow:none!important;
+    font-weight:700!important;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--accent-red),var(--accent-pink))!important;border-color:transparent!important;color:#fff!important}
+  .tab:hover,.btn:hover,.filter:hover,.chip:hover,.icon-btn:hover,.copy:hover,.chk:hover{
+    color:#fff!important;background:#2a1016!important;border-color:var(--accent-pink)!important;
+    box-shadow:none!important;text-shadow:none!important;transform:none!important;
+  }
+  .tab{font-family:var(--font-main)!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+
+  .sidebar,.navlist a,.navlist a.cur,.navlist a.active{
+    border-left-color:var(--border-color)!important;color:var(--text-muted)!important;
+  }
+  .navlist a:hover,.navlist a.cur,.navlist a.active{
+    color:var(--text-light)!important;border-left-color:var(--accent-red)!important;background:transparent!important;
+  }
+  .searchbox input,.search input,input[type=search],input[type=text],textarea,select,.out{
+    background:var(--bg-code)!important;border-color:var(--border-color)!important;color:var(--text-light)!important;
+    border-radius:6px!important;
+  }
+  input:focus,textarea:focus,select:focus,.search input:focus{
+    border-color:var(--accent-red)!important;box-shadow:none!important;outline:2px solid rgba(227,24,55,.35)!important;outline-offset:1px!important;
+  }
+  .eyebrow::before,.ladder::before,.phase::before,.bar i{
+    background:linear-gradient(90deg,var(--accent-red),var(--accent-pink))!important;
+  }
+  .eyebrow::before{background:var(--accent-red)!important}
+  .level::before,.phase::after{background:var(--dot,var(--accent-red))!important;box-shadow:0 0 0 3px rgba(227,24,55,.15)!important}
+  .result,.detail .quote,.tree details>summary:hover,.tree details>summary.sel,.level.active{
+    border-color:rgba(227,24,55,.45)!important;background:rgba(227,24,55,.06)!important;
+  }
+  .tree details>summary::before,.detail .badge,.bar-mini i,.hscore b,.pill.b{color:var(--accent-red)!important}
+  .pill.b{border-color:rgba(227,24,55,.4)!important}
+  .stars,.titem b,.pill.c{color:var(--accent-code)!important}
+  .bar-mini{background:#2a2a2a!important}
+  .bar-mini i{background:var(--accent-red)!important}
+  .bar-mini.c i{background:var(--accent-pink)!important}
+  .toast{background:var(--accent-red)!important;color:#fff!important;border-radius:6px!important}
+  kbd{color:var(--accent-code)!important;border-color:var(--border-color)!important}
+  footer{border-top-color:var(--border-color)!important;color:var(--text-muted)!important;background:transparent!important}
+  footer b{color:var(--accent-link)!important}
+
+  /* Tema claro opcional (mapa-programadores) con la misma paleta */
+  html[data-theme="light"]{
+    --bg:#f5f5f5;--bg2:#ededed;--card:#ffffff;--card-hover:#f7f7f7;
+    --border:rgba(0,0,0,.12);--text:#171717;--muted:#666666;
+    --accent:#e31837;--accent2:#ff4d6d;--ok:#15803d;--warn:#b45309;--danger:#e31837;
+    --shadow:0 10px 25px rgba(0,0,0,.1);
+  }
+  html[data-theme="light"] body{background:#f5f5f5!important;color:#2b2b2b!important}
+  html[data-theme="light"] body::after{opacity:.05!important}
+  html[data-theme="light"] body::before{
+    background-image:linear-gradient(rgba(227,24,55,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(227,24,55,.04) 1px,transparent 1px)!important;
+  }
+  html[data-theme="light"] .card,html[data-theme="light"] .stat,html[data-theme="light"] .level,
+  html[data-theme="light"] .role-card,html[data-theme="light"] .opt,html[data-theme="light"] .result,
+  html[data-theme="light"] .promo,html[data-theme="light"] table{
+    background:#ffffff!important;border-color:rgba(0,0,0,.12)!important;
+  }
+  html[data-theme="light"] a{color:#c21835!important}
+  html[data-theme="light"] h1,html[data-theme="light"] h2,html[data-theme="light"] h3,html[data-theme="light"] h4{color:#171717!important}
+  html[data-theme="light"] .muted,html[data-theme="light"] .card-b p,html[data-theme="light"] .role-card .sum{color:#666!important}
+  html[data-theme="light"] .tab.active,html[data-theme="light"] .btn.on,html[data-theme="light"] .filter.active{
+    background:#e31837!important;color:#fff!important
+  }
+
+  /* Animaciones mínimas: todo se resuelve en <0.01ms salvo el pulso del estado */
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.18s!important;
+  }
+  @keyframes amdevPulse{0%,100%{opacity:1}50%{opacity:.42}}
+  .status::before,.topbar .status::before,.availability::before{
+    background:#22c55e!important;color:#22c55e!important;
+    box-shadow:0 0 8px rgba(34,197,94,.5)!important;
+    animation:amdevPulse 3s ease-in-out infinite!important;
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .status::before,.topbar .status::before,.availability::before{animation:none!important}
+    #matrix,#boot{display:none!important}
+  }
+
+
+  /* =========================================================
+     AMDEV · cabecera, navegación y footer de amdev-webdeveloper-AI
+     ========================================================= */
+  body{padding-top:76px!important}
+  body::after{z-index:90!important}
+
+  .amdev-skip{
+    position:absolute;left:-999px;top:10px;z-index:1002;
+    background:#ffffff;color:#000000;padding:10px 16px;border-radius:5px;
+    font-weight:700;font-family:var(--font-main);
+  }
+  .amdev-skip:focus{left:10px}
+  #amdev-content{display:block;scroll-margin-top:80px}
+
+  #amdev-header{
+    position:fixed;top:0;left:0;width:100%;padding:15px 0;
+    background:rgba(5,5,5,.92);backdrop-filter:blur(10px);
+    z-index:999!important;border-bottom:1px solid var(--border-color);
+  }
+  #amdev-header .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-header .nav-container{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  #amdev-header .logo-container{display:flex;align-items:center;gap:15px}
+  #amdev-header .avatar-header{
+    width:45px;height:45px;border-radius:50%;border:2px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 10px rgba(227,24,55,.5);
+  }
+  #amdev-header .logo-text{
+    font-size:1.8rem;font-weight:900;letter-spacing:-1px;line-height:1;
+    display:flex;align-items:baseline;color:var(--text-light);
+  }
+  #amdev-header .logo-text span{color:var(--accent-red)}
+  #amdev-header .menu-toggle{
+    display:none;background:transparent;border:0;color:var(--text-light);
+    font-size:1.6rem;line-height:1;cursor:pointer;padding:6px;
+  }
+  #amdev-header nav ul{display:flex;gap:30px}
+  #amdev-header nav a{
+    font-family:var(--font-main);font-weight:600;font-size:.9rem;
+    text-transform:uppercase;letter-spacing:1px;color:var(--text-light);
+    transition:color .3s;
+  }
+  #amdev-header nav a:hover{color:var(--accent-red)}
+  #amdev-header .lang-switch{
+    display:flex;flex-shrink:0;background:rgba(0,0,0,.8);
+    border:1px solid var(--accent-red);border-radius:5px;overflow:hidden;backdrop-filter:blur(5px);
+  }
+  #amdev-header .lang-switch button{
+    background:transparent;color:var(--text-light);border:none;padding:8px 15px;
+    cursor:pointer;font-weight:700;font-family:var(--font-main);
+    transition:background .3s,color .3s;
+  }
+  #amdev-header .lang-switch button.active{background:var(--accent-red);color:#ffffff}
+  #amdev-header .sr-only{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+
+  /* El contenido de cada guía empieza por debajo de la cabecera fija */
+  nav{top:76px!important}
+  .toolbar{top:76px!important}
+  .sidebar{top:150px!important}
+  .detail{top:150px!important}
+  thead th{top:76px!important}
+
+  #amdev-footer{
+    display:block!important;margin-top:60px!important;padding:60px 0 30px!important;
+    background:#000000!important;border-top:1px solid var(--border-color)!important;
+    text-align:center!important;color:var(--text-muted)!important;
+    font-size:.9rem!important;justify-content:initial!important;flex-wrap:initial!important;
+  }
+  #amdev-footer .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  #amdev-footer .footer-avatar-container{display:flex;justify-content:center;margin-bottom:30px}
+  #amdev-footer .avatar-footer{
+    width:80px;height:80px;border-radius:50%;border:3px solid var(--accent-red);
+    object-fit:cover;background-color:#222;box-shadow:0 0 20px rgba(227,24,55,.4);
+  }
+  #amdev-footer .footer-logo{font-size:2rem;font-weight:900;margin-bottom:20px;color:var(--text-light)}
+  #amdev-footer .footer-logo span{color:var(--accent-red)}
+  #amdev-footer .footer-text{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
+  #amdev-footer .social-links{
+    display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-bottom:40px;
+  }
+  #amdev-footer .social-links a{color:var(--text-light);font-size:1rem;transition:color .3s}
+  #amdev-footer .social-links a:hover{color:var(--accent-red)}
+  #amdev-footer .copyright{color:#555;font-size:.8rem;border-top:1px solid #222;padding-top:20px}
+  #amdev-footer .amdev-resource-note{color:var(--text-muted);font-size:.78rem;margin-bottom:26px}
+
+  @media (max-width:900px){
+    #amdev-header .menu-toggle{display:block}
+    #amdev-header nav ul{
+      display:none;position:absolute;top:70px;right:20px;flex-direction:column;gap:18px;
+      background:#121212;padding:20px 26px;border:1px solid var(--border-color);
+      border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.6);
+    }
+    #amdev-header nav ul.open{display:flex}
+  }
+  @media (max-width:520px){
+    #amdev-header .logo-text{font-size:1.5rem}
+    #amdev-header .lang-switch button{padding:7px 11px;font-size:.8rem}
+    body{padding-top:70px!important}
+    nav,.toolbar{top:70px!important}
+  }
+
+</style>
+</head>
+<body>
+
+<a class="amdev-skip" href="#amdev-content" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+
+<header id="amdev-header">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45">
+            </picture>
+            <div class="logo-text">amde<span>v</span></div>
+        </div>
+
+        <nav id="amdev-nav" aria-label="Navegación principal">
+            <ul id="amdev-nav-list">
+                <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+                <li><a href="../index.html#services" data-en="Services" data-es="Servicios">Servicios</a></li>
+                <li><a href="../index.html#portfolio" data-en="Work" data-es="Portafolio">Portafolio</a></li>
+                <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+            <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+                <li><a href="../index.html#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" onclick="amdevSetLang('en')" id="amdev-btn-en" aria-label="English" aria-pressed="false">EN</button>
+            <button type="button" onclick="amdevSetLang('es')" id="amdev-btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+        </div>
+
+        <button class="menu-toggle" id="amdev-menu-toggle" type="button" aria-controls="amdev-nav-list" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+            <span class="sr-only" data-en="Open menu" data-es="Abrir menú">Abrir menú</span>
+        </button>
+    </div>
+</header>
+<span id="amdev-content" tabindex="-1"></span>
+
+<div class="glow a"></div><div class="glow b"></div>
+
+<div class="wrap">
+
+  <div class="termbar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="path">root@dev:~/<b>frameworks</b>/props-cheatsheet.md</span>
+    <span class="status">COMPILADO OK</span>
+  </div>
+
+  <header class="hero">
+    <p class="kicker">// 6 frameworks · misma idea, distinta sintaxis</p>
+    <h1 class="glitch" data-text="PROPS & COMPONENTES">PROPS &amp; COMPONENTES</h1>
+    <p class="sub">
+      En los frameworks los <em>parámetros</em> se llaman <em>props</em>. Aquí ves cómo declararlos,
+      darles valores por defecto, pasar hijos (children/slots), emitir eventos y dónde vive la
+      reactividad en <em>React · Vue 3 · Svelte 5 · Angular · SolidJS · Astro</em>.
+    </p>
+    <div class="bootline">$ npm compare --frameworks <span class="type">react · vue3 · svelte5 · angular · solid · astro</span></div>
+  </header>
+
+  <!-- ============ SECCIÓN 1 ============ -->
+  <section>
+    <div class="sec-head"><span class="num">01</span><h2>Referencia por framework</h2></div>
+
+    <div class="tabs" role="tablist" aria-label="Frameworks">
+      <button class="tab active" role="tab" aria-selected="true" data-panel="react">REACT</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="vue">VUE 3</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="svelte">SVELTE 5</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="angular">ANGULAR</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="solid">SOLIDJS</button>
+      <button class="tab" role="tab" aria-selected="false" data-panel="astro">ASTRO</button>
+    </div>
+
+    <!-- REACT -->
+    <div class="panel active" id="react" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>Props básicas = argumentos de la función</h3><span class="badge">jsx</span></div>
+        <div class="card-b">
+          <p>El componente es una función que recibe <b>un objeto</b> con las props. Se desestructura y listo.</p>
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>function Saludo({ nombre, saludo = "Hola" }) {
+  return &lt;p&gt;{saludo}, {nombre}&lt;/p&gt;;
+}
+
+// uso
+&lt;Saludo nombre="Ana" /&gt;
+&lt;Saludo nombre="Luis" saludo="Buenos días" /&gt;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>Children, key y spread</h3><span class="badge">reservadas</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>function Tarjeta({ titulo, children, ...resto }) {
+  return (
+    &lt;section {...resto}&gt;
+      &lt;h3&gt;{titulo}&lt;/h3&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+
+&lt;Tarjeta titulo="Perfil" id="c1"&gt;
+  &lt;p&gt;Contenido interior&lt;/p&gt;
+&lt;/Tarjeta&gt;
+
+// "key" y "ref" no llegan como props: React las reserva
+{items.map(item =&gt; &lt;Fila key={item.id} item={item} /&gt;)}</code></pre></div>
+          <div class="note">Cualquier valor JS vale como prop: números, arrays, objetos, funciones y otros componentes.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Eventos como parámetro (callback)</h3><span class="badge">useState</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { useState } from "react";
+
+function Contador({ paso = 1, onCambio }) {
+  const [n, setN] = useState(0);
+  const sumar = () =&gt; {
+    setN(n + paso);
+    onCambio?.(n + paso);   // devuelve el valor al padre
+  };
+  return &lt;button onClick={sumar}&gt;{n}&lt;/button&gt;;
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Tipado con TypeScript</h3><span class="badge">tsx</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>type Props = {
+  nombre: string;
+  saludo?: string;
+  onClick?: () =&gt; void;
+};
+
+function Saludo({ nombre, saludo = "Hola", onClick }: Props) {
+  return &lt;button onClick={onClick}&gt;{saludo}, {nombre}&lt;/button&gt;;
+}</code></pre></div>
+          <div class="note">Si no desestructuras, el handler estaría en <code>props.onClick</code>. Con desestructuring se usa directamente.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">mental model</span></div>
+        <div class="card-b">
+          <div class="note info">Props son <b>solo lectura</b> y fluyen hacia abajo. Cambiar una prop hace que el componente se <b>re-renderice</b> (Virtual DOM). Para estado local usa <code>useState</code>.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE -->
+    <div class="panel" id="vue" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>defineProps en &lt;script setup&gt;</h3><span class="badge">vue 3</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script setup&gt;
+const props = defineProps({
+  nombre: { type: String, required: true },
+  saludo: { type: String, default: "Hola" }
+});
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;{{ saludo }}, {{ props.nombre }}&lt;/p&gt;
+&lt;/template&gt;</code></pre></div>
+          <div class="note">En el template puedes usar las props directamente (<code>{{ saludo }}</code>) sin el prefijo <code>props.</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>Con TypeScript: withDefaults</h3><span class="badge">ts</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script setup lang="ts"&gt;
+interface Props {
+  nombre: string;
+  saludo?: string;
+  visitas?: number;
+}
+const props = withDefaults(defineProps&lt;Props&gt;(), {
+  saludo: "Hola",
+  visitas: 0
+});
+&lt;/script&gt;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Eventos: defineEmits</h3><span class="badge">@click</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script setup&gt;
+const emit = defineEmits(["guardar", "cancelar"]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="emit('guardar', 'Ana')"&gt;Guardar&lt;/button&gt;
+  &lt;button @click="$emit('cancelar')"&gt;Cancelar&lt;/button&gt;
+&lt;/template&gt;
+
+// en el padre
+&lt;Hijo @guardar="nombre = $event" /&gt;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Hijos: slots</h3><span class="badge">&lt;slot /&gt;</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;template&gt;
+  &lt;div class="card"&gt;
+    &lt;slot /&gt;
+    &lt;hr /&gt;
+    &lt;slot name="pie" texto="fin" /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+// uso
+&lt;Tarjeta&gt;
+  &lt;p&gt;Contenido por defecto&lt;/p&gt;
+  &lt;template #pie="{ texto }"&gt;© {{ texto }}&lt;/template&gt;
+&lt;/Tarjeta&gt;</code></pre></div>
+          <div class="note danger">Las props son <b>read-only</b>: <code>props.nombre = "x"</code> da warning. Para estado local usa <code>ref()</code>/<code>reactive()</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">two-way</span></div>
+        <div class="card-b">
+          <div class="note info">Vue tiene <b>atajo de doble vía</b>: <code>v-model</code> en el hijo equivale a una prop <code>modelValue</code> + un evento <code>update:modelValue</code>. React no lo tiene: tú pasas el callback.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SVELTE -->
+    <div class="panel" id="svelte" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>$props() en Svelte 5 (runes)</h3><span class="badge">svelte 5</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script&gt;
+  let { nombre, saludo = "Hola" } = $props();
+&lt;/script&gt;
+
+&lt;p&gt;{saludo}, {nombre}&lt;/p&gt;</code></pre></div>
+          <div class="note">A diferencia de Solid, aquí <b>sí puedes desestructurar</b>: el compilador mantiene la reactividad de cada prop.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>Children como snippet + eventos</h3><span class="badge">{@render}</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script&gt;
+  let { titulo, children, onguardar } = $props();
+&lt;/script&gt;
+
+&lt;section&gt;
+  &lt;h3&gt;{titulo}&lt;/h3&gt;
+  {@render children?.()}
+  &lt;button onclick={() =&gt; onguardar?.()}&gt;Guardar&lt;/button&gt;
+&lt;/section&gt;</code></pre></div>
+          <div class="note">En Svelte 5 los eventos van en minúsculas: <code>onclick</code>. La forma antigua <code>on:click</code> está deprecada.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Reactividad con runes</h3><span class="badge">$state $derived</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script&gt;
+  let { paso = 1 } = $props();
+  let n = $state(0);
+  let doble = $derived(n * 2);
+
+  $effect(() =&gt; console.log("cambió:", n));
+&lt;/script&gt;
+
+&lt;button onclick={() =&gt; n += paso}&gt;{n} / {doble}&lt;/button&gt;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Legado: Svelte 4</h3><span class="badge">export let</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;script&gt;
+  export let nombre;
+  export let saludo = "Hola";
+&lt;/script&gt;
+
+&lt;p on:click={() =&gt; console.log(nombre)}&gt;
+  {saludo}, {nombre}
+&lt;/p&gt;</code></pre></div>
+          <div class="note">Si ves <code>export let</code> en un proyecto, es Svelte 4. En Svelte 5 funciona por compatibilidad, pero la API nueva es <code>$props()</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">compilador</span></div>
+        <div class="card-b">
+          <div class="note info">Svelte <b>compila</b> los componentes a JS imperativo: no hay Virtual DOM. El CSS es scoped por defecto y el bundle suele ser el más pequeño.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANGULAR -->
+    <div class="panel" id="angular" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>Signal inputs (API moderna)</h3><span class="badge">angular 17+</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { Component, input, output } from "@angular/core";
+
+@Component({
+  selector: "app-saludo",
+  standalone: true,
+  template: `
+    &lt;p (click)="guardar.emit()"&gt;{{ saludo() }}, {{ nombre() }}&lt;/p&gt;
+  `
+})
+export class SaludoComponent {
+  nombre = input.required&lt;string&gt;();
+  saludo = input("Hola");
+  guardar = output&lt;void&gt;();
+}</code></pre></div>
+          <div class="note">Los signal inputs se <b>leen como funciones</b>: <code>nombre()</code>, no <code>nombre</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>Uso desde el padre</h3><span class="badge">template</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;app-saludo
+  nombre="Ana"
+  saludo="Buenos días"
+  (guardar)="onGuardar()"
+/&gt;
+
+&lt;app-saludo [nombre]="usuario.nombre" [saludo]="texto" /&gt;</code></pre></div>
+          <div class="note"><code>[prop]="expr"</code> enlaza una expresión; sin corchetes es un string literal. <code>(evento)</code> enlaza un handler.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Legado: @Input / @Output</h3><span class="badge">decoradores</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { Input, Output, EventEmitter, OnChanges } from "@angular/core";
+
+export class SaludoViejoComponent implements OnChanges {
+  @Input() nombre!: string;
+  @Input() saludo = "Hola";
+  @Output() guardar = new EventEmitter&lt;string&gt;();
+
+  ngOnChanges(cambios: SimpleChanges) {
+    console.log("props cambiadas:", cambios);
+  }
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Hijos: content projection</h3><span class="badge">ng-content</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>template: `
+  &lt;div class="card"&gt;
+    &lt;ng-content /&gt;
+    &lt;ng-content select=".pie" /&gt;
+  &lt;/div&gt;
+`
+
+// uso
+&lt;app-tarjeta&gt;
+  &lt;p&gt;Contenido&lt;/p&gt;
+  &lt;span class="pie"&gt;Footer&lt;/span&gt;
+&lt;/app-tarjeta&gt;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">full framework</span></div>
+        <div class="card-b">
+          <div class="note info">Angular es un <b>framework completo</b>: DI, router, forms y CLI incluidos. Usa templates con directivas propias (<code>*ngIf</code>, <code>@for</code>) y detección de cambios (ahora también con signals + <code>OnPush</code>).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOLID -->
+    <div class="panel" id="solid" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>Props = objeto con getters</h3><span class="badge">solid-js</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>function Saludo(props: { nombre: string; saludo?: string }) {
+  return &lt;p&gt;{props.saludo ?? "Hola"}, {props.nombre}&lt;/p&gt;;
+}
+
+&lt;Saludo nombre="Ana" /&gt;</code></pre></div>
+          <div class="note danger">⚠️ <b>No desestructures</b> las props. <code>const { nombre } = props</code> lee el valor una vez y rompe la reactividad. Accede siempre con <code>props.nombre</code>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>mergeProps y splitProps</h3><span class="badge">utilidades</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { mergeProps, splitProps } from "solid-js";
+
+function Boton(props) {
+  // defaults reactivos (no pierden los getters)
+  const p = mergeProps({ variante: "primary", type: "button" }, props);
+
+  // separar props propias de las que van al DOM
+  const [local, resto] = splitProps(p, ["variante", "children"]);
+
+  return &lt;button {...resto} class={local.variante}&gt;
+    {local.children}
+  &lt;/button&gt;;
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Children y eventos</h3><span class="badge">jsx</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { children } from "solid-js";
+
+function Tarjeta(props) {
+  const contenido = children(() =&gt; props.children);
+  return (
+    &lt;section onClick={() =&gt; props.onSeguir?.()}&gt;
+      {contenido()}
+    &lt;/section&gt;
+  );
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Señales + control de flujo</h3><span class="badge">fine-grained</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>import { createSignal, For, Show } from "solid-js";
+
+function Lista(props: { items: string[] }) {
+  const [sel, setSel] = createSignal("");
+
+  return (
+    &lt;Show when={props.items.length} fallback={&lt;p&gt;Vacío&lt;/p&gt;}&gt;
+      &lt;For each={props.items}&gt;
+        {item =&gt; (
+          &lt;button onClick={() =&gt; setSel(item)}&gt;{item}&lt;/button&gt;
+        )}
+      &lt;/For&gt;
+    &lt;/Show&gt;
+  );
+}</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">sin VDOM</span></div>
+        <div class="card-b">
+          <div class="note info">Solid es de <b>granularidad fina</b>: las señales actualizan directamente el nodo del DOM. El componente se ejecuta <b>una sola vez</b>, no se re-renderiza como en React.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ASTRO -->
+    <div class="panel" id="astro" role="tabpanel">
+      <div class="card">
+        <div class="card-h"><span class="tag">#01</span><h3>Astro.props + frontmatter</h3><span class="badge">.astro</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>---
+interface Props {
+  nombre: string;
+  saludo?: string;
+}
+const { nombre, saludo = "Hola" } = Astro.props;
+---
+
+&lt;p&gt;{saludo}, {nombre}&lt;/p&gt;</code></pre></div>
+          <div class="note">El bloque <code>---</code> se ejecuta en el <b>servidor</b> (o en build time). No llega nada de JS al navegador salvo que lo pidas.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#02</span><h3>Slots (hijos)</h3><span class="badge">&lt;slot /&gt;</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>---
+const { titulo } = Astro.props;
+---
+&lt;div class="card"&gt;
+  &lt;h2&gt;{titulo}&lt;/h2&gt;
+  &lt;slot /&gt;
+  &lt;slot name="pie" /&gt;
+&lt;/div&gt;
+
+// comprobación en el frontmatter
+---
+if (Astro.slots.has("pie")) { /* ... */ }
+---</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#03</span><h3>Islas: cuándo enviar JS</h3><span class="badge">client:*</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>&lt;Contador client:load /&gt;
+&lt;Galeria client:visible /&gt;
+&lt;Chat client:idle /&gt;
+&lt;Buscar client:media="(max-width: 600px)" /&gt;
+&lt;Encabezado /&gt;  &lt;!-- estático: 0 JS --&gt;</code></pre></div>
+          <div class="note">Puedes pasar props desde cualquier framework a un componente de Astro y viceversa dentro de una isla.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#04</span><h3>Props desde rutas dinámicas</h3><span class="badge">getStaticPaths</span></div>
+        <div class="card-b">
+          <div class="codewrap"><button class="copy">COPIAR</button><pre><code>export function getStaticPaths() {
+  return [
+    { params: { id: "1" }, props: { nombre: "Ana" } },
+    { params: { id: "2" }, props: { nombre: "Luis" } }
+  ];
+}
+
+const { nombre } = Astro.props;
+const { id } = Astro.params;</code></pre></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span class="tag">#05</span><h3>Diferencia clave</h3><span class="badge">0 JS</span></div>
+        <div class="card-b">
+          <div class="note info">Astro es un <b>meta-framework server-first</b>. Por defecto envía HTML y cero JavaScript; solo hidrata los componentes interactivos que marques con <code>client:*</code>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 2 ============ -->
+  <section>
+    <div class="sec-head"><span class="num">02</span><h2>Tabla comparativa</h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Framework</th><th>Tipo</th><th>Declarar props</th><th>Default</th>
+            <th>Hijos</th><th>Eventos</th><th>Reactividad</th><th>JS por defecto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>REACT</td><td>Librería · VDOM</td>
+            <td><code>function C({ p })</code></td><td><code>= "Hola"</code></td>
+            <td><code>children</code></td><td><code>onClick={fn}</code></td>
+            <td><code>useState</code> + re-render</td><td>Sí (runtime)</td>
+          </tr>
+          <tr>
+            <td>VUE 3</td><td>Framework · VDOM</td>
+            <td><code>defineProps()</code></td><td><code>withDefaults</code></td>
+            <td><code>&lt;slot&gt;</code> / named</td><td><code>@click</code> + <code>defineEmits</code></td>
+            <td><code>ref</code>/<code>reactive</code> + <code>v-model</code></td><td>Sí (runtime)</td>
+          </tr>
+          <tr>
+            <td>SVELTE 5</td><td>Compilador · sin VDOM</td>
+            <td><code>$props()</code></td><td><code>= "Hola"</code></td>
+            <td><code>children</code> + <code>{@render}</code></td><td><code>onclick={fn}</code></td>
+            <td><code>$state</code> <code>$derived</code> <code>$effect</code></td><td>Compilado, mínimo</td>
+          </tr>
+          <tr>
+            <td>ANGULAR</td><td>Framework completo</td>
+            <td><code>input()</code> / <code>input.required()</code></td><td><code>input("Hola")</code></td>
+            <td><code>&lt;ng-content&gt;</code></td><td><code>(click)</code> + <code>output()</code></td>
+            <td>Signals + detección de cambios</td><td>Sí (runtime)</td>
+          </tr>
+          <tr>
+            <td>SOLIDJS</td><td>Librería · granular</td>
+            <td><code>props.x</code> (getter)</td><td><code>mergeProps</code> / <code>??</code></td>
+            <td><code>props.children</code></td><td><code>onClick={fn}</code></td>
+            <td><code>createSignal</code>, sin VDOM</td><td>Sí (runtime pequeño)</td>
+          </tr>
+          <tr>
+            <td>ASTRO</td><td>Meta-framework · islas</td>
+            <td><code>Astro.props</code></td><td>destructuring</td>
+            <td><code>&lt;slot&gt;</code> / <code>Astro.slots</code></td><td>vía isla <code>client:*</code></td>
+            <td>server-first + hidratación parcial</td><td><b>0 por defecto</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 3 ============ -->
+  <section>
+    <div class="sec-head"><span class="num">03</span><h2>Mismo componente en 6 frameworks</h2></div>
+    <div class="grid">
+
+      <article class="mini">
+        <div class="mini-h">REACT <span>UserCard.jsx</span></div>
+        <pre><code>function UserCard({ nombre, rol, visitas = 0, onSeguir }) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{nombre}&lt;/h3&gt;&lt;small&gt;{rol}&lt;/small&gt;
+      &lt;p&gt;{visitas} visitas&lt;/p&gt;
+      &lt;button onClick={() =&gt; onSeguir?.(nombre)}&gt;Seguir&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      </article>
+
+      <article class="mini">
+        <div class="mini-h">VUE 3 <span>UserCard.vue</span></div>
+        <pre><code>&lt;script setup lang="ts"&gt;
+const props = withDefaults(defineProps&lt;{
+  nombre: string; rol: string; visitas?: number
+}&gt;(), { visitas: 0 });
+const emit = defineEmits(["seguir"]);
+&lt;/script&gt;
+&lt;template&gt;
+  &lt;article&gt;
+    &lt;h3&gt;{{ props.nombre }}&lt;/h3&gt;&lt;small&gt;{{ props.rol }}&lt;/small&gt;
+    &lt;p&gt;{{ props.visitas }} visitas&lt;/p&gt;
+    &lt;button @click="emit('seguir', props.nombre)"&gt;Seguir&lt;/button&gt;
+  &lt;/article&gt;
+&lt;/template&gt;</code></pre>
+      </article>
+
+      <article class="mini">
+        <div class="mini-h">SVELTE 5 <span>UserCard.svelte</span></div>
+        <pre><code>&lt;script&gt;
+  let { nombre, rol, visitas = 0, onSeguir } = $props();
+&lt;/script&gt;
+&lt;article&gt;
+  &lt;h3&gt;{nombre}&lt;/h3&gt;&lt;small&gt;{rol}&lt;/small&gt;
+  &lt;p&gt;{visitas} visitas&lt;/p&gt;
+  &lt;button onclick={() =&gt; onSeguir?.(nombre)}&gt;Seguir&lt;/button&gt;
+&lt;/article&gt;</code></pre>
+      </article>
+
+      <article class="mini">
+        <div class="mini-h">ANGULAR <span>user-card.component.ts</span></div>
+        <pre><code>@Component({
+  selector: "app-user-card",
+  standalone: true,
+  template: `
+    &lt;article&gt;
+      &lt;h3&gt;{{ nombre() }}&lt;/h3&gt;&lt;small&gt;{{ rol() }}&lt;/small&gt;
+      &lt;p&gt;{{ visitas() }} visitas&lt;/p&gt;
+      &lt;button (click)="seguir.emit(nombre())"&gt;Seguir&lt;/button&gt;
+    &lt;/article&gt;
+  `
+})
+export class UserCardComponent {
+  nombre = input.required&lt;string&gt;();
+  rol = input.required&lt;string&gt;();
+  visitas = input(0);
+  seguir = output&lt;string&gt;();
+}</code></pre>
+      </article>
+
+      <article class="mini">
+        <div class="mini-h">SOLIDJS <span>UserCard.tsx</span></div>
+        <pre><code>function UserCard(props) {
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{props.nombre}&lt;/h3&gt;&lt;small&gt;{props.rol}&lt;/small&gt;
+      &lt;p&gt;{props.visitas ?? 0} visitas&lt;/p&gt;
+      &lt;button onClick={() =&gt; props.onSeguir?.(props.nombre)}&gt;
+        Seguir
+      &lt;/button&gt;
+    &lt;/article&gt;
+  );
+}</code></pre>
+      </article>
+
+      <article class="mini">
+        <div class="mini-h">ASTRO <span>UserCard.astro</span></div>
+        <pre><code>---
+interface Props {
+  nombre: string; rol: string; visitas?: number
+}
+const { nombre, rol, visitas = 0 } = Astro.props;
+---
+&lt;article&gt;
+  &lt;h3&gt;{nombre}&lt;/h3&gt;&lt;small&gt;{rol}&lt;/small&gt;
+  &lt;p&gt;{visitas} visitas&lt;/p&gt;
+&lt;/article&gt;
+&lt;!-- el botón necesita una isla client:* --&gt;</code></pre>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ SECCIÓN 4 ============ -->
+  <section>
+    <div class="sec-head"><span class="num">04</span><h2>Diferencias que importan</h2></div>
+    <div class="cols">
+      <div class="fact">
+        <h4>// VDOM vs compilado</h4>
+        <p><b>React y Vue</b> comparan un árbol virtual en cada cambio. <b>Svelte y Solid</b> compilan a código que toca el DOM directamente. <b>Astro</b> no hidrata nada por defecto.</p>
+      </div>
+      <div class="fact">
+        <h4>// ¿Se puede desestructurar?</h4>
+        <p>Sí en <b>React, Vue, Svelte 5 y Astro</b>. No en <b>SolidJS</b>: las props son getters y perderías la reactividad. En <b>Angular</b> son signals: se leen como <code>nombre()</code>.</p>
+      </div>
+      <div class="fact">
+        <h4>// Unidireccional vs two-way</h4>
+        <p><b>React</b> siempre pasa callback. <b>Vue</b> tiene <code>v-model</code>. <b>Svelte</b> tiene <code>bind:value</code>. <b>Angular</b> usa <code>[(ngModel)]</code>. <b>Solid</b> usa <code>onInput</code> + signal.</p>
+      </div>
+      <div class="fact">
+        <h4>// Hijos y composición</h4>
+        <p><b>React/Solid</b> usan la prop <code>children</code>. <b>Vue/Astro</b> usan <code>&lt;slot&gt;</code>. <b>Svelte 5</b> usa snippets con <code>{@render}</code>. <b>Angular</b> usa <code>&lt;ng-content&gt;</code>.</p>
+      </div>
+      <div class="fact">
+        <h4>// Cuándo elegir cuál</h4>
+        <p><b>React</b>: ecosistema y empleo. <b>Vue</b>: curva suave. <b>Svelte</b>: bundles mínimos. <b>Angular</b>: apps grandes y equipos. <b>Solid</b>: rendimiento extremo. <b>Astro</b>: contenido y SEO.</p>
+      </div>
+      <div class="fact">
+        <h4>// Mensaje final</h4>
+        <p>Cambia la sintaxis, no el concepto: <b>un componente es una función con parámetros</b>. Los parámetros son props, los defaults son valores por defecto y los eventos son callbacks hacia el padre.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="amdev-footer">
+    <div class="container">
+        <div class="footer-avatar-container">
+            <picture>
+                <source srcset="../assets/ico.webp" type="image/webp">
+                <img src="../assets/ico.jpg" alt="Avatar de amdev" class="avatar-footer" width="80" height="80" loading="lazy">
+            </picture>
+        </div>
+
+        <div class="footer-logo">amde<span>v</span></div>
+        <p class="footer-text" data-en="Web Developer + AI" data-es="Desarrollador Web + IA">Desarrollador Web + IA</p>
+
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/Alex M. Moreno" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.instagram.com/alexmorenomesa" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+
+        <div class="amdev-resource-note"><span>// EOF · <b>6/6 frameworks comparados</b></span>
+    <span>resaltado + copia 100% local · sin dependencias</span></div>
+
+        <div class="copyright">
+            <p data-en="&copy; <span id='amdev-year'>2024</span> amdev. All rights reserved." data-es="&copy; <span id='amdev-year'>2024</span> amdev. Todos los derechos reservados.">&copy; <span id="amdev-year">2024</span> amdev. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KW = {
+    react:   "function return const let var if else for while import export default from new class extends typeof null undefined true false void type interface as",
+    vue:     "const let function return if else for while import export default from new class extends typeof null undefined true false interface type as await",
+    svelte:  "let const function return if else for while import export default from new class await async null undefined true false typeof",
+    angular: "import export from const let class implements return new async await if else for of null undefined true false void public private readonly type interface as",
+    solid:   "function return const let var if else for while import export default from new class extends typeof null undefined true false void type interface as",
+    astro:   "const let function return if else for while import export default from new class await async interface type as null undefined true false"
+  };
+
+  var API = {
+    react:   "useState useEffect useMemo useRef useCallback useContext createContext memo forwardRef React Fragment StrictMode",
+    vue:     "defineProps withDefaults defineEmits defineExpose defineSlots defineOptions useSlots useAttrs ref reactive computed watch watchEffect onMounted provide inject nextTick v-model",
+    svelte:  "onMount onDestroy tick $props $state $derived $effect $bindable $inspect",
+    angular: "Component Input Output EventEmitter OnChanges OnInit input output signal computed effect inject SimpleChanges ChangeDetectionStrategy NgModule",
+    solid:   "createSignal createMemo createEffect createResource onMount onCleanup mergeProps splitProps children createContext useContext For Show Suspense",
+    astro:   "Astro getStaticPaths slots props params"
+  };
+
+  KW.mini = Object.keys(KW).map(function(k){ return KW[k]; }).join(" ");
+  KW.txt = KW.mini;
+  API.mini = Object.keys(API).map(function(k){ return API[k]; }).join(" ");
+  API.txt = API.mini;
+
+  var esc = function(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  };
+
+  function highlighter(lang){
+    var kws = (KW[lang] || "").split(/\s+/).filter(Boolean);
+    var apis = (API[lang] || "").split(/\s+/).filter(Boolean);
+    return new RegExp(
+      "(\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|`(?:\\\\.|[^`\\\\])*`)"
+      + "|(\\x3c\\!--[^\\n]*--\\x3e|\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)"
+      + "|(\\b\\d+(?:\\.\\d+)?\\b)"
+      + "|(\\$\\w+|\\b(?:" + apis.join("|") + ")\\b)"
+      + "|(\\b(?:" + kws.join("|") + ")\\b)"
+      + "|(\\b[A-Za-z_]\\w*(?=\\s*\\())",
+      "g"
+    );
+  }
+
+  function paint(block, lang){
+    var raw = block.textContent.replace(/^\n+|\n+$/g, "");
+    block.dataset.raw = raw;
+    var re = highlighter(lang);
+    var html = raw.split("\n").map(function(line, i){
+      var out = line.replace(re, function(m, str, com, num, api, kw, fn){
+        if (str) return '<span class="t-str">' + esc(m) + '</span>';
+        if (com) return '<span class="t-com">' + esc(m) + '</span>';
+        if (num) return '<span class="t-num">' + esc(m) + '</span>';
+        if (api) return '<span class="t-api">' + esc(m) + '</span>';
+        if (kw)  return '<span class="t-kw">' + esc(m) + '</span>';
+        if (fn)  return '<span class="t-fn">' + esc(m) + '</span>';
+        return esc(m);
+      });
+      return '<span class="line" data-n="' + (i + 1) + '">' + (out || " ") + '</span>';
+    }).join("");
+    block.innerHTML = html;
+  }
+
+  function langOf(el){
+    var panel = el.closest(".panel");
+    if (panel) return panel.id;
+    return el.closest(".mini") ? "mini" : "txt";
+  }
+
+  document.querySelectorAll("pre > code").forEach(function(code){
+    paint(code, langOf(code));
+  });
+
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.parentElement.querySelector("code");
+      var text = code.dataset.raw || code.textContent;
+      var done = function(){
+        btn.textContent = "COPIADO ✓";
+        btn.classList.add("done");
+        setTimeout(function(){
+          btn.textContent = "COPIAR";
+          btn.classList.remove("done");
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  function activate(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      document.getElementById(t.dataset.panel).classList.toggle("active", on);
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ activate(tab); });
+    tab.addEventListener("keydown", function(e){
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      var next = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      activate(next);
+      next.focus();
+    });
+  });
+})();
+</script>
+
+<script>
+/* Cabecera/footer de amdev: idioma, año y menú móvil (sin dependencias) */
+(function () {
+    var btnEn = document.getElementById('amdev-btn-en');
+    var btnEs = document.getElementById('amdev-btn-es');
+
+    function updateYear() {
+        document.querySelectorAll('#amdev-year').forEach(function (el) {
+            el.textContent = new Date().getFullYear();
+        });
+    }
+
+    window.amdevSetLang = function (lang, save) {
+        document.documentElement.lang = lang;
+        if (btnEn && btnEs) {
+            btnEn.classList.toggle('active', lang === 'en');
+            btnEs.classList.toggle('active', lang === 'es');
+            btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+            btnEs.setAttribute('aria-pressed', String(lang === 'es'));
+        }
+        document.querySelectorAll('.amdev-skip[data-en], #amdev-header [data-en], #amdev-footer [data-en]').forEach(function (el) {
+            el.innerHTML = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+        });
+        updateYear();
+        if (save !== false) {
+            try { localStorage.setItem('amdev-lang', lang); } catch (e) {}
+        }
+    };
+
+    var saved = 'es';
+    try { saved = localStorage.getItem('amdev-lang') || 'es'; } catch (e) {}
+    window.amdevSetLang(saved, false);
+
+    var menuBtn = document.getElementById('amdev-menu-toggle');
+    var navList = document.getElementById('amdev-nav-list');
+    if (menuBtn && navList) {
+        function closeMenu() {
+            navList.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        }
+        menuBtn.addEventListener('click', function () {
+            var open = navList.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        navList.addEventListener('click', function (event) {
+            if (event.target.closest('a')) closeMenu();
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') closeMenu();
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
