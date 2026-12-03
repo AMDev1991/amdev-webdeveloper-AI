@@ -1,0 +1,288 @@
+/* Inventario generado desde git ls-files. No editar a mano si se añaden páginas; regenerar. */
+window.AMDEV_SITE_FLOW_PAGES = [
+  {
+    "label": "Curso completo de C++ | amdev · Rutas completas",
+    "path": "cursos/cpp-completo.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso completo de C# | amdev · Rutas completas",
+    "path": "cursos/csharp-completo.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso de CSS | amdev",
+    "path": "cursos/css.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso de HTML | amdev",
+    "path": "cursos/html.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Cursos | amdev · Guías, rutas completas y programación para niños",
+    "path": "cursos/index.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso de JavaScript | amdev",
+    "path": "cursos/javascript.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Lógica de programación | amdev · Módulo para niños",
+    "path": "cursos/logica-programacion.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso de PHP | amdev",
+    "path": "cursos/php.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso completo de Python | amdev · Rutas completas",
+    "path": "cursos/python-completo.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Referencia rápida de Python | amdev · Módulo para niños",
+    "path": "cursos/python-referencia.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Resolución de problemas con Python | amdev · Módulo para niños",
+    "path": "cursos/python-tutorial.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Curso de React | amdev",
+    "path": "cursos/react.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Alex M. Mesa · Web Developer + IA",
+    "path": "index.html",
+    "group": "amdev · inicio"
+  },
+  {
+    "label": "AMUI · Guía desde cero",
+    "path": "portales/amui/index.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Mi nueva página | amdev",
+    "path": "portales/amui/plantilla.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Norte Estudio · Agencia creativa | AMUI",
+    "path": "portales/amui/plantillas/agencia.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Consultoría Nexo · AMUI",
+    "path": "portales/amui/plantillas/consultoria.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Grupo Axis · Corporativo | AMUI Pro",
+    "path": "portales/amui/plantillas/empresa.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Marina Ruiz · Freelance | AMUI",
+    "path": "portales/amui/plantillas/freelancer.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Plantillas · AMUI",
+    "path": "portales/amui/plantillas/index.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Panel · AMUI Pro",
+    "path": "portales/amui/plantillas/panel.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Lumen · SaaS | AMUI Pro",
+    "path": "portales/amui/plantillas/saas.html",
+    "group": "Portales públicos · AMUI"
+  },
+  {
+    "label": "Finora by amdev · Demo",
+    "path": "portales/finora-demo/index.html",
+    "group": "Portales públicos · Finora"
+  },
+  {
+    "label": "Finora by amdev — Tu negocio, bajo control. Incluso sin internet.",
+    "path": "portales/finora-web/index.html",
+    "group": "Portales públicos · Finora"
+  },
+  {
+    "label": "Gaso · ISDE",
+    "path": "portales/gaso/app/index.html",
+    "group": "Portales públicos · GASO"
+  },
+  {
+    "label": "wdevAI · IDE Web Development + IA by amdev",
+    "path": "portales/wdevai/index.html",
+    "group": "Portales públicos · wdevAI"
+  },
+  {
+    "label": "CURSO COMPLETO PHP + BACKEND // 0 → EXPERTO",
+    "path": "recursos/curso_php_backend_completo.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "PROPS // FRAMEWORKS — Cheatsheet Hacker",
+    "path": "recursos/frameworks_props_tech.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "FUNCIONES // PARÁMETROS — Cheatsheet Hacker",
+    "path": "recursos/funciones_parametros_tech.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "GODOT 4 // C# — GUÍA RÁPIDA DE GDSCRIPT → C#",
+    "path": "recursos/godot_csharp_guia.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "GODOT 4 // GDSCRIPT — GUÍA RÁPIDA DE LÓGICA E INGENIERÍA",
+    "path": "recursos/godot_gdscript_guia.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "// IA_TERMINAL :: GUÍA DEFINITIVA [BACKEND + CYBER]",
+    "path": "recursos/guia-ia-terminal-hack.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "// MINT_ZENA vs WIN11 :: GUÍA DEFINITIVA [BACKEND]",
+    "path": "recursos/guia-linux-mint-22.3-zena-vs-windows-11-backends.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "Recursos | amdev · Alex M. Mesa",
+    "path": "recursos/index.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "Mapa Interactivo del Programador",
+    "path": "recursos/mapa-programadores.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "Documentación interactiva de phpMyAdmin · Español",
+    "path": "recursos/phpmyadmin-docs-es-interactiva/index.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "BACKEND // ROADMAP & CURSO COMPLETO — HACKER MODE",
+    "path": "recursos/roadmap_backend_curso.html",
+    "group": "Recursos"
+  },
+  {
+    "label": "amdev · Suite de producto",
+    "path": "suit/index.html",
+    "group": "Suite amdev"
+  },
+  {
+    "label": "Vertex · Web Developer + AI",
+    "path": "vertex/index.html",
+    "group": "Vertex · holding"
+  },
+  {
+    "label": "AMUI by amdev — El framework CSS de la suite amdev",
+    "path": "www/amui.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "AMUI · Guía desde cero",
+    "path": "www/amui/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "AMUI · Modelo de negocio",
+    "path": "www/amui/modelo-negocio.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Mi nueva página | amdev",
+    "path": "www/amui/plantilla.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Norte Estudio · Agencia creativa | AMUI",
+    "path": "www/amui/plantillas/agencia.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Consultoría Nexo · AMUI",
+    "path": "www/amui/plantillas/consultoria.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Grupo Axis · Corporativo | AMUI Pro",
+    "path": "www/amui/plantillas/empresa.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Marina Ruiz · Freelance | AMUI",
+    "path": "www/amui/plantillas/freelancer.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Plantillas · AMUI",
+    "path": "www/amui/plantillas/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Panel · AMUI Pro",
+    "path": "www/amui/plantillas/panel.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Lumen · SaaS | AMUI Pro",
+    "path": "www/amui/plantillas/saas.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Finora by amdev — Tu negocio, bajo control. Incluso sin internet.",
+    "path": "www/finora.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Finora by amdev · Demo",
+    "path": "www/finora/demo/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "Finora by amdev — Tu negocio, bajo control. Incluso sin internet.",
+    "path": "www/finora/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "GASO by amdev — Control inteligente de combustible para tu flota",
+    "path": "www/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "wdevAI by amdev — IDE web para construir con IA",
+    "path": "www/wdevai.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "wdevAI · IDE Web Development + IA by amdev",
+    "path": "www/wdevai/index.html",
+    "group": "Portales amdev · www"
+  },
+  {
+    "label": "GASO — Control inteligente de combustible para tu flota",
+    "path": "www/www.html",
+    "group": "Portales amdev · www"
+  }
+];

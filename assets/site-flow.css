@@ -1,0 +1,281 @@
+/* Vertex / amdev · flujo global del sitio */
+body.site-flow-open { overflow: hidden; }
+
+.site-flow-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  margin-left: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(227, 24, 55, .45);
+  border-radius: 7px;
+  background: rgba(227, 24, 55, .09);
+  color: #ff4d6d;
+  font: inherit;
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .03em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, border-color .15s, color .15s, transform .15s;
+}
+
+.site-flow-button:hover {
+  background: rgba(227, 24, 55, .18);
+  border-color: rgba(227, 24, 55, .75);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.site-flow-button:focus-visible,
+.site-flow-close:focus-visible,
+.site-flow-node a:focus-visible {
+  outline: 2px solid #ff4d6d;
+  outline-offset: 3px;
+}
+
+.site-flow-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  background: #050505;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.site-flow-toolbar .site-flow-button { margin-left: 0; }
+
+/* Si se añade dentro de una lista de navegación, no rompe la lista. */
+nav > .site-flow-button { margin: 8px; }
+ul > .site-flow-button { list-style: none; margin: 8px; }
+
+.site-flow-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 28px);
+  background: rgba(0, 0, 0, .78);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: Montserrat, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.site-flow-overlay[hidden] { display: none; }
+
+.site-flow-dialog {
+  width: min(1180px, 100%);
+  max-height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 16px;
+  background: #0d0d0f;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, .65);
+  overflow: hidden;
+}
+
+.site-flow-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(18px, 3vw, 28px);
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  background: linear-gradient(160deg, rgba(227, 24, 55, .12), rgba(13, 13, 15, 1));
+}
+
+.site-flow-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.site-flow-subtitle {
+  margin: 6px 0 0;
+  color: #a0a0a0;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.site-flow-close {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 9px;
+  background: #151518;
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-flow-close:hover { border-color: rgba(227, 24, 55, .65); color: #ff4d6d; }
+
+.site-flow-body {
+  overflow: auto;
+  padding: clamp(16px, 3vw, 26px);
+}
+
+.site-flow-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.site-flow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .035);
+  color: #c9c9cf;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.site-flow-pill strong { color: #e31837; }
+
+.site-flow-map {
+  display: grid;
+  gap: 16px;
+}
+
+.site-flow-root,
+.site-flow-developer,
+.site-flow-group {
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 12px;
+  background: #121212;
+}
+
+.site-flow-root,
+.site-flow-developer { padding: 16px; }
+
+.site-flow-root { border-color: rgba(227, 24, 55, .35); background: linear-gradient(160deg, rgba(227, 24, 55, .12), #121212); }
+
+.site-flow-developer { border-color: rgba(255, 255, 255, .14); }
+
+.site-flow-root h2,
+.site-flow-developer h2,
+.site-flow-group h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1rem;
+  letter-spacing: -.02em;
+}
+
+.site-flow-root p,
+.site-flow-developer p,
+.site-flow-group p {
+  margin: 6px 0 0;
+  color: #a0a0a0;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.site-flow-root a,
+.site-flow-developer a { color: #ff4d6d; text-decoration: none; font-weight: 800; }
+.site-flow-root a:hover,
+.site-flow-developer a:hover { text-decoration: underline; }
+
+.site-flow-two-way {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 8px 10px;
+  border: 1px dashed rgba(227, 24, 55, .45);
+  border-radius: 8px;
+  color: #c9c9cf;
+  font-size: .75rem;
+  font-weight: 800;
+}
+
+.site-flow-two-way b { color: #e31837; }
+
+.site-flow-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.site-flow-group { padding: 14px; }
+
+.site-flow-group header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.site-flow-count {
+  color: #e31837;
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+
+.site-flow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.site-flow-node {
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  padding-top: 7px;
+}
+
+.site-flow-node a {
+  display: block;
+  color: #c9c9cf;
+  text-decoration: none;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+.site-flow-node a:hover { color: #fff; }
+.site-flow-node span { display: block; margin-top: 2px; color: #6e6e75; font-size: .66rem; word-break: break-word; }
+
+.site-flow-current {
+  border-radius: 5px;
+  background: rgba(227, 24, 55, .12);
+  outline: 1px solid rgba(227, 24, 55, .25);
+}
+
+.site-flow-current a { color: #ff4d6d; font-weight: 800; }
+
+.site-flow-foot {
+  padding: 14px clamp(16px, 3vw, 26px);
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #6e6e75;
+  font-size: .72rem;
+}
+
+@media (max-width: 700px) {
+  .site-flow-button { padding: 8px 10px; font-size: .62rem; }
+  .site-flow-head { flex-direction: column; }
+  .site-flow-close { align-self: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-flow-button { transition: none; }
+}
