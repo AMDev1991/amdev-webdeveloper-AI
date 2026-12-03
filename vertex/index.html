@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vertex es un estudio de producto y desarrollo de software que crea soluciones web y de inteligencia artificial claras, sólidas y preparadas para escalar.">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <title>Vertex | Web Developer + AI</title>
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #121212;
+      --surface-2: #1a1a1a;
+      --fg: #fff;
+      --muted: #a0a0a0;
+      --dim: #6e6e75;
+      --red: #e31837;
+      --red-2: #ff4d6d;
+      --border: rgba(255,255,255,.1);
+      --gradient: linear-gradient(135deg, #e31837 0%, #ff4d6d 100%);
+      --font: "Montserrat", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 80% 0%, rgba(227,24,55,.14), transparent 42%), var(--bg);
+      color: var(--fg);
+      font-family: var(--font);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    img, svg { max-width: 100%; height: auto; }
+
+    :focus-visible { outline: 2px solid var(--red-2); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 12px 16px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    .container { width: min(1120px, 100%); margin: 0 auto; padding: 0 clamp(18px, 4vw, 32px); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5,5,5,.88);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: baseline;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .v-red {
+      position: relative;
+      margin-right: 2px;
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    .v-red::after {
+      content: "";
+      position: absolute;
+      top: 20%;
+      right: -8px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid var(--red);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .nav-links a:hover { color: var(--fg); }
+
+    .lang-switch {
+      display: inline-flex;
+      overflow: hidden;
+      border: 1px solid var(--red);
+      border-radius: 6px;
+      background: rgba(0,0,0,.55);
+    }
+
+    .lang-switch button {
+      border: 0;
+      padding: 8px 13px;
+      background: transparent;
+      color: var(--fg);
+      font-size: .72rem;
+      font-weight: 900;
+    }
+
+    .lang-switch button[aria-pressed="true"] { background: var(--red); color: #fff; }
+
+    .hero {
+      min-height: min(88vh, 760px);
+      display: grid;
+      align-items: center;
+      padding-block: clamp(72px, 10vh, 120px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--red-2);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before { content: ""; width: 22px; height: 1px; background: var(--red); }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: 18px;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    h1 .gradient {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 620px;
+      margin-bottom: 28px;
+      color: #c9c9cf;
+      font-size: clamp(1rem, 1.6vw, 1.16rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      transition: transform .15s, border-color .15s, background .15s;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: rgba(227,24,55,.65); }
+    .btn.primary { background: var(--red); border-color: var(--red); }
+    .btn.ghost { background: transparent; }
+
+    .hero-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(20px, 3vw, 28px);
+      background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      box-shadow: 0 24px 70px rgba(0,0,0,.45);
+    }
+
+    .hero-card h2 { margin-bottom: 14px; font-size: 1rem; letter-spacing: -.01em; }
+    .hero-card p { color: var(--muted); font-size: .9rem; }
+
+    .signal-list { list-style: none; margin-top: 18px; display: grid; gap: 10px; }
+    .signal-list li { position: relative; padding-left: 20px; color: #c9c9cf; font-size: .9rem; }
+    .signal-list li::before { content: ""; position: absolute; left: 0; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+
+    section { padding-block: clamp(58px, 9vw, 96px); }
+
+    .section-title {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      text-transform: uppercase;
+    }
+
+    .section-title span { color: var(--red); }
+    .section-lead { max-width: 680px; margin-bottom: 32px; color: var(--muted); }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: clamp(18px, 3vw, 24px);
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      text-align: left;
+      transition: transform .15s, border-color .15s;
+    }
+
+    .card:hover { transform: translateY(-4px); border-color: rgba(227,24,55,.45); }
+    .card-num { margin-bottom: 10px; color: var(--red-2); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .card h3 { margin-bottom: 8px; font-size: 1rem; letter-spacing: -.01em; }
+    .card p { color: var(--muted); font-size: .9rem; }
+
+    .contact {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .contact .section-lead { margin-inline: auto; }
+    .contact-note { margin-top: 18px; color: var(--dim); font-size: .86rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      color: var(--dim);
+      font-size: .82rem;
+    }
+
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-brand { color: #fff; font-size: 1.5rem; font-weight: 900; letter-spacing: -.04em; }
+    .footer-brand span { color: var(--red); }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: #fff; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { order: 3; width: 100%; justify-content: center; padding-bottom: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Vertex">
+        <span class="v-red">v</span><span>ertex</span>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#services" data-es="Servicios" data-en="Services">Servicios</a>
+        <a href="#about" data-es="Producto" data-en="Product">Producto</a>
+        <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
+        <a href="../suit/index.html" data-es="Suite amdev" data-en="amdev suite">Suite amdev</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" id="btn-es" aria-pressed="true">ES</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker" data-es="Vertex · Estudio de producto" data-en="Vertex · Product studio">Vertex · Estudio de producto</p>
+          <h1>
+            <span data-es="Construimos el futuro con" data-en="Building the future with">Construimos el futuro con</span>
+            <span class="gradient" data-es="Código e IA" data-en="Code &amp; AI">Código e IA</span>
+          </h1>
+          <p class="lead" data-es="Vertex es un estudio de desarrollo de software especializado en inteligencia artificial. Creamos soluciones digitales claras, sólidas y preparadas para escalar." data-en="Vertex is a software development studio specialized in artificial intelligence. We create clear, robust digital solutions ready to scale.">
+            Vertex es un estudio de desarrollo de software especializado en inteligencia artificial. Creamos soluciones digitales claras, sólidas y preparadas para escalar.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#services" data-es="Ver servicios" data-en="Our services">Ver servicios</a>
+            <a class="btn ghost" href="../suit/index.html" data-es="Ver suite amdev" data-en="View amdev suite">Ver suite amdev</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Vertex">
+          <p class="kicker" data-es="Identidad" data-en="Identity">Identidad</p>
+          <h2>Vertex</h2>
+          <p data-es="Marca propia de empresa. La letra v se mantiene como distintivo visual." data-en="Own company brand. The letter v remains the visual distinctive.">
+            Marca propia de empresa. La letra v se mantiene como distintivo visual.
+          </p>
+          <ul class="signal-list">
+            <li data-es="Web, producto y arquitectura" data-en="Web, product and architecture">Web, producto y arquitectura</li>
+            <li data-es="IA aplicada con criterio" data-en="Applied AI with judgment">IA aplicada con criterio</li>
+            <li data-es="Operación sostenible y escalable" data-en="Sustainable, scalable operations">Operación sostenible y escalable</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <p class="kicker" data-es="Servicios" data-en="Services">Servicios</p>
+        <h2 class="section-title" data-es="Lo que hace Vertex" data-en="What Vertex does">Lo que hace Vertex</h2>
+        <p class="section-lead" data-es="Producto mínimo viable, código mantenible y operación lista para crecer." data-en="Minimum viable product, maintainable code and operations ready to grow.">
+          Producto mínimo viable, código mantenible y operación lista para crecer.
+        </p>
+        <div class="grid grid-3">
+          <article class="card">
+            <p class="card-num" data-es="01 · IA" data-en="01 · AI">01 · IA</p>
+            <h3 data-es="Integración de IA" data-en="AI integration">Integración de IA</h3>
+            <p data-es="Agentes, automatización y asistentes integrados sin perder control, seguridad ni claridad." data-en="Agents, automation and assistants integrated without losing control, security or clarity.">
+              Agentes, automatización y asistentes integrados sin perder control, seguridad ni claridad.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-num" data-es="02 · WEB" data-en="02 · WEB">02 · WEB</p>
+            <h3 data-es="Desarrollo web" data-en="Web development">Desarrollo web</h3>
+            <p data-es="Sitios, aplicaciones y paneles modernos, accesibles y listos para producción." data-en="Modern, accessible websites, applications and dashboards ready for production.">
+              Sitios, aplicaciones y paneles modernos, accesibles y listos para producción.
+            </p>
+          </article>
+          <article class="card">
+            <p class="card-num" data-es="03 · PRODUCTO" data-en="03 · PRODUCT">03 · PRODUCTO</p>
+            <h3 data-es="Producto escalable" data-en="Scalable product">Producto escalable</h3>
+            <p data-es="Arquitectura, roadmap y entrega por etapas para convertir ideas en productos reales." data-en="Architecture, roadmap and staged delivery to turn ideas into real products.">
+              Arquitectura, roadmap y entrega por etapas para convertir ideas en productos reales.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="background:#0d0d0f">
+      <div class="container">
+        <p class="kicker" data-es="Producto" data-en="Product">Producto</p>
+        <h2 class="section-title" data-es="Empresa propia, no página personal" data-en="Own company, not a personal page">Empresa propia, no página personal</h2>
+        <p class="section-lead" data-es="Vertex nace desde la identidad visual de amdev pero se presenta como marca de empresa: sin foto personal, sin login simulado, sin blog de ejemplo. La letra v es el signo distintivo." data-en="Vertex is rebuilt from scratch on the amdev visual identity but presented as a company brand: no personal photo, no fake login, no demo blog. The letter v is the distinctive mark.">
+          Vertex nace desde la identidad visual de amdev pero se presenta como marca de empresa: sin foto personal, sin login simulado, sin blog de ejemplo. La letra v es el signo distintivo.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container">
+        <p class="kicker" data-es="Contacto" data-en="Contact">Contacto</p>
+        <h2 class="section-title" data-es="Hablemos de Vertex" data-en="Let's talk about Vertex">Hablemos de Vertex</h2>
+        <p class="section-lead" data-es="Canal de contacto de empresa en construcción. No se publica aquí un correo o WhatsApp personal." data-en="Company contact channel in progress. No personal email or WhatsApp is published here.">
+          Canal de contacto de empresa en construcción. No se publica aquí un correo o WhatsApp personal.
+        </p>
+        <a class="btn primary" href="../suit/index.html" data-es="Ver proyectos amdev" data-en="View amdev projects">Ver proyectos amdev</a>
+        <p class="contact-note" data-es="Dominio Vertex en proceso de registro." data-en="Vertex domain registration in progress.">Dominio Vertex en proceso de registro.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-brand"><span>v</span>ertex</span>
+      <div class="footer-links">
+        <a href="../index.html" data-es="amdev" data-en="amdev">amdev</a>
+        <a href="../suit/index.html" data-es="Suite" data-en="Suite">Suite</a>
+      </div>
+      <span data-es="Web Developer + AI · © Vertex" data-en="Web Developer + AI · © Vertex">Web Developer + AI · © Vertex</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var esButton = document.getElementById('btn-es');
+      var enButton = document.getElementById('btn-en');
+      var nodes = document.querySelectorAll('[data-es][data-en]');
+
+      function applyLang(lang) {
+        lang = lang === 'en' ? 'en' : 'es';
+        document.documentElement.lang = lang;
+
+        Array.prototype.forEach.call(nodes, function (node) {
+          var value = node.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+          if (value === null) return;
+
+          // Todos los textos con HTML permitido se escriben como texto seguro en el HTML;
+          // aquí reemplazamos solo el contenido de elementos simples para no inyectar HTML.
+          node.textContent = value;
+        });
+
+        esButton.setAttribute('aria-pressed', lang === 'es' ? 'true' : 'false');
+        enButton.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+
+        try { localStorage.setItem('vertex-lang', lang); } catch (e) {}
+      }
+
+      esButton.addEventListener('click', function () { applyLang('es'); });
+      enButton.addEventListener('click', function () { applyLang('en'); });
+
+      var saved = null;
+      try { saved = localStorage.getItem('vertex-lang'); } catch (e) {}
+      applyLang(saved === 'en' ? 'en' : 'es');
+    })();
+  </script>
+</body>
+</html>
