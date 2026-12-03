@@ -124,7 +124,7 @@
     html += '        <h1 class="site-flow-title" id="site-flow-title" data-es="Flujo completo del sitio" data-en="Complete site flow">Flujo completo del sitio</h1>';
     html += '        <p class="site-flow-subtitle" id="site-flow-subtitle" data-es="Vertex como holding, amdev como desarrollador, todas las páginas publicadas y todos los proyectos disponibles." data-en="Vertex as holding, amdev as developer, every published page and every available project.">Vertex como holding, amdev como desarrollador, todas las páginas publicadas y todos los proyectos disponibles.</p>';
     html += '      </div>';
-    html += '      <button type="button" class="site-flow-close" id="site-flow-close" aria-label="Cerrar" data-es="Cerrar" data-en="Close">×</button>';
+    html += '      <button type="button" class="site-flow-close" id="site-flow-close" aria-label="Cerrar" data-aria-es="Cerrar" data-aria-en="Close">×</button>';
     html += '    </div>';
     html += '    <div class="site-flow-body">';
     html += '      <div class="site-flow-summary">';
@@ -190,6 +190,20 @@
 
   var lastFocused = null;
 
+  function applyFlowLang() {
+    var overlay = document.getElementById('site-flow-modal');
+    if (!overlay) return;
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
+    Array.prototype.forEach.call(overlay.querySelectorAll('[data-es][data-en]'), function (node) {
+      var value = node.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+      if (value !== null) node.textContent = value;
+    });
+    var closeBtn = overlay.querySelector('#site-flow-close');
+    if (closeBtn) {
+      closeBtn.setAttribute('aria-label', lang === 'en' ? 'Close' : 'Cerrar');
+    }
+  }
+
   function openModal() {
     if (!document.getElementById('site-flow-modal')) renderModal();
     var overlay = document.getElementById('site-flow-modal');
@@ -197,6 +211,7 @@
     lastFocused = document.activeElement;
     overlay.hidden = false;
     document.body.classList.add('site-flow-open');
+    applyFlowLang();
     var closeBtn = document.getElementById('site-flow-close');
     if (closeBtn) closeBtn.focus();
   }
@@ -223,6 +238,7 @@
     if (!btn) return;
     var lang = document.documentElement.lang === 'en' ? 'en' : 'es';
     btn.textContent = lang === 'en' ? 'View site flow' : 'Ver flujo del sitio';
+    applyFlowLang();
   });
 
   function init() {
