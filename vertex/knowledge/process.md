@@ -1,0 +1,3 @@
+# Working process
+
+Intake → discovery → requirements → acceptance criteria → proprietary terms + payment conditions → architecture → backlog → calendar → build → code review → QA testing previo → staging → UAT → commissioning/puesta en marcha → feature flag activation → evidence → handoff → support. No scope creep silently. Change order for changes. No feature/module enabled in production without testing previo, UAT, commissioning, evidence, rollback, approval. Conditions: client provides data/access/responses/payments, no unapproved changes, no force majeure. Measurable compliance for agreed scope/calendar/acceptance; not guarantee business results outside control.

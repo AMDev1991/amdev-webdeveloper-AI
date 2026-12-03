@@ -1,0 +1,15 @@
+/* AMUI para GTK4/libadwaita.
+   GTK4 no permite temas globales completos: esto se aplica donde el
+   toolkit lo acepta; el resto se controla con libadwaita-1.5/1.7. */
+
+@define-color am-bg #050505;
+@define-color am-surface #121212;
+@define-color am-surface-2 #1a1a1a;
+@define-color am-fg #ffffff;
+@define-color am-muted #a0a0a0;
+@define-color am-accent #e31837;
+@define-color am-accent-2 #ff4d6d;
+@define-color am-success #22c55e;
+
+button { border-radius: 5px; }
+entry { border-radius: 5px; }

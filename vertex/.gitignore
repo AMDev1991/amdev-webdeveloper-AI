@@ -1,0 +1,25 @@
+node_modules
+.next
+next-env.d.ts
+.next/types
+dist
+build
+coverage
+playwright-report
+test-results
+.turbo
+.vercel
+.DS_Store
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Generated DB artifacts / secrets
+drizzle/*.sql.bak
+*.sqlite
+*.sqlite3
+*.db
+
+*.tsbuildinfo

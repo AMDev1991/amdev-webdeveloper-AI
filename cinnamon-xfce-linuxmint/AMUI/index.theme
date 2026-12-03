@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=AMUI
+Comment=AMUI · estilo amdev (negro, rojo y blanco) para Cinnamon, GTK y Xfce
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=AMUI
+MetacityTheme=AMUI
+IconTheme=Papirus-Dark
+ButtonLayout=O|HMC

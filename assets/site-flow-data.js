@@ -1,5 +1,20 @@
-/* Inventario generado desde git ls-files. No editar a mano si se añaden páginas; regenerar. */
+/* Inventario generado desde páginas HTML públicas. Regenerar al añadir páginas. */
 window.AMDEV_SITE_FLOW_PAGES = [
+  {
+    "label": "AMUI Desktop · Cinnamon + XFCE para Linux Mint",
+    "path": "cinnamon-xfce-linuxmint/index.html",
+    "group": "Linux Mint · Cinnamon + XFCE"
+  },
+  {
+    "label": "AMUI Desktop · Cinnamon + XFCE para Linux Mint",
+    "path": "cinnamon-xfce-linuxmint/presentacion.html",
+    "group": "Linux Mint · Cinnamon + XFCE"
+  },
+  {
+    "label": "AMUI Desktop · vista previa Xfce",
+    "path": "cinnamon-xfce-linuxmint/preview.html",
+    "group": "Linux Mint · Cinnamon + XFCE"
+  },
   {
     "label": "Curso completo de C++ | amdev · Rutas completas",
     "path": "cursos/cpp-completo.html",
@@ -196,11 +211,6 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "group": "Vertex · holding"
   },
   {
-    "label": "AMUI by amdev — El framework CSS de la suite amdev",
-    "path": "www/amui.html",
-    "group": "Portales amdev · www"
-  },
-  {
     "label": "AMUI · Guía desde cero",
     "path": "www/amui/index.html",
     "group": "Portales amdev · www"
@@ -251,8 +261,8 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "group": "Portales amdev · www"
   },
   {
-    "label": "Finora by amdev — Tu negocio, bajo control. Incluso sin internet.",
-    "path": "www/finora.html",
+    "label": "AMUI by amdev — El framework CSS de la suite amdev",
+    "path": "www/amui.html",
     "group": "Portales amdev · www"
   },
   {
@@ -266,18 +276,23 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "group": "Portales amdev · www"
   },
   {
+    "label": "Finora by amdev — Tu negocio, bajo control. Incluso sin internet.",
+    "path": "www/finora.html",
+    "group": "Portales amdev · www"
+  },
+  {
     "label": "GASO by amdev — Control inteligente de combustible para tu flota",
     "path": "www/index.html",
     "group": "Portales amdev · www"
   },
   {
-    "label": "wdevAI by amdev — IDE web para construir con IA",
-    "path": "www/wdevai.html",
+    "label": "wdevAI · IDE Web Development + IA by amdev",
+    "path": "www/wdevai/index.html",
     "group": "Portales amdev · www"
   },
   {
-    "label": "wdevAI · IDE Web Development + IA by amdev",
-    "path": "www/wdevai/index.html",
+    "label": "wdevAI by amdev — IDE web para construir con IA",
+    "path": "www/wdevai.html",
     "group": "Portales amdev · www"
   },
   {

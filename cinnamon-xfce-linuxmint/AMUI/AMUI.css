@@ -1,0 +1,10 @@
+/* Tokens AMUI · referencia para Cinnamon/GTK.
+   Cinnamon no soporta var(), por eso el tema usa los valores literales. */
+@define-color am-bg #050505;
+@define-color am-surface #121212;
+@define-color am-surface-2 #1a1a1a;
+@define-color am-fg #ffffff;
+@define-color am-muted #a0a0a0;
+@define-color am-accent #e31837;
+@define-color am-accent-2 #ff4d6d;
+@define-color am-success #22c55e;

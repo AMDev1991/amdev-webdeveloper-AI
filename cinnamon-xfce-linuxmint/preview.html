@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMUI Desktop · vista previa Xfce</title>
+<link rel="stylesheet" href="AMUI/AMUI.css">
+<style>
+  .mock-desktop {
+    position: relative;
+    border: 1px solid var(--am-border);
+    border-radius: var(--am-radius);
+    overflow: hidden;
+    background: #050505 url("wallpapers/amui-grid-1920x1080.png") center/cover;
+    min-height: 22rem;
+    box-shadow: var(--am-shadow);
+  }
+  .mock-panel {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    display: flex; align-items: center; gap: .35rem;
+    height: 30px; padding: 0 .45rem;
+    background: rgba(5,5,5,.94);
+    border-top: 1px solid rgba(255,255,255,.1);
+    font-size: .72rem; color: #fff;
+  }
+  .mock-panel .m-menu {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .15rem .45rem; border-radius: 5px;
+    background: rgba(227,24,55,.3); font-weight: 700;
+  }
+  .mock-panel .m-menu img { width: 15px; height: 15px; }
+  .mock-panel .m-task {
+    padding: .1rem .55rem; border-radius: 5px; color: #a0a0a0;
+    box-shadow: inset 0 -2px 0 transparent;
+  }
+  .mock-panel .m-task.active { color: #fff; background: rgba(227,24,55,.28); box-shadow: inset 0 -2px 0 #e31837; }
+  .mock-panel .m-clock { margin-left: auto; display: flex; gap: .6rem; color: #fff; }
+  .mock-window {
+    position: absolute; left: 7%; top: 24%; width: 54%;
+    background: #121212; border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6);
+  }
+  .mock-title {
+    display: flex; align-items: center; gap: .5rem;
+    height: 30px; padding: 0 .55rem;
+    background: #121212; border-top: 2px solid #e31837;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: .74rem; font-weight: 700;
+  }
+  .mock-dots { margin-left: auto; display: flex; gap: .3rem; }
+  .mock-dots i { width: 10px; height: 10px; border-radius: 50%; background: #333; display: block; }
+  .mock-dots i.close { background: #e31837; }
+  .mock-body { display: flex; min-height: 8.5rem; }
+  .mock-side { width: 30%; background: #0b0b0b; padding: .6rem; border-right: 1px solid rgba(255,255,255,.08); display: grid; gap: .45rem; align-content: start; }
+  .mock-side span { display: flex; align-items: center; gap: .4rem; color: #a0a0a0; font-size: .7rem; }
+  .mock-side img { width: 16px; height: 16px; }
+  .mock-files { flex: 1; padding: .8rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; align-content: start; }
+  .mock-files figure { display: grid; justify-items: center; gap: .25rem; font-size: .62rem; color: #d0d0d0; }
+  .mock-files img { width: 30px; height: 30px; }
+  .icon-tile { display: grid; justify-items: center; gap: .5rem; text-align: center; padding: 1rem .5rem; }
+  .icon-tile img { width: 42px; height: 42px; }
+  .icon-tile span { font-size: .75rem; color: var(--am-muted); }
+  .swatch { height: 4.2rem; border-radius: var(--am-radius-sm); border: 1px solid var(--am-border); }
+  .wp-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .path { font-size: .82rem; word-break: break-all; }
+  .note { border-left: 3px solid var(--am-accent); padding: .75rem 1rem; background: var(--am-surface); border-radius: var(--am-radius-sm); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">AMUI <span>Desktop</span></div>
+    <nav class="nav-links">
+      <a href="#escritorio">Escritorio</a>
+      <a href="#iconos">Iconos</a>
+      <a href="#fondos">Fondos</a>
+      <a href="#xfce">Xfce</a>
+      <a href="#rutas">Rutas</a>
+    </nav>
+    <div class="header-actions"><span class="badge badge-accent badge-dot">Xfce 4.18</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="container section">
+    <div class="hero">
+      <h1>Vista previa <span>AMUI</span> para Xfce</h1>
+      <p class="hero-lead">Tema GTK, ventanas xfwm4, iconos Qogir redondeados, tipografía
+        Montserrat y fondos tecnológicos. Todo derivado de <code>amui.css</code>.</p>
+      <div class="cluster mt-4">
+        <span class="badge">#050505</span>
+        <span class="badge">#121212</span>
+        <span class="badge">#e31837</span>
+        <span class="badge">#ff4d6d</span>
+        <span class="badge">#22c55e</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="escritorio">
+    <div class="section-title"><h2>Escritorio simulado</h2><span>panel + ventana + iconos</span></div>
+    <div class="mock-desktop">
+      <div class="mock-window">
+        <div class="mock-title">
+          <img src="preview-icons/folder.svg" alt="" style="width:16px;height:16px">
+          Archivos · AMUI
+          <span class="mock-dots"><i></i><i></i><i class="close"></i></span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <span><img src="preview-icons/user-home.svg" alt="">Inicio</span>
+            <span><img src="preview-icons/folder-downloads.svg" alt="">Descargas</span>
+            <span><img src="preview-icons/folder-documents.svg" alt="">Documentos</span>
+            <span><img src="preview-icons/folder-pictures.svg" alt="">Imágenes</span>
+            <span><img src="preview-icons/folder-music.svg" alt="">Música</span>
+          </div>
+          <div class="mock-files">
+            <figure><img src="preview-icons/folder.svg" alt=""><figcaption>amui</figcaption></figure>
+            <figure><img src="preview-icons/folder-documents.svg" alt=""><figcaption>docs</figcaption></figure>
+            <figure><img src="preview-icons/folder-pictures.svg" alt=""><figcaption>media</figcaption></figure>
+            <figure><img src="preview-icons/folder-downloads.svg" alt=""><figcaption>tmp</figcaption></figure>
+            <figure><img src="preview-icons/firefox.svg" alt=""><figcaption>Firefox</figcaption></figure>
+            <figure><img src="preview-icons/xfce4-terminal.svg" alt=""><figcaption>Terminal</figcaption></figure>
+            <figure><img src="preview-icons/thunar.svg" alt=""><figcaption>Thunar</figcaption></figure>
+            <figure><img src="preview-icons/preferences-system.svg" alt=""><figcaption>Ajustes</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div class="mock-panel">
+        <span class="m-menu"><img src="preview-icons/folder.svg" alt=""> Menú</span>
+        <span class="m-task">Terminal</span>
+        <span class="m-task active">Archivos</span>
+        <span class="m-task">Firefox</span>
+        <span class="m-clock"><span>⌁</span><span>▮</span><span>100%</span><span>14:40</span></span>
+      </div>
+    </div>
+    <p class="note mt-4">Panel inferior con fondo <code>rgba(5,5,5,.94)</code> y acento
+      <code>#e31837</code> en hover/activo. Las ventanas xfwm4 llevan borde superior rojo.</p>
+  </section>
+
+  <section class="container section" id="iconos">
+    <div class="section-title"><h2>Iconos</h2><span>AMUI-Icons · base Qogir</span></div>
+    <p class="section-intro">Esquinas más redondeadas que Qogir y azules/cian/violetas
+      convertidos al rojo AMUI. Las carpetas son propias, con glifos blancos.</p>
+    <div class="grid grid-4">
+      <div class="card icon-tile"><img src="preview-icons/folder.svg" alt="Carpeta"><span>folder</span></div>
+      <div class="card icon-tile"><img src="preview-icons/user-home.svg" alt="Inicio"><span>user-home</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-downloads.svg" alt="Descargas"><span>downloads</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-documents.svg" alt="Documentos"><span>documents</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-music.svg" alt="Música"><span>music</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-pictures.svg" alt="Imágenes"><span>pictures</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-videos.svg" alt="Vídeos"><span>videos</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-templates.svg" alt="Plantillas"><span>templates</span></div>
+      <div class="card icon-tile"><img src="preview-icons/folder-public.svg" alt="Público"><span>public</span></div>
+      <div class="card icon-tile"><img src="preview-icons/firefox.svg" alt="Firefox"><span>firefox</span></div>
+      <div class="card icon-tile"><img src="preview-icons/thunar.svg" alt="Thunar"><span>thunar</span></div>
+      <div class="card icon-tile"><img src="preview-icons/xfce4-terminal.svg" alt="Terminal"><span>terminal</span></div>
+    </div>
+  </section>
+
+  <section class="container section" id="fondos">
+    <div class="section-title"><h2>Fondos</h2><span>4 estilos · hasta 4K</span></div>
+    <div class="grid grid-2">
+      <article class="card wp-card">
+        <img src="wallpapers/amui-grid-1920x1080.png" alt="Fondo grid">
+        <div class="card-body"><div class="card-title">amui-grid</div>
+          <p class="card-text">Rejilla en perspectiva, sol y partículas. Aplicado por defecto.</p></div>
+      </article>
+      <article class="card wp-card">
+        <img src="wallpapers/amui-circuit-1920x1080.png" alt="Fondo circuit">
+        <div class="card-body"><div class="card-title">amui-circuit</div>
+          <p class="card-text">Pistas de circuito, nodos y chip central.</p></div>
+      </article>
+      <article class="card wp-card">
+        <img src="wallpapers/amui-waves-1920x1080.png" alt="Fondo waves">
+        <div class="card-body"><div class="card-title">amui-waves</div>
+          <p class="card-text">Ondas de luz y matriz de puntos.</p></div>
+      </article>
+      <article class="card wp-card">
+        <img src="wallpapers/amui-carbon-1920x1080.png" alt="Fondo carbon">
+        <div class="card-body"><div class="card-title">amui-carbon</div>
+          <p class="card-text">Fibra de carbono con costuras y panel técnico.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section" id="xfce">
+    <div class="section-title"><h2>Cobertura en Xfce</h2><span>tema completo, no solo GTK</span></div>
+    <p class="section-intro">El paquete incluye estilos propios para las piezas que Xfce
+      dibuja fuera de las ventanas normales. No hace falta instalar nada más.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="card-body">
+        <div class="card-title">Panel y Whisker Menu</div>
+        <p class="card-text">Panel <code>.xfce4-panel</code> en <code>#050505</code>,
+        hover y botones activos en <code>#e31837</code>, menús y buscador de Whisker
+        con superficie <code>#121212</code>.</p></div></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title">Ventanas xfwm4</div>
+        <p class="card-text">Decoración <em>AMUI</em>: barra de título oscura,
+        borde superior rojo, botones redondeados y título en Montserrat Bold.</p></div></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title">Thunar</div>
+        <p class="card-text">Barra lateral, vista de archivos, selección roja,
+        barra de herramientas y campo de ruta estilizados.</p></div></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title">Terminal</div>
+        <p class="card-text">Fondo <code>#050505</code>, texto blanco, cursor
+        <code>#e31837</code> y paleta ANSI derivada de AMUI.</p></div></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title">Notificaciones</div>
+        <p class="card-text"><code>xfce4-notifyd</code> con tarjeta oscura,
+        borde izquierdo rojo y botones de acción AMUI.</p></div></div>
+      <div class="card"><div class="card-body">
+        <div class="card-title">Apps GTK2 / GTK3 / GTK4</div>
+        <p class="card-text">Tema GTK completo para ajustes, editor, reproductores
+        y aplicaciones de terceros, además de libadwaita.</p></div></div>
+    </div>
+    <p class="note mt-4">Aplicado en esta sesión: panel con estilo del tema
+      (<code>background-style=0</code>), iconos <code>AMUI-Icons</code>,
+      Montserrat 10/11, fondo <code>amui-grid</code> y terminal recoloreada.</p>
+  </section>
+
+  <section class="container section" id="rutas">
+    <div class="section-title"><h2>Rutas</h2><span>dónde está cada cosa</span></div>
+    <div class="stack">
+      <div class="callout"><strong>Proyecto y generadores</strong>
+        <p class="path">/home/alexmmesa/Escritorio/amdev/amui/cinnamon-theme/</p></div>
+      <div class="callout"><strong>Tema instalado</strong>
+        <p class="path">~/.themes/AMUI</p></div>
+      <div class="callout"><strong>Iconos</strong>
+        <p class="path">~/.local/share/icons/AMUI-Icons</p></div>
+      <div class="callout"><strong>Fondos</strong>
+        <p class="path">~/.local/share/backgrounds/amui</p></div>
+      <div class="callout"><strong>Tipografía</strong>
+        <p class="path">~/.local/share/fonts/Montserrat</p></div>
+      <div class="callout"><strong>Documentación</strong>
+        <p class="path">/home/alexmmesa/Escritorio/amdev/amui/cinnamon-theme/README.md</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>AMUI Desktop · amdev</span>
+    <span class="muted">Xfce 4.18 · AMUI aplicado</span>
+  </div>
+</footer>
+<script src="../assets/site-flow-data.js" defer></script>
+<script src="../assets/site-flow.js" defer></script>
+</body>
+</html>
