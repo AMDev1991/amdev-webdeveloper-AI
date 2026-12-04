@@ -34,7 +34,7 @@ Soy Alex M. Mesa, Desarrollador Web especializado en Inteligencia Artificial. Cr
 | --- | --- |
 | [AMUI](assets/project-amui.svg) | Framework CSS propio · Componentes e interactivos · Sin build |
 | [GASO](assets/project-gaso.svg) | Control de combustible · Inventario + mapa |
-| [Node AI](assets/project-node-ai.svg) | Node.js · API de IA · Automatización |
+| [vertex devAI](assets/project-vertex-devai.svg) | Node.js · API de IA · Automatización |
 | [wdevAI](assets/project-wdevai.svg) | IDE web propio · Vista previa en vivo · Asistente IA |
 | [Suite Enero](assets/project-suite.svg) | Preventa · Fichas y propuestas |
 | [Finora](assets/project-finora.svg) | Web app offline-first · POS y finanzas para MIPYMES |
