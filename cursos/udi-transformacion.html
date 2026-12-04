@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ruta fullstack TypeScript + IA adaptada a amdev + Vertex, sin contenido de index, toma de decisiones, formación, producción facturación ni material relacionado.">
+<meta name="theme-color" content="#050505"><title>Ruta fullstack TypeScript + IA · amdev + Vertex</title>
+<link rel="stylesheet" href="../assets/site.css"><style>.course-doc{max-width:1100px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}.course-doc table{display:block;overflow-x:auto}</style></head><body>
+<a class="skip-link" href="#main">Saltar al contenido</a><header><div class="container nav-container"><a class="logo-container" href="../"><picture><img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture><div class="logo-text">amde<span>v</span></div></a><nav id="nav-menu" aria-label="Navegación principal"><ul><li><a href="../index.html#courses">Cursos</a></li><li><a href="index.html">Tutoriales</a></li><li><a href="../vertex/index.html">Vertex</a></li></ul></nav></div></header><main id="main" class="course-doc">
+<p class="breadcrumb"><a href="../index.html">Inicio</a> / <a href="index.html">Cursos</a></p><h1>Ruta fullstack TypeScript + IA</h1><p class="lead">Contenido adaptado a amdev + Vertex. No se importa el <code>index</code> de la fuente, su toma de decisiones, material relacionado, capacitación, producción ni facturación.</p>
+
+<!-- 01 -->
+<section class="slide is-active" data-index="0">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">01 · Veredicto para ti</div>
+<h1 class="slide-title">Tu mejor camino no es aprender <span class="accent">20 herramientas</span>.</h1>
+<p class="slide-subtitle">
+              Mi pick concreto para producción es <strong>TypeScript estricto de punta a punta</strong>.
+              Para principiante, lo adopto por etapas: primero fundamentos, luego una pila pequeña, tipada, probada y verificada con IA.
+            </p>
+</div>
+<div class="slide-head-side"><div class="slide-number">01</div><div class="slide-chapter">Resumen</div></div>
+</div>
+<div class="slide-body top" style="gap:8px">
+<div class="grid g23 pick-grid">
+<div class="card pick-main no-hover">
+<div class="card-kicker">Mejor pila principal</div>
+<div class="card-title" style="font-size:clamp(16px,1.6vw,24px)">TypeScript + React + Next.js + Tailwind + shadcn/ui + PostgreSQL + Drizzle/Prisma + Zod + Vitest + Playwright + CI/CD + IA verificada</div>
+<p class="stack-lead"><strong>Estructura:</strong> monorepo ligero con pnpm/Turborepo cuando crezca; <strong>arquitectura:</strong> modular monolith; <strong>datos:</strong> migraciones versionadas; <strong>regla:</strong> nada se mergea sin tipos, lint, tests y revisión humana.</p>
+<div class="callout verdict" style="margin-top:8px"><strong>Por qué gana:</strong> menos reinvención, tipos compartidos, ecosistema maduro, hiring fácil, tests automáticos, soporte fuerte de IA y bajo lock-in. No promete “reducir grandemente” por magia: reduce fricción si hay disciplina.</div>
+</div>
+<div class="card dark no-hover">
+<div class="card-kicker">Camino para principiante</div>
+<ol class="ordered-list">
+<li><strong>Fundamentos:</strong> HTML/CSS/JS, TypeScript básico, terminal, git, HTTP, SQL.</li>
+<li><strong>Mini proyecto sin framework.</strong></li>
+<li><strong>Fullstack pequeño:</strong> React + Next.js + PostgreSQL + Zod.</li>
+<li><strong>Calidad:</strong> tsc estricto, ESLint/Biome, Vitest, Playwright, CI.</li>
+<li><strong>IA:</strong> tutor + revisor + generador de tests; <strong>tú verificas</strong>.</li>
+<li><strong>Escala real:</strong> módulos, observabilidad, seguridad, refactors, arquitectura.</li>
+</ol>
+<div class="callout warning" style="margin-top:8px"><strong>No empieces por:</strong> microservicios, Kubernetes, GraphQL, Rust, monorepo complejo ni 10 librerías. Eso añade coste sin resolver tu problema de principiante.</div>
+</div>
+</div>
+<div class="grid g4" style="gap:6px">
+<div class="card dark no-hover"><div class="card-kicker">Costo</div><p>Menos duplicación, menos decisiones, menos bugs; tipos + tests + CI pagan después.</p></div>
+<div class="card dark no-hover"><div class="card-kicker">Plazo</div><p>Más velocidad real si hay convenciones, componentes, scaffolding y IA <strong>verificada</strong>.</p></div>
+<div class="card dark no-hover"><div class="card-kicker">Mantenimiento</div><p>Código tipado, estable, modular, probado y documentado cuesta menos cambiar.</p></div>
+<div class="card dark no-hover"><div class="card-kicker">Principiante</div><p>Baja barrera de entrada sin esconder complejidad; la IA ayuda, pero no reemplaza entender.</p></div>
+</div>
+</div>
+</section>
+<!-- 02 -->
+<section class="slide" data-index="1">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">02 · Pila recomendada</div>
+<h1 class="slide-title">Una pila <span class="accent">pequeña, madura y verificable</span>.</h1>
+<p class="slide-subtitle">Empieza con pocas piezas; añade complejidad solo cuando un problema real la justifique. El objetivo no es usar lo más nuevo, sino construir mantenible.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">02</div><div class="slide-chapter">Stack</div></div>
+</div>
+<div class="slide-body top" style="gap:7px">
+<div class="grid g4" style="gap:6px">
+<div class="card no-hover"><div class="card-kicker">Lenguaje</div><div class="card-title">TypeScript estricto</div><p>Un lenguaje, tipos compartidos, menos errores, mejor IA. Aprende JS primero; no uses <code>any</code> por pereza.</p></div>
+<div class="card no-hover"><div class="card-kicker">Frontend</div><div class="card-title">React + Next.js</div><p>React estándar; Next.js para routing, SSR/SSG, Server Components, APIs y fullstack. Tailwind + shadcn/ui para UI rápida y propia.</p></div>
+<div class="card no-hover"><div class="card-kicker">Backend / API</div><div class="card-title">Next.js o backend TS</div><p>Server Actions/Route Handlers; separado si crece: Fastify/NestJS/Hono. <strong>tRPC</strong> tipado o OpenAPI generado.</p></div>
+<div class="card no-hover"><div class="card-kicker">Datos</div><div class="card-title">PostgreSQL + ORM</div><p>Postgres robusto. <strong>Drizzle</strong> ligero o <strong>Prisma</strong> DX. Migraciones versionadas; SQL cuando haga falta.</p></div>
+<div class="card no-hover"><div class="card-kicker">Validación</div><div class="card-title">Zod</div><p>Valida entradas/salidas en bordes. Tipos TS no bastan en runtime. Fuente única de verdad para contratos.</p></div>
+<div class="card no-hover"><div class="card-kicker">Tests</div><div class="card-title">Vitest + Playwright</div><p>Unitarias/integración con Vitest; componentes con Testing Library; E2E crítico con Playwright; MSW si hace falta.</p></div>
+<div class="card no-hover"><div class="card-kicker">Calidad</div><div class="card-title">tsc + ESLint/Biome</div><p>Strict, formato, reglas, PR pequeños, revisión humana, CI bloqueante, no secretos, convenciones claras.</p></div>
+<div class="card no-hover"><div class="card-kicker">Entrega</div><div class="card-title">Docker + CI/CD</div><p>CI, previews por PR, migraciones, feature flags, rollback, backups, logs/metrics/tracing, observabilidad. Self-hostable.</p></div>
+</div>
+<div class="grid g23" style="gap:6px">
+<div class="card dark no-hover"><div class="card-kicker">Estructura</div><p><strong>Modular monolith:</strong> por feature/dominio. Repo único si es pequeño; monorepo pnpm + Turborepo/Nx si hay paquetes compartidos. Microservicios solo con justificación real.</p></div>
+<div class="card dark no-hover"><div class="card-kicker">IA en el repo</div><p><code>AGENTS.md</code>, README, convenciones, tests, tipos estrictos, comandos de verificación. Pide plan → código → test → revisión. No pegues secretos. Verifica APIs reales, no alucinaciones.</p></div>
+</div>
+</div>
+</section>
+<!-- 03 -->
+<section class="slide" data-index="2">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">03 · Por qué reduce costo / plazo / mantenimiento</div>
+<h1 class="slide-title">La economía no viene del framework, sino de <span class="accent">menos fricción</span>.</h1>
+<p class="slide-subtitle">Mi afirmación es de mecanismo, no un benchmark: no digo “X% menos costo”. Digo qué reduce errores, re-trabajo, onboarding y deuda, si se mide y se aplica bien.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">03</div><div class="slide-chapter">Economía</div></div>
+</div>
+<div class="slide-body top" style="gap:7px">
+<div class="grid g3" style="gap:6px">
+<div class="card no-hover"><div class="card-kicker">Tipos</div><p>TypeScript + Zod caza errores antes; refactors seguros; menos incidentes y depuración.</p></div>
+<div class="card no-hover"><div class="card-kicker">Un lenguaje</div><p>Tipos compartidos frontend/backend; menos traducciones y dos fuentes de verdad.</p></div>
+<div class="card no-hover"><div class="card-kicker">Convenciones</div><p>Framework maduro + estructura predecible; menos decisiones triviales; onboarding rápido.</p></div>
+<div class="card no-hover"><div class="card-kicker">Ecosistema</div><p>Soluciones existentes, docs, comunidad, hiring; tecnología popular rinde mejor con IA.</p></div>
+<div class="card no-hover"><div class="card-kicker">Simplicidad</div><p>Pocos frameworks; KISS/YAGNI; modular monolith; no microservicios prematuros.</p></div>
+<div class="card no-hover"><div class="card-kicker">Reutilización</div><p>Componentes, paquetes en monorepo, contratos, ORM, scaffolding, generación de código.</p></div>
+<div class="card no-hover"><div class="card-kicker">Testing + CI</div><p>Vitest/Playwright + tsc + lint + revisión; menos regresiones; refactor sin miedo.</p></div>
+<div class="card no-hover"><div class="card-kicker">Operación</div><p>Migraciones, rollback, observabilidad, backups, feature flags; menos MTTR y menos coste operativo.</p></div>
+<div class="card no-hover"><div class="card-kicker">IA verificada</div><p>Boilerplate/tests/docs/refactors aceleran; tipos + tests + revisión convierten velocidad en confiabilidad.</p></div>
+</div>
+<div class="callout red"><strong>Límite honesto:</strong> sin tests, requisitos claros, arquitectura simple, seguridad y proceso, un stack caro no salva. La complejidad del dominio y la calidad del equipo son el techo. Sin verificación, la IA aumenta volumen, no necesariamente calidad.</div>
+</div>
+</section>
+<!-- 04 -->
+<section class="slide" data-index="3">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">04 · Tus declaraciones</div>
+<h1 class="slide-title">Comparación contra lo que <span class="accent">realmente pediste</span>.</h1>
+<p class="slide-subtitle">No encontré archivo local “declaraciones” en la carpeta indicada. Comparo contra tus condiciones explícitas de la conversación. “Cumple” = respalda el objetivo si se aplican los guardrails.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">04</div><div class="slide-chapter">Criterios</div></div>
+</div>
+<div class="slide-body" style="justify-content:flex-start">
+<div class="table-wrap">
+<table class="compact compact-table">
+<thead><tr><th>Tu declaración / objetivo</th><th>Mi pick responde así</th><th>Condición para cumplirlo de verdad</th><th>Resultado</th></tr></thead>
+<tbody>
+<tr><td><strong>Proyectos grandes y complejos</strong></td><td>TS estricto, tipos compartidos, módulos, Postgres, testing, CI, observabilidad; no sobreingeniería.</td><td>Separar dominio, definir contratos, tests, arquitectura incremental, equipo disciplinado.</td><td><span class="pill green">Cumple con rigor</span></td></tr>
+<tr><td><strong>Reducir grandemente costos</strong></td><td>Menos re-trabajo, menos hiring cost, menos incidentes, bajo lock-in, maduro, reutilizable.</td><td>No prometer % sin medir; evitar sobreingeniería; CI; revisar costo total de propiedad.</td><td><span class="pill amber">Palanca real, no mágica</span></td></tr>
+<tr><td><strong>Reducir grandemente plazos</strong></td><td>DX rápida, convenciones, componentes, tipos, IA verificada, menos errores tardíos.</td><td>Requisitos claros, PRs pequeños, no reinventar, equipo capaz, tests rápidos.</td><td><span class="pill amber">Acelera con disciplina</span></td></tr>
+<tr><td><strong>Reducir grandemente mantenimiento</strong></td><td>Tipado, validación, tests, formato, migraciones, simplicidad, documentación, refactors.</td><td>No acumular deuda, no `any`, no microservicios prematuros, ownership claro.</td><td><span class="pill green">Mejor base</span></td></tr>
+<tr><td><strong>Industria de software</strong></td><td>Tecnología madura, popular, con roadmap, ecosistema amplio y hiring fácil.</td><td>No usar hype; mantener compatibilidad; plan de actualización.</td><td><span class="pill green">Adecuada</span></td></tr>
+<tr><td><strong>Demandas de empresas</strong></td><td>Entrega rápida, calidad, seguridad, escalabilidad, observabilidad, equipo senior/junior mixto.</td><td>Requisitos de dominio, compliance, SLA, accesibilidad, seguridad no son opcionales.</td><td><span class="pill green">Punto de partida</span></td></tr>
+<tr><td><strong>Con IA</strong></td><td>Stack popular + tipos + tests + convenciones; IA para boilerplate/tests/docs/refactors.</td><td>Revisión humana, no secretos, verificar APIs, no confiar sin tests.</td><td><span class="pill green">Muy alineado</span></td></tr>
+<tr><td><strong>Principiante → junior</strong></td><td>Mismo lenguaje, convenciones, tests y patrones; menos herramientas al inicio.</td><td>Aprender fundamentos; no empezar con microservicios/monorepo; IA no sustituye entender.</td><td><span class="pill green">Baja barrera sin mentir</span></td></tr>
+<tr><td><strong>Junior → senior y más arriba</strong></td><td>Tipos/tests ahora; arquitectura, seguridad, dominio, métricas, gobierno de IA después.</td><td>Senior verifica salida de IA; staff decide stack, deuda, migración, estándares y costo.</td><td><span class="pill green">Sube techo</span></td></tr>
+<tr><td><strong>“hasta junior” / “hasta junio”</strong></td><td>Interpreto “hasta junior”; no confundo nivel técnico con mes.</td><td>Si quisiste decir fecha junio 2026, eso es plazo, no nivel; ajustar roadmap por tiempo.</td><td><span class="pill cyan">Aclaración honesta</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 05 -->
+<section class="slide" data-index="4">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">05 · Referente mencionado</div>
+<h1 class="slide-title">No puedo decir que “se queda muy por debajo” sin <span class="accent">evidencia actual</span>.</h1>
+<p class="slide-subtitle">Comparo mi pick contra su línea general conocida; no reproduzco citas literales. No verifiqué sus videos/artículos actuales en esta sesión y no hay fuente externa adjunta.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">05</div><div class="slide-chapter">Comparativa</div></div>
+</div>
+<div class="slide-body" style="justify-content:flex-start">
+<div class="table-wrap">
+<table class="compact compact-table">
+<thead><tr><th>Aspecto</th><th>Referente / línea fundamentalista</th><th>Mi pick concreto</th><th>Conclusión honesta</th></tr></thead>
+<tbody>
+<tr><td><strong>Fundamentos</strong></td><td>Aprender a programar antes que framework; no depender de una herramienta; proyectos reales.</td><td>Misma base; luego pila madura y verificable.</td><td><span class="pill green">Coincide</span></td></tr>
+<tr><td><strong>Lenguaje inicial</strong></td><td>Suele favorecer simplicidad y aprendizaje; el lenguaje concreto no debe esconder conceptos.</td><td>JS/TS; TS estricto después de entender JS.</td><td><span class="pill green">Compatible</span></td></tr>
+<tr><td><strong>Ecosistema popular</strong></td><td>Valora tecnologías con comunidad y demanda.</td><td>TS/React/Next/Postgres, maduros y bien soportados.</td><td><span class="pill green">Coincide</span></td></tr>
+<tr><td><strong>Fullstack</strong></td><td>Puede enseñar frontend, backend, DB, despliegue; no siempre una única pila monolítica.</td><td>Una pila concreta + alternativas; modular monolith.</td><td><span class="pill cyan">Más específico</span></td></tr>
+<tr><td><strong>Tipado</strong></td><td>No siempre el foco; depende del lenguaje recomendado.</td><td>TypeScript estricto + runtime validation; clave para IA y mantenimiento.</td><td><span class="pill cyan">Diferencia a mi favor</span></td></tr>
+<tr><td><strong>IA</strong></td><td>Puede recomendar IA como herramienta de aprendizaje/velocidad; nivel de integración varía.</td><td>Pila AI-ready + tests + tipos + revisión humana + agente verificado.</td><td><span class="pill cyan">Más orientado a 2026</span></td></tr>
+<tr><td><strong>Costo / plazo / mantenimiento</strong></td><td>Buena mentalidad de aprender y construir; no siempre optimiza costo total de producción.</td><td>Explícito: CI, tests, migraciones, observabilidad, simplicidad, métricas.</td><td><span class="pill cyan">Más operativo</span></td></tr>
+<tr><td><strong>¿Está desactualizado?</strong></td><td>No puedo probarlo sin verificar fuentes actuales.</td><td>Mi afirmación es solo contra tus criterios declarados.</td><td><span class="pill amber">No confirmo rumor</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout" style="margin-top:8px"><strong>Mi conclusión:</strong> no necesariamente “más bajo”; sí puede ser menos específico para <em>tu</em> objetivo de producción con IA. Para principiante, combina su punto fuerte (fundamentos primero) con mi pila concreta (tipos + tests + CI + verificación). No aceptes ni rechaces por popularidad; exige evidencia.</div>
+</div>
+</section>
+<!-- 06 -->
+<section class="slide" data-index="5">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">06 · Ruta concreta para principiante</div>
+<h1 class="slide-title">Aprende a <span class="accent">verificar</span>, no solo a generar.</h1>
+<p class="slide-subtitle">Cada etapa debe dejar un artefacto real y una comprobación. La IA acelera, pero no reemplaza fundamentos, criterio ni seguridad.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">06</div><div class="slide-chapter">Roadmap</div></div>
+</div>
+<div class="slide-body top" style="gap:6px">
+<div class="grid g4" style="gap:6px">
+<div class="card no-hover"><div class="card-kicker">Etapa 0 · Base</div><p>HTML/CSS, JS, TS básico, arrays/objetos/promesas, terminal, git, HTTP, SQL. <strong>Artefacto:</strong> mini app sin framework.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 1 · Frontend</div><p>React + Vite o Next; componentes, estado, formularios, routing, accesibilidad, Zod. <strong>Artefacto:</strong> CRUD UI.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 2 · Fullstack</div><p>Next.js + PostgreSQL + Drizzle/Prisma + API tipada + validación + migraciones. <strong>Artefacto:</strong> CRUD completo con DB.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 3 · Calidad</div><p>tsc strict, ESLint/Biome, Vitest, Playwright, CI, PR pequeños. <strong>Artefacto:</strong> tests que fallan si hay regresión.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 4 · IA</div><p>Usa IA como tutor/revisor; pide plan; verifica con tests; no pegues secretos; revisa diff. <strong>Artefacto:</strong> PR con verificación.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 5 · Proyecto real</div><p>Módulos, auth, roles, seguridad básica, backups, logs, rollback, observabilidad. <strong>Artefacto:</strong> app desplegable.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 6 · Senior</div><p>Dominio, arquitectura, rendimiento, seguridad, deuda, métricas, migración, revisión de IA. <strong>Artefacto:</strong> ADR/RFC.</p></div>
+<div class="card no-hover"><div class="card-kicker">Etapa 7 · Líder</div><p>Elegir stack, estándares, CI/CD, costo, hiring, gobierno de IA, evals, seguridad, escalabilidad. <strong>Artefacto:</strong> estrategia técnica.</p></div>
+</div>
+<div class="callout warning"><strong>Regla principiante:</strong> no avances por “número de herramientas instaladas”. Avanza por “qué entiendes + qué prueba pasa + qué puedes mantener”. Si la IA genera código que no puedes leer, explicar y testear, no lo aceptes.</div>
+</div>
+</section>
+<!-- 07 -->
+<section class="slide" data-index="6">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">07 · IA por nivel</div>
+<h1 class="slide-title">Mismo criterio; <span class="accent">responsabilidad creciente</span>.</h1>
+<p class="slide-subtitle">La pila elegida reduce fricción, pero la calidad sigue viniendo de verificación y criterio. “Más IA” no significa “menos entender”.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">07</div><div class="slide-chapter">Humano + IA</div></div>
+</div>
+<div class="slide-body" style="justify-content:flex-start">
+<div class="table-wrap">
+<table class="compact compact-table">
+<thead><tr><th>Nivel</th><th>Con qué ayuda la IA</th><th>Qué sigue siendo tu responsabilidad</th><th>Práctica</th></tr></thead>
+<tbody>
+<tr><td><strong>Principiante</strong></td><td>Tutor, explicar errores, boilerplate, ejemplos, primeros tests, traducir requisitos.</td><td>Entender lo que aceptas; aprender JS/TS; no copiar sin leer; no inventar “funciona porque la IA lo dijo”.</td><td>Sandbox; corre tsc/lint/tests; pide explicación; revisa diff.</td></tr>
+<tr><td><strong>Junior</strong></td><td>Acelerar implementación; generar tests; refactors locales; documentación; explorar codebase.</td><td>Calidad, alcance, no bugs/seguridad, convenciones, PR pequeños, pedir revisión.</td><td>Da contexto; IA escribe tests; tú verificas con tests reales.</td></tr>
+<tr><td><strong>Senior</strong></td><td>Breadth; scaffolding; migraciones; contratos; refactors amplios; análisis; primera pasada.</td><td>Arquitectura, tradeoffs, dominio, seguridad, rendimiento, verificación crítica; cuándo no usar IA.</td><td>Revisa arquitectura, no solo sintaxis; verifica APIs reales; define guardrails.</td></tr>
+<tr><td><strong>Staff / lead / arquitecto</strong></td><td>RFCs/ADRs, comparativas, estrategia de migración, automatización interna, agentes repetitivos, evals.</td><td>Estrategia, estándares, gobierno de IA, costo, seguridad, escalabilidad, responsabilidad final.</td><td>Política de IA, límites, revisión, cuotas, seguridad de datos, métricas reales.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 08 -->
+<section class="slide" data-index="7">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">08 · Alternativas honestas</div>
+<h1 class="slide-title">Mi pick no es verdad absoluta; <span class="accent">contexto manda</span>.</h1>
+<p class="slide-subtitle">Para tu objetivo declarado gana TS+Next+Postgres. Pero si cambian dominio, equipo, rendimiento o hosting, otra pila puede ser mejor. Reasonable people disagree.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">08</div><div class="slide-chapter">Alternativas</div></div>
+</div>
+<div class="slide-body top" style="gap:7px">
+<div class="grid g3" style="gap:6px">
+<div class="card no-hover"><div class="card-kicker">Más simplicidad fullstack</div><div class="card-title">Ruby on Rails</div><p>Convención sobre configuración, monolito, velocidad, mantenimiento bajo. Sacrifica tipado estático fuerte.</p></div>
+<div class="card no-hover"><div class="card-kicker">Datos / IA / Django</div><div class="card-title">Python + Django / FastAPI</div><p>Gran ecosistema; Django baterías; FastAPI async + tipos. Tipado más débil que TS/Java.</p></div>
+<div class="card no-hover"><div class="card-kicker">Enterprise robusto</div><div class="card-title">Java/Kotlin + Spring Boot</div><p>Empresas grandes, robustez, hiring, longevidad, tipado. Más verboso/ceremonioso.</p></div>
+<div class="card no-hover"><div class="card-kicker">Microsoft</div><div class="card-title">C# + ASP.NET Core + React</div><p>Rendimiento, tipado, ecosistema .NET; buena alternativa en orgs Microsoft.</p></div>
+<div class="card no-hover"><div class="card-kicker">Backend escala</div><div class="card-title">Go</div><p>Simplicidad, concurrencia, binario único, alto rendimiento. Frontend aparte.</p></div>
+<div class="card no-hover"><div class="card-kicker">Móvil / núcleos críticos</div><div class="card-title">React Native / Flutter / Rust</div><p>Móvil con RN/Flutter; Rust para núcleos críticos, no todo el proyecto.</p></div>
+</div>
+<div class="grid g23" style="gap:6px">
+<div class="card dark no-hover"><div class="card-kicker">Principiante amable</div><p>React + Vite + TS + Node/Express + PostgreSQL es algo más explícito. Rails/Django reducen decisiones. Elige según si quieres aprender conceptos o productividad inmediata.</p></div>
+<div class="card dark no-hover"><div class="card-kicker">Complejidad solo si paga</div><p>Microservicios, colas, cachés, GraphQL, Kubernetes, multi-tenancy, event sourcing: solo con problema real. Empieza con modular monolith.</p></div>
+</div>
+</div>
+</section>
+<!-- 09 -->
+<section class="slide" data-index="8">
+<div class="slide-head">
+<div class="slide-head-main">
+<div class="kicker">09 · No hacer + honestidad</div>
+<h1 class="slide-title">Lo que de verdad <span class="red">reduce mantenimiento</span>.</h1>
+<p class="slide-subtitle">El stack ayuda, pero no salva malos procesos. Mide resultados reales; no vendas humo.</p>
+</div>
+<div class="slide-head-side"><div class="slide-number">09</div><div class="slide-chapter">Cierre</div></div>
+</div>
+<div class="slide-body top" style="gap:7px">
+<div class="grid g23" style="gap:7px">
+<div class="card no-hover">
+<div class="card-kicker">No hacer</div>
+<ul class="ordered-list" style="padding-left:16px">
+<li>No empezar con microservicios/Kubernetes.</li>
+<li>No usar 10 frameworks/librerías.</li>
+<li>No usar <code>any</code> ni saltar validación runtime.</li>
+<li>No automatizar decisiones críticas sin revisión.</li>
+<li>No pegar secretos a herramientas.</li>
+<li>No mergear sin tests/tipos/lint/CI.</li>
+<li>No confiar en código de IA que no entiendes.</li>
+<li>No acumular deuda “luego lo arreglo”.</li>
+</ul>
+</div>
+<div class="card dark no-hover">
+<div class="card-kicker">Métricas reales</div>
+<div class="evidence">
+<div class="cap-item">Lead time / cycle time / frecuencia de despliegue.</div>
+<div class="cap-item">MTTR / incidentes producción / regresiones.</div>
+<div class="cap-item">Costo por funcionalidad / costo infraestructura / onboarding.</div>
+<div class="cap-item">Tests útiles / defectos / deuda técnica / bus factor.</div>
+<div class="cap-item">Calidad de salida IA + re-trabajo + verificación, no “líneas generadas”.</div>
+</div>
+</div>
+</div>
+<div class="callout verdict"><strong>Mi mejor camino para ti, principiante:</strong> fundamentos → TypeScript estricto → proyecto pequeño → Next.js + React + PostgreSQL + Zod → tests + CI → IA verificada → proyecto real modular. No es “menos que otros”; es la base más útil para crecer con evidencia.</div>
+<div class="callout warning"><strong>Honestidad / fuentes:</strong> hecho local verificado: reutilizo <code>assets/css/app.css</code> y <code>assets/img/logo-isde.svg</code>; no modifico archivos originales. Inferencia: mi recomendación es criterio técnico, no benchmark. No verificado: contenido actual del referente ni versiones 2026; la búsqueda web externa no estuvo disponible. No invento URLs, porcentajes ni citas. Revisa versiones LTS y docs oficiales antes de producción.</div>
+</div>
+</section>
+
+</main><script src="../assets/site.js" defer></script><script src="../assets/site-flow-data.js" defer></script>
+<script src="../assets/site-flow.js" defer></script>
+</body></html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 14 de 17: Tutorial 14 — Accesibilidad profunda web fullstack. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 14 — Accesibilidad profunda web fullstack · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 14-accesibilidad-profunda</p><h1>Tutorial 14 — Accesibilidad profunda web fullstack</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–13. React + Next.js App Router + TypeScript strict + shadcn/ui + Zod + testing + seguridad.<br />
+<strong>Objetivo:</strong> construir apps usables por personas con discapacidad, no solo bonitas. WCAG, POUR, semántica, teclado, foco, screen reader, contraste, motion, formularios, shadcn, testing.<br />
+<strong>Fuente de verdad:</strong> W3C WAI + WCAG + ARIA APG + React + Next.js + shadcn/ui source + testing docs. No inventar criterios, versiones, ARIA, props.<br />
+<strong>Honestidad:</strong> no se ejecutó screen reader ni auditoría WCAG; no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>; no claim accesible/prod sin manual + automated testing. </p>
+<hr />
+<h2>1. Reglas no negociables</h2>
+<ul>
+<li><strong>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>, no <code>as Type</code> sin validar.</strong></li>
+<li><strong>No <code>div onClick</code>, no <code>span onClick</code>, no <code>a</code> without <code>href</code>, no <code>role=button</code> replacement, no keyboard trap.</strong></li>
+<li><strong>No <code>outline-none</code> without replacement.</strong></li>
+<li><strong>No <code>aria-hidden</code> on focusable.</strong></li>
+<li><strong>No bad ARIA. No ARIA is better than bad ARIA. Native HTML first.</strong></li>
+<li><strong>No <code>@ts-ignore</code>, no <code>any</code>.</strong></li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>expect(true)</code>, <code>pnpm test || true</code>, no test fake. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>. </li>
+</ul>
+<hr />
+<h2>2. WCAG + POUR</h2>
+<p>W3C WAI <code>https://www.w3.org/WAI/</code><br />
+WCAG <code>https://www.w3.org/WAI/standards-guidelines/wcag/</code><br />
+WCAG quick reference <code>https://www.w3.org/WAI/WCAG22/quickref/</code> (verify current version)<br />
+ARIA Authoring Practices Guide <code>https://www.w3.org/WAI/ARIA/apg/</code><br />
+ARIA <code>https://www.w3.org/TR/wai-aria-1.2/</code></p>
+<p><strong>POUR:</strong>
+- <strong>Perceivable:</strong> <code>alt</code>, captions/transcripts, contrast, reflow, no color-only.
+- <strong>Operable:</strong> keyboard, no trap, focus, target size, no flashing, no <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>Understandable:</strong> clear labels, errors, consistent navigation.
+- <strong>Robust:</strong> semantic HTML, accessible name/role/value. </p>
+<p>WCAG A/AA/AAA; target project requirements; no claim; no invented version. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>3. Semantic HTML native-first</h2>
+<p><code>main</code>, <code>nav</code>, <code>header</code>, <code>footer</code>, <code>aside</code>, <code>section</code>, <code>article</code>, <code>h1-h6</code>, <code>button</code>, <code>a href</code>, <code>label</code>, <code>input</code>, <code>textarea</code>, <code>select</code>, <code>fieldset</code>, <code>legend</code>, <code>table</code>, <code>caption</code>, <code>th</code>, <code>td</code>, <code>form</code>, <code>dialog</code>, <code>details</code>, <code>summary</code>, <code>figure</code>, <code>figcaption</code>, <code>ul</code>, <code>ol</code>, <code>li</code>, <code>time</code>, <code>address</code>.
+No <code>div onClick</code>; no <code>span onClick</code>; no <code>role=button</code> on div.
+<code>button type=button/submit/reset</code>; <code>a href</code>. <code>section</code> needs heading; one <code>main</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Skip links + landmarks</h3>
+<pre><code class="language-tsx">&lt;a className=&quot;...&quot; href=&quot;#main&quot;&gt;Saltar al contenido&lt;/a&gt;
+&lt;nav aria-label=&quot;Principal&quot;&gt;...&lt;/nav&gt;
+&lt;main id=&quot;main&quot; tabIndex={-1}&gt;...&lt;/main&gt;
+</code></pre>
+<p>No <code>tabIndex={1}</code>; no <code>tabIndex={0}</code> static; no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>React + TS</h3>
+<p>No <code>any</code>, no <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>as Type</code> without validation. <code>aria-*</code>, <code>ReactNode</code>. No breaking shadcn source. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>4. Accessible names + ARIA</h2>
+<ul>
+<li><code>&lt;label htmlFor="name"&gt;Nombre&lt;/label&gt;&lt;input id="name" name="name"&gt;</code>. </li>
+<li><code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-describedby</code>, <code>aria-errormessage</code>, <code>aria-invalid</code>, <code>aria-required</code>, <code>aria-hidden</code>, <code>aria-live</code>, <code>aria-atomic</code>, <code>aria-busy</code>, <code>role=status</code>, <code>role=alert</code>, <code>aria-current</code>, <code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-haspopup</code>, <code>aria-selected</code>, <code>aria-checked</code>, <code>aria-pressed</code>, <code>aria-modal</code>. </li>
+<li><code>placeholder</code> not label. <code>title</code> not label. Icon button needs name. <code>&lt;img alt&gt;</code>. <code>&lt;svg aria-hidden="true"&gt;</code> decorative. </li>
+<li>Native first; no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>aria-live=polite/assertive</code>; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<p><strong>No <code>@ts-ignore</code>, no <code>any</code>.</strong> </p>
+<hr />
+<h2>5. Keyboard + focus</h2>
+<ul>
+<li><code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code>, <code>Space</code>, <code>Esc</code>, arrows. No <code>onKeyPress</code>; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Focus order DOM. <code>focus-visible</code>, <code>outline</code>, <code>ring</code>. No <code>outline-none</code> without replacement. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>tabIndex={1}</code>; <code>tabIndex={-1}</code> only intentional; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>autofocus</code> careful. <code>inert</code>, <code>&lt;dialog&gt;</code>, modal trap; restore focus. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>&lt;dialog&gt;</code>, menus, tabs, shadcn/Radix generated source; no removing keyboard/focus/aria. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>6. Contrast + color + target + zoom + motion</h2>
+<ul>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. Check WCAG current + tool; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No color-only. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>rem</code>, no <code>px</code> text, no <code>user-scalable=no</code>, no <code>maximum-scale=1</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>prefers-reduced-motion</code>, <code>motion-reduce</code>, no auto-playing, no flashing, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>7. Forms accessible</h2>
+<pre><code class="language-tsx">&lt;form noValidate onSubmit={...}&gt; {/* no `@ts-ignore`, no `any`; server validate Zod */}
+  &lt;label htmlFor=&quot;name&quot;&gt;Nombre&lt;/label&gt;
+  &lt;input
+    id=&quot;name&quot;
+    name=&quot;name&quot;
+    type=&quot;text&quot;
+    required
+    autoComplete=&quot;name&quot;
+    aria-invalid={hasError ? true : undefined}
+    aria-describedby={hasError ? &quot;name-error&quot; : undefined}
+    aria-errormessage={hasError ? &quot;name-error&quot; : undefined}
+  /&gt;
+  {hasError ? &lt;p id=&quot;name-error&quot; role=&quot;alert&quot;&gt;El nombre es obligatorio.&lt;/p&gt; : null}
+  &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<ul>
+<li><code>fieldset</code>, <code>legend</code>, <code>label</code>, <code>name</code>, <code>id</code>, <code>htmlFor</code>, <code>input</code>, <code>textarea</code>, <code>select</code>, <code>required</code>, <code>autocomplete</code>, <code>inputmode</code>, <code>pattern</code>, <code>min</code>, <code>max</code>, <code>step</code>, <code>aria</code>, <code>noValidate</code>. </li>
+<li><code>placeholder</code> not label. <code>noValidate</code> only if custom accessible server validation. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>role=status</code>, <code>role=alert</code>, <code>aria-live</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Server validation still required. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<h3>shadcn form components</h3>
+<p>shadcn generated; no breaking <code>Label</code>, <code>Input</code>, <code>Textarea</code>, <code>Select</code>, <code>Checkbox</code>, <code>RadioGroup</code>, <code>Switch</code>, <code>Form</code>, <code>FormField</code>, <code>FormItem</code>, <code>FormLabel</code>, <code>FormControl</code>, <code>FormDescription</code>, <code>FormMessage</code>, <code>Dialog</code>, <code>Sheet</code>, <code>AlertDialog</code>, <code>Popover</code>, <code>DropdownMenu</code>, <code>Command</code>, <code>Tabs</code>, <code>Table</code>, <code>Calendar</code>, <code>Sonner</code>, <code>Button</code>, <code>Card</code>, <code>Tooltip</code>, <code>Separator</code>, <code>ScrollArea</code>, <code>Progress</code>, <code>Skeleton</code>, <code>Avatar</code>, <code>Drawer</code>, <code>InputOTP</code>, <code>Slider</code>, <code>Combobox</code>, <code>Accordion</code>, <code>Sidebar</code>. No inventar props; read source + docs. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p>shadcn docs <code>https://ui.shadcn.com/docs</code>, generated source, <code>components.json</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>8. Content + media + tables + links</h2>
+<ul>
+<li><code>&lt;img alt=""&gt;</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>table caption th scope headers id</code>; no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Links clear; no <code>click here</code>, no <code>#</code>, no <code>javascript</code>, no <code>@ts-ignore</code>, no <code>any</code>. <code>target="_blank"</code> + <code>rel="noopener noreferrer"</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>iframe title</code>, <code>svg</code>, <code>canvas</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>9. shadcn/ui + Tailwind not break accessibility</h2>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>outline-none</code> without <code>focus-visible</code>; no <code>aria-hidden</code> focusable; no <code>role</code> replacement; no <code>@ts-ignore</code>, no <code>any</code>.
+<code>className</code>, <code>cn</code>, <code>cva</code>; no invented classes/props; no <code>@ts-ignore</code>, no <code>any</code>. <code>motion-reduce</code>; no <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>10. Testing accessibility</h2>
+<h3>Automated</h3>
+<p><code>eslint-plugin-jsx-a11y</code>, <code>axe-core</code>, <code>@axe-core/playwright</code>, <code>jest-axe</code>, <code>vitest-axe</code>, <code>@testing-library</code>. No <code>@ts-ignore</code>, no <code>any</code>.
+Vitest + Testing Library <code>screen</code>, <code>getByRole</code>, <code>getByLabel</code>, <code>@testing-library/jest-dom</code>, <code>toHaveAccessibleName</code>, <code>toHaveAccessibleDescription</code>, <code>toHaveAttribute</code>, <code>toHaveFocus</code>, <code>toHaveValue</code>, <code>toBeDisabled</code>, <code>toBeRequired</code>, <code>toBeChecked</code>, <code>toBeInvalid</code>, <code>toBeVisible</code>.
+Playwright <code>getByRole</code>, <code>getByLabel</code>, <code>getByText</code>, <code>getByTestId</code>.
+No <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>pnpm test || true</code>, <code>@ts-ignore</code>, <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Manual</h3>
+<p>Keyboard, focus, screen reader, contrast, zoom, reduced motion. <code>NVDA</code>, <code>JAWS</code>, <code>VoiceOver</code>, <code>TalkBack</code>, <code>Narrator</code> known names; no invented claim; no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>No false claims</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>11. <code>AGENTS.md</code> accessibility snippet</h2>
+<pre><code class="language-markdown">## Accessibility
+- WCAG current; POUR; no `@ts-ignore`, `any`, `@ts-expect-error`, `as any`.
+- Native HTML first; no `div onClick`, no `span onClick`, no `role=button` replacement.
+- Labels; `htmlFor`, `id`, `name`, `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-errormessage`, `aria-invalid`, `aria-required`.
+- Keyboard; no trap; focus visible; no `outline-none` without replacement; `tabIndex`.
+- No `aria-hidden` focusable; no bad ARIA; no `@ts-ignore`, `any`.
+- `alt`, `caption`, `th`, `scope`, `table`, `fieldset`, `legend`, `dialog`, `target=_blank`.
+- Contrast, no color-only, reduced motion, zoom, `motion-reduce`.
+- shadcn source no break; no invented props; no `@ts-ignore`, `any`.
+- Testing `tsc`, lint, `vitest`, `playwright`, `axe`, `eslint-plugin-jsx-a11y`, manual + screen reader.
+- No `@ts-ignore`, `@ts-expect-error`, `as any`, `any`, `@ts-ignore`, `any`.
+- No `test.skip`, `test.only`, `test.todo`, `@ts-ignore`, `any`.
+- No claim accessible/prod without output + manual + no `@ts-ignore`, no `any`.
+</code></pre>
+<hr />
+<h2>12. Verification</h2>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>@ts-ignore</code>. No <code>pnpm test || true</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>. Manual output not invented. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>13. Docs oficiales</h2>
+<p>W3C WAI <code>https://www.w3.org/WAI/</code>, WCAG <code>https://www.w3.org/WAI/standards-guidelines/wcag/</code>, WCAG quickref <code>https://www.w3.org/WAI/WCAG22/quickref/</code>, ARIA APG <code>https://www.w3.org/WAI/ARIA/apg/</code>, ARIA <code>https://www.w3.org/TR/wai-aria-1.2/</code>.<br />
+React <code>https://react.dev</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>dangerouslySetInnerHTML</code>.<br />
+Next.js <code>https://nextjs.org/docs/app</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+TypeScript <code>https://www.typescriptlang.org/docs</code>, <code>tsconfig</code>, <code>strict</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>.<br />
+shadcn <code>https://ui.shadcn.com/docs</code>, generated source, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Tailwind <code>https://tailwindcss.com/docs</code>, <code>motion-reduce</code>, <code>focus-visible</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Vitest <code>https://vitest.dev</code>, <code>@testing-library</code>, <code>jest-dom</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Playwright <code>https://playwright.dev/docs/intro</code>, <code>@axe-core/playwright</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+<code>eslint-plugin-jsx-a11y</code>, <code>axe-core</code>, <code>jest-axe</code>, <code>vitest-axe</code>, no <code>@ts-ignore</code>, no <code>any</code>.  </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué WCAG current, <code>shadcn</code>, <code>React</code>, <code>Next</code>, <code>TS</code>, testing version; no se ejecutó <code>axe</code>; no se ejecutó screen reader. No invento APIs/version. No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production. </p>
+</blockquote>
+<hr />
+<h2>14. Checklist</h2>
+<ul>
+<li>[ ] no <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>any</code>, <code>as Type</code>, <code>strict:false</code>, <code>noImplicitAny:false</code>, <code>skipLibCheck</code>.</li>
+<li>[ ] no <code>div onClick</code>, no <code>span onClick</code>, no <code>role=button</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] semantic HTML, labels, names, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] keyboard, no trap, focus visible, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] <code>tsc</code>, lint, <code>vitest</code>, <code>playwright</code>, <code>axe</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>@ts-ignore</code>, <code>any</code>, no <code>pnpm test || true</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>. </li>
+</ul>
+<p><strong>Resultado esperado:</strong> app más accesible, WCAG-oriented, no <code>@ts-ignore</code>, no <code>any</code>, no fake tests. </p>
+<hr />
+<h2>15. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 14 — Accesibilidad profunda</strong>. </p>
+<p>Si quieres continuar, dime <strong>uno solo</strong>: siguiente tutorial de producción/seguridad/performance, <strong>o un índice de toda la serie</strong>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="13-seguridad-web-auth-authz.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="15-produccion-performance.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

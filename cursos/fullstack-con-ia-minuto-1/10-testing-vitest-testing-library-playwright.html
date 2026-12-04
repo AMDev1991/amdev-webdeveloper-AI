@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 10 de 17: Tutorial 10 — Testing real: Vitest + Testing Library + Playwright. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 10 — Testing real: Vitest + Testing Library + Playwright · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 10-testing-vitest-testing-library-playwright</p><h1>Tutorial 10 — Testing real: Vitest + Testing Library + Playwright</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–09. Next.js App Router + React + TS strict + Zod + CRUD + Git + no <code>any</code>.<br />
+<strong>Objetivo:</strong> aprender testing fullstack sin trucos: <strong>Vitest</strong> para unit/integration + <strong>Testing Library</strong> para componentes accesibles + <strong>Playwright</strong> E2E + typecheck/lint/build; no hacer pasar tests rompiendo código.<br />
+<strong>Fuente de verdad:</strong> docs oficiales Vitest + Testing Library + Playwright + Next.js + TypeScript + React. <strong>No inventar comandos, APIs, versiones, selectors.</strong><br />
+<strong>Honestidad:</strong> no se ejecutó test suite en este tutorial; no verifiqué versión instalada ni contenido online actual. No digo “pasa” sin output real.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<ol>
+<li>Explicar diferencia <code>tsc</code>, lint, unit, integration, component, E2E, snapshot, accessibility, type tests.</li>
+<li>Instalar Vitest + Testing Library + Playwright sin inventar.</li>
+<li>Configurar <code>vitest.config.ts</code>, <code>vitest.setup.ts</code>, <code>playwright.config.ts</code>.</li>
+<li>Escribir tests TS/React que verifican comportamiento, no implementación.</li>
+<li>Usar <code>describe</code>, <code>it</code>, <code>test</code>, <code>expect</code>, <code>beforeEach</code>, <code>afterEach</code>, <code>beforeAll</code>, <code>afterAll</code>, <code>vi.fn</code>, <code>vi.mock</code>, <code>vi.spyOn</code>, <code>vi.useFakeTimers</code>, <code>vi.clearAllMocks</code>, <code>vi.restoreAllMocks</code>, <code>vi.resetAllMocks</code>.</li>
+<li>Testing Library <code>screen</code>, <code>getBy*</code>, <code>queryBy*</code>, <code>findBy*</code>, <code>within</code>, <code>user-event</code>, <code>waitFor</code>, <code>waitForElementToBeRemoved</code>.</li>
+<li><code>@testing-library/jest-dom</code>, <code>@testing-library/user-event</code>, <code>@testing-library/dom</code>, <code>cleanup</code>.</li>
+<li>Playwright <code>test</code>, <code>expect</code>, locators, <code>page.goto</code>, <code>page.getByRole</code>, <code>page.getByLabel</code>, <code>page.getByText</code>, <code>page.getByTestId</code>, <code>page.locator</code>, <code>toBeVisible</code>, <code>toHaveText</code>, <code>toHaveURL</code>, <code>webServer</code>, trace, screenshot, video, retry.</li>
+<li>Aplicar tests a Tutorial 07 CRUD + Tutorial 08 Zod + Tutorial 09 DB.</li>
+<li><strong>No <code>any</code>, no tests falsos, no <code>.only</code>, <code>.skip</code>, <code>.todo</code>, no <code>expect(true)</code>, no hacer pasar tests rompiendo código.</strong></li>
+<li>Usar IA para generar tests pero verificar que fallen si hay bug.</li>
+</ol>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No <code>any</code>.</strong></li>
+<li><strong>No modificar tests para hacer pasar.</strong> Si test parece incorrecto, arregla test explícitamente con justificación; no borrar assertions; no relajar. </li>
+<li><strong>No <code>test.only</code>, <code>it.only</code>, <code>describe.only</code>, <code>test.skip</code>, <code>it.skip</code>, <code>describe.skip</code>, <code>test.todo</code>, <code>it.todo</code>.</strong></li>
+<li><strong>No <code>expect(true).toBe(true)</code>, <code>expect(1).toBe(1)</code>, snapshot solo, test sin assertion, mock everything sin verificar.</strong></li>
+<li><strong>No <code>vi.mock</code> inventado; no mocks que testean mock no app.</strong></li>
+<li><strong>No <code>@ts-ignore</code>, <code>as any</code>, <code>as unknown as</code>, <code>@ts-expect-error</code> por pereza.</strong></li>
+<li><strong>No <code>sleep</code>/<code>waitForTimeout</code> arbitrario</strong>; async testing library/Playwright waits. </li>
+<li><strong>No E2E contra producción</strong> sin controlled env. No data loss. No secretos. </li>
+<li><strong>No test DB prod</strong>; DB test + backup + no <code>migrate reset</code> prod. </li>
+<li><strong>No claim “tests pass” sin <code>pnpm exec vitest run</code>, <code>pnpm exec playwright test</code>, output.</strong></li>
+<li><strong>No sacrificar accesibilidad por test.</strong> </li>
+<li><strong>No <code>commit/push</code> sin permiso.</strong></li>
+</ul>
+<hr />
+<h2>3. Niveles de testing</h2>
+<table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Herramienta</th>
+<th>Qué prueba</th>
+<th>No sustituye</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Typecheck</strong></td>
+<td><code>tsc --noEmit</code></td>
+<td>tipos compile</td>
+<td>runtime</td>
+</tr>
+<tr>
+<td><strong>Lint</strong></td>
+<td>ESLint/Biome</td>
+<td>estilo/calidad</td>
+<td>test runtime</td>
+</tr>
+<tr>
+<td><strong>Unit</strong></td>
+<td>Vitest</td>
+<td>función pura, reducer, schema, hook simple</td>
+<td>integración</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Vitest + React Testing Library + MSW/DB test</td>
+<td>componentes + interacción + API + DB boundary</td>
+<td>E2E real navegador</td>
+</tr>
+<tr>
+<td><strong>Component</strong></td>
+<td>Testing Library</td>
+<td>render, a11y básica, eventos, async</td>
+<td>app completa</td>
+</tr>
+<tr>
+<td><strong>E2E</strong></td>
+<td>Playwright</td>
+<td>navegador real + Next app + routing + form + DB test</td>
+<td>no todo; caro</td>
+</tr>
+<tr>
+<td><strong>Snapshot</strong></td>
+<td>Vitest/Playwright screenshots</td>
+<td>cambios visuales controlados</td>
+<td>no correctness solo</td>
+</tr>
+<tr>
+<td><strong>A11y</strong></td>
+<td>roles/labels + optional axe</td>
+<td>accesibilidad</td>
+<td>no todo WCAG</td>
+</tr>
+<tr>
+<td><strong>Mutation testing</strong></td>
+<td>Stryker etc. optional</td>
+<td>tests que fallan si bug</td>
+<td>no necesario inicial; no inventar</td>
+</tr>
+<tr>
+<td><strong>Coverage</strong></td>
+<td>Vitest coverage</td>
+<td>líneas/branches</td>
+<td>no calidad automática</td>
+</tr>
+</tbody>
+</table>
+<p>Empieza unit + component + E2E crítico. No busques 100% coverage sin sentido. </p>
+<p>Docs Next.js testing: https://nextjs.org/docs/app/guides/testing<br />
+Vitest docs: https://vitest.dev<br />
+Testing Library docs: https://testing-library.com/docs/<br />
+Playwright docs: https://playwright.dev/docs/intro</p>
+<hr />
+<h2>4. Instalar Vitest + Testing Library (no inventar versión)</h2>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+
+pnpm add -D vitest @vitejs/plugin-react vite-tsconfig-paths
+pnpm add -D @testing-library/react @testing-library/user-event @testing-library/jest-dom @testing-library/dom
+pnpm add -D jsdom
+pnpm add -D @vitest/coverage-v8   # si quieres coverage; no todo proyecto necesita ahora
+</code></pre>
+<ul>
+<li><code>@testing-library/react</code> requiere <code>@testing-library/dom</code> peer según version; instalar. </li>
+<li><code>jsdom</code> environment; <code>happy-dom</code> alternativa; no inventar. </li>
+<li><code>@vitejs/plugin-react</code> + <code>vite-tsconfig-paths</code> para TSX + alias <code>@/*</code>; revisa Vitest + Next docs. </li>
+<li><strong>Next.js + Vitest</strong>: docs oficiales <code>https://nextjs.org/docs/app/guides/testing/vitest</code>, <code>https://vitest.dev/guide/</code>, <code>https://testing-library.com/docs/react-testing-library/intro</code>. </li>
+<li>No uses <code>@testing-library/react-hooks</code> si version current recomienda <code>renderHook</code>; revisa. </li>
+<li>No uses <code>@testing-library/jest-dom</code> setup path sin verificar <code>@testing-library/jest-dom/vitest</code>. </li>
+<li><code>vitest</code> no <code>jest</code>; no <code>@types/jest</code> necesario para Vitest si usa <code>vitest</code>. </li>
+<li>No <code>any</code>. </li>
+</ul>
+<hr />
+<h2>5. <code>vitest.config.ts</code> + setup sin romper Next.js</h2>
+<p><code>vitest.config.ts</code>:</p>
+<pre><code class="language-ts">import { fileURLToPath } from &quot;node:url&quot;;
+
+import react from &quot;@vitejs/plugin-react&quot;;
+import tsconfigPaths from &quot;vite-tsconfig-paths&quot;;
+import { defineConfig } from &quot;vitest/config&quot;;
+
+export default defineConfig({
+  plugins: [react(), tsconfigPaths()],
+  test: {
+    environment: &quot;jsdom&quot;,
+    globals: false,
+    setupFiles: [&quot;./vitest.setup.ts&quot;],
+    include: [&quot;**/*.{test,spec}.{ts,tsx}&quot;],
+    exclude: [&quot;node_modules&quot;, &quot;.next&quot;, &quot;dist&quot;, &quot;build&quot;, &quot;coverage&quot;, &quot;tests/e2e&quot;, &quot;playwright-report&quot;, &quot;test-results&quot;],
+  },
+});
+</code></pre>
+<p><code>vitest.setup.ts</code>:</p>
+<pre><code class="language-ts">import &quot;@testing-library/jest-dom/vitest&quot;;
+import { cleanup } from &quot;@testing-library/react&quot;;
+import { afterEach } from &quot;vitest&quot;;
+
+afterEach(() =&gt; {
+  cleanup();
+});
+</code></pre>
+<ul>
+<li><code>globals:false</code> + explicit imports. </li>
+<li><code>jsdom</code>; opciones como <code>environmentMatchGlobs</code>, <code>projects</code>, <code>pool</code>, <code>isolate</code>, <code>restoreMocks</code>, <code>clearMocks</code>, <code>testTimeout</code>, <code>hookTimeout</code>, <code>coverage</code>, <code>reporters</code>, <code>typecheck</code>, <code>browser</code>, <code>ui</code>, <code>watch</code>, <code>include</code>, <code>exclude</code>, <code>snapshotFormat</code>, <code>test.namePattern</code>, <code>test.retry</code> son version-specific; verifica docs oficial; no inventar. <strong>No <code>test.only</code>, <code>test.skip</code>, <code>test.todo</code>.</strong> </li>
+<li>Next.js may have own Vitest config; revisa docs current. </li>
+<li><strong>No <code>@vitejs/plugin-react</code> + Next conflict if not needed;</strong> revisa. </li>
+<li><code>globals:false</code> means no global <code>describe</code>; import. </li>
+<li><code>jsdom</code> no real browser; Playwright real browser. </li>
+</ul>
+<p><strong>No <code>any</code>.</strong> No <code>process.env</code> untyped secrets. No <code>window</code> tests without jsdom. </p>
+<hr />
+<h2>6. Primer test Vitest puro</h2>
+<p><code>app/notes/math.ts</code>:</p>
+<pre><code class="language-ts">export function add(a: number, b: number): number {
+  return a + b;
+}
+</code></pre>
+<p><code>app/notes/math.test.ts</code>:</p>
+<pre><code class="language-ts">import { describe, expect, it } from &quot;vitest&quot;;
+import { add } from &quot;./math&quot;;
+
+describe(&quot;add&quot;, () =&gt; {
+  it(&quot;sums two numbers&quot;, () =&gt; {
+    expect(add(1, 2)).toBe(3);
+  });
+
+  it(&quot;handles negative numbers&quot;, () =&gt; {
+    expect(add(-1, 2)).toBe(1);
+  });
+});
+</code></pre>
+<h3><code>describe</code>, <code>it</code>, <code>test</code>, <code>expect</code>, hooks</h3>
+<pre><code class="language-ts">import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from &quot;vitest&quot;;
+
+describe(&quot;group&quot;, () =&gt; {
+  beforeAll(async () =&gt; { /* setup once; no `any` */ });
+  beforeEach(async () =&gt; { /* reset; vi.clearAllMocks etc. */ });
+  afterEach(async () =&gt; { vi.restoreAllMocks(); });
+  afterAll(async () =&gt; { /* teardown */ });
+
+  test(&quot;...&quot;, async () =&gt; {
+    expect(1 + 1).toBe(2);
+  });
+});
+</code></pre>
+<ul>
+<li><code>test</code>, <code>it</code>. <code>.each</code>. <code>test.concurrent</code>. </li>
+<li><code>expect(...)</code> matchers oficiales como <code>.toBe</code>, <code>.toEqual</code>, <code>.toStrictEqual</code>, <code>.toContain</code>, <code>.toMatchObject</code>, <code>.toHaveLength</code>, <code>.toHaveProperty</code>, <code>.toBeNull</code>, <code>.toBeUndefined</code>, <code>.toBeDefined</code>, <code>.toBeCloseTo</code>, <code>.toThrow</code>, <code>.rejects</code>, <code>.resolves</code>, <code>.not</code>. Lista completa en docs Vitest current; no inventar. </li>
+<li><code>expect.any</code>, <code>expect.anything</code>, <code>expect.objectContaining</code>, <code>expect.arrayContaining</code>, <code>expect.stringContaining</code>, <code>expect.stringMatching</code>. No inventar; no <code>any</code>. <code>expect.any(String)</code> runtime matcher isn't TS <code>any</code>. </li>
+<li><code>toThrow</code> + async <code>await expect(promise).rejects.toThrow</code>. </li>
+<li><code>expect</code> inside callbacks; no <code>try/catch</code> swallow. </li>
+<li><code>test.skipIf</code>, <code>test.runIf</code>, <code>test.only</code>, <code>test.skip</code>, <code>test.todo</code>, <code>test.fails</code>, <code>test.skipIf</code>, <code>test.runIf</code> version-specific; no skipped/only. </li>
+</ul>
+<p>Docs Vitest API: https://vitest.dev/api/ + https://vitest.dev/api/expect.html</p>
+<hr />
+<h2>7. Testing Zod schema Tutorial 08</h2>
+<pre><code class="language-ts">import { describe, expect, it } from &quot;vitest&quot;;
+import { NoteInputSchema } from &quot;./types&quot;;
+
+describe(&quot;NoteInputSchema&quot;, () =&gt; {
+  it(&quot;accepts valid input&quot;, () =&gt; {
+    const result = NoteInputSchema.safeParse({ title: &quot;  Nota  &quot;, content: &quot;Hola&quot; });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data).toEqual({ title: &quot;Nota&quot;, content: &quot;Hola&quot; });
+    }
+  });
+
+  it(&quot;rejects empty title&quot;, () =&gt; {
+    const result = NoteInputSchema.safeParse({ title: &quot;&quot;, content: &quot;&quot; });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues.length).toBeGreaterThan(0);
+    }
+  });
+
+  it(&quot;rejects unknown keys&quot;, () =&gt; {
+    expect(NoteInputSchema.safeParse({ title: &quot;x&quot;, content: &quot;&quot;, hacker: &quot;1&quot; }).success).toBe(false);
+  });
+});
+</code></pre>
+<p>No <code>any</code>. Test output exact <code>.default("")</code>. Version Zod. No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>8. Testing Library principios</h2>
+<ul>
+<li><strong>Test behavior, not implementation.</strong> No testear <code>useState</code> internals, DOM classes if not user visible, private methods, prop drilling, implementation names. </li>
+<li><strong>Render user-visible output + interact like user.</strong> </li>
+<li><strong>No snapshot-only.</strong> </li>
+<li><strong>No <code>container.querySelector</code>, <code>container.firstChild</code>, <code>getByTestId</code> first.</strong> <code>screen.getByRole</code>, <code>getByLabelText</code>, <code>getByText</code>, <code>getByPlaceholderText</code>, <code>getByDisplayValue</code>, <code>getByAltText</code>, <code>getByTitle</code>, <code>getByRole</code>. <code>getByTestId</code> last. </li>
+<li><code>data-testid</code> not accessibility replacement. </li>
+<li><strong><code>screen</code>.</strong> </li>
+<li><code>queryBy*</code> for absence; <code>findBy*</code> async; <code>waitFor</code>, <code>waitForElementToBeRemoved</code>. </li>
+<li><code>within</code>. </li>
+<li><code>user-event</code>. </li>
+<li><code>fireEvent</code> simple; <code>userEvent</code> realistic. </li>
+<li><strong>MSW</strong> optional to mock network; no <code>any</code>. </li>
+<li><code>render</code>, <code>renderHook</code>, <code>act</code>, <code>cleanup</code>. <code>act</code> usually not needed manually; no invent. </li>
+<li><code>@testing-library/jest-dom</code> añade matchers como <code>toBeInTheDocument</code>, <code>toBeVisible</code>, <code>toBeDisabled</code>, <code>toHaveTextContent</code>, <code>toHaveAttribute</code>, <code>toHaveValue</code>, <code>toHaveFocus</code>, <code>toHaveAccessibleName</code>, <code>toBeChecked</code>, <code>toBeRequired</code>, <code>toHaveFormValues</code>, <code>toHaveURL</code>. La lista completa es version-specific; revisa docs oficial; no inventar matchers. </li>
+</ul>
+<p>Docs <code>https://testing-library.com/docs/react-testing-library/api</code>, <code>https://testing-library.com/docs/queries/about</code>, <code>https://testing-library.com/docs/user-event/intro</code>, <code>https://testing-library.com/docs/jest-dom</code>. </p>
+<hr />
+<h2>9. Component test React + Next.js</h2>
+<p><code>Counter.tsx</code> (Client Component si <code>useState</code>):</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    &lt;section&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setCount((c) =&gt; c + 1)}&gt;Increment&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<p><code>Counter.test.tsx</code>:</p>
+<pre><code class="language-tsx">import { render, screen } from &quot;@testing-library/react&quot;;
+import userEvent from &quot;@testing-library/user-event&quot;;
+import { describe, expect, it } from &quot;vitest&quot;;
+
+import { Counter } from &quot;./Counter&quot;;
+
+describe(&quot;Counter&quot;, () =&gt; {
+  it(&quot;increments count when user clicks&quot;, async () =&gt; {
+    const user = userEvent.setup();
+    render(&lt;Counter /&gt;);
+
+    expect(screen.getByText(&quot;Count: 0&quot;)).toBeInTheDocument();
+
+    await user.click(screen.getByRole(&quot;button&quot;, { name: &quot;Increment&quot; }));
+
+    expect(screen.getByText(&quot;Count: 1&quot;)).toBeInTheDocument();
+  });
+});
+</code></pre>
+<ul>
+<li>No <code>getByTestId</code>. </li>
+<li>No <code>fireEvent</code> if <code>userEvent</code> enough. </li>
+<li>No <code>sleep</code>. </li>
+<li><code>userEvent.setup()</code>. </li>
+<li><code>await user.click</code>, <code>await user.type</code>, <code>await user.clear</code>, <code>await user.selectOptions</code>, <code>await user.tab</code>, <code>await user.keyboard</code>. </li>
+<li><code>await screen.findByText</code>. </li>
+<li><code>await waitFor(() =&gt; expect(...))</code>. </li>
+<li><strong>Server Components</strong>: no <code>render</code> direct server component always; test pure parts + E2E. Next docs. </li>
+<li><strong>Next navigation</strong>: <code>next/navigation</code> in Next.js tests can require mocks; no invent APIs; no <code>window</code> unless jsdom; no <code>any</code>. </li>
+<li><strong>Server Actions</strong>: don't call server action inside client test without mock; no invent <code>revalidatePath</code> server; no DB. </li>
+<li><strong>shadcn</strong>: test accessible roles; no breaking source. </li>
+</ul>
+<hr />
+<h2>10. Async + mocks sin <code>any</code></h2>
+<pre><code class="language-ts">import { afterEach, describe, expect, it, vi } from &quot;vitest&quot;;
+
+const fetchMock = vi.fn&lt;(input: RequestInfo | URL, init?: RequestInit) =&gt; Promise&lt;Response&gt;&gt;();
+
+afterEach(() =&gt; {
+  vi.clearAllMocks();
+  vi.restoreAllMocks();
+});
+</code></pre>
+<p>No <code>any</code>. If complex mock, use <code>vi.fn()</code> inferred + no <code>as any</code>.
+<code>vi.mock("module", () =&gt; ({...}))</code>; <code>vi.spyOn(object, "method").mockResolvedValue(...)</code>, <code>.mockRejectedValue</code>, <code>.mockReturnValue</code>, <code>.mockImplementation</code>, <code>.mockResolvedValueOnce</code>, <code>.mockRejectedValueOnce</code>.
+<code>vi.useFakeTimers</code>, <code>vi.advanceTimersByTime</code>, <code>vi.runAllTimers</code>, <code>vi.runOnlyPendingTimers</code>, <code>vi.useRealTimers</code>.
+<code>vi.resetModules</code>, <code>vi.doMock</code>, <code>vi.importActual</code>, <code>vi.importMock</code>.
+<code>vi.hoisted</code>.
+<strong>No mocks invented.</strong>
+<strong>Mock server boundary not everything.</strong>
+<strong>Don't mock what you're testing.</strong>
+<strong>MSW</strong> optional network mock; <code>http</code>, <code>HttpResponse</code>, <code>setupServer</code>, <code>server.use</code>, <code>onUnhandledRequest</code>. No invent. </p>
+<p><strong>No <code>any</code>.</strong> <code>unknown</code>. <code>Promise&lt;Response&gt;</code>, <code>Request</code>, <code>RequestInit</code>. </p>
+<hr />
+<h2>11. Playwright E2E oficial</h2>
+<h3>Instalar</h3>
+<pre><code class="language-bash">pnpm add -D @playwright/test
+pnpm exec playwright install
+# CI dependencies si necesario según OS/docs:
+# pnpm exec playwright install --with-deps
+</code></pre>
+<p>Docs <code>https://playwright.dev/docs/intro</code>, <code>https://playwright.dev/docs/library</code>, <code>https://playwright.dev/docs/test</code>, <code>https://playwright.dev/docs/api/class-page</code>, <code>https://playwright.dev/docs/api/class-locator</code>, <code>https://playwright.dev/docs/api/class-playwrighttest</code>.
+No inventar browser names beyond <code>chromium</code>, <code>firefox</code>, <code>webkit</code>.
+No E2E contra prod. </p>
+<h3><code>playwright.config.ts</code></h3>
+<pre><code class="language-ts">import { defineConfig, devices } from &quot;@playwright/test&quot;;
+
+export default defineConfig({
+  testDir: &quot;./tests/e2e&quot;,
+  testMatch: &quot;**/*.spec.ts&quot;,
+  timeout: 30_000,
+  expect: { timeout: 5_000 },
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  workers: process.env.CI ? 1 : undefined,
+  reporter: &quot;list&quot;,
+  use: {
+    baseURL: &quot;http://127.0.0.1:3000&quot;,
+    trace: &quot;on-first-retry&quot;,
+    screenshot: &quot;only-on-failure&quot;,
+    video: &quot;retain-on-failure&quot;,
+  },
+  webServer: {
+    command: &quot;pnpm dev&quot;,
+    url: &quot;http://127.0.0.1:3000&quot;,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
+  projects: [
+    { name: &quot;chromium&quot;, use: { ...devices[&quot;Desktop Chrome&quot;] } },
+  ],
+});
+</code></pre>
+<p>No <code>any</code>. <code>process.env.CI</code> string|undefined; no secrets.
+No <code>test.only</code>. <code>forbidOnly</code>.
+<code>testDir</code>, <code>testMatch</code>, <code>workers</code>, <code>fullyParallel</code>, <code>retries</code>, <code>timeout</code>, <code>expect</code>, <code>use</code>, <code>projects</code>, <code>webServer</code>, <code>reporter</code>, <code>forbidOnly</code>, <code>trace</code>, <code>screenshot</code>, <code>video</code>, <code>testIdAttribute</code>; opciones avanzadas son version-specific y se verifican en docs oficial; no inventar. </p>
+<p><strong>No <code>sleep</code></strong>; <code>await expect(locator).toBeVisible()</code>, <code>await page.waitForURL</code>, <code>await page.waitForResponse</code>, <code>await page.waitForLoadState</code>, <code>await locator.waitFor</code>, <code>await expect.poll</code>. </p>
+<h3>E2E example</h3>
+<pre><code class="language-ts">import { expect, test } from &quot;@playwright/test&quot;;
+
+test(&quot;user can create a note&quot;, async ({ page }) =&gt; {
+  await page.goto(&quot;/notes&quot;);
+
+  await expect(page.getByRole(&quot;heading&quot;, { name: &quot;Notas&quot; })).toBeVisible();
+
+  await page.getByLabel(&quot;Título&quot;).fill(&quot;Primera nota E2E&quot;);
+  await page.getByLabel(&quot;Contenido&quot;).fill(&quot;Creada por Playwright&quot;);
+  await page.getByRole(&quot;button&quot;, { name: &quot;Crear&quot; }).click();
+
+  await expect(page.getByRole(&quot;heading&quot;, { name: &quot;Primera nota E2E&quot; })).toBeVisible();
+});
+</code></pre>
+<p>Adapta labels/buttons a app real. <strong>No inventar selectors.</strong> No <code>page.waitForTimeout</code>.
+<strong>Isolation</strong>: test DB/in-memory data; unique names; reset DB safe; no prod.
+<strong>webServer</strong> starts <code>pnpm dev</code>; no external <code>fetch</code> prod.
+<strong>No <code>test.skip</code>/<code>only</code>.</strong> </p>
+<hr />
+<h2>12. Testing CRUD Tutorial 07 + DB Tutorial 09 + Zod Tutorial 08</h2>
+<ul>
+<li>Unit Zod <code>NoteInputSchema</code>. </li>
+<li>Component <code>CreateNoteForm</code> labels/pending/error/no validation only client. </li>
+<li>Integration Server Actions + mocked store no <code>any</code>; DB test DB. </li>
+<li>E2E notes create/read/update/delete on test DB/in-memory controlled. </li>
+<li>No <code>in-memory</code> production claim. </li>
+<li>No <code>migrate reset</code> prod; test DB only. </li>
+<li><code>hidden id</code> not auth. </li>
+<li>No <code>any</code>. </li>
+<li>No fake DB data hiding bug. </li>
+</ul>
+<hr />
+<h2>13. Snapshots + visual + a11y</h2>
+<ul>
+<li><code>toMatchSnapshot</code>, <code>toMatchInlineSnapshot</code>, <code>toMatchFileSnapshot</code>, <code>toThrowErrorMatchingSnapshot</code>. </li>
+<li>Snapshot not substitute for assertions. </li>
+<li><code>--update</code>/<code>-u</code> update snapshots intentionally after review; no blindly. </li>
+<li>Playwright screenshot comparison <code>toHaveScreenshot</code>, <code>toMatchSnapshot</code>, <code>expect(page).toHaveScreenshot</code>; version; no invent. </li>
+<li><strong>A11y</strong>: labels, roles, keyboard, focus, contrast; optional <code>@axe-core/playwright</code>, <code>axe-core</code>, <code>jest-axe</code>, <code>vitest-axe</code>; no invent; no 100% auto. </li>
+<li><strong>RTL not accessibility certification.</strong> </li>
+<li><strong>No tests hiding accessibility.</strong> </li>
+</ul>
+<hr />
+<h2>14. Comandos reales</h2>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec vitest watch
+pnpm exec vitest run --coverage
+pnpm exec vitest run app/notes
+pnpm exec vitest related app/notes
+</code></pre>
+<pre><code class="language-bash">pnpm exec playwright test
+pnpm exec playwright test tests/e2e
+pnpm exec playwright test --ui
+pnpm exec playwright test --debug
+pnpm exec playwright test --project=chromium
+pnpm exec playwright show-report
+pnpm exec playwright codegen
+pnpm exec playwright test --update-snapshots
+</code></pre>
+<ul>
+<li><code>vitest run</code> CI not watch. </li>
+<li><code>pnpm test</code> only if script exists. </li>
+<li><code>pnpm build</code>. </li>
+<li><strong>No <code>vitest --watch</code> CI.</strong> </li>
+<li>No <code>playwright test --update-snapshots</code> blindly. </li>
+<li>No <code>.only</code>. </li>
+<li>No <code>pnpm test || true</code>. </li>
+<li>No <code>git diff</code> test changes hide. </li>
+<li>No <code>test</code> script invented. </li>
+</ul>
+<hr />
+<h2>15. <code>package.json</code> scripts sugeridos (no romper existentes)</h2>
+<pre><code class="language-json">{
+  &quot;scripts&quot;: {
+    &quot;test&quot;: &quot;vitest run&quot;,
+    &quot;test:watch&quot;: &quot;vitest watch&quot;,
+    &quot;test:coverage&quot;: &quot;vitest run --coverage&quot;,
+    &quot;test:e2e&quot;: &quot;playwright test&quot;,
+    &quot;test:e2e:ui&quot;: &quot;playwright test --ui&quot;,
+    &quot;typecheck&quot;: &quot;tsc --noEmit&quot;,
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;lint&quot;: &quot;next lint&quot;
+  }
+}
+</code></pre>
+<p><strong>Si <code>lint</code> no existe en Next version, no inventar <code>next lint</code>; revisa <code>pnpm run</code> + docs.</strong> Scripts no overwrite sin revisar. <code>next lint</code> version-specific. </p>
+<hr />
+<h2>16. No tests falsos + no <code>any</code> + no atajos</h2>
+<pre><code class="language-text">NO:
+expect(true).toBe(true)
+test(&quot;...&quot;, () =&gt; {})
+test.only
+test.skip
+test.todo
+it.skip
+describe.skip
+@ts-ignore
+as any
+@ts-expect-error
+vi.mock everything
+snapshot only
+page.waitForTimeout
+try { ... } catch {} swallow
+modify test to pass bug
+</code></pre>
+<pre><code class="language-text">YES:
+assertion real que falla si code broken
+test behavior not implementation
+async await + findBy/waitFor/expect
+unknown + schema + no any
+mock boundaries
+isolated DB
+a11y roles
+no secrets
+</code></pre>
+<hr />
+<h2>17. IA + testing sin hacer trampa</h2>
+<p>Añade <code>AGENTS.md</code>:</p>
+<pre><code class="language-markdown">## Testing
+- No `any`, no `@ts-ignore`, no `as any`.
+- No hacer pasar tests rompiendo código; no editar test sin explicar si test incorrecto.
+- No `.only`, `.skip`, `.todo`, no test vacío, no `expect(true)`, no snapshot only.
+- Vitest + Testing Library + Playwright; no inventar APIs/version/selectors.
+- Tests fallan si hay regresión; verificar `tsc`, lint, `vitest run`, `playwright test`, build.
+- No mocks inventados; no `sleep`; async proper.
+- No prod DB; no secrets; no data loss.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Escribe tests reales para este componente/acción/schema.
+No `any`. No `@ts-ignore`. No inventar APIs/version.
+No `.only/.skip/.todo`. No `expect(true)`. No snapshot only.
+Usa roles/labels, not implementation. Async correct.
+No hagas pasar tests cambiando código de producción ni test incorrecto sin justificar.
+Dime cómo ejecutar; no digas pasa sin output.
+</code></pre>
+<hr />
+<h2>18. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tsc</code> pasa tests fallan</td>
+<td>runtime test; no <code>any</code>; safeParse; mocks; async</td>
+</tr>
+<tr>
+<td><code>getBy*</code> no encuentra</td>
+<td>roles/labels/name; <code>findBy</code>; <code>within</code>; no query invented; no <code>sleep</code></td>
+</tr>
+<tr>
+<td><code>queryBy*</code> vs <code>getBy*</code></td>
+<td><code>queryBy</code> absence; <code>getBy</code> present; <code>findBy</code> async</td>
+</tr>
+<tr>
+<td><code>waitFor</code></td>
+<td>no arbitrary sleep; <code>await findBy</code>, <code>waitFor</code>, <code>waitForElementToBeRemoved</code></td>
+</tr>
+<tr>
+<td><code>act</code> warning</td>
+<td>use userEvent/findBy/waitFor; no <code>act</code> invented</td>
+</tr>
+<tr>
+<td><code>cleanup</code></td>
+<td>setup; auto + explicit no duplicate issue; no <code>any</code></td>
+</tr>
+<tr>
+<td><code>userEvent</code> async</td>
+<td><code>const user = userEvent.setup(); await user.click</code></td>
+</tr>
+<tr>
+<td><code>jsdom</code> no real browser</td>
+<td>Playwright E2E; no assume layout in jsdom</td>
+</tr>
+<tr>
+<td><code>test.only</code></td>
+<td>no; <code>forbidOnly</code>; no <code>.skip</code>; no <code>.todo</code></td>
+</tr>
+<tr>
+<td><code>test.skip</code></td>
+<td>no hiding; fix or explicit documented? no skipped final</td>
+</tr>
+<tr>
+<td><code>@ts-ignore</code></td>
+<td>no; type mocks; unknown</td>
+</tr>
+<tr>
+<td><code>vi.mock</code> error</td>
+<td>factory correct; hoisted; no <code>any</code>; no invent</td>
+</tr>
+<tr>
+<td><code>toBeVisible</code></td>
+<td>jest-dom setup <code>@testing-library/jest-dom/vitest</code>; Playwright has own expect</td>
+</tr>
+<tr>
+<td>Playwright <code>webServer</code> fails</td>
+<td><code>pnpm dev</code>, port, URL, no <code>any</code>, no secrets</td>
+</tr>
+<tr>
+<td>Playwright test contaminated</td>
+<td>isolation; unique; test DB; safe reset; no prod</td>
+</tr>
+<tr>
+<td><code>page.waitForTimeout</code></td>
+<td>expect auto-wait; no sleep</td>
+</tr>
+<tr>
+<td>snapshot update</td>
+<td><code>--update</code> intentional; review diff</td>
+</tr>
+<tr>
+<td>no tests</td>
+<td><code>vitest run</code> output; no <code>|| true</code>; no fake</td>
+</tr>
+<tr>
+<td><code>@vitest/coverage-v8</code></td>
+<td>install if coverage; no 100% goal</td>
+</tr>
+<tr>
+<td><code>next lint</code></td>
+<td>version; <code>pnpm run</code>; no invent</td>
+</tr>
+<tr>
+<td><code>vitest.config</code> alias</td>
+<td><code>tsconfigPaths</code>, <code>@/*</code>, no any</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>19. Docs oficiales</h2>
+<p>Vitest <code>https://vitest.dev</code>, <code>https://vitest.dev/guide</code>, <code>https://vitest.dev/config</code>, <code>https://vitest.dev/api</code>, <code>https://vitest.dev/guide/coverage</code>, <code>https://vitest.dev/guide/mocking</code>, <code>https://vitest.dev/guide/snapshot</code>, <code>https://vitest.dev/guide/typecheck</code>.<br />
+Testing Library <code>https://testing-library.com/docs/</code>, <code>https://testing-library.com/docs/react-testing-library/intro</code>, <code>https://testing-library.com/docs/react-testing-library/api</code>, <code>https://testing-library.com/docs/queries/about</code>, <code>https://testing-library.com/docs/user-event/intro</code>, <code>https://testing-library.com/docs/jest-dom</code>, <code>https://testing-library.com/docs/dom-testing-library/api</code>.<br />
+Playwright <code>https://playwright.dev/docs/intro</code>, <code>https://playwright.dev/docs/test</code>, <code>https://playwright.dev/docs/test-assertions</code>, <code>https://playwright.dev/docs/api/class-locator</code>, <code>https://playwright.dev/docs/api/class-page</code>, <code>https://playwright.dev/docs/trace-viewer</code>, <code>https://playwright.dev/docs/accessibility-testing</code>, <code>https://playwright.dev/docs/test-parallel</code>, <code>https://playwright.dev/docs/auth</code>, <code>https://playwright.dev/docs/api/class-playwrighttest</code>.<br />
+Next.js testing <code>https://nextjs.org/docs/app/guides/testing</code>, <code>https://nextjs.org/docs/app/guides/testing/vitest</code>, <code>https://nextjs.org/docs/app/guides/testing/jest</code>, <code>https://nextjs.org/docs/app/guides/testing/playwright</code>, <code>https://nextjs.org/docs/app/guides/testing/cypress</code>.<br />
+React <code>https://react.dev/learn/testing</code>, <code>https://react.dev/reference/react</code>. TS <code>https://www.typescriptlang.org/docs/</code>. Zod <code>https://zod.dev</code>. Prisma/Drizzle testing docs <code>https://www.prisma.io/docs</code>, <code>https://orm.drizzle.team/docs</code>.  </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión versiones instaladas ni contenido online actual. No invento APIs exactas, selectors, <code>next lint</code>, mocks, <code>Playwright</code>/<code>Vitest</code> flags avanzados, jest-dom matchers, <code>P2025</code>, DB test commands. <code>jest-dom</code> nombres y <code>Playwright</code> matchers pueden variar; revisa docs + <code>package.json</code>. No se ejecutaron tests. No <code>any</code>. No production.</p>
+</blockquote>
+<hr />
+<h2>20. Checklist</h2>
+<ul>
+<li>[ ] <code>tsc</code>, lint, unit, integration, component, E2E, snapshot, a11y, coverage diferenciado.</li>
+<li>[ ] Vitest + Testing Library + Playwright installed; <code>vitest.config</code>, <code>vitest.setup</code>, <code>playwright.config</code>.</li>
+<li>[ ] <code>globals:false</code>; imports; <code>@testing-library/jest-dom/vitest</code>; <code>cleanup</code>.</li>
+<li>[ ] <code>describe/it/test/expect/hooks</code>, <code>expect</code> matchers real.</li>
+<li>[ ] <code>screen</code>, roles, labels, <code>query/find</code>, <code>within</code>, <code>user-event</code>, async, no sleep.</li>
+<li>[ ] <code>vi.fn</code>, <code>vi.mock</code>, <code>vi.spyOn</code>, restore/clear, fake timers, no any.</li>
+<li>[ ] Playwright locators, webServer, trace/screenshot/video, isolated test DB, no prod.</li>
+<li>[ ] CRUD + Zod + DB tests.</li>
+<li>[ ] no <code>.only/.skip/.todo</code>, no <code>expect(true)</code>, no test sin assertion, no fake pass.</li>
+<li>[ ] <code>vitest run</code>, <code>playwright test</code>, <code>tsc</code>, lint, <code>pnpm build</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, <code>as any</code>, <code>@ts-expect-error</code>, no <code>any</code>.</li>
+<li>[ ] no secrets; no commit/push sin permiso; no claim output sin ejecutar.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> tests reales que fallan si hay bug, no tests falsos, verificación fullstack confiable.</p>
+<hr />
+<h2>21. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 10 — Testing Vitest + Testing Library + Playwright</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="09-postgresql-prisma-drizzle.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="11-ia-fullstack-verificada.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

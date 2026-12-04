@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 15 de 17: Tutorial 15 — Producción + performance real sin humo. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 15 — Producción + performance real sin humo · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 15-produccion-performance</p><h1>Tutorial 15 — Producción + performance real sin humo</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–14. Build + tests + CI + security + accessibility + DB + no <code>@ts-ignore</code>, no <code>any</code>.<br />
+<strong>Objetivo:</strong> no solo "funciona en local"; <strong>producción + performance medida</strong>, sin inventar métricas, sin <code>@ts-ignore</code>, sin <code>any</code>, sin data loss, sin claim.<br />
+<strong>Fuente de verdad:</strong> docs oficiales Next.js + Web Vitals + PostgreSQL + Prisma/Drizzle + GitHub Actions + proveedor deploy + monitoring. No inventar comandos/versiones/targets.<br />
+<strong>Honestidad:</strong> no se desplegó, no se midió producción, no <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production claim. </p>
+<hr />
+<h2>1. Reglas no negociables</h2>
+<ul>
+<li>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. </li>
+<li>No <code>pnpm test || true</code>, <code>continue-on-error</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, no test fake. </li>
+<li>No invented metric, no invented command, no invented version. </li>
+<li>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>, <code>drizzle-kit push</code> prod. </li>
+<li>No production without backups + staging + approval + rollback + smoke. </li>
+<li>No <code>git reset --hard</code>, <code>git clean</code>, <code>git push --force</code>, <code>git rebase</code>, <code>git commit</code>, <code>git push</code>, <code>git add</code>, <code>git rm</code>, <code>rm -rf</code>, <code>sudo</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>npm audit fix --force</code>, <code>pnpm update --latest</code>. </li>
+<li>No secrets. </li>
+</ul>
+<hr />
+<h2>2. Production checklist</h2>
+<ol>
+<li><code>pnpm install --frozen-lockfile</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm exec vitest run</code>, <code>pnpm exec playwright test</code>, <code>pnpm build</code>. </li>
+<li><code>prisma validate</code>, <code>prisma generate</code>, <code>prisma migrate diff</code>, <code>prisma migrate deploy</code> / <code>drizzle-kit check</code>, <code>drizzle-kit migrate</code>. </li>
+<li>Protected branch, PR, CI, review. </li>
+<li><code>.env</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>NEXT_PUBLIC</code>, no secrets. </li>
+<li><code>NODE_ENV=production</code>, <code>next start</code>, <code>next build</code>. </li>
+<li><code>HTTPS</code>, <code>HSTS</code>, <code>CSP</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>COOP/COEP/CORP</code>. </li>
+<li><code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>. </li>
+<li>Backups + restore + <code>pg_dump</code>. </li>
+<li><code>GET /health</code>, <code>GET /ready</code>. </li>
+<li>Rollback + previous artifact. </li>
+<li>Observability + <code>MTTR</code>, <code>lead time</code>, <code>change failure</code>. </li>
+<li>Performance baseline + after. </li>
+</ol>
+<p>Next production checklist <code>https://nextjs.org/docs/app/guides/production-checklist</code>. </p>
+<hr />
+<h2>3. Performance measure first</h2>
+<h3>Measure real user + synthetic</h3>
+<p><strong>Core Web Vitals</strong> <code>LCP</code>, <code>INP</code>, <code>CLS</code>, <code>FCP</code>, <code>TTFB</code>; <code>FID</code> legacy; <code>TBT</code>, <code>SI</code>, <code>TTI</code>. Check current Web Vitals docs; no invented targets.
+<strong>RUM</strong> + synthetic + CI Lighthouse optional. <code>web-vitals</code> library docs; no <code>any</code>.
+Measure baseline + after. <code>PerformanceObserver</code>, <code>performance.now</code>, <code>NavigationTiming</code>, <code>ResourceTiming</code>, <code>UserTiming</code>. </p>
+<p>Docs <code>https://web.dev/articles/vitals</code>, <code>https://nextjs.org/docs/app/guides/production-checklist</code>, <code>https://nextjs.org/docs/app/guides/optimizing</code>. </p>
+<hr />
+<h2>4. Next.js performance</h2>
+<ul>
+<li><strong>Server Components</strong> reduce client JS; streaming <code>Suspense</code>, <code>loading</code>. </li>
+<li><code>next/image</code>, <code>next/font</code>, <code>next/link</code>, <code>next/script</code>, <code>next/dynamic</code>. </li>
+<li><code>Image</code> <code>alt</code>, <code>sizes</code>, <code>width</code>, <code>height</code>, <code>priority</code>, <code>fill</code>, <code>loader</code>, <code>unoptimized</code>. </li>
+<li><code>next/font</code> self-host. </li>
+<li><code>next/link</code> prefetch. </li>
+<li><strong>Bundle size</strong> <code>next build</code>, <code>@next/bundle-analyzer</code>. </li>
+<li><code>output: "standalone"</code> self-host docs; <code>next start</code>; <code>sharp</code>. </li>
+<li><strong>Caching version-specific</strong>: no invented <code>revalidate</code>, <code>dynamic</code>, <code>fetchCache</code>, <code>cache</code>, <code>noStore</code>, <code>force-cache</code>, <code>force-dynamic</code>, <code>generateStaticParams</code>, <code>routerCache</code>, <code>revalidatePath</code>, <code>revalidateTag</code>. Check installed Next. </li>
+<li><code>compression</code>, <code>headers</code>, <code>redirects</code>, <code>rewrites</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>5. React + TS performance without <code>any</code></h2>
+<p>Avoid unnecessary re-renders only after measure. <code>memo</code>, <code>useMemo</code>, <code>useCallback</code>, <code>useTransition</code>, <code>useDeferredValue</code>, <code>startTransition</code>, <code>useOptimistic</code>, <code>useSyncExternalStore</code>; no invented API.
+<code>key</code>, stable. No <code>any</code>, no <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>. Accessibility not sacrificed. </p>
+<hr />
+<h2>6. PostgreSQL + ORM performance</h2>
+<h3>Indexes + query plans</h3>
+<p><strong>EXPLAIN</strong>, <code>EXPLAIN ANALYZE</code>. No <code>ANALYZE</code> production writes without caution. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>N+1 + select + pagination</h3>
+<p>No <code>SELECT *</code> sensitive/perf. <code>select</code>, <code>include</code>, <code>omit</code>, <code>findMany</code>, <code>take</code>, <code>skip</code>, <code>cursor</code>, <code>orderBy</code>. <code>keyset</code> pagination. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Pool + transactions</h3>
+<p><code>@prisma/adapter-pg</code>, <code>@prisma/adapter-neon</code>, <code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>, <code>PgBouncer</code>, <code>PrismaPg</code>, <code>Pool</code>, <code>Drizzle</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>DB production safety</h3>
+<p>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>. Backups. </p>
+<hr />
+<h2>7. Backups + rollback + migrations</h2>
+<p><code>pg_dump</code>, base backups + WAL/PITR docs, restore test. <code>prisma migrate deploy</code>, <code>drizzle-kit migrate</code>.
+Backward-compatible expand-contract. App rollback + DB forward-fix + backup restore with approval. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>8. Health + observability + performance + security</h2>
+<p><code>GET /health</code>, <code>GET /ready</code>. <code>RUM</code>, synthetic, <code>APM</code>, logs, metrics, traces, <code>OpenTelemetry</code>. <code>Sentry</code>, <code>@sentry/nextjs</code> optional.
+No secrets/PII in logs. <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>Cross-Origin-*</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>9. Verification</h2>
+<pre><code class="language-bash">pnpm install --frozen-lockfile
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+</code></pre>
+<pre><code class="language-bash">pnpm exec prisma validate
+pnpm exec prisma migrate diff
+pnpm exec drizzle-kit check
+</code></pre>
+<p>Measure <code>LCP</code>, <code>INP</code>, <code>CLS</code>, <code>TTFB</code>, <code>FCP</code>, DB query plans, bundle, RUM. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<pre><code class="language-bash">git status
+git diff
+git diff --check
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No <code>pnpm test || true</code>, <code>continue-on-error</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>. No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>10. <code>AGENTS.md</code> production snippet</h2>
+<pre><code class="language-markdown">## Production + performance
+- No `@ts-ignore`, `@ts-expect-error`, `as any`, `any`, `strict:false`, `noImplicitAny:false`, `skipLibCheck`.
+- No invented metric/version/API/command; measure; no `@ts-ignore`, `any`.
+- `pnpm install --frozen-lockfile`, `tsc`, lint, `vitest`, `playwright`, `pnpm build`.
+- `prisma validate`, `prisma migrate diff`, `prisma migrate deploy`, `drizzle-kit check`, `drizzle-kit migrate`.
+- No `pnpm test || true`, `continue-on-error`, `test.skip`, `test.only`, `test.todo`, no `@ts-ignore`, no `any`.
+- No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany`, `updateMany`, `force`, `reset`, `migrate down`, no `@ts-ignore`, no `any`.
+- No `git reset --hard`, `git clean`, `git push --force`, `git rebase`, `git commit`, `git push`, `git add`, `git rm`, `rm -rf`, `sudo`, `curl|sh`, `wget|sh`, random `npx`, `npm audit fix --force`, `pnpm update --latest`.
+- Backups + staging + approval + rollback + smoke + health + observability.
+- No secrets. No `@ts-ignore`, no `any`.
+- `git diff`. No output claim. No `@ts-ignore`, no `any`.
+</code></pre>
+<hr />
+<h2>11. Docs oficiales</h2>
+<p>Next production checklist + optimizing + image + font + script + dynamic + caching + <code>generateStaticParams</code> + <code>revalidate</code> + <code>notFound</code> + <code>redirect</code>, no <code>@ts-ignore</code>, no <code>any</code>. <code>https://nextjs.org/docs/app</code>.<br />
+Web Vitals <code>https://web.dev/articles/vitals</code>.<br />
+PostgreSQL <code>https://www.postgresql.org/docs</code>, <code>EXPLAIN</code>, <code>ANALYZE</code>, <code>pg_dump</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Prisma <code>https://www.prisma.io/docs</code>, <code>migrate deploy</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Drizzle <code>https://orm.drizzle.team/docs/overview</code>, <code>drizzle-kit</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+OpenTelemetry <code>https://opentelemetry.io</code>, no <code>@ts-ignore</code>, no <code>any</code>.  </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión deploy, performance output, backups restore, versions, <code>Next</code>, <code>PostgreSQL</code>, <code>Prisma</code>, <code>Drizzle</code>, monitoring. No invento targets. No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production. </p>
+</blockquote>
+<hr />
+<h2>12. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 15 — Producción + performance</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno? </p>
+<ul>
+<li>Seguridad avanzada + auditoría. </li>
+<li>Práctica proyecto completo. </li>
+<li>Revisar honestidad/no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Índice actualizado incluyendo Tutorial 15. </li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="14-accesibilidad-profunda.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="16-seguridad-avanzada-auditoria.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

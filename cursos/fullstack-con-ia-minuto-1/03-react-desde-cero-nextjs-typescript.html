@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 3 de 17: Tutorial 03 — React desde cero en Next.js + TypeScript, sin cambiar estándares. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 03 — React desde cero en Next.js + TypeScript, sin cambiar estándares · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 03-react-desde-cero-nextjs-typescript</p><h1>Tutorial 03 — React desde cero en Next.js + TypeScript, sin cambiar estándares</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01 + Tutorial 02. Necesitas proyecto Next.js + TypeScript funcionando, <code>pnpm</code>, Git, <code>strict</code>, no <code>any</code>.<br />
+<strong>Nivel:</strong> principiante → junior.<br />
+<strong>Objetivo:</strong> aprender React desde cero con convenciones oficiales de React + Next.js + TypeScript; construir componentes, props, estado, eventos, listas, formularios y hooks básicos sin romper estándares ni usar IA sin verificar.<br />
+<strong>Fuente de verdad:</strong> documentación oficial React, Next.js y TypeScript. Si una API cambia, manda la doc oficial actual.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar este tutorial podrás:</p>
+<ol>
+<li>Crear componentes React funcionales con TypeScript.</li>
+<li>Escribir JSX correcto sin confundirlo con HTML.</li>
+<li>Pasar <code>props</code> tipadas y <code>children</code>.</li>
+<li>Renderizar condicionalmente sin romper sintaxis.</li>
+<li>Renderizar listas con <code>key</code> estable.</li>
+<li>Manejar eventos sin mutar ni copiar mal.</li>
+<li>Usar <code>useState</code> con actualizaciones seguras e inmutables.</li>
+<li>Construir formulario controlado accesible.</li>
+<li>Entender reglas de hooks y <code>'use client'</code> en Next.js.</li>
+<li>Usar <code>useEffect</code> con dependencias y cleanup, sin abusar.</li>
+<li>Conocer <code>useRef</code>, <code>useReducer</code>, <code>useContext</code>, custom hooks, <code>memo</code>, <code>key</code>, suspense/error básico.</li>
+<li>Separar <strong>Server Components</strong> y <strong>Client Components</strong> en Next.js.</li>
+<li>Usar IA para aprender/refactorizar React <strong>verificando <code>tsc</code>, lint, build, tests</strong>.</li>
+</ol>
+<p>No veremos backend, base de datos ni Server Actions en profundidad todavía; eso va después. Pero sí veremos cómo React encaja en Next.js sin confundir servidor/cliente.</p>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No uses <code>any</code>.</strong></li>
+<li><strong>No rompas reglas de hooks.</strong></li>
+<li><strong>No mutes estado, props, arrays, objetos, refs de render.</strong></li>
+<li><strong>No pongas <code>'use client'</code> en todo por defecto.</strong></li>
+<li><strong>No uses <code>useEffect</code> para todo.</strong></li>
+<li><strong>No uses <code>useMemo</code>/<code>useCallback</code>/<code>memo</code> “por optimizar” sin medida.</strong></li>
+<li><strong>No inventes APIs React/Next.</strong> Consulta docs oficial.</li>
+<li><strong>No digas que funciona sin ejecutar app + <code>tsc</code> + lint + build.</strong></li>
+<li><strong>No dejes formularios inaccesibles.</strong> Labels, teclado, mensajes de error, <code>preventDefault</code>.</li>
+<li><strong>No validas runtime solo con TypeScript.</strong> TS ayuda; inputs externos requieren validación (Zod después).</li>
+</ul>
+<hr />
+<h2>3. Modelo mental oficial de React</h2>
+<h3>React component</h3>
+<p>Un componente es función JavaScript/TypeScript que devuelve JSX/ReactNode.</p>
+<pre><code class="language-tsx">export function Welcome() {
+  return &lt;h1&gt;Hola, React&lt;/h1&gt;;
+}
+</code></pre>
+<ul>
+<li>Nombres de componentes en <strong>PascalCase</strong>.</li>
+<li>Funciones de evento/utilidades en <code>camelCase</code>.</li>
+<li>Un componente puede devolver <code>null</code>, <code>false</code>, array con key, <code>ReactNode</code>, etc.; no “HTML puro” siempre.</li>
+<li>JSX no es HTML; se transpila a llamadas React. Pero parece HTML.</li>
+</ul>
+<p>Docs: https://react.dev/learn/your-first-component</p>
+<h3>Render = cálculo puro</h3>
+<p>Renderizar no debe tener efectos secundarios. No modificar estado, props, DOM ni variables externas durante render. Calcula salida; efectos en event handlers / <code>useEffect</code> cuando correspondan.</p>
+<p>Docs: https://react.dev/learn/keeping-components-pure</p>
+<h3>State es instantánea</h3>
+<p><code>useState</code> guarda estado; <code>setState</code> programa re-render; durante el render actual el valor no cambia “magicamente”. Usa actualización funcional si dependes del valor anterior. No leas estado inmediatamente tras <code>setState</code> esperando nuevo valor.</p>
+<p>Docs: https://react.dev/learn/queueing-a-series-of-state-updates</p>
+<h3>Re-render no equivale a DOM real lento</h3>
+<p>React vuelve a ejecutar componente y actualiza DOM necesario; no “repinta todo siempre”. No optimices sin medir.</p>
+<hr />
+<h2>4. Next.js App Router + TypeScript + React</h2>
+<p>Tu proyecto del Tutorial 01 tiene <code>app/</code>. Convenciones oficiales Next.js:</p>
+<pre><code class="language-text">conviertete-fullstack-ia/
+├─ app/
+│  ├─ page.tsx          # página &quot;/&quot;
+│  ├─ layout.tsx        # layout raíz
+│  ├─ globals.css
+│  └─ components/       # puedes crear; no es obligatorio si prefieres otra estructura oficial
+│     ├─ UserCard.tsx
+│     ├─ Counter.tsx
+│     ├─ TaskList.tsx
+│     └─ UserForm.tsx
+└─ ...
+</code></pre>
+<blockquote>
+<p>No rompas estructura generada. <code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, <code>globals.css</code>, <code>tsconfig</code>, alias <code>@/*</code> son convenciones; no inventes reemplazos si no hace falta.</p>
+</blockquote>
+<h3>Server Components vs Client Components</h3>
+<p>Next.js App Router usa <strong>React Server Components</strong> por defecto. TypeScript sigue aplicando.</p>
+<ul>
+<li><strong>Server Component:</strong> se renderiza en servidor; no necesita JS de cliente para su propio render; puede acceder a datos server-side según Next.js; <strong>no puede usar <code>useState</code>, <code>useEffect</code>, <code>useRef</code>, event handlers de navegador, <code>window</code>, <code>document</code> como si fuera cliente.</strong></li>
+<li><strong>Client Component:</strong> añade <code>'use client'</code> al inicio del archivo; habilita interactividad, hooks, eventos, <code>window</code>/<code>document</code> en efectos/handlers; sigue pudiendo renderizar inicialmente en servidor. <strong>No hace que todo dentro sea cliente automáticamente ni salta seguridad.</strong></li>
+<li><code>'use client'</code> marca boundary; componentes importados dentro suelen incluirse en bundle cliente. Mantén boundary pequeño.</li>
+<li>Server Components pueden renderizar Client Components; Client Components reciben props serializables según reglas Next.js; no pasar funciones/clases arbitrarias desde server salvo patrones permitidos como Server Actions.</li>
+<li><strong>Server Actions</strong> son tema posterior; no las confundas con event handlers React puros.</li>
+</ul>
+<p>Docs:</p>
+<ul>
+<li>React Server Components in Next.js: https://nextjs.org/docs/app/getting-started/server-and-client-components</li>
+<li>Next.js App Router: https://nextjs.org/docs/app</li>
+<li><code>'use client'</code>: https://nextjs.org/docs/app/api-reference/directives/use-client</li>
+<li>Next.js TypeScript: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>React docs: https://react.dev</li>
+</ul>
+<h3>Mínimo Client Component</h3>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; setCount((c) =&gt; c + 1)}&gt;Count: {count}&lt;/button&gt;;
+}
+</code></pre>
+<p><code>'use client'</code> debe ir antes de imports, con comillas simples o dobles como convención del proyecto. Elige una y sigue.</p>
+<hr />
+<h2>5. Preparación en tu proyecto</h2>
+<p>Desde Tutorial 01:</p>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+mkdir -p app/components
+pnpm exec tsc --noEmit
+pnpm dev
+</code></pre>
+<p>Abre <code>http://localhost:3000</code>. No ejecutes todavía una pila de cambios; verifica entorno.</p>
+<p><strong>No crees otro framework ni otro proyecto React</strong> si ya tienes Next.js + TS.</p>
+<hr />
+<h2>6. Paso 1 — Tu primer componente sin <code>any</code></h2>
+<p>Crea <code>app/components/UserCard.tsx</code>:</p>
+<pre><code class="language-tsx">type UserRole = &quot;admin&quot; | &quot;member&quot; | &quot;guest&quot;;
+
+type UserCardProps = {
+  name: string;
+  role: UserRole;
+  email?: string;
+};
+
+export function UserCard({ name, role, email }: UserCardProps) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;Rol: {role}&lt;/p&gt;
+      {email ? &lt;a href={`mailto:${email}`}&gt;{email}&lt;/a&gt; : null}
+    &lt;/article&gt;
+  );
+}
+</code></pre>
+<p>Usa en <code>app/page.tsx</code> (Server Component por defecto; componente sin hooks/eventos sirve):</p>
+<pre><code class="language-tsx">import { UserCard } from &quot;./components/UserCard&quot;;
+
+export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;React desde cero&lt;/h1&gt;
+      &lt;UserCard name=&quot;Ana&quot; role=&quot;admin&quot; email=&quot;ana@example.com&quot; /&gt;
+      &lt;UserCard name=&quot;Luis&quot; role=&quot;member&quot; /&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<h3>Puntos clave</h3>
+<ul>
+<li><code>type UserCardProps</code>; no <code>any</code>.</li>
+<li><code>email?: string</code> opcional; render condicional.</li>
+<li><code>role</code> unión; no string cualquiera.</li>
+<li><code>mailto:</code> no inventa API; construye <code>href</code>.</li>
+<li>Import path según tu <code>tsconfig</code>; aquí relativo <code>./components</code>. Con alias oficial <code>@/*</code>, <code>@/app/components/...</code> o <code>@/components/...</code> según carpeta real. <strong>No inventes carpeta.</strong></li>
+<li>Componente exportado; nombre PascalCase.</li>
+</ul>
+<p>Docs React TypeScript: https://react.dev/learn/typescript</p>
+<hr />
+<h2>7. Paso 2 — JSX correcto</h2>
+<p>JSX reglas oficiales:</p>
+<ul>
+<li>Devuelve <strong>un elemento raíz</strong> o <strong>fragment</strong> <code>&lt;&gt;...</code>.</li>
+<li>Usa <code>className</code>, no <code>class</code>; <code>htmlFor</code>, no <code>for</code>; <code>style</code> objeto si se usa; eventos <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>.</li>
+<li>Atributos en camelCase mayormente; <code>aria-*</code>, <code>data-*</code> se escriben como JSX permite.</li>
+<li>Inserta JS con <code>{}</code>.</li>
+<li><code>if</code> no va dentro de JSX; usa variable, ternario, <code>&amp;&amp;</code>, función.</li>
+<li><code>&lt;</code> en texto se escapa; no romper sintaxis.</li>
+<li><code>&lt;Component /&gt;</code>, <code>&lt;div&gt;&lt;/div&gt;</code>, self-close.</li>
+<li>Comentarios JSX dentro <code>{/* ... */}</code>.</li>
+<li><code>key</code> para listas.</li>
+<li><code>null</code>, <code>false</code>, <code>undefined</code> no renderizan; strings/numbers renderizan; <strong><code>0</code> renderiza</strong>; <code>NaN</code> renderiza.</li>
+<li><code>&amp;&amp;</code> cuidado con <code>0 &amp;&amp; ...</code> renderiza <code>0</code>; usa boolean explícito <code>count &gt; 0 &amp;&amp; ...</code>.</li>
+<li><code>||</code> vs <code>??</code>: <code>??</code> para null/undefined; <code>||</code> para falsy. No uses sin entender.</li>
+</ul>
+<pre><code class="language-tsx">export function Example({ title, items }: { title: string; items: readonly string[] }) {
+  const hasItems = items.length &gt; 0;
+  return (
+    &lt;&gt;
+      &lt;h1&gt;{title}&lt;/h1&gt;
+      {/* comentario JSX */}
+      {hasItems ? (
+      ) : (
+        &lt;p&gt;No hay elementos&lt;/p&gt;
+      )}
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<p>Docs JSX: https://react.dev/learn/writing-markup-with-jsx<br />
+Docs conditional: https://react.dev/learn/conditional-rendering<br />
+Docs lists: https://react.dev/learn/rendering-lists</p>
+<hr />
+<h2>8. Paso 3 — Props tipadas</h2>
+<pre><code class="language-tsx">type BadgeTone = &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | &quot;danger&quot;;
+
+type BadgeProps = {
+  label: string;
+  tone?: BadgeTone;
+  count?: number;
+};
+
+export function Badge({ label, tone = &quot;neutral&quot;, count }: BadgeProps) {
+  return (
+    &lt;span data-tone={tone}&gt;
+      {label}
+      {count !== undefined ? ` (${count})` : null}
+    &lt;/span&gt;
+  );
+}
+</code></pre>
+<h3><code>children</code></h3>
+<pre><code class="language-tsx">import type { ReactNode } from &quot;react&quot;;
+
+type CardProps = {
+  title: string;
+  children: ReactNode;
+};
+
+export function Card({ title, children }: CardProps) {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<p>Uso:</p>
+<pre><code class="language-tsx">&lt;Card title=&quot;Perfil&quot;&gt;
+  &lt;p&gt;Contenido hijo&lt;/p&gt;
+&lt;/Card&gt;
+</code></pre>
+<ul>
+<li><code>children?: ReactNode</code> si opcional.</li>
+<li><code>ReactNode</code>, <code>ReactElement</code>, <code>JSX.Element</code>, <code>PropsWithChildren</code> según docs; no uses <code>any</code>.</li>
+<li><code>React.FC</code> existe pero no es obligatorio; función tipada suele ser más clara.</li>
+<li><code>defaultProps</code> no es necesario en componentes funcionales modernos; usa default en destructuring si aplica. Consulta docs actual si vienes de código legacy.</li>
+</ul>
+<p>Docs React TypeScript: https://react.dev/learn/typescript</p>
+<hr />
+<h2>9. Paso 4 — Listas con <code>key</code> estable</h2>
+<pre><code class="language-tsx">type Task = {
+  id: string;
+  title: string;
+  done: boolean;
+};
+
+export function TaskListView({ tasks }: { tasks: readonly Task[] }) {
+  if (tasks.length === 0) return &lt;p&gt;No hay tareas&lt;/p&gt;;
+  return (
+    &lt;ul&gt;
+      {tasks.map((task) =&gt; (
+        &lt;li key={task.id}&gt;
+          {task.done ? &quot;✓&quot; : &quot;○&quot;} {task.title}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>key</code> string estable única dentro del array hermano; usualmente ID de DB.</li>
+<li><code>key</code> no es prop accesible dentro del componente.</li>
+<li>No uses <code>Math.random()</code> como key en render.</li>
+<li>Filtrar/ordenar crea nuevo array; no mutar <code>tasks</code>.</li>
+</ul>
+<p>Docs lists keys: https://react.dev/learn/rendering-lists#keeping-list-items-in-order-with-key</p>
+<hr />
+<h2>10. Paso 5 — Eventos sin mutar</h2>
+<p>React event handlers son funciones. TypeScript infiere muchos eventos en JSX; puedes tipar explícitamente si extraes handler.</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import type { ChangeEvent, FormEvent, MouseEvent } from &quot;react&quot;;
+import { useState } from &quot;react&quot;;
+
+export function EventExample() {
+  const [value, setValue] = useState(&quot;&quot;);
+
+  function handleClick(event: MouseEvent&lt;HTMLButtonElement&gt;) {
+    event.preventDefault();
+    console.log(&quot;click&quot;, event.currentTarget.name);
+  }
+
+  function handleChange(event: ChangeEvent&lt;HTMLInputElement&gt;) {
+    setValue(event.target.value);
+  }
+
+  function handleSubmit(event: FormEvent&lt;HTMLFormElement&gt;) {
+    event.preventDefault();
+    console.log(&quot;submit&quot;, value);
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input name=&quot;name&quot; value={value} onChange={handleChange} /&gt;
+      &lt;button name=&quot;save&quot; type=&quot;submit&quot; onClick={handleClick}&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>event.preventDefault()</code>, <code>event.stopPropagation()</code> solo si necesitas.</li>
+<li><code>event.target</code> vs <code>event.currentTarget</code>: target real vs elemento con handler; tipos importan.</li>
+<li><code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onKeyDown</code>, <code>onFocus</code>, <code>onBlur</code>, etc.</li>
+<li>Pasar handler <code>onClick={handleClick}</code> vs <code>onClick={() =&gt; handleClick(id)}</code>.</li>
+<li>No uses <code>onClick={handleClick()}</code> por error: ejecutaría durante render.</li>
+<li>No mutas objeto/evento.</li>
+</ul>
+<p>Docs events: https://react.dev/learn/responding-to-events</p>
+<hr />
+<h2>11. Paso 6 — <code>useState</code> con TypeScript e inmutabilidad</h2>
+<p><strong>Client Component requerido.</strong> Añade <code>'use client'</code>.</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    &lt;section&gt;
+      &lt;p&gt;Count: {count}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setCount((c) =&gt; c + 1)}&gt;+1&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setCount((c) =&gt; c - 1)}&gt;-1&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; setCount(0)}&gt;reset&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<h3>Tipado</h3>
+<pre><code class="language-tsx">const [name, setName] = useState(&quot;&quot;); // string
+const [age, setAge] = useState&lt;number | null&gt;(null);
+const [items, setItems] = useState&lt;string[]&gt;([]);
+const [user, setUser] = useState&lt;User | null&gt;(null);
+const [selectedIds, setSelectedIds] = useState&lt;ReadonlySet&lt;string&gt;&gt;(new Set());
+</code></pre>
+<p><code>useState&lt;T&gt;</code> explícito cuando inferencia insuficiente; no <code>any</code>.</p>
+<h3>Actualización inmutable</h3>
+<pre><code class="language-tsx">type Todo = { id: string; title: string; done: boolean };
+
+// arrays
+setItems((current) =&gt; [...current, &quot;nuevo&quot;]);
+setItems((current) =&gt; current.filter((item) =&gt; item !== &quot;x&quot;));
+setItems((current) =&gt; current.map((item) =&gt; item === &quot;x&quot; ? &quot;y&quot; : item));
+
+// objetos
+setUser((current) =&gt; current ? { ...current, name: &quot;Ana&quot; } : current);
+
+// todos
+setTodos((current) =&gt;
+  current.map((todo) =&gt; todo.id === id ? { ...todo, done: !todo.done } : todo)
+);
+</code></pre>
+<ul>
+<li>No <code>items.push(...)</code>; no <code>user.name=...</code>; no <code>todos[0].done=...</code>; no <code>array.sort()</code> sobre estado.</li>
+<li>Usa <code>setState(current =&gt; ...)</code> cuando dependa del valor anterior.</li>
+<li>React batches updates; no esperes DOM inmediato.</li>
+<li><code>setState</code> con objeto reemplaza; no merge automático como clases legacy.</li>
+<li>Si guardas <code>Set</code>/<code>Map</code>, crea nueva instancia al cambiar, no <code>.add</code>/<code>.delete</code> in-place sobre estado.</li>
+</ul>
+<p>Docs <code>useState</code>: https://react.dev/reference/react/useState<br />
+Docs updating arrays/objects: https://react.dev/learn/updating-arrays-in-state + https://react.dev/learn/updating-objects-in-state</p>
+<hr />
+<h2>12. Paso 7 — Formulario controlado accesible</h2>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+type UserFormValues = {
+  name: string;
+  email: string;
+};
+
+export function UserForm() {
+  const [values, setValues] = useState&lt;UserFormValues&gt;({ name: &quot;&quot;, email: &quot;&quot; });
+  const [error, setError] = useState&lt;string | null&gt;(null);
+
+  function updateField(field: keyof UserFormValues, value: string) {
+    setValues((current) =&gt; ({ ...current, [field]: value }));
+  }
+
+  return (
+    &lt;form
+      noValidate
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        const name = values.name.trim();
+        const email = values.email.trim();
+
+        // Validación mínima didáctica. Validación runtime real con Zod después.
+        if (!name) {
+          setError(&quot;El nombre es obligatorio.&quot;);
+          return;
+        }
+        if (!email.includes(&quot;@&quot;)) {
+          setError(&quot;Introduce un email válido.&quot;);
+          return;
+        }
+
+        setError(null);
+        console.log(&quot;submit&quot;, { name, email });
+      }}
+    &gt;
+      &lt;div&gt;
+        &lt;label htmlFor=&quot;name&quot;&gt;Nombre&lt;/label&gt;
+        &lt;input
+          id=&quot;name&quot;
+          name=&quot;name&quot;
+          value={values.name}
+          onChange={(event) =&gt; updateField(&quot;name&quot;, event.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? &quot;form-error&quot; : undefined}
+        /&gt;
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;label htmlFor=&quot;email&quot;&gt;Email&lt;/label&gt;
+        &lt;input
+          id=&quot;email&quot;
+          name=&quot;email&quot;
+          type=&quot;email&quot;
+          value={values.email}
+          onChange={(event) =&gt; updateField(&quot;email&quot;, event.target.value)}
+        /&gt;
+      &lt;/div&gt;
+
+      {error ? &lt;p id=&quot;form-error&quot; role=&quot;alert&quot;&gt;{error}&lt;/p&gt; : null}
+
+      &lt;button type=&quot;submit&quot;&gt;Guardar&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<h3>Controlado vs no controlado</h3>
+<ul>
+<li><strong>Controlado:</strong> <code>value</code> + <code>onChange</code>; React es fuente de verdad.</li>
+<li><strong>No controlado:</strong> DOM es fuente de verdad; <code>defaultValue</code>, <code>useRef</code>, <code>FormData</code>, <code>name</code>; útil a veces; no mezcles sin criterio.</li>
+<li><code>checked</code> + <code>onChange</code> para checkbox; <code>value</code> + <code>onChange</code> para select; <code>preventDefault</code> en submit.</li>
+<li><code>name</code>, <code>id</code>, <code>htmlFor</code>, <code>label</code>, <code>aria-*</code>, <code>role</code>, mensajes de error accesibles.</li>
+<li><code>noValidate</code> si haces validación propia; no para “desactivar seguridad”.</li>
+<li><strong>No reemplaces validación nativa/accesible sin reemplazo mejor.</strong></li>
+<li>Validación de email con <code>includes("@")</code> es didáctica; <strong>no es validación robusta</strong>. Tutorial Zod después.</li>
+</ul>
+<p>Docs forms React: https://react.dev/reference/react-dom/components/form + https://react.dev/reference/react-dom/components/input<br />
+Next.js forms Server Actions: https://nextjs.org/docs/app/guides/forms (posterior)</p>
+<hr />
+<h2>13. Reglas de Hooks oficiales</h2>
+<p>React hooks <code>useState</code>, <code>useEffect</code>, <code>useRef</code>, <code>useReducer</code>, <code>useContext</code>, custom hooks...</p>
+<ol>
+<li><strong>Solo llama hooks en el nivel superior</strong> de un componente funcional o custom hook.</li>
+<li><strong>No llames hooks dentro de <code>if</code>, <code>for</code>, <code>while</code>, callbacks, event handlers, nested functions.</strong></li>
+<li><strong>No llames hooks después de <code>return</code> condicional.</strong></li>
+<li><strong>No uses hooks en Server Components si no son soportados</strong>; interactividad en Client Component.</li>
+<li>Custom hooks empiezan por <code>use</code>; pueden llamar hooks; siguen mismas reglas.</li>
+<li>Hook order debe ser estable entre renders.</li>
+<li>ESLint React Hooks / reglas oficiales ayudan; no las desactives por pereza.</li>
+<li>No “hook” en funciones que no son componentes/hooks.</li>
+</ol>
+<p>Mal:</p>
+<pre><code class="language-tsx">if (condition) {
+  const [x, setX] = useState(0); // no
+}
+</code></pre>
+<p>Bien:</p>
+<pre><code class="language-tsx">const [x, setX] = useState(0);
+if (condition) {
+  // usar x; no llamar hooks aquí
+}
+</code></pre>
+<p>Docs rules: https://react.dev/reference/rules/rules-of-hooks<br />
+ESLint React hooks: https://react.dev/reference/eslint-plugin-react-hooks</p>
+<hr />
+<h2>14. <code>useEffect</code>: sincronización, no “después de cada cosa”</h2>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useEffect, useState } from &quot;react&quot;;
+
+export function Timer() {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() =&gt; {
+    const id = window.setInterval(() =&gt; {
+      setSeconds((s) =&gt; s + 1);
+    }, 1000);
+
+    return () =&gt; window.clearInterval(id); // cleanup
+  }, []); // sin dependencias reactivas usadas dentro
+
+  return &lt;p&gt;{seconds}s&lt;/p&gt;;
+}
+</code></pre>
+<h3>Qué es <code>useEffect</code></h3>
+<p>Sincroniza componente con sistema externo (DOM manual, suscripción, timer, red externa, etc.). No reemplaza render ni deriva estado.</p>
+<p><strong>No uses <code>useEffect</code> para:</strong></p>
+<ul>
+<li>calcular valores derivados: <code>const fullName =</code>${first} ${last}<code>;</code>.</li>
+<li>responder a evento que ya tienes en handler.</li>
+<li>reset estado por prop sin pensar; usar <code>key</code> o patrón oficial.</li>
+<li>copiar props a estado sin necesidad.</li>
+<li>iniciar fetch que puede hacer Server Component/Server Action/Next data APIs según caso.</li>
+<li>hacer setState en efecto sin necesidad causando loops.</li>
+<li>“después de cada render” sin dependencias sin análisis.</li>
+</ul>
+<h3>Dependencias + cleanup</h3>
+<ul>
+<li><code>[]</code>: tras montaje y cleanup al desmontaje; no metas dependencias usadas dentro sin incluir.</li>
+<li><code>[a, b]</code>: re-ejecutar cuando cambian referencias/valores; objetos/funciones inline pueden retrigger.</li>
+<li>sin array: tras cada render; raro.</li>
+<li>cleanup ejecuta antes de re-ejecutar y al desmontar.</li>
+<li>React StrictMode en desarrollo puede montar/desmontar/remount para revelar efectos no limpios; no es bug de producción.</li>
+<li><code>AbortController</code>, <code>clearInterval</code>, <code>removeEventListener</code>, unsubscribe, cancelar request; evita setState tras desmontar.</li>
+<li>En Next.js, prefiere APIs/fetch server si no necesitas client; no asumas <code>useEffect</code> es mejor.</li>
+</ul>
+<p>Docs <code>useEffect</code>: https://react.dev/reference/react/useEffect<br />
+Docs synchronizing: https://react.dev/learn/synchronizing-with-effects<br />
+You might not need effect: https://react.dev/learn/you-might-not-need-an-effect</p>
+<hr />
+<h2>15. <code>useRef</code></h2>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useEffect, useRef, useState } from &quot;react&quot;;
+
+export function SearchBox() {
+  const inputRef = useRef&lt;HTMLInputElement&gt;(null);
+  const renderCount = useRef(0);
+  const [query, setQuery] = useState(&quot;&quot;);
+
+  useEffect(() =&gt; {
+    renderCount.current += 1; // mutar ref no dispara render
+  });
+
+  return (
+    &lt;&gt;
+      &lt;input
+        ref={inputRef}
+        value={query}
+        onChange={(e) =&gt; setQuery(e.target.value)}
+      /&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; inputRef.current?.focus()}&gt;
+        Focus
+      &lt;/button&gt;
+      &lt;p&gt;Renders: {renderCount.current}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>useRef&lt;T&gt;(null)</code> DOM; <code>useRef&lt;T | null&gt;(null)</code>.</li>
+<li><code>ref.current</code> mutable; no uses para renderizar; no leer/escribir durante render salvo inicialización.</li>
+<li><code>forwardRef</code> según versión/docs si necesitas refs en componentes propios; React 19 cambió APIs; consulta docs actual.</li>
+<li><code>useId</code> para IDs accesibles estables; no inventes IDs aleatorios en render.</li>
+</ul>
+<p>Docs <code>useRef</code>: https://react.dev/reference/react/useRef<br />
+Docs <code>useId</code>: https://react.dev/reference/react/useId</p>
+<hr />
+<h2>16. <code>useReducer</code></h2>
+<p>Cuando estado tiene varias transiciones o lógica compleja:</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useReducer } from &quot;react&quot;;
+
+type State = { count: number; step: number };
+type Action =
+  | { type: &quot;increment&quot; }
+  | { type: &quot;decrement&quot; }
+  | { type: &quot;setStep&quot;; step: number }
+  | { type: &quot;reset&quot; };
+
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case &quot;increment&quot;: return { ...state, count: state.count + state.step };
+    case &quot;decrement&quot;: return { ...state, count: state.count - state.step };
+    case &quot;setStep&quot;: return { ...state, step: action.step };
+    case &quot;reset&quot;: return { count: 0, step: 1 };
+  }
+}
+
+export function CounterReducer() {
+  const [state, dispatch] = useReducer(reducer, { count: 0, step: 1 });
+  return (
+    &lt;section&gt;
+      &lt;p&gt;{state.count}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; dispatch({ type: &quot;increment&quot; })}&gt;+&lt;/button&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; dispatch({ type: &quot;setStep&quot;, step: 10 })}&gt;step 10&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<ul>
+<li>Reducer puro; no side effects dentro.</li>
+<li>Discriminated union <code>Action</code>; exhaustividad.</li>
+<li><code>useState</code> suficiente para estado simple.</li>
+</ul>
+<p>Docs <code>useReducer</code>: https://react.dev/reference/react/useReducer</p>
+<hr />
+<h2>17. <code>useContext</code></h2>
+<p>Para datos compartidos sin prop drilling, no para todo estado global.</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { createContext, useContext, useMemo, useState, type ReactNode } from &quot;react&quot;;
+
+type Theme = &quot;light&quot; | &quot;dark&quot;;
+type ThemeContextValue = { theme: Theme; setTheme: (theme: Theme) =&gt; void };
+
+const ThemeContext = createContext&lt;ThemeContextValue | null&gt;(null);
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState&lt;Theme&gt;(&quot;light&quot;);
+  const value = useMemo(() =&gt; ({ theme, setTheme }), [theme]);
+  return &lt;ThemeContext.Provider value={value}&gt;{children}&lt;/ThemeContext.Provider&gt;;
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error(&quot;useTheme must be used within ThemeProvider&quot;);
+  return ctx;
+}
+</code></pre>
+<ul>
+<li><code>createContext</code> default debe ser honesto; <code>null</code> + guard.</li>
+<li>Context no es sustituto automático de estado management global; no metas todo en context.</li>
+<li>En Next.js, no confundas React Context client con Server Components; provider suele ser Client Component y children pueden ser Server Components según patrones Next.</li>
+</ul>
+<p>Docs <code>useContext</code>: https://react.dev/reference/react/useContext</p>
+<hr />
+<h2>18. Custom hooks</h2>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useCallback, useState } from &quot;react&quot;;
+
+export function useToggle(initial = false) {
+  const [value, setValue] = useState(initial);
+  const toggle = useCallback(() =&gt; setValue((v) =&gt; !v), []);
+  return { value, toggle, setValue };
+}
+</code></pre>
+<ul>
+<li>Reusa lógica; empieza por <code>use</code>.</li>
+<li>Llama hooks solo dentro custom hook; custom hook se llama desde componente/hook.</li>
+<li>No esconde complejidad para hacer menos legible.</li>
+<li>No conviertas todo en hook.</li>
+</ul>
+<p>Docs custom hooks: https://react.dev/learn/reusing-logic-with-custom-hooks</p>
+<hr />
+<h2>19. <code>memo</code>, <code>useMemo</code>, <code>useCallback</code></h2>
+<p>Optimiza <strong>cuando medido</strong>, no por costumbre.</p>
+<pre><code class="language-tsx">import { memo, useCallback, useMemo } from &quot;react&quot;;
+
+const ExpensiveChild = memo(function ExpensiveChild({ value }: { value: number }) {
+  return &lt;p&gt;{value}&lt;/p&gt;;
+});
+
+export function Parent({ items }: { items: readonly string[] }) {
+  const sorted = useMemo(() =&gt; [...items].sort(), [items]);
+  const handleClick = useCallback(() =&gt; console.log(&quot;click&quot;), []);
+  return &lt;ExpensiveChild value={sorted.length} /&gt;;
+}
+</code></pre>
+<ul>
+<li><code>memo</code> shallow compare; props estables; no si siempre cambia.</li>
+<li><code>useMemo</code> cachea cálculo; no semántica, no reemplaza render purity.</li>
+<li><code>useCallback</code> estable función; no magia; React Compiler puede cambiar necesidad según versión; consulta docs actual.</li>
+<li><code>key</code> no es optimización; identidad correcta.</li>
+<li>Evitar re-renders no es requisito inicial.</li>
+</ul>
+<p>Docs <code>memo</code>: https://react.dev/reference/react/memo<br />
+Docs <code>useMemo</code>: https://react.dev/reference/react/useMemo<br />
+Docs <code>useCallback</code>: https://react.dev/reference/react/useCallback</p>
+<hr />
+<h2>20. <code>Suspense</code>, <code>lazy</code>, error boundaries, <code>key</code></h2>
+<p>Conceptos para no inventar:</p>
+<ul>
+<li><strong><code>&lt;Suspense fallback={...}&gt;</code></strong>: espera contenido async según React/Next; no reemplaza manejo de error; no todo necesita.</li>
+<li><strong><code>React.lazy</code></strong>: code-splitting componente; en Next.js convenciones propias; no necesario al inicio.</li>
+<li><strong>Error boundaries</strong>: React class component <code>componentDidCatch</code>/<code>getDerivedStateFromError</code>; en Next.js hay <code>error.tsx</code>, <code>global-error.tsx</code>, <code>not-found.tsx</code>, <code>loading.tsx</code>; no reemplaza try/catch async; consulta docs.</li>
+<li><strong><code>key</code></strong>: remount identidad; cambiar key resetea estado subárbol; no para hacks sin entender.</li>
+</ul>
+<p>Docs <code>Suspense</code>: https://react.dev/reference/react/Suspense<br />
+Next.js error handling: https://nextjs.org/docs/app/getting-started/error-handling<br />
+Next.js <code>loading</code>: https://nextjs.org/docs/app/api-reference/file-conventions/loading</p>
+<hr />
+<h2>21. Proyecto práctico: <code>UserCard</code>, <code>Counter</code>, <code>TaskList</code>, <code>UserForm</code></h2>
+<p>Construye <strong>una pantalla</strong> con:</p>
+<ol>
+<li><code>UserCard</code> Server-safe (sin hooks/eventos).</li>
+<li><code>Counter</code> Client Component.</li>
+<li><code>TaskList</code> Client Component con <code>useState</code>, toggle/add/remove inmutables, keys IDs.</li>
+<li><code>UserForm</code> Client Component controlado accesible.</li>
+<li><code>app/page.tsx</code> compone todo.</li>
+<li>Sin <code>any</code>, sin mutación, con <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>.</li>
+</ol>
+<h3><code>app/page.tsx</code> sugerido</h3>
+<pre><code class="language-tsx">import { Counter } from &quot;./components/Counter&quot;;
+import { TaskList } from &quot;./components/TaskList&quot;;
+import { UserCard } from &quot;./components/UserCard&quot;;
+import { UserForm } from &quot;./components/UserForm&quot;;
+
+export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;React + TypeScript + Next.js&lt;/h1&gt;
+
+      &lt;UserCard name=&quot;Ana&quot; role=&quot;admin&quot; /&gt;
+
+      &lt;section&gt;
+        &lt;h2&gt;Interactividad&lt;/h2&gt;
+        &lt;Counter /&gt;
+      &lt;/section&gt;
+
+      &lt;section&gt;
+        &lt;h2&gt;Tareas&lt;/h2&gt;
+        &lt;TaskList initialTasks={[{ id: &quot;1&quot;, title: &quot;Aprender React&quot;, done: false }]} /&gt;
+      &lt;/section&gt;
+
+      &lt;section&gt;
+        &lt;h2&gt;Formulario&lt;/h2&gt;
+        &lt;UserForm /&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<blockquote>
+<p><code>app/page.tsx</code> puede ser Server Component aunque renderice Client Components. Si pasas <code>initialTasks</code>, debe ser serializable y conforme a tipo. No pasar funciones/clases arbitrarias desde server salvo patrones permitidos.</p>
+</blockquote>
+<h3><code>TaskList.tsx</code></h3>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+type Task = { id: string; title: string; done: boolean };
+
+export function TaskList({ initialTasks }: { initialTasks: readonly Task[] }) {
+  const [tasks, setTasks] = useState&lt;Task[]&gt;(() =&gt; initialTasks.map((t) =&gt; ({ ...t })));
+  const [draft, setDraft] = useState(&quot;&quot;);
+
+  function addTask() {
+    const title = draft.trim();
+    if (!title) return;
+    setTasks((current) =&gt; [...current, { id: crypto.randomUUID(), title, done: false }]);
+    setDraft(&quot;&quot;);
+  }
+
+  return (
+    &lt;section&gt;
+      &lt;label htmlFor=&quot;task-draft&quot;&gt;Nueva tarea&lt;/label&gt;
+      &lt;input id=&quot;task-draft&quot; value={draft} onChange={(e) =&gt; setDraft(e.target.value)} /&gt;
+      &lt;button type=&quot;button&quot; onClick={addTask}&gt;Añadir&lt;/button&gt;
+
+      &lt;ul&gt;
+        {tasks.map((task) =&gt; (
+          &lt;li key={task.id}&gt;
+            &lt;label&gt;
+              &lt;input
+                type=&quot;checkbox&quot;
+                checked={task.done}
+                onChange={() =&gt;
+                  setTasks((current) =&gt;
+                    current.map((t) =&gt; (t.id === task.id ? { ...t, done: !t.done } : t)),
+                  )
+                }
+              /&gt;
+              {task.title}
+            &lt;/label&gt;
+            &lt;button
+              type=&quot;button&quot;
+              onClick={() =&gt; setTasks((current) =&gt; current.filter((t) =&gt; t.id !== task.id))}
+            &gt;
+              Eliminar
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<blockquote>
+<p><code>crypto.randomUUID()</code> se usa en evento cliente, no durante render; en apps reales IDs suelen venir de backend. No inventes DB. Validación runtime real después.</p>
+</blockquote>
+<hr />
+<h2>22. IA desde el minuto 1, con guardrails React</h2>
+<p>Añade a <code>AGENTS.md</code> o prompt inicial:</p>
+<pre><code class="language-markdown">## React + TypeScript + Next.js
+- No uses `any`.
+- Componentes funcionales, PascalCase, props tipadas.
+- No rompas reglas de hooks.
+- `'use client'` solo cuando se necesita interactividad/hooks/eventos; no por defecto.
+- No confundas Server Components/Client Components.
+- No mutar props/state/arrays/objetos; actualizaciones inmutables.
+- No uses `useEffect` para derivar estado ni por defecto para fetch.
+- Formularios accesibles: label, id/htmlFor, preventDefault, error, aria cuando haga falta.
+- No inventes APIs React/Next; verifica docs oficial.
+- Verifica `pnpm exec tsc --noEmit`, `pnpm lint` si existe, `pnpm build`, `pnpm test` si existe.
+- No digas que pasa sin ejecutar.
+</code></pre>
+<h3>Prompt aprender</h3>
+<pre><code class="language-text">Actúa como tutor React principiante.
+Explícame concepto con ejemplo mínimo correcto y error real.
+No uses `any`.
+No inventes APIs.
+Indica si aplica Server Component o Client Component en Next.js.
+Dime comandos para verificar.
+</code></pre>
+<h3>Prompt revisar componente</h3>
+<pre><code class="language-text">Revisa este componente React + TypeScript.
+No cambies comportamiento.
+Busca `any`, hooks rotos, mutación, keys inestables, efectos innecesarios, `'use client'` innecesario, props no tipadas, accesibilidad básica, server/client mal usado.
+Propón diff mínimo.
+No digas que pasa tsc; dime qué ejecutar.
+</code></pre>
+<h3>Prompt refactor seguro</h3>
+<pre><code class="language-text">Refactoriza solo componentes, no cambies comportamiento ni API pública.
+No toques tests para hacer pasar.
+No uses `any`.
+Verifica `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build`, `pnpm test` si existe.
+Si no puedes ejecutar, di no verificado.
+</code></pre>
+<hr />
+<h2>23. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Adjacent JSX elements must be wrapped...</code></td>
+<td>múltiples raíces</td>
+<td><code>&lt;&gt;...</code> o <code>&lt;div&gt;</code></td>
+</tr>
+<tr>
+<td><code>if</code> dentro JSX no funciona</td>
+<td>sintaxis</td>
+<td>variable/ternario/<code>&amp;&amp;</code>/función</td>
+</tr>
+<tr>
+<td><code>Objects are not valid as a React child</code></td>
+<td>renderizas objeto/array sin mapear</td>
+<td>renderizar campos; <code>JSON.stringify</code> solo debug</td>
+</tr>
+<tr>
+<td><code>0</code> aparece con <code>&amp;&amp;</code></td>
+<td><code>0 &amp;&amp; x</code> renderiza 0</td>
+<td><code>count &gt; 0 &amp;&amp; ...</code></td>
+</tr>
+<tr>
+<td><code>setState</code> no actualiza inmediato</td>
+<td>async batching</td>
+<td>usar valor en render; funcional update</td>
+</tr>
+<tr>
+<td><code>Object is not mutable</code> / <code>Cannot assign...</code></td>
+<td><code>readonly</code>/<code>as const</code></td>
+<td>crear nuevo objeto/array; no mutar</td>
+</tr>
+<tr>
+<td>Hook called conditionally</td>
+<td>viola reglas hooks</td>
+<td>mover hook top-level; estructura componente</td>
+</tr>
+<tr>
+<td><code>useState</code> in Server Component</td>
+<td>no hooks server</td>
+<td><code>'use client'</code> en componente interactivo</td>
+</tr>
+<tr>
+<td><code>'use client'</code> no primero</td>
+<td>directive mal colocada</td>
+<td>antes de imports</td>
+</tr>
+<tr>
+<td>Efecto en loop</td>
+<td>setState en efecto + deps malas</td>
+<td>revisar deps; derivar; no loop</td>
+</tr>
+<tr>
+<td><code>ref.current</code> null</td>
+<td>DOM no montado</td>
+<td>efecto/callback; optional chaining; no inventar</td>
+</tr>
+<tr>
+<td>Formulario no envía</td>
+<td><code>preventDefault</code> falta</td>
+<td><code>onSubmit</code> + <code>preventDefault</code></td>
+</tr>
+<tr>
+<td>Label no conecta</td>
+<td>id/htmlFor falta</td>
+<td><code>id</code>, <code>htmlFor</code>, <code>name</code></td>
+</tr>
+<tr>
+<td>Prop <code>email</code> error TS</td>
+<td><code>email?: string</code> vs <code>email: undefined</code></td>
+<td><code>exactOptionalPropertyTypes</code>; revisar</td>
+</tr>
+<tr>
+<td>IA sugiere <code>any</code></td>
+<td>atajo</td>
+<td>rechazar; tipar/unknown/type guard</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>24. Documentación oficial obligatoria</h2>
+<p>React:</p>
+<ul>
+<li>React docs: https://react.dev</li>
+<li>Learn React: https://react.dev/learn</li>
+<li>Your first component: https://react.dev/learn/your-first-component</li>
+<li>Writing markup with JSX: https://react.dev/learn/writing-markup-with-jsx</li>
+<li>TypeScript: https://react.dev/learn/typescript</li>
+<li>Passing props: https://react.dev/learn/passing-props-to-a-component</li>
+<li>Conditional rendering: https://react.dev/learn/conditional-rendering</li>
+<li>Rendering lists: https://react.dev/learn/rendering-lists</li>
+<li>Responding to events: https://react.dev/learn/responding-to-events</li>
+<li>State: https://react.dev/learn/state-a-components-memory</li>
+<li>Render and commit: https://react.dev/learn/render-and-commit</li>
+<li>Keeping components pure: https://react.dev/learn/keeping-components-pure</li>
+<li>Queueing state updates: https://react.dev/learn/queueing-a-series-of-state-updates</li>
+<li>Updating objects in state: https://react.dev/learn/updating-objects-in-state</li>
+<li>Updating arrays in state: https://react.dev/learn/updating-arrays-in-state</li>
+<li><code>useState</code>: https://react.dev/reference/react/useState</li>
+<li><code>useEffect</code>: https://react.dev/reference/react/useEffect</li>
+<li>You might not need an effect: https://react.dev/learn/you-might-not-need-an-effect</li>
+<li><code>useRef</code>: https://react.dev/reference/react/useRef</li>
+<li><code>useReducer</code>: https://react.dev/reference/react/useReducer</li>
+<li><code>useContext</code>: https://react.dev/reference/react/useContext</li>
+<li><code>useMemo</code>: https://react.dev/reference/react/useMemo</li>
+<li><code>useCallback</code>: https://react.dev/reference/react/useCallback</li>
+<li><code>memo</code>: https://react.dev/reference/react/memo</li>
+<li>Custom hooks: https://react.dev/learn/reusing-logic-with-custom-hooks</li>
+<li>Rules of Hooks: https://react.dev/reference/rules/rules-of-hooks</li>
+<li>Suspense: https://react.dev/reference/react/Suspense</li>
+<li>Forms: https://react.dev/reference/react-dom/components/form</li>
+</ul>
+<p>Next.js:</p>
+<ul>
+<li>App Router: https://nextjs.org/docs/app</li>
+<li>Server and Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components</li>
+<li><code>'use client'</code>: https://nextjs.org/docs/app/api-reference/directives/use-client</li>
+<li>TypeScript: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>Forms / Server Actions: https://nextjs.org/docs/app/guides/forms</li>
+<li>Error handling: https://nextjs.org/docs/app/getting-started/error-handling</li>
+</ul>
+<p>TypeScript:</p>
+<ul>
+<li>React TypeScript: https://react.dev/learn/typescript</li>
+<li>TypeScript docs: https://www.typescriptlang.org/docs/</li>
+<li><code>tsconfig</code>: https://www.typescriptlang.org/tsconfig/</li>
+</ul>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión la versión publicada ni contenido online actual; no invento enlaces ni novedades. React/Next evolucionan; antes de producción revisa docs oficiales y <code>package.json</code>. Las APIs de versiones legacy no se usan como estándar si tu proyecto no las tiene.</p>
+</blockquote>
+<hr />
+<h2>25. Checklist final</h2>
+<p>Marca solo lo ejecutado/entendido realmente:</p>
+<ul>
+<li>[ ] Proyecto Tutorial 01 + TS Tutorial 02 funciona; <code>pnpm dev</code>.</li>
+<li>[ ] <code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, <code>app/components</code>, <code>.tsx</code>, <code>.ts</code>.</li>
+<li>[ ] Componente funcional PascalCase; no <code>any</code>; props tipadas.</li>
+<li>[ ] JSX válido; fragment; condicionales; listas; keys.</li>
+<li>[ ] <code>children</code>; <code>ReactNode</code>; defaults.</li>
+<li>[ ] Eventos; <code>preventDefault</code>; <code>event</code> types; no handler ejecutado en render.</li>
+<li>[ ] <code>useState</code>; updates funcionales; inmutabilidad; <code>readonly</code>.</li>
+<li>[ ] Form controlado accesible; <code>label</code>, <code>htmlFor</code>, <code>name</code>, <code>aria</code>, error; validación mínima entendida; Zod pendiente.</li>
+<li>[ ] <code>'use client'</code>; Server vs Client Components; boundary pequeño; Next.js no roto.</li>
+<li>[ ] Reglas de hooks; no hooks condicionales.</li>
+<li>[ ] <code>useEffect</code> sync + deps + cleanup; no abuso.</li>
+<li>[ ] <code>useRef</code>, <code>useId</code>, <code>useReducer</code>, <code>useContext</code>, custom hook, <code>memo</code>/<code>useMemo</code>/<code>useCallback</code> conceptos.</li>
+<li>[ ] <code>Suspense</code>, <code>key</code>, error boundaries/Next conventions concepto.</li>
+<li>[ ] <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code> si existe, <code>pnpm build</code>, <code>pnpm test</code> si existe.</li>
+<li>[ ] <code>git status</code>/<code>git diff</code>.</li>
+<li>[ ] IA con guardrails; no <code>any</code>; no inventar; no <code>tsc</code> sin ejecutar.</li>
+<li>[ ] Docs oficiales revisadas; versiones no inventadas.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> pantalla React + TS + Next funcionando con componentes limpios, estado seguro, formulario accesible, servidor/cliente claros y verificación real.</p>
+<hr />
+<h2>26. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Ya elegiste <strong>Tutorial 03 — React desde cero en Next.js + TypeScript</strong>. Para el siguiente, dime <strong>cuál tutorial quieres que prepare, solo uno</strong>, por ejemplo:</p>
+<ul>
+<li><strong>Tutorial 04 — Next.js App Router</strong> (<code>app/</code>, routing, <code>page.tsx</code>, <code>layout.tsx</code>, <code>loading</code>, <code>error</code>, <code>not-found</code>, Server Components, Server Actions).</li>
+<li><strong>Tutorial 05 — Tailwind CSS + shadcn/ui oficial</strong>.</li>
+<li><strong>Tutorial 06 — Git + GitHub seguros</strong>.</li>
+<li><strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>.</li>
+<li><strong>Tutorial 08 — Zod</strong>.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial</strong>.</li>
+<li><strong>Tutorial 10 — Testing: Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+</ul>
+<p>¿<strong>Por cuál seguimos</strong>?</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="02-typescript-desde-cero.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="04-nextjs-app-router.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

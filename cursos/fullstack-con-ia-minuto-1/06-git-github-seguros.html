@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 6 de 17: Tutorial 06 — Git + GitHub seguros sin cambiar estándares. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 06 — Git + GitHub seguros sin cambiar estándares · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 06-git-github-seguros</p><h1>Tutorial 06 — Git + GitHub seguros sin cambiar estándares</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–05. Proyecto Next.js + TS + React + Tailwind/shadcn funcionando. No necesitas saber Git antes; no necesitas saber GitHub por dentro.<br />
+<strong>Nivel:</strong> principiante → junior.<br />
+<strong>Objetivo:</strong> usar Git y GitHub desde cero con estándares oficiales, sin secretos, sin comandos peligrosos, sin inventar flujos, verificando <code>status</code>, <code>diff</code>, <code>tsc</code>, lint, build, PRs pequeños.<br />
+<strong>Fuente de verdad:</strong> Git book + <code>git</code> manual + GitHub Docs + <code>gh</code> docs + <code>.gitignore</code>/Next.js docs. Si una opción cambia, manda doc oficial actual.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar podrás:</p>
+<ol>
+<li>Instalar/configurar Git sin inventar identidad.</li>
+<li>Crear repo local <code>git init</code>.</li>
+<li>Entender <code>working directory</code>, <code>staging area</code>, <code>commit</code>, <code>HEAD</code>, <code>branch</code>, <code>remote</code>, <code>origin</code>, <code>upstream</code>.</li>
+<li>Usar <code>git status</code>, <code>git diff</code>, <code>git diff --cached</code>, <code>git log</code>.</li>
+<li>Añadir, restaurar, commitear cambios pequeños.</li>
+<li>Crear <code>.gitignore</code> correcto; no commitear <code>node_modules</code>, <code>.next</code>, <code>.env</code>, secretos.</li>
+<li>Conectar a GitHub con HTTPS/SSH/GitHub CLI oficial sin tokens en comandos.</li>
+<li><code>clone</code>, <code>fetch</code>, <code>pull</code>, <code>push</code>, <code>remote</code>.</li>
+<li>Crear ramas <code>git switch -c</code>, cambiar, mergear/revertir con criterio.</li>
+<li>Abrir PR pequeño; revisar diff; no force push por defecto; no merge sin verificación.</li>
+<li>Saber qué hacer si secreto se filtró: <strong>rotar/revocar</strong>, no solo borrar archivo.</li>
+<li>Usar IA con Git sin permitir <code>reset --hard</code>, <code>clean</code>, <code>push --force</code>, <code>rebase</code> arriesgado ni secretos.</li>
+</ol>
+<p>No vas a aprender Git avanzado ni historia rewrite. Seguridad &gt; velocidad.</p>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No commitear secretos:</strong> contraseñas, tokens, API keys, private keys, <code>.env</code>, <code>.env.local</code>, <code>.pem</code>, <code>.key</code>, credentials, DB URLs con contraseña, certificados.</li>
+<li><strong>No poner tokens en URLs remotas, comandos, logs, prompts IA, commits, <code>.env.example</code>.</strong></li>
+<li><strong><code>.env.example</code> solo placeholders sin secretos.</strong></li>
+<li><strong>No usar <code>git push --force</code> por defecto.</strong> No <code>--force-with-lease</code> sin entender; no reescribir historia remota compartida.</li>
+<li><strong>No usar <code>git reset --hard</code>, <code>git clean -fdx</code>, <code>git checkout .</code>, <code>git restore .</code>, <code>git rm -rf</code> sin backup/entender.</strong></li>
+<li><strong>No usar <code>git rebase</code> en historia compartida sin criterio.</strong></li>
+<li><strong>No commitear <code>node_modules</code>, <code>.next</code>, <code>dist</code>, <code>build</code>, <code>coverage</code>, <code>.turbo</code>, <code>.cache</code>, <code>*.tsbuildinfo</code>, <code>.DS_Store</code>.</strong></li>
+<li><strong>No decir “no pasa nada” si secreto commiteado.</strong> Rotar/revocar + limpiar historia + informar equipo. Borrar archivo no basta.</li>
+<li><strong>No hacer <code>commit</code>, <code>push</code>, <code>merge</code>, <code>deploy</code>, <code>reset</code>, <code>rebase</code> sin permiso cuando trabajas con agente IA.</strong></li>
+<li><strong>No romper estándares del equipo.</strong> Si hay <code>CONTRIBUTING.md</code>, <code>.gitignore</code>, <code>.gitattributes</code>, <code>.editorconfig</code>, PR template, branch protection, signed commits, Conventional Commits, scopes, no los ignores. </li>
+</ul>
+<hr />
+<h2>3. Instalar Git y configurar básico</h2>
+<p>Docs oficiales Git: https://git-scm.com/doc<br />
+Installing Git: https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</p>
+<pre><code class="language-bash">git --version
+</code></pre>
+<p>Configura identidad <strong>real tuya</strong>; no inventes nombre/email. Puedes usar tu email de GitHub o dirección <code>noreply</code> que GitHub provea; revisa GitHub docs. </p>
+<pre><code class="language-bash">git config --global user.name &quot;Tu Nombre&quot;
+git config --global user.email &quot;tu-email@example.com&quot;
+git config --global init.defaultBranch main
+</code></pre>
+<ul>
+<li><code>--global</code> afecta tu usuario; <code>--local</code> solo repo; no poner secretos en config por defecto.</li>
+<li><code>git config --list --show-origin</code> para ver; no compartir output con tokens.</li>
+<li><code>main</code> como rama inicial moderna; algunas orgs usan <code>master</code>; no renombrar por capricho.</li>
+<li>No necesitas configurar credential helper a mano si usas GitHub CLI <code>gh</code> u OpenCode; docs oficial.</li>
+</ul>
+<hr />
+<h2>4. Estado mental: working directory / staging / commit / remote</h2>
+<pre><code class="language-text">Working directory (tus archivos editados)
+    ↓ git add
+    ↓ git commit
+Local commit history (.git)
+    ↓ git push
+Remote repository (GitHub origin)
+</code></pre>
+<ul>
+<li><code>origin</code> = nombre convencional remoto.</li>
+<li><code>upstream</code> = rama remota seguida; en PRs también "upstream" repo original.</li>
+<li><code>main</code>/<code>master</code> según repo.</li>
+<li><code>HEAD</code> = commit actual.</li>
+<li>No confundas <code>git add</code> con <code>git commit</code>; no confundas commit local con push remoto.</li>
+</ul>
+<hr />
+<h2>5. Preparación del proyecto</h2>
+<p>Desde <code>conviertete-fullstack-ia</code>:</p>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+git --version
+git status
+</code></pre>
+<p>Si <code>git status</code> dice no repo:</p>
+<pre><code class="language-bash">git init
+</code></pre>
+<p>Si <code>create-next-app</code> ya inicializó Git, <strong>no <code>git init</code> otra vez</strong>. Revisa <code>.git</code>, <code>.gitignore</code>, <code>git status</code>, <code>git log</code>.</p>
+<hr />
+<h2>6. <code>.gitignore</code> correcto sin romper Next.js</h2>
+<p>Next.js generated <code>.gitignore</code>. No reemplaces a ciegas; añade necesario. Base segura:</p>
+<pre><code class="language-gitignore"># dependencies
+node_modules/
+.pnp
+.pnp.js
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# testing/coverage
+coverage/
+.nyc_output/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# TS/build
+*.tsbuildinfo
+next-env.d.ts
+</code></pre>
+<p><strong>Cuidado:</strong> <code>next-env.d.ts</code> oficialmente Next.js puede generar; ¿ignorarlo o commitearlo? Revisa docs Next.js actual. Muchos proyectos lo commitean; no rompas convención. En Next.js actual docs dice no editar; si tu proyecto lo trackea, no lo ignores sin entender. Elige según proyecto. </p>
+<p><strong>No ignores <code>.env.example</code>.</strong> Si proyecto trackea <code>.vscode</code>, no rompas; ajusta. </p>
+<h3>Comprobar</h3>
+<pre><code class="language-bash">git status
+git check-ignore -v .env .env.local node_modules .next
+git ls-files
+</code></pre>
+<p><code>git check-ignore</code> solo dice patrón; no demuestra que no haya historia previa. Revisa <code>git ls-files</code> y historia si hay duda. </p>
+<h3><code>.env.example</code></h3>
+<pre><code class="language-bash"># .env.example: placeholders, NO secretos
+DATABASE_URL=&quot;postgres://USER:PASSWORD@localhost:5432/DB&quot;
+API_KEY=&quot;YOUR_API_KEY&quot;
+NEXT_PUBLIC_APP_URL=&quot;http://localhost:3000&quot;
+</code></pre>
+<p>Valores placeholder no funcionales. No copiar <code>.env.local</code> real. <code>NEXT_PUBLIC_*</code> no es secreto si se expone cliente; no meter secrets. </p>
+<hr />
+<h2>7. No commitear secretos: qué hacer si ocurre</h2>
+<ol>
+<li><strong>Parar.</strong> No <code>push</code> si aún local. Si ya push/GitHub/PR, asumir expuesto.</li>
+<li><strong>Rotar/revocar credencial</strong> en proveedor (DB, cloud, GitHub, Stripe, etc.). No basta borrar commit.</li>
+<li><strong>Eliminar del working tree</strong>, <code>.gitignore</code>, <code>.env.example</code> limpio.</li>
+<li>Si está staged pero no commit: <code>git restore --staged &lt;file&gt;</code> + borrar/editar; revisar.</li>
+<li>Si está en commit local no pusheado: hay formas de reescribir, pero mejor <strong>no arriesgar</strong>; rotar + repo limpio si no compartido.</li>
+<li>Si está en remoto/historia: no basta <code>git rm</code>; necesitas <strong>history rewriting</strong> con herramientas oficiales y coordinación de equipo. GitHub recomienda <code>git filter-repo</code>, no <code>git filter-branch</code> si se limpia historia; no inventar comando. Informar equipo, invalidar tokens, force push con autorización tras limpiar. </li>
+<li>Considerar <code>git secrets</code>, gitleaks, trufflehog, GitHub secret scanning, push protection; no sustituyen rotación. </li>
+<li>No decir a IA "busca secretos y bórralos" sin review; no pegar secretos en IA. </li>
+</ol>
+<p>Docs GitHub removing sensitive data: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository<br />
+GitHub secret scanning: https://docs.github.com/en/code-security/secret-scanning</p>
+<hr />
+<h2>8. Flujo diario seguro</h2>
+<pre><code class="language-bash">git status
+git diff                 # no staged
+git diff --cached        # staged
+git diff HEAD            # ambos según versión
+git diff --check         # whitespace errors
+</code></pre>
+<h3>Editar → verificar → stage → revisar staged → commit</h3>
+<pre><code class="language-bash"># 1. editar archivos
+git status
+
+# 2. verificar código antes
+pnpm exec tsc --noEmit
+pnpm lint                 # si existe
+pnpm test                 # si existe
+pnpm build                # cuando aplique
+
+# 3. revisar diff
+git diff
+
+# 4. stage explícito
+git add app/page.tsx AGENTS.md
+
+# 5. revisar exactamente lo que se commiteará
+git diff --cached
+
+# 6. commit
+git commit -m &quot;feat: improve home page&quot;
+
+# 7. push solo si corresponde
+git push
+</code></pre>
+<p><strong>No <code>git add .</code> por reflejo.</strong> <code>git add .</code> puede incluir <code>.env</code>, secretos, artifacts, cambios no deseados. Usa paths explícitos o revisa <code>git status</code> + <code>git diff --cached</code>. Aun <code>git add -A</code> requiere revisión. </p>
+<h3>Comandos útiles</h3>
+<pre><code class="language-bash">git status
+git status --short
+git diff
+git diff --stat
+git diff -- app/page.tsx
+git diff --cached
+git diff HEAD
+git diff --check
+git add &lt;path&gt;
+git restore --staged &lt;path&gt;     # unstage sin borrar working tree
+git restore &lt;path&gt;              # descartar cambios working tree; peligroso, entender antes
+git reset &lt;path&gt;                # unstage en versiones; reset no siempre peligroso pero entender
+git commit -m &quot;mensaje&quot;
+git log --oneline --decorate
+git show &lt;commit&gt;
+git blame &lt;file&gt;
+</code></pre>
+<p><strong>No uses <code>git reset --hard</code>, <code>git clean</code>, <code>git checkout .</code>, <code>git restore .</code>, <code>git commit --amend</code> en commits compartidos sin criterio.</strong> Amend solo commit local no compartido, no por defecto.</p>
+<hr />
+<h2>9. Commits pequeños y mensajes</h2>
+<ul>
+<li>PR pequeño, commit pequeño, cambio verificable.</li>
+<li>No mezclar feature + formatting global + deps + refactor + tests sin necesidad.</li>
+<li>Mensaje imperativo, claro, scope. </li>
+<li>Conventional Commits si proyecto lo usa: <code>feat:</code>, <code>fix:</code>, <code>docs:</code>, <code>refactor:</code>, <code>test:</code>, <code>chore:</code>, <code>style:</code>, <code>perf:</code>, <code>build:</code>, <code>ci:</code>. No inventar scope.</li>
+<li>No <code>git commit -m "asd"</code>, <code>"fix"</code>, <code>"wip"</code> como final; <code>wip</code> local puede ser temporal pero no mergear sin limpiar.</li>
+<li>No commit secrets; no commit generated builds.</li>
+<li>No mergear sin tests/lint/build según proyecto.</li>
+</ul>
+<hr />
+<h2>10. Ramas sin romper estándares</h2>
+<pre><code class="language-bash">git branch
+git branch --show-current
+
+git switch main
+git pull                         # actualizar rama base según remote
+git switch -c feat/tutorial-06-git-seguro
+
+# trabajar...
+git diff
+git status
+
+# mergear rama base después de verificar, si equipo no usa rebase
+git switch main
+git pull
+git switch feat/tutorial-06-git-seguro
+git merge main
+</code></pre>
+<p>Nombres ejemplo <code>feat/...</code>, <code>fix/...</code>, <code>docs/...</code>, <code>chore/...</code>, <code>test/...</code>. Sigue naming equipo. </p>
+<h3><code>switch</code> vs <code>checkout</code></h3>
+<ul>
+<li><code>git switch</code> moderno para ramas; <code>git checkout</code> legacy amplio.</li>
+<li><code>git switch -c &lt;branch&gt;</code>.</li>
+<li><code>git switch --detach &lt;commit&gt;</code> si necesitas; no commitear sin rama accidentalmente.</li>
+<li><code>git restore</code> moderno para archivos; no confundir.</li>
+</ul>
+<h3><code>merge</code> vs <code>rebase</code></h3>
+<ul>
+<li><strong>merge</strong>: preserva historia con merge commit; no reescribe; suele ser seguro en ramas compartidas.</li>
+<li><strong>rebase</strong>: reescribe commits; útil local; <strong>no en historia compartida sin acuerdo</strong>; no por defecto.</li>
+<li><strong>revert</strong>: crea commit inverso; seguro para deshacer publicado sin rewrite; <code>git revert &lt;commit&gt;</code>.</li>
+<li><strong>reset</strong>: mueve rama; puede perder cambios; no <code>reset --hard</code> sin backup.</li>
+<li><strong>restore</strong>: descarta/unstage; no por defecto.</li>
+</ul>
+<h3>Conflictos</h3>
+<ol>
+<li><code>git status</code>.</li>
+<li>Abrir archivos con <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>.</li>
+<li>Resolver manual/IA revisada; no aceptar a ciegas.</li>
+<li><code>git add</code> resuelto.</li>
+<li><code>git diff --cached</code>.</li>
+<li>Continuar <code>merge</code>/<code>rebase</code> según instrucción real; abortar con <code>git merge --abort</code> / <code>git rebase --abort</code> si no quieres seguir; entender.</li>
+<li>Verificar <code>tsc</code>, lint, tests, build.</li>
+<li>No <code>--force</code> por conflicto.</li>
+</ol>
+<hr />
+<h2>11. GitHub desde cero sin secretos</h2>
+<p>GitHub docs: https://docs.github.com</p>
+<h3>Crear repo remoto</h3>
+<p>Opción A: GitHub web crea repo vacío; luego conecta local.<br />
+Opción B: GitHub CLI <code>gh repo create</code>; <strong>lee docs <code>gh</code> actual</strong>; no inventar flags. </p>
+<p>Conceptual:</p>
+<pre><code class="language-bash"># no pongas token en URL
+git remote add origin https://github.com/USER/REPO.git
+# o SSH si tienes clave configurada:
+# git remote add origin git@github.com:USER/REPO.git
+
+git remote -v
+git branch -M main
+git push -u origin main
+</code></pre>
+<ul>
+<li>No inventes <code>USER/REPO</code>; usa URL real sin secretos.</li>
+<li>Repo remoto vacío si local ya tiene commits; no <code>pull</code> antes si no aplica.</li>
+<li><code>-u</code>/<code>--set-upstream</code> una vez.</li>
+<li><code>git push</code> después si upstream.</li>
+</ul>
+<h3>GitHub CLI <code>gh</code> oficial</h3>
+<pre><code class="language-bash">gh --version
+gh auth login
+gh auth status
+gh repo create
+</code></pre>
+<ul>
+<li><code>gh auth login</code> flujo oficial; <strong>no pegar token en terminal si no hace falta; no revelar output.</strong></li>
+<li><code>GH_TOKEN</code>, <code>GITHUB_TOKEN</code> si CI/secrets; nunca en repo/prompts. </li>
+<li><code>gh</code> no reemplaza Git; usa remotes, PRs, actions etc. </li>
+</ul>
+<p>Docs <code>gh</code>: https://cli.github.com/manual/<br />
+Auth: https://docs.github.com/en/authentication</p>
+<h3>HTTPS vs SSH</h3>
+<ul>
+<li>HTTPS + GitHub CLI/credential manager/token seguro.</li>
+<li>SSH + clave SSH; no poner private key en repo; <code>ssh-keygen</code>; añadir public key a GitHub; no compartir private. </li>
+<li>No inventar <code>git remote set-url</code> con token. </li>
+</ul>
+<p>Docs GitHub SSH: https://docs.github.com/en/authentication/connecting-to-github-with-ssh</p>
+<h3>Clone/fetch/pull/push</h3>
+<pre><code class="language-bash">git clone &lt;url&gt;             # sin token en URL
+git fetch origin
+git pull                    # fetch + merge/rebase según config; revisar
+git push
+git push -u origin &lt;branch&gt;
+</code></pre>
+<ul>
+<li><code>fetch</code> descarga sin mergear.</li>
+<li><code>pull</code> actualiza working; no con cambios sin commit sin revisar.</li>
+<li><code>push</code> no es backup de secretos; no <code>push --force</code>.</li>
+<li>No <code>git pull</code> sobre rama local con cambios sin entender.</li>
+</ul>
+<hr />
+<h2>12. Pull Requests seguros</h2>
+<ol>
+<li><code>git switch -c feat/...</code> desde base actualizada.</li>
+<li>Cambios pequeños.</li>
+<li>Verificar <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm test</code>, <code>pnpm build</code>, <code>git diff</code>.</li>
+<li>No secretos; no artifacts.</li>
+<li><code>git push -u origin feat/...</code>.</li>
+<li>Abrir PR; título/descripción clara; qué cambia, por qué, tests, screenshots si UI, riesgos, no claims inventados.</li>
+<li>PR template si existe.</li>
+<li>CI verde; <strong>no mergear con checks fallando sin decisión explícita.</strong></li>
+<li>Review humana; no auto-merge sin reglas.</li>
+<li>No <code>force push</code> tras review sin avisar; no rebase compartido sin necesidad.</li>
+<li>Merge según repo: merge commit, squash, rebase merge; <strong>sigue ajuste org; no inventar.</strong></li>
+<li>Post-merge verificar main, CI, rollback plan si aplica.</li>
+</ol>
+<p>Docs PRs: https://docs.github.com/en/pull-requests</p>
+<h3>Branch protection / repository rules</h3>
+<p>No puedo verificar configuración actual. Revisa GitHub: required reviews, required status checks, conversation resolution, linear history, signed commits, no force pushes, no deletions, CODEOWNERS. No intentes <code>--force</code>. </p>
+<p>Docs protected branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches</p>
+<hr />
+<h2>13. <code>git restore</code>, <code>git reset</code>, <code>git revert</code>, <code>git stash</code>, <code>git reflog</code></h2>
+<pre><code class="language-bash">git stash push -m &quot;wip&quot;     # guardar cambios; no commitear basura
+git stash list
+git stash pop               # recuperar; puede conflicto
+git revert &lt;commit&gt;         # invertir publicado sin rewrite
+git reflog                  # recuperar referencias; no magia; no reset --hard
+</code></pre>
+<ul>
+<li><code>stash</code> no backup permanente.</li>
+<li><code>git restore --staged</code> unstage; <code>git restore &lt;file&gt;</code> descarta working tree; no <code>git restore .</code> por pereza.</li>
+<li><code>git reset --soft/--mixed/--hard</code> diferencias; <strong>no <code>reset --hard</code> sin backup.</strong></li>
+<li><code>git clean</code> borra untracked; <strong>no <code>git clean -fdx</code>.</strong></li>
+<li><code>git revert</code> seguro publicado si no rewrite.</li>
+<li><code>git reflog</code> ayuda recuperar, pero no sustituye seguridad.</li>
+</ul>
+<hr />
+<h2>14. <code>.gitattributes</code>, <code>.editorconfig</code>, <code>CONTRIBUTING</code>, hooks</h2>
+<ul>
+<li>Sigue <code>CONTRIBUTING.md</code>, PR template, <code>CODEOWNERS</code>, <code>.gitattributes</code>, <code>.editorconfig</code>.</li>
+<li>No reescribas line endings global sin necesidad.</li>
+<li>Git hooks (<code>pre-commit</code>, <code>pre-push</code>, <code>commit-msg</code>) útiles; Husky/lint-staged si proyecto; no bypass <code>--no-verify</code> por pereza.</li>
+<li>Signed commits si org; docs; no inventar.</li>
+<li><code>.git-blame-ignore-revs</code> para formatting; no necesario inicial.</li>
+<li>Git LFS si binarios grandes; no meter binarios pesados sin necesidad; no secretos en LFS (sigue expuesto si acceso).</li>
+<li>No commit <code>node_modules</code>, build, <code>.next</code>, <code>.env</code>, secrets.</li>
+</ul>
+<hr />
+<h2>15. IA + Git sin riesgos</h2>
+<p>Añade a <code>AGENTS.md</code>:</p>
+<pre><code class="language-markdown">## Git/GitHub
+- No commit/push/merge/deploy/reset/rebase/force-push sin permiso.
+- No usar `git reset --hard`, `git clean`, `git checkout .`, `git restore .`, `git rm -rf`.
+- No `git add .` ciego; revisar `git status`, `git diff`, `git diff --cached`.
+- No secretos en repo, `.env`, prompts, logs, commits, PRs, `.env.example`, remote URL, CI.
+- No inventar remotes, tokens, branch protection, merge strategy, commit hooks.
+- Verificar `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff`.
+- PR pequeño; no digas que CI pasó sin ver.
+- Si secreto se filtró: no ocultar; rotar/revocar; informar; limpiar historia con autorización.
+</code></pre>
+<h3>Prompt seguro</h3>
+<pre><code class="language-text">Revisa mi diff Git.
+No hagas commit/push/reset/rebase/force-push; solo propón.
+No incluyas secretos; no inventes remotes ni CI.
+Busca archivos que no deberían trackearse, .env, keys, artifacts, package-lock roto, changes inesperados.
+Verifica que no rompo convenciones.
+Dime qué `git status`, `git diff`, `git diff --cached`, `pnpm ...` ejecutar.
+No digas que pasa sin ejecutar.
+</code></pre>
+<hr />
+<h2>16. Proyecto práctico Tutorial 06</h2>
+<p>En tu app:</p>
+<ol>
+<li><code>git status</code>, <code>git diff</code>.</li>
+<li><code>.gitignore</code> revisado; <code>.env.example</code> sin secretos.</li>
+<li><code>git check-ignore -v .env .env.local node_modules .next</code>.</li>
+<li><code>git add</code> explícito + <code>git diff --cached</code>.</li>
+<li>Commit pequeño con mensaje claro.</li>
+<li>Rama <code>feat/...</code>, no <code>main</code>.</li>
+<li><code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>.</li>
+<li>Conectar GitHub sin token en URL (<code>gh auth login</code> o SSH).</li>
+<li><code>git push -u origin feat/...</code>.</li>
+<li>Abrir PR pequeño; no mergear sin review/CI.</li>
+<li><code>git log --oneline</code>, <code>git show</code>, <code>git diff main...HEAD</code>.</li>
+<li>No hacer <code>reset --hard</code>, <code>clean</code>, <code>force</code>.</li>
+</ol>
+<p>No se hace <code>push</code> real en este tutorial si no quieres; verificación local es suficiente. <strong>No claimar que se creó remoto sin ejecutar.</strong></p>
+<hr />
+<h2>17. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not a git repository</code></td>
+<td>no <code>git init</code> / carpeta mal</td>
+<td><code>git status</code>, <code>git init</code> solo si no repo</td>
+</tr>
+<tr>
+<td><code>nothing to commit</code></td>
+<td>no cambios / ignored / ya staged?</td>
+<td><code>git status</code>, <code>git check-ignore</code>, <code>git diff</code></td>
+</tr>
+<tr>
+<td><code>.env</code> aparece</td>
+<td>no ignorado / ya tracked</td>
+<td><code>.gitignore</code>, <code>git restore --staged</code>, no commit; si tracked/secreto rotar + historia</td>
+</tr>
+<tr>
+<td><code>node_modules</code> huge</td>
+<td>no ignored</td>
+<td><code>.gitignore</code>; no borrar trabajo sin revisar; <code>git rm --cached</code> si tracked + no secrets</td>
+</tr>
+<tr>
+<td><code>.next</code> tracked</td>
+<td>no ignored</td>
+<td><code>.gitignore</code>; <code>git rm --cached</code> si procede; no secrets</td>
+</tr>
+<tr>
+<td><code>Authentication failed</code></td>
+<td>credentials/HTTPS/SSH</td>
+<td><code>gh auth login</code>, SSH docs, no token URL</td>
+</tr>
+<tr>
+<td><code>rejected non-fast-forward</code></td>
+<td>remoto avanzó</td>
+<td><code>git fetch</code>, revisar, integrar merge/rebase según reglas; <strong>no force</strong></td>
+</tr>
+<tr>
+<td><code>merge conflict</code></td>
+<td>cambios incompatibles</td>
+<td>status, resolver, verificar, no force</td>
+</tr>
+<tr>
+<td><code>please tell me who you are</code></td>
+<td>config</td>
+<td><code>git config user.name/email</code> real</td>
+</tr>
+<tr>
+<td><code>nothing added to commit but untracked files</code></td>
+<td>no <code>git add</code></td>
+<td><code>git add</code> paths revisados</td>
+</tr>
+<tr>
+<td><code>fatal: refusing to merge unrelated histories</code></td>
+<td>repos no relacionados</td>
+<td>revisar remoto; no <code>--allow-unrelated-histories</code> por pereza</td>
+</tr>
+<tr>
+<td>Secreto committed</td>
+<td>expuesto</td>
+<td>rotar/revocar + historia + informar; no solo borrar</td>
+</tr>
+<tr>
+<td><code>line endings</code></td>
+<td><code>.gitattributes</code></td>
+<td>no reescribir todo; revisar; no force</td>
+</tr>
+<tr>
+<td>IA propone <code>git reset --hard</code></td>
+<td>peligroso</td>
+<td>rechazar; backup; no ejecutar; <code>git diff</code>, <code>git restore</code> consciente, <code>git revert</code>, <code>git stash</code></td>
+</tr>
+<tr>
+<td>IA propone <code>push --force</code></td>
+<td>reescribe remoto</td>
+<td>rechazar por defecto; no en shared; <code>--force-with-lease</code> no magia; autorización</td>
+</tr>
+<tr>
+<td><code>git restore</code> borra trabajo</td>
+<td>no entendido</td>
+<td><code>git diff</code>, backup/stash; no <code>git restore .</code> por reflejo</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. Documentación oficial obligatoria</h2>
+<p>Git:</p>
+<ul>
+<li>Git docs: https://git-scm.com/doc</li>
+<li>Git book: https://git-scm.com/book/en/v2</li>
+<li><code>git</code> reference: https://git-scm.com/docs</li>
+<li><code>git init</code>: https://git-scm.com/docs/git-init</li>
+<li><code>git clone</code>: https://git-scm.com/docs/git-clone</li>
+<li><code>git status</code>: https://git-scm.com/docs/git-status</li>
+<li><code>git add</code>: https://git-scm.com/docs/git-add</li>
+<li><code>git diff</code>: https://git-scm.com/docs/git-diff</li>
+<li><code>git commit</code>: https://git-scm.com/docs/git-commit</li>
+<li><code>git log</code>: https://git-scm.com/docs/git-log</li>
+<li><code>git show</code>: https://git-scm.com/docs/git-show</li>
+<li><code>git restore</code>: https://git-scm.com/docs/git-restore</li>
+<li><code>git reset</code>: https://git-scm.com/docs/git-reset</li>
+<li><code>git revert</code>: https://git-scm.com/docs/git-revert</li>
+<li><code>git branch</code>: https://git-scm.com/docs/git-branch</li>
+<li><code>git switch</code>: https://git-scm.com/docs/git-switch</li>
+<li><code>git merge</code>: https://git-scm.com/docs/git-merge</li>
+<li><code>git rebase</code>: https://git-scm.com/docs/git-rebase</li>
+<li><code>git push</code>: https://git-scm.com/docs/git-push</li>
+<li><code>git pull</code>: https://git-scm.com/docs/git-pull</li>
+<li><code>git fetch</code>: https://git-scm.com/docs/git-fetch</li>
+<li><code>git remote</code>: https://git-scm.com/docs/git-remote</li>
+<li><code>git stash</code>: https://git-scm.com/docs/git-stash</li>
+<li><code>git reflog</code>: https://git-scm.com/docs/git-reflog</li>
+<li><code>.gitignore</code>: https://git-scm.com/docs/gitignore</li>
+<li><code>git check-ignore</code>: https://git-scm.com/docs/git-check-ignore</li>
+<li><code>.gitattributes</code>: https://git-scm.com/docs/gitattributes</li>
+<li>Conventional Commits (opcional, si proyecto usa): https://www.conventionalcommits.org</li>
+</ul>
+<p>GitHub:</p>
+<ul>
+<li>GitHub Docs: https://docs.github.com</li>
+<li>Creating a repo: https://docs.github.com/en/repositories/creating-and-managing-repositories</li>
+<li>Pull Requests: https://docs.github.com/en/pull-requests</li>
+<li>Protected branches: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches</li>
+<li>Authentication: https://docs.github.com/en/authentication</li>
+<li>SSH: https://docs.github.com/en/authentication/connecting-to-github-with-ssh</li>
+<li><code>GH_TOKEN</code>/secrets si CI: https://docs.github.com/en/actions/security-guides/encrypted-secrets</li>
+<li>Secret scanning: https://docs.github.com/en/code-security/secret-scanning</li>
+<li>Removing sensitive data: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</li>
+<li><code>CODEOWNERS</code>: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners</li>
+<li><code>CONTRIBUTING.md</code> si repo; no inventar.</li>
+</ul>
+<p>GitHub CLI:</p>
+<ul>
+<li><code>gh</code> manual: https://cli.github.com/manual/</li>
+<li><code>gh auth login</code>: https://cli.github.com/manual/gh_auth_login</li>
+<li><code>gh repo create</code>: https://cli.github.com/manual/gh_repo_create</li>
+<li><code>gh pr create</code>: https://cli.github.com/manual/gh_pr_create</li>
+</ul>
+<p>Next.js <code>.gitignore</code>:</p>
+<ul>
+<li>TypeScript: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li><code>.env</code>: https://nextjs.org/docs/app/guides/environment-variables</li>
+</ul>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión configuración GitHub del repo, versión <code>git</code>, CI, protected branches, CLI <code>gh</code>, ni contenido online actual. No invento remotes, tokens, URLs, merge strategy, hooks ni flags avanzados. Revisa <code>git --version</code>, <code>git config</code>, <code>git remote -v</code>, <code>CONTRIBUTING.md</code>, docs oficial antes de ejecutar en proyecto real.</p>
+</blockquote>
+<hr />
+<h2>19. Checklist final</h2>
+<p>Marca solo lo ejecutado/entendido realmente:</p>
+<ul>
+<li>[ ] <code>git --version</code>; config <code>user.name</code>, <code>user.email</code>, <code>init.defaultBranch</code>.</li>
+<li>[ ] <code>git init</code> o repo existente reconocido; <code>git status</code>.</li>
+<li>[ ] <code>.gitignore</code> Next.js + secretos + artifacts; <code>.env.example</code> placeholders.</li>
+<li>[ ] <code>git check-ignore</code>, <code>git ls-files</code>.</li>
+<li>[ ] <code>git diff</code>, <code>git diff --cached</code>, <code>git diff HEAD</code>, <code>git diff --check</code>.</li>
+<li>[ ] <code>git add</code> explícito; <code>git restore --staged</code>; <code>git restore</code> consciente; no <code>git add .</code> ciego.</li>
+<li>[ ] <code>git commit</code>; <code>git log</code>; <code>git show</code>; <code>git blame</code>.</li>
+<li>[ ] <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm test</code>, <code>pnpm build</code> si aplican.</li>
+<li>[ ] Ramas <code>git switch -c</code>; no <code>main</code> directo si reglas; <code>git merge</code>; <code>git revert</code>; <code>git stash</code>.</li>
+<li>[ ] <code>git clone</code>, <code>git fetch</code>, <code>git pull</code>, <code>git push</code>, <code>git remote</code>, <code>git branch -M</code>, <code>-u</code>.</li>
+<li>[ ] GitHub auth <code>gh auth login</code>/SSH/HTTPS sin tokens en URL; no secretos.</li>
+<li>[ ] PR pequeño; CI; review; branch protection; no force push.</li>
+<li>[ ] No <code>reset --hard</code>, <code>clean</code>, <code>checkout .</code>, <code>restore .</code>, <code>--no-verify</code>, <code>--force</code>.</li>
+<li>[ ] Secreto filtrado: rotar/revocar + historia + informar.</li>
+<li>[ ] IA con guardrails Git; no commit/push sin permiso.</li>
+<li>[ ] No digo remoto/CI hecho sin ejecutar y ver.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> flujo Git + GitHub seguro, reproducible, revisable, sin secretos ni comandos destructivos, listo para trabajar con IA y equipo.</p>
+<hr />
+<h2>20. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Ya elegiste <strong>Tutorial 06 — Git + GitHub seguros</strong>. Para el siguiente, dime <strong>cuál tutorial quieres que prepare, solo uno</strong>, por ejemplo:</p>
+<ul>
+<li><strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>.</li>
+<li><strong>Tutorial 08 — Zod</strong>.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial</strong>.</li>
+<li><strong>Tutorial 10 — Testing: Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul>
+<p>¿<strong>Por cuál seguimos</strong>?</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="05-tailwind-css-shadcn-ui-oficial.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="07-fullstack-crud-simple-validacion.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

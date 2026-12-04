@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 9 de 17: Tutorial 09 — PostgreSQL + ORM oficial: persistencia real, migraciones, sin SQL inventado. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 09 — PostgreSQL + ORM oficial: persistencia real, migraciones, sin SQL inventado · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 09-postgresql-prisma-drizzle</p><h1>Tutorial 09 — PostgreSQL + ORM oficial: persistencia real, migraciones, sin SQL inventado</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–08. Next.js App Router + TS strict + CRUD + Zod + Git + no <code>any</code>.<br />
+<strong>Objetivo:</strong> reemplazar el store <strong>in-memory</strong> de Tutorial 07 por <strong>PostgreSQL</strong> con ORM oficial, migraciones versionadas, datos persistentes, seguridad básica, verificación.<br />
+<strong>Mi pick principiante concreto:</strong> <strong>PostgreSQL + Prisma ORM</strong>. Alternativa fuerte para proyectos grandes/TS: <strong>PostgreSQL + Drizzle ORM</strong>. No mezcles sin necesidad.<br />
+<strong>Fuente de verdad:</strong> docs oficiales PostgreSQL + Prisma + Drizzle + Next.js + TypeScript + Zod. <strong>No inventar SQL, comandos, APIs, versiones.</strong><br />
+<strong>Honestidad:</strong> no se ejecuta DB ni migración en este tutorial; no se verificó versión instalada ni contenido online actual. Antes de producción, backups, staging, security, auth, tests, CI.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<ol>
+<li>Instalar/usar <strong>PostgreSQL</strong> sin inventar.</li>
+<li>Crear <code>.env</code> local sin secretos en Git + <code>.env.example</code>.</li>
+<li><code>DATABASE_URL</code> correcto; no exponer <code>NEXT_PUBLIC</code>.</li>
+<li>Elegir <strong>Prisma</strong> vs <strong>Drizzle</strong> con criterio.</li>
+<li>Prisma <code>schema.prisma</code>, <code>DATABASE_URL</code>, <code>PrismaClient</code>, migrations.</li>
+<li>Modelar <code>Note</code> + relations + constraints + indexes.</li>
+<li><code>pnpm exec prisma validate</code>, <code>prisma format</code>, <code>prisma generate</code>, <code>prisma migrate dev</code>, <code>prisma migrate deploy</code>, <code>prisma db seed</code>, <code>prisma studio</code>, <code>prisma db pull</code>, <code>prisma db push</code>, <code>prisma migrate reset</code>, <code>prisma migrate diff</code>, <code>prisma migrate resolve</code>, <code>prisma migrate status</code>; revisa CLI oficial/version; no inventar; <code>migrate reset</code>/<code>db push</code> no producción.</li>
+<li>Reemplazar in-memory con <code>prisma.note.*</code>.</li>
+<li>CRUD real; <code>create</code>, <code>findMany</code>, <code>findUnique</code>, <code>update</code>, <code>delete</code>, <code>upsert</code>, <code>updateMany</code>, <code>deleteMany</code>, <code>count</code>, <code>aggregate</code>, <code>groupBy</code>, <code>$transaction</code>.</li>
+<li>No <code>any</code>; Prisma types; <code>Prisma.*</code>; <code>unknown</code> + Zod; JSON cuidado; <code>P2025</code> no inventar sin docs.</li>
+<li>Raw SQL seguro solo si necesario; no inyección.</li>
+<li>Versionar migraciones; no data loss; no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>force</code> prod.</li>
+<li>Next.js server-only; no Prisma client en Client Component; no secrets cliente.</li>
+<li>Verificar <code>tsc</code>, lint, test, build, <code>prisma validate</code>, migrations en entorno seguro, <code>git diff</code>.</li>
+<li>IA con guardrails DB.</li>
+</ol>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li>No inventar DB existente. Verifica PostgreSQL real + <code>DATABASE_URL</code>.</li>
+<li>No inventar schema/tabla/columna. Lee <code>schema.prisma</code>, migrations, <code>psql</code>, docs, no <code>any</code>.</li>
+<li>No <code>any</code>. Prisma types no reemplazan runtime validation; <code>unknown</code> + Zod boundary.</li>
+<li>No secretos. <code>.env</code>, <code>.env.local</code>, <code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>, passwords, tokens no Git/prompt/log. <code>.env.example</code> placeholder. <code>NEXT_PUBLIC_*</code> no.</li>
+<li>No SQL injection. ORM params; raw tagged templates; no <code>$queryRawUnsafe</code>/<code>$executeRawUnsafe</code>, no concatenación raw; no <code>sql.raw</code> user input.</li>
+<li>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>DELETE</code> sin <code>WHERE</code>, <code>force</code>, <code>reset</code> prod. No data loss sin backup + autorización + staging.</li>
+<li>No <code>migrate deploy</code> sin backup/staging/review. No auto migrations production sin CI/decisión.</li>
+<li>No <code>prisma generate</code> = migration. No editar generated client. </li>
+<li>No <code>commit/push</code> sin permiso. No <code>git add</code> <code>.env</code>.</li>
+<li>No <code>server-only</code> sin package installed. </li>
+<li>No auth inventada. <strong>CRUD real no es producción sin auth/authz, ownership, rate limit, backups, security.</strong></li>
+</ul>
+<hr />
+<h2>3. PostgreSQL desde cero</h2>
+<p>PostgreSQL docs: https://www.postgresql.org/docs/<br />
+Download/install: https://www.postgresql.org/download/</p>
+<p>Instala PostgreSQL oficial (Linux/macOS/Windows) <strong>o</strong> usa servicio gestionado PostgreSQL (docs proveedor). No necesitas Docker para seguir. Si usas Docker Compose, sigue docs Docker + no pongas passwords repo. </p>
+<h3>Verificar</h3>
+<pre><code class="language-bash">psql --version
+createdb --version
+</code></pre>
+<p>Crea DB local siguiendo docs. Ejemplo conceptual (no reemplaza docs; usuario/password reales local no commit):</p>
+<pre><code class="language-bash">createdb conviertete_fullstack_ia
+psql --version
+</code></pre>
+<p><code>psql</code> interactivo <code>\dt</code>, <code>\d note</code>, <code>\q</code>, <code>SELECT version();</code> si PostgreSQL. No necesitas escribir SQL manualmente con Prisma/Drizzle para CRUD básico, pero entender <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>JOIN</code>, <code>ON DELETE</code>, constraints ayuda. </p>
+<h3><code>DATABASE_URL</code></h3>
+<p><code>.env</code> local ignorado:</p>
+<pre><code class="language-bash"># .env / .env.local local; NO commit; NO prompt; NO logs
+DATABASE_URL=&quot;postgresql://USER:PASSWORD@localhost:5432/conviertete_fullstack_ia&quot;
+# si tu ORM/version usa DIRECT_URL/SHADOW_DATABASE_URL, revisa docs; no inventar
+</code></pre>
+<p><code>.env.example</code> commit sin secretos:</p>
+<pre><code class="language-bash">DATABASE_URL=&quot;postgresql://USER:PASSWORD@localhost:5432/DB&quot;
+</code></pre>
+<p>No uses password real. No <code>NEXT_PUBLIC_DATABASE_URL</code>. No <code>.env</code> en IA. No <code>database-url</code> en commands si no quieres shell history; docs security. </p>
+<hr />
+<h2>4. <code>.gitignore</code>, <code>.gitattributes</code>, secrets</h2>
+<p>Añade/revisa:</p>
+<pre><code class="language-gitignore">.env
+.env.*
+!.env.example
+!.env.*.example
+node_modules/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+</code></pre>
+<p><strong>Versionar migrations/</strong>. No ignore <code>migrations</code>. No ignore <code>schema.prisma</code>. No ignore <code>drizzle.config.ts</code>. No ignore <code>drizzle/migrations</code>.
+No commit <code>*.sql</code> dump con datos sensibles. No commit backups.
+No <code>git rm --cached</code> sin revisar; secreto filtrado rotar + historia. Tutorial 06. </p>
+<hr />
+<h2>5. Prisma ORM oficial (mi pick principiante)</h2>
+<p>Prisma docs: https://www.prisma.io/docs<br />
+Prisma ORM reference: https://www.prisma.io/docs/orm<br />
+Prisma schema reference: https://www.prisma.io/docs/orm/reference/prisma-schema-reference<br />
+Prisma CLI reference: https://www.prisma.io/docs/orm/reference/prisma-cli-reference<br />
+Prisma Client reference: https://www.prisma.io/docs/orm/reference/prisma-client-reference<br />
+Prisma migrate: https://www.prisma.io/docs/orm/prisma-migrate<br />
+PostgreSQL connector: https://www.prisma.io/docs/orm/overview/databases/postgresql</p>
+<h3>Instalar</h3>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm add @prisma/client
+pnpm add -D prisma
+pnpm exec prisma init --datasource-provider postgresql
+</code></pre>
+<p><strong>Revisa versión instalada <code>pnpm list prisma @prisma/client</code>.</strong> Prisma v3/v4/v5/v6/v7 cambian generator, adapters, <code>prisma.config</code>, <code>prisma-client-js</code> vs <code>prisma-client</code>, output path, <code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>, <code>.env</code>. <strong>No inventar.</strong>
+No uses <code>npx prisma</code> si pnpm project; <code>pnpm exec prisma</code>.
+No uses <code>@prisma/client</code> import path inventado; <code>@prisma/client</code> o generated output generated; revisa <code>schema.prisma</code>, <code>tsconfig</code>, <code>components</code>. </p>
+<h3><code>schema.prisma</code></h3>
+<p>Generado <code>prisma/schema.prisma</code>. Revisa <code>generator</code>, <code>datasource</code>. <strong>No reemplazar sin docs.</strong> Conceptual Prisma classic:</p>
+<pre><code class="language-prisma">generator client {
+  provider = &quot;prisma-client-js&quot;
+}
+
+datasource db {
+  provider = &quot;postgresql&quot;
+  url      = env(&quot;DATABASE_URL&quot;)
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(120)
+  content   String   @default(&quot;&quot;)
+  createdAt DateTime @default(now()) @map(&quot;created_at&quot;)
+  updatedAt DateTime @updatedAt @map(&quot;updated_at&quot;)
+
+  @@map(&quot;notes&quot;)
+}
+</code></pre>
+<ul>
+<li><strong><code>generator provider</code></strong>: Prisma version-specific <code>prisma-client-js</code> vs <code>prisma-client</code>; output path; no invent. </li>
+<li><strong><code>datasource url</code></strong>: Prisma version-specific <code>env("DATABASE_URL")</code>; <code>directUrl</code>, <code>shadowDatabaseUrl</code>, <code>relationMode</code>, <code>extensions</code>, <code>schemas</code>; no invent. </li>
+<li><code>model Note</code>. </li>
+<li><code>@default(uuid())</code> Prisma-generated UUID vs DB-native <code>@db.Uuid</code>; verificar version. </li>
+<li><code>String @db.VarChar(120)</code>, <code>@db.Text</code>, <code>Int</code>, <code>BigInt</code>, <code>Float</code>, <code>Decimal</code>, <code>Boolean</code>, <code>DateTime</code>, <code>Json</code>, <code>Bytes</code>, <code>Unsupported</code>, <code>Enum</code>. <code>Json</code> optional/null semantics <code>Prisma.JsonNull</code>, <code>DbNull</code>, <code>AnyNull</code>, <code>JsonValue</code>, <code>JsonObject</code>; no <code>any</code>. </li>
+<li><code>@map</code> DB column vs Prisma field name. </li>
+</ul>
+<h3><code>prisma.config.ts</code></h3>
+<p>Prisma version-specific. Si generated/usa <code>prisma.config.ts</code>, no inventar; <code>defineConfig</code>, <code>datasource</code>, <code>schema</code>, <code>migrations</code>, <code>seed</code>, <code>studio</code>, <code>views</code>, <code>experimental</code>; lee docs. </p>
+<h3>Generar client</h3>
+<pre><code class="language-bash">pnpm exec prisma format
+pnpm exec prisma validate
+pnpm exec prisma generate
+</code></pre>
+<p><code>prisma generate</code> no crea migration. <code>prisma validate</code> no DB migration. </p>
+<h3>Migraciones</h3>
+<pre><code class="language-bash">pnpm exec prisma migrate dev --name init
+pnpm exec prisma migrate dev --name add_note
+</code></pre>
+<ul>
+<li><code>migrate dev</code> local/development; crea migration + apply + generate. Revisa SQL generado. </li>
+<li><code>migrate deploy</code> producción/CI; no crea migrations; aplica existing. </li>
+<li><code>migrate reset</code> <strong>destructive; no prod; no por defecto</strong>. </li>
+<li><code>db push</code> prototyping; no migration history; no prod; no <code>--force-reset</code>/<code>--accept-data-loss</code>. </li>
+<li><code>db pull</code> introspection; no sobreescribir schema sin backup/review. </li>
+<li><code>migrate diff</code>, <code>migrate resolve</code>, <code>migrate status</code>; otras opciones/versiones se verifican en CLI oficial; no inventar. </li>
+<li><code>db seed</code>, <code>prisma.seed</code>, <code>migrate reset</code> no prod; seed no destructive. </li>
+<li><code>prisma studio</code>, <code>prisma studio --browser</code>, <code>prisma studio --port</code>; local; no exponer prod. </li>
+<li>Versionar <code>prisma/migrations/*/migration.sql</code>. No editar aplicadas sin understanding. </li>
+<li>Backup + staging + dry-run + <code>migrate diff</code> + <code>migrate deploy</code>. </li>
+</ul>
+<h3>Prisma Studio</h3>
+<p><code>pnpm exec prisma studio</code>. No exponer en prod; no secretos. </p>
+<hr />
+<h2>6. <code>PrismaClient</code> server-only + no <code>any</code></h2>
+<p><code>app/notes/prisma.ts</code> o <code>lib/prisma.ts</code>. </p>
+<pre><code class="language-ts">import { PrismaClient } from &quot;@prisma/client&quot;; // generated path según version; no invent
+
+const globalForPrisma = globalThis as unknown as { prisma: PrismaClient | undefined };
+
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    // log: process.env.NODE_ENV === &quot;development&quot; ? [&quot;query&quot;, &quot;error&quot;, &quot;warn&quot;] : [&quot;error&quot;], // no logs secrets; version check
+  });
+
+if (process.env.NODE_ENV !== &quot;production&quot;) {
+  globalForPrisma.prisma = prisma;
+}
+</code></pre>
+<ul>
+<li><strong>Server-only.</strong> No importar PrismaClient en Client Component. </li>
+<li>No <code>any</code>; <code>unknown</code> + cast shape pattern but no trust; generated type <code>PrismaClient</code>. </li>
+<li><code>server-only</code> optional si package installed. </li>
+<li>Prisma Client ofrece operaciones <code>$connect</code>, <code>$disconnect</code>, <code>$transaction</code>, <code>$extends</code>, raw query methods y utilidades <code>Prisma.*</code>, pero <strong>no enumeramos APIs avanzadas sin verificar docs + version</strong>. Las utilidades core que uses deben coincidir con <code>@prisma/client</code> generado. <strong>No inventar; usa los tipos generated por tu versión.</strong> </li>
+<li><code>PrismaClient</code> construct options version-specific (<code>datasources</code>, <code>datasourceUrl</code>, <code>log</code>, <code>errorFormat</code>, <code>adapter</code>, <code>accelerateUrl</code>, <code>omit</code>, <code>globalOmit</code>, <code>transactionOptions</code>, <code>eventEmitter</code>); no inventar. </li>
+</ul>
+<h3>Prisma + Next.js dev hot reload</h3>
+<p>Patrón <code>globalForPrisma</code> para evitar muchas instancias; no necesario entender global type <code>any</code>. No <code>any</code>. </p>
+<h3>Adapters / connections</h3>
+<p>Prisma version-specific. <code>@prisma/adapter-pg</code>, <code>@prisma/adapter-neon</code>, <code>PrismaClient({ adapter })</code>, <code>PrismaPg</code>, <code>@prisma/client/edge</code>, <code>Prisma Accelerate</code>, <code>@prisma/extension-accelerate</code>, <code>directUrl</code>, <code>shadowDatabaseUrl</code>, connection pooling/PgBouncer; no inventar. Revisa docs installed. </p>
+<hr />
+<h2>7. CRUD con Prisma + Tutorial 07/08</h2>
+<p><strong>No uses in-memory store.</strong> Usa <code>prisma</code>. No <code>any</code>. <strong>Zod valida externo; Prisma valida tipos compile; PostgreSQL constraints runtime; no confundas.</strong> </p>
+<pre><code class="language-ts">// Server Action snippet; `&quot;use server&quot;` archivo completo; `parsed` Zod; `prisma` server-only
+const note = await prisma.note.create({ data: parsed.data });
+await prisma.note.findMany({ orderBy: { createdAt: &quot;desc&quot; } });
+const found = await prisma.note.findUnique({ where: { id } });
+const updated = await prisma.note.update({ where: { id }, data: parsed.data });
+const deleted = await prisma.note.delete({ where: { id } });
+</code></pre>
+<ul>
+<li><code>parsed.data</code> <code>NoteInput</code> no <code>id</code>/timestamps; server id; Prisma <code>@default</code>, <code>@updatedAt</code>. </li>
+<li><code>NoteIdSchema</code> safeParse id. </li>
+<li><code>findUnique</code> id. <code>findFirst</code>. <code>findMany</code>. </li>
+<li><code>update</code> no auth; add auth/ownership. </li>
+<li><code>delete</code> no auth; no hidden id trust. </li>
+<li><code>P2025</code> record not found; no inventar <code>Prisma.PrismaClientKnownRequestError</code> code sin docs; <code>notFound</code> or result. </li>
+<li>No <code>any</code>. </li>
+</ul>
+<h3>CRUD completo</h3>
+<pre><code class="language-ts">await prisma.note.create({ data });
+await prisma.note.createMany({ data });
+await prisma.note.findMany({ where, orderBy, take, skip, cursor, select, include });
+await prisma.note.findUnique({ where, select, include });
+await prisma.note.findFirst({ where, orderBy });
+await prisma.note.findFirstOrThrow({ where });
+await prisma.note.findUniqueOrThrow({ where });
+await prisma.note.update({ where, data });
+await prisma.note.updateMany({ where, data });
+await prisma.note.upsert({ where, create, update });
+await prisma.note.delete({ where });
+await prisma.note.deleteMany({ where }); // NO sin where si no quieres borrar todo; revisa
+await prisma.note.count({ where });
+await prisma.note.aggregate({ _count, _sum, _avg, _min, _max });
+await prisma.note.groupBy({ by, where, _count });
+</code></pre>
+<p><strong><code>deleteMany({})</code>/<code>deleteMany()</code> puede borrar todos</strong> según docs; no usar. <code>updateMany({})</code> sin <code>where</code> puede afectar todo; no. <code>where</code> seguro.
+<code>select</code>, <code>include</code>, <code>omit</code>, <code>relationLoadStrategy</code>, <code>orderBy</code>, <code>take</code>, <code>skip</code>, <code>cursor</code>, <code>distinct</code>, <code>where</code>, <code>data</code>, <code>create</code>, <code>update</code>, <code>createMany</code>, <code>set</code>, <code>connect</code>, <code>connectOrCreate</code>, <code>disconnect</code>, <code>updateMany</code>, <code>delete</code>, <code>deleteMany</code>, <code>upsert</code>, <code>nested writes</code>, <code>atomic</code>, <code>increment</code>, <code>decrement</code>, <code>multiply</code>, <code>divide</code>, <code>set</code>, <code>push</code>, <code>unset</code> version-specific. No inventar. </p>
+<h3>Type safety</h3>
+<pre><code class="language-ts">import type { Prisma } from &quot;@prisma/client&quot;; // generated path version
+
+type NoteCreateInput = Prisma.NoteCreateInput;
+type NoteWhereInput = Prisma.NoteWhereInput;
+type NoteSelect = Prisma.NoteSelect;
+type NoteInclude = Prisma.NoteInclude;
+type NotePayload = Prisma.NoteGetPayload&lt;{ select: { id: true; title: true } }&gt;;
+type NoteOrderBy = Prisma.NoteOrderByWithRelationInput;
+</code></pre>
+<p>No <code>any</code>; no inventar exact <code>Prisma.*</code> names. Usa los tipos <code>Prisma.*</code> generated por tu versión y verifica <code>@prisma/client</code>, <code>schema.prisma</code>, docs oficial.
+<code>Note</code> generated model type + <code>Prisma.Note</code>. <code>Date</code> output. <code>JsonValue</code>. <code>unknown</code>. <code>z.infer</code>. </p>
+<h3><code>$transaction</code></h3>
+<pre><code class="language-ts">await prisma.$transaction(async (tx) =&gt; {
+  const note = await tx.note.create({ data });
+  // tx.otherModel...
+  return note;
+});
+</code></pre>
+<p>Interactive transaction callback <code>tx</code>, no <code>any</code>. Batch <code>prisma.$transaction([p1, p2])</code>. <code>$transaction</code> isolation level options version-specific. No transactions nested naive. <code>timeout</code>, <code>maxWait</code>. </p>
+<h3>Raw SQL</h3>
+<p>Prefer ORM. Raw only when needed. <strong>No inyección.</strong>
+Prisma <code>$queryRaw</code> tagged template parameterized; <code>Prisma.sql</code>, <code>Prisma.join</code>, <code>Prisma.empty</code>, <code>Prisma.raw</code> careful; <code>$executeRaw</code>; <strong>no <code>$queryRawUnsafe</code>, <code>$executeRawUnsafe</code>, <code>Prisma.raw(userInput)</code>, string concatenation</strong>. <code>sql</code> from <code>drizzle-orm</code> parameterized; <code>sql.raw</code> no user. No <code>any</code>; type raw carefully + validate. </p>
+<hr />
+<h2>8. PostgreSQL modelado + constraints</h2>
+<ul>
+<li>Primary key <code>@id</code>. </li>
+<li>Foreign keys <code>@relation</code>, <code>onDelete</code>, <code>onUpdate</code>. <code>onDelete: Cascade</code>, <code>SetNull</code>, <code>Restrict</code>, <code>NoAction</code>, <code>SetDefault</code>; no cascade sin intención; <code>onDelete</code> con <code>optional</code>. </li>
+<li>Unique <code>@unique</code>, <code>@@unique</code>. </li>
+<li><code>null</code> vs optional vs default; <code>@default</code>, <code>@updatedAt</code>, <code>@map</code>, <code>@@map</code>. </li>
+<li><code>String</code>, <code>Int</code>, <code>BigInt</code>, <code>Float</code>, <code>Decimal</code>, <code>Boolean</code>, <code>DateTime</code>, <code>Json</code>, <code>Bytes</code>, <code>Unsupported</code>, enums. </li>
+<li><code>enum</code>. </li>
+<li><code>money</code> use <code>Decimal</code>, no <code>Float</code> for money; no invented. </li>
+<li><code>createdAt</code>, <code>updatedAt</code>. </li>
+<li><strong>Constraints + app validation + Zod + auth</strong>, no solo app. </li>
+<li><code>NULL</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>FOREIGN KEY</code>, <code>PRIMARY KEY</code>, <code>DEFAULT</code>. </li>
+<li><code>ON DELETE</code>, <code>ON UPDATE</code>. </li>
+<li>No <code>SQL injection</code>. </li>
+<li><code>TRUNCATE</code>, <code>DROP</code>, <code>ALTER</code>, <code>CREATE</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>ROLE</code>, <code>POLICY</code>, <code>RLS</code>, <code>SECURITY</code> prod only with careful docs + backup. </li>
+</ul>
+<hr />
+<h2>9. Relations ejemplo (no aplicar sin docs)</h2>
+<pre><code class="language-prisma">model User {
+  id    String @id @default(uuid())
+  email String @unique
+  notes Note[]
+}
+
+model Note {
+  id      String @id @default(uuid())
+  title   String @db.VarChar(120)
+  userId  String @map(&quot;user_id&quot;)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+</code></pre>
+<hr />
+<h2>10. Security + production</h2>
+<ul>
+<li><code>DATABASE_URL</code> server; no <code>NEXT_PUBLIC</code>. </li>
+<li>Least privilege DB user; separate app/admin; no <code>postgres</code> superuser app. </li>
+<li>TLS/SSL; network; no <code>sslmode=disable</code> prod sin reason. </li>
+<li>Backups + restore test. </li>
+<li>Migration review + staging + production. </li>
+<li><code>migrate deploy</code>, not <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>. </li>
+<li>Auth/authz server + ownership; RLS optional; no invent. </li>
+<li>No raw injection. </li>
+<li>No <code>any</code>. </li>
+<li>No <code>P2025</code> invented. </li>
+<li>No sensitive logs. </li>
+<li>No secrets in IA. </li>
+<li>ORM not auth. </li>
+<li>Rate limit. </li>
+<li><code>notFound</code>, no leak. </li>
+<li>CI <code>prisma validate</code>, <code>prisma generate</code>, <code>tsc</code>, tests, <code>migrate diff</code>, <code>migrate deploy</code> controlled. </li>
+</ul>
+<hr />
+<h2>11. Drizzle ORM alternativa oficial</h2>
+<p><strong>Drizzle</strong> si quieres TypeScript-first, SQL-like, lighter, full control, schema TS, SQL migrations, large projects.
+Docs: https://orm.drizzle.team/docs/overview<br />
+PostgreSQL: https://orm.drizzle.team/docs/get-started-postgresql<br />
+Schema: https://orm.drizzle.team/docs/sql-schema-declaration<br />
+Migrations: https://orm.drizzle.team/docs/kit-overview + https://orm.drizzle.team/docs/migrations</p>
+<h3>Instalar</h3>
+<pre><code class="language-bash">pnpm add drizzle-orm
+pnpm add -D drizzle-kit
+# PostgreSQL driver según docs (p.ej. pg/@types/pg); no inventar; revisar version
+</code></pre>
+<h3>Schema conceptual <code>db/schema.ts</code></h3>
+<pre><code class="language-ts">import { pgTable, text, timestamp, uuid, varchar } from &quot;drizzle-orm/pg-core&quot;;
+
+export const notes = pgTable(&quot;notes&quot;, {
+  id: uuid(&quot;id&quot;).primaryKey().defaultRandom(),
+  title: varchar(&quot;title&quot;, { length: 120 }).notNull(),
+  content: text(&quot;content&quot;).notNull().default(&quot;&quot;),
+  createdAt: timestamp(&quot;created_at&quot;).defaultNow().notNull(),
+  updatedAt: timestamp(&quot;updated_at&quot;).defaultNow().notNull(),
+});
+</code></pre>
+<p><strong>No inventar APIs.</strong> </p>
+<h3>Client conceptual</h3>
+<pre><code class="language-ts">import { drizzle } from &quot;drizzle-orm/node-postgres&quot;;
+// Pool from pg; DATABASE_URL; schema; no any; driver-specific; no invent
+</code></pre>
+<h3>CLI conceptual</h3>
+<pre><code class="language-bash">pnpm exec drizzle-kit generate
+pnpm exec drizzle-kit migrate
+pnpm exec drizzle-kit push      # prototyping; no prod sin review
+pnpm exec drizzle-kit studio
+pnpm exec drizzle-kit check
+pnpm exec drizzle-kit pull
+pnpm exec drizzle-kit export
+</code></pre>
+<p>Version-specific. <code>drizzle.config.ts</code>, <code>out</code>, <code>schema</code>, <code>dialect: "postgresql"</code>, <code>dbCredentials</code>, <code>DATABASE_URL</code>, <code>url</code>, <code>tablesFilter</code>, <code>schemaFilter</code>, <code>strict</code>, <code>verbose</code>, <code>breakpoints</code>. No inventar.
+<strong><code>migrate</code></strong> vs <strong><code>push</code></strong>; no <code>drop</code>; no data loss. <code>drizzle-kit push</code> no migration history. <code>drizzle-kit migrate</code> versioned. </p>
+<h3>CRUD Drizzle conceptual</h3>
+<p><code>db.insert</code>, <code>db.select</code>, <code>db.update</code>, <code>db.delete</code>, <code>where</code>, <code>eq</code>, <code>and</code>, <code>or</code>, <code>not</code>, <code>like</code>, <code>ilike</code>, <code>inArray</code>, <code>isNull</code>, <code>isNotNull</code>, <code>exists</code>, <code>orderBy</code>, <code>asc</code>, <code>desc</code>, <code>limit</code>, <code>offset</code>, <code>returning</code>, <code>onConflictDoNothing</code>, <code>onConflictDoUpdate</code>, <code>groupBy</code>, <code>having</code>, <code>db.transaction</code>, <code>sql</code>, <code>sql.raw</code>, <code>getSQL</code>, <code>toSQL</code>. No inventar. <strong><code>db.delete(...).where(...)</code> always where.</strong> No raw user. No <code>any</code>. </p>
+<h3>Prisma vs Drizzle honesto</h3>
+<ul>
+<li><strong>Prisma:</strong> DX, schema, generated client, migrations, docs, principiante. More abstraction; generated types; version changes. </li>
+<li><strong>Drizzle:</strong> TS-first, SQL-like, lightweight, control, large TS; needs SQL understanding; migration discipline. </li>
+<li>Ambos PostgreSQL + TS + security + tests. </li>
+<li>No <code>any</code>. Runtime Zod still. </li>
+<li><strong>No mezclar Prisma + Drizzle misma tabla sin necesidad.</strong> </li>
+</ul>
+<hr />
+<h2>12. Práctica: migrar Tutorial 07</h2>
+<ol>
+<li>PostgreSQL + <code>.env</code>. </li>
+<li><code>pnpm add @prisma/client</code>, <code>pnpm add -D prisma</code>, <code>pnpm exec prisma init --datasource-provider postgresql</code>. </li>
+<li><code>schema.prisma</code> model <code>Note</code>. </li>
+<li><code>pnpm exec prisma validate</code>, <code>format</code>, <code>generate</code>. </li>
+<li><code>pnpm exec prisma migrate dev --name init</code>. </li>
+<li>Review <code>migration.sql</code>. </li>
+<li><code>lib/prisma.ts</code>. </li>
+<li>Reemplazar <code>app/notes/store.ts</code> por funciones async <code>prisma.note.*</code>. </li>
+<li>Server Actions <code>await</code>. </li>
+<li><code>Note</code> output <code>Date</code>; map <code>toISOString</code> si reusas <code>Note</code> string; <code>NoteInputSchema</code> valida externo. </li>
+<li><code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm test</code>, <code>pnpm build</code>. </li>
+<li><code>prisma studio</code>. </li>
+<li><code>git diff</code>, no <code>.env</code>. </li>
+</ol>
+<p><strong>No se ejecutó migración aquí.</strong> </p>
+<hr />
+<h2>13. Verificación</h2>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm test
+pnpm build
+</code></pre>
+<pre><code class="language-bash">pnpm exec prisma validate
+pnpm exec prisma format
+pnpm exec prisma generate
+pnpm exec prisma migrate dev --name init
+pnpm exec prisma migrate status
+</code></pre>
+<p>Drizzle:</p>
+<pre><code class="language-bash">pnpm exec drizzle-kit check
+pnpm exec drizzle-kit generate
+pnpm exec drizzle-kit migrate
+</code></pre>
+<p>Git:</p>
+<pre><code class="language-bash">git status
+git diff
+git diff --check
+git check-ignore -v .env .env.local
+git diff -- prisma migrations db
+</code></pre>
+<p>No <code>git add</code> secretos. No <code>commit/push</code>. No claimar prod. </p>
+<hr />
+<h2>14. IA + DB sin inventar SQL</h2>
+<pre><code class="language-markdown">## PostgreSQL + ORM
+- No inventar DB, schema, table, column, migration, SQL, ORM API, version.
+- Read schema.prisma/drizzle schema/migrations; `pnpm list`; `psql`; docs.
+- No `any`.
+- ORM types + PostgreSQL constraints + Zod runtime + auth/ownership + no raw injection.
+- Prisma `safe` generated types; `unknown`; no `Prisma.X` invented.
+- No secrets/DATABASE_URL in Git/prompts/logs; `.env.example`.
+- Version migrations; no `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany({})`, force reset prod; no data loss; backups + staging.
+- No `commit/push/deploy` sin permiso.
+- Verify `prisma validate/generate/migrate...`, `drizzle-kit check/generate/migrate`, `tsc`, lint, tests, build, git diff.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Revisa PostgreSQL + ORM + TS + Zod.
+No inventes schema/table/column/migration/API/version. No `any`.
+No raw SQL injection. No secrets. No destructive migration sin backup+permiso.
+Read schema + migrations. Diff mínimo + verificación. No funciona sin ejecutar.
+</code></pre>
+<hr />
+<h2>15. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code> missing</td>
+<td><code>.env</code>, no <code>NEXT_PUBLIC</code>, no secret commit, docs version</td>
+</tr>
+<tr>
+<td><code>PrismaClient</code> generated error</td>
+<td><code>prisma generate</code>, <code>pnpm list</code>, generated output, no <code>any</code></td>
+</tr>
+<tr>
+<td><code>prisma migrate dev</code> asks reset</td>
+<td><strong>no reset prod; no data loss; revisar schema; backup; no <code>--force</code></strong></td>
+</tr>
+<tr>
+<td><code>db push</code></td>
+<td>no prod; no migration history; <code>migrate dev/deploy</code></td>
+</tr>
+<tr>
+<td><code>migrate deploy</code> fails</td>
+<td>backup/staging; <code>migrate diff</code>, <code>migrate resolve</code>, no reset</td>
+</tr>
+<tr>
+<td><code>P2025</code></td>
+<td>record not found; no inventar; docs; <code>notFound</code>; <code>findUnique</code></td>
+</tr>
+<tr>
+<td><code>where</code> missing</td>
+<td>avoid <code>deleteMany/updateMany</code> without where; <code>id</code>; <code>NoteIdSchema</code></td>
+</tr>
+<tr>
+<td><code>Date</code> vs string</td>
+<td>Prisma <code>DateTime</code> -&gt; <code>Date</code>; map <code>toISOString</code>; no reuse <code>Note</code> string sin map</td>
+</tr>
+<tr>
+<td><code>Json</code> error</td>
+<td><code>Prisma.JsonValue</code>, <code>DbNull</code>, <code>JsonNull</code>, <code>AnyNull</code>, narrow + Zod; no any</td>
+</tr>
+<tr>
+<td>Raw SQL injection</td>
+<td>ORM; <code>$queryRaw</code> tagged; <code>Prisma.sql</code>; no <code>*Unsafe</code>; no <code>raw(user)</code></td>
+</tr>
+<tr>
+<td><code>any</code></td>
+<td>no any; Prisma types; <code>unknown</code>; no <code>as any</code></td>
+</tr>
+<tr>
+<td><code>@prisma/client</code> import</td>
+<td>generated path/version; no invent</td>
+</tr>
+<tr>
+<td>Hot reload Prisma</td>
+<td><code>globalForPrisma</code> no any; version</td>
+</tr>
+<tr>
+<td><code>@updatedAt</code></td>
+<td>server timestamp; no trust client</td>
+</tr>
+<tr>
+<td><code>@map/@@map</code></td>
+<td>DB vs field; migration; no invent</td>
+</tr>
+<tr>
+<td><code>onDelete</code></td>
+<td>no cascade unintended; auth; <code>restrict</code>; <code>setNull</code>; <code>noAction</code></td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC_DATABASE_URL</code></td>
+<td>no secret client</td>
+</tr>
+<tr>
+<td><code>server-only</code></td>
+<td>only package installed</td>
+</tr>
+<tr>
+<td>Drizzle</td>
+<td><code>drizzle.config</code>, <code>pg-core</code>, <code>drizzle-orm</code>, <code>drizzle-kit</code>, <code>eq</code>, no invent</td>
+</tr>
+<tr>
+<td><code>tsc</code> pasa runtime DB fails</td>
+<td>constraints + migrations + safeParse + tests</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>16. Docs oficiales obligatorias</h2>
+<p>PostgreSQL: https://www.postgresql.org/docs/ + https://www.postgresql.org/download/<br />
+Prisma docs: https://www.prisma.io/docs<br />
+Prisma ORM: https://www.prisma.io/docs/orm<br />
+Prisma schema: https://www.prisma.io/docs/orm/reference/prisma-schema-reference<br />
+Prisma CLI: https://www.prisma.io/docs/orm/reference/prisma-cli-reference<br />
+Prisma Client: https://www.prisma.io/docs/orm/reference/prisma-client-reference<br />
+Prisma Migrate: https://www.prisma.io/docs/orm/prisma-migrate<br />
+Prisma PostgreSQL: https://www.prisma.io/docs/orm/overview/databases/postgresql<br />
+Prisma + Next.js: https://www.prisma.io/docs/orm/more/help-and-troubleshooting/help-articles/nextjs-prisma-client-monorepo + https://www.prisma.io/docs/orm/prisma-client/deployment/module-bundlers<br />
+Drizzle docs: https://orm.drizzle.team/docs/overview + https://orm.drizzle.team/docs/sql-schema-declaration + https://orm.drizzle.team/docs/kit-overview + https://orm.drizzle.team/docs/migrations<br />
+Next.js server-only/TS/env/Server Actions: https://nextjs.org/docs/app<br />
+TypeScript: https://www.typescriptlang.org/docs/ + https://www.typescriptlang.org/tsconfig/<br />
+Zod: https://zod.dev<br />
+GitHub secrets: https://docs.github.com/en/actions/security-guides/encrypted-secrets  </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión PostgreSQL/Prisma/Drizzle version installed, no ejecuté <code>prisma migrate</code>, no ejecuté <code>drizzle-kit</code>, no toqué DB real, no invento SQL/APIs/commands avanzados. Prisma vX/Y/Z y Drizzle APIs cambian; <code>prisma-client-js</code>, <code>prisma-client</code>, <code>prisma.config</code>, adapters, <code>migrate</code>/<code>push</code>, <code>drizzle-kit</code>, error names, <code>P2025</code>, <code>Prisma.*</code>, <code>Drizzle</code> names require docs current. No production claim.</p>
+</blockquote>
+<hr />
+<h2>17. Checklist</h2>
+<ul>
+<li>[ ] PostgreSQL installed/accessible; <code>DATABASE_URL</code>; no secrets.</li>
+<li>[ ] <code>.gitignore</code>, <code>.env.example</code>; no <code>NEXT_PUBLIC</code>.</li>
+<li>[ ] Choose Prisma (recommended beginner) or Drizzle; no mixing.</li>
+<li>[ ] Prisma schema or Drizzle schema; constraints; migrations versioned.</li>
+<li>[ ] <code>prisma validate/format/generate</code>, <code>migrate dev</code>, <code>migrate deploy</code>, <code>migrate status</code>, <code>db seed</code>, <code>studio</code>, <code>db pull</code>, <code>db push</code>, <code>migrate reset</code>, <code>migrate diff</code>, <code>migrate resolve</code> understood no invent.</li>
+<li>[ ] <code>PrismaClient</code> server-only; no <code>any</code>; <code>globalForPrisma</code> no any; adapters version.</li>
+<li>[ ] CRUD real; <code>findUnique</code>, <code>findMany</code>, <code>create</code>, <code>update</code>, <code>delete</code>, <code>upsert</code>, <code>$transaction</code>, no delete without where.</li>
+<li>[ ] Zod + ORM + PostgreSQL + auth + no raw injection.</li>
+<li>[ ] No destructive prod migration; backups; staging; <code>migrate deploy</code>; <code>drizzle-kit migrate</code>; no <code>push</code> prod; no reset; no drop.</li>
+<li>[ ] <code>tsc</code>, lint, test, build, <code>prisma validate</code>, <code>drizzle-kit check</code>, <code>git diff</code>.</li>
+<li>[ ] no <code>commit/push</code>; no secrets in IA.</li>
+<li>[ ] no production claim without execution.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> PostgreSQL + Prisma/Drizzle persistente, migraciones versionadas, tipado sin <code>any</code>, seguro, honesto; no <code>in-memory</code>. </p>
+<hr />
+<h2>18. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 09 — PostgreSQL + Prisma/Drizzle</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 10 — Testing Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz + PostgreSQL RLS/ORM security</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="08-zod-profundo-runtime-validation.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="10-testing-vitest-testing-library-playwright.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

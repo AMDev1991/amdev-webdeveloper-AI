@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 5 de 17: Tutorial 05 — Tailwind CSS + shadcn/ui oficial sin romper convenciones. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 05 — Tailwind CSS + shadcn/ui oficial sin romper convenciones · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 05-tailwind-css-shadcn-ui-oficial</p><h1>Tutorial 05 — Tailwind CSS + shadcn/ui oficial sin romper convenciones</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01 + 02 + 03 + 04. Proyecto Next.js App Router + React + TypeScript + Tailwind + pnpm funcionando.<br />
+<strong>Nivel:</strong> principiante → junior.<br />
+<strong>Objetivo:</strong> usar Tailwind CSS y shadcn/ui con documentación oficial, sin CDN, sin inventar configuración, sin romper accesibilidad, sin <code>any</code>, y verificando <code>tsc</code>, lint, build.<br />
+<strong>Fuente de verdad:</strong> docs oficiales Tailwind CSS + shadcn/ui + Next.js + React + TypeScript. Si una opción cambia, manda doc oficial actual y tu versión instalada.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar podrás:</p>
+<ol>
+<li>Explicar qué es Tailwind CSS y qué no es.</li>
+<li>Usar utilities Tailwind sin inventar clases.</li>
+<li>Escribir <code>className</code> en React correctamente.</li>
+<li>Combinar clases con <code>cn</code> / <code>clsx</code> / <code>tailwind-merge</code>.</li>
+<li>Aplicar responsive, states, dark mode, variants sin romper config.</li>
+<li>Respetar convenciones Tailwind v3 vs v4 según proyecto.</li>
+<li>No usar CDN ni estilos inline por costumbre.</li>
+<li>Explicar qué es shadcn/ui: <strong>componentes copiados a tu repo</strong>, no una librería cerrada de estilos.</li>
+<li>Inicializar shadcn/ui oficial sin inventar <code>components.json</code>.</li>
+<li>Añadir componentes oficiales (<code>button</code>, <code>card</code>, <code>input</code>, <code>label</code>, etc.) con comando actual.</li>
+<li>Mantener accesibilidad, keyboard, focus, labels, semántica.</li>
+<li>Personalizar theme sin romper diseño ni tokens.</li>
+<li>Usar shadcn + React + TS + Next.js + Tailwind sin romper Server/Client Components.</li>
+<li>Usar IA verificada sin inventar clases/componentes ni romper estándares.</li>
+</ol>
+<p>No vas a memorizar todas las clases Tailwind ni todos los componentes shadcn. Vas a saber encontrar docs oficiales, leer config, generar componente oficial y verificar.</p>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No uses CDN</strong> para Tailwind/shadcn. Todo local/offline por build.</li>
+<li><strong>No inventes clases Tailwind.</strong> Si no aparece en docs/intellisense/config, no asumas.</li>
+<li><strong>No inventes componentes shadcn.</strong> Genera con comando oficial o copia source verificado.</li>
+<li><strong>No rompas <code>components.json</code>, <code>tsconfig</code>, <code>globals.css</code>, <code>tailwind.config.*</code>, <code>postcss</code>, <code>@/*</code>.</strong></li>
+<li><strong>No uses <code>any</code>.</strong></li>
+<li><strong>No uses <code>class</code> en JSX.</strong> <code>className</code>.</li>
+<li><strong>No elimines accesibilidad</strong> de componentes shadcn; no reemplaces label, focus, keyboard, aria sin mejorar.</li>
+<li><strong>No hardcodes colores/spacings si hay tokens del proyecto.</strong> Usa utilities/theme.</li>
+<li><strong>No mezcles Tailwind v3/v4 sin leer docs.</strong> <code>@tailwind</code> vs <code>@import</code>, config, <code>@theme</code>, <code>content</code>, PostCSS.</li>
+<li><strong>No uses <code>!important</code> por pereza.</strong></li>
+<li><strong>No digas funciona sin <code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>.</strong></li>
+</ul>
+<hr />
+<h2>3. Preparación y versión</h2>
+<p>Proyecto Tutorial 01 + Next App Router + TS + Tailwind. </p>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm run
+pnpm exec tsc --noEmit
+pnpm dev
+</code></pre>
+<p>Abre <code>http://localhost:3000</code>.</p>
+<h3>Ver qué versión tienes</h3>
+<pre><code class="language-bash">pnpm list tailwindcss
+pnpm list shadcn
+</code></pre>
+<p>También inspecciona <code>package.json</code>, <code>app/globals.css</code>, <code>tailwind.config.*</code>, <code>postcss.config.*</code>, <code>components.json</code>, <code>tsconfig.json</code>, <code>app/layout.tsx</code>.</p>
+<p><strong>No cambies versión mayor ni migres Tailwind v3→v4 por cuenta propia.</strong> Si lo haces, sigue docs oficial migration; este tutorial no inventa migración. </p>
+<p>Docs Tailwind installation: https://tailwindcss.com/docs/installation<br />
+Next.js + Tailwind: https://tailwindcss.com/docs/guides/nextjs<br />
+shadcn Next.js: https://ui.shadcn.com/docs/installation/next</p>
+<hr />
+<h2>4. Tailwind CSS desde cero</h2>
+<h3>Qué es</h3>
+<p>Tailwind es framework CSS de <strong>utility classes</strong>. En vez de escribir CSS custom para cada cosa, usas clases como <code>flex</code>, <code>grid</code>, <code>gap-4</code>, <code>px-4</code>, <code>text-sm</code>, <code>font-bold</code>, <code>rounded-md</code>, <code>bg-primary</code>, <code>text-primary-foreground</code>, <code>hover:bg-primary/90</code>, <code>md:grid-cols-2</code>, <code>dark:bg-background</code>.</p>
+<p>No es “CSS inline”; genera CSS a partir de clases usadas + config + scanner. No es UI kit completo por sí solo. No son componentes React; React + shadcn se apoya en Tailwind.</p>
+<p>Docs: https://tailwindcss.com/docs</p>
+<h3>React <code>className</code></h3>
+<pre><code class="language-tsx">export function Hello() {
+  return (
+    &lt;div className=&quot;mx-auto max-w-3xl px-4 py-8&quot;&gt;
+      &lt;h1 className=&quot;text-3xl font-bold tracking-tight&quot;&gt;Hola&lt;/h1&gt;
+      &lt;p className=&quot;mt-2 text-muted-foreground&quot;&gt;Texto&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>className</code>, no <code>class</code>.</li>
+<li>Tailwind classes en strings; no construir clases dinámicas incompletas.</li>
+<li>No inventes <code>text-big</code>; usa <code>text-lg</code>, <code>text-xl</code>, etc. según docs/config.</li>
+<li>No uses <code>style={{ ... }}</code> para todo; <code>style</code> permite runtime si hace falta, pero tokens Tailwind preferibles.</li>
+<li><code>!</code> important syntax varía v3/v4; no usar sin docs.</li>
+</ul>
+<h3>Content/scanner</h3>
+<p>Tailwind solo incluye clases que detecta. No construyas <code>className={"bg-" + color}</code> si clase no aparece completa; usa mapa explícito, variants, <code>cva</code>, o clases completas. Revisa <code>content</code>/scanner v3 o <code>@source</code>/config v4 según versión. No inventes.</p>
+<p>Docs content detection: https://tailwindcss.com/docs/content-configuration + https://tailwindcss.com/docs/detecting-classes-in-source-files</p>
+<hr />
+<h2>5. Tailwind utilities oficiales esenciales</h2>
+<p>No memorizar todo. Categorías:</p>
+<h3>Layout</h3>
+<p><code>block</code>, <code>inline-block</code>, <code>inline</code>, <code>flex</code>, <code>inline-flex</code>, <code>grid</code>, <code>hidden</code>, <code>container</code>, <code>mx-auto</code>, <code>max-w-*</code>, <code>min-w-*</code>, <code>w-*</code>, <code>h-*</code>, <code>size-*</code>, <code>items-*</code>, <code>justify-*</code>, <code>gap-*</code>, <code>space-x-*</code>, <code>space-y-*</code>, <code>order-*</code>, <code>col-span-*</code>, <code>row-span-*</code>, <code>overflow-*</code>, <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>, <code>inset-*</code>, <code>z-*</code>.</p>
+<h3>Spacing</h3>
+<p><code>p-*</code>, <code>px-*</code>, <code>py-*</code>, <code>pt-*</code>, <code>pr-*</code>, <code>pb-*</code>, <code>pl-*</code>, <code>m-*</code>, <code>mx-*</code>, <code>my-*</code>, <code>mt-*</code>, <code>mr-*</code>, <code>mb-*</code>, <code>ml-*</code>, <code>gap-*</code>. Escala <code>0</code>, <code>px</code>, <code>0.5</code>, <code>1</code>, <code>1.5</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>6</code>, <code>8</code>, <code>10</code>, <code>12</code>, <code>16</code>, <code>20</code>, <code>24</code>, ... según docs/theme.</p>
+<h3>Typography</h3>
+<p><code>text-*</code>, <code>font-*</code>, <code>leading-*</code>, <code>tracking-*</code>, <code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code>, <code>truncate</code>, <code>line-clamp-*</code>, <code>whitespace-*</code>, <code>text-left</code>, <code>text-center</code>, <code>text-right</code>, <code>underline</code>, <code>no-underline</code>.</p>
+<h3>Backgrounds/borders/effects</h3>
+<p><code>bg-*</code>, <code>bg-gradient-*</code>/v4 gradient syntax según versión, <code>border</code>, <code>border-*</code>, <code>rounded-*</code>, <code>shadow-*</code>, <code>opacity-*</code>, <code>ring-*</code>, <code>outline-*</code>, <code>transition</code>, <code>duration-*</code>, <code>ease-*</code>, <code>animate-*</code>. No inventar.</p>
+<h3>Sizing</h3>
+<p><code>w-full</code>, <code>w-screen</code>, <code>w-*</code>, <code>h-*</code>, <code>min-h-*</code>, <code>max-h-*</code>, <code>size-*</code>, <code>aspect-*</code>, <code>object-*</code>.</p>
+<h3>Responsive</h3>
+<p>Mobile-first: <code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>, <code>2xl:</code>. Ej. <code>grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3</code>. No usar <code>mobile:</code>/<code>desktop:</code> si no configurados.</p>
+<h3>States</h3>
+<p><code>hover:</code>, <code>focus:</code>, <code>focus-visible:</code>, <code>active:</code>, <code>disabled:</code>, <code>visited:</code>, <code>checked:</code>, <code>required</code>, <code>aria-*</code> variants, <code>data-*</code> variants, <code>group</code>, <code>group-hover</code>, <code>peer</code>, <code>peer-checked</code>, <code>first</code>, <code>last</code>, <code>odd</code>, <code>even</code>, <code>empty</code>. No romper accesibilidad por estilo.</p>
+<h3>Dark mode</h3>
+<p><code>dark:</code>. Revisa <code>darkMode</code>/media vs class v3 o CSS vars v4; shadcn dark mode docs. No inventar. </p>
+<h3><code>motion-reduce</code>, <code>print</code>, etc.</h3>
+<p>Accesibilidad/performance; docs.</p>
+<hr />
+<h2>6. <code>cn</code>, <code>clsx</code>, <code>tailwind-merge</code>, <code>cva</code></h2>
+<p>shadcn genera helper <code>cn</code>. Típicamente <code>lib/utils.ts</code> (o ruta <code>components.json</code> real):</p>
+<pre><code class="language-ts">import { clsx, type ClassValue } from &quot;clsx&quot;;
+import { twMerge } from &quot;tailwind-merge&quot;;
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+</code></pre>
+<p>Uso:</p>
+<pre><code class="language-tsx">&lt;button className={cn(&quot;rounded-md px-4 py-2&quot;, disabled &amp;&amp; &quot;opacity-50&quot;, className)}&gt;
+</code></pre>
+<ul>
+<li><code>clsx</code> combina condicionales.</li>
+<li><code>tailwind-merge</code> resuelve conflictos Tailwind (<code>px-2 px-4</code> etc.).</li>
+<li><strong>No <code>any</code>.</strong></li>
+<li>Importa <code>cn</code> ruta generada (<code>@/lib/utils</code>, <code>@/components/lib/utils</code>, etc.); no inventar.</li>
+<li><code>cva</code> (<code>class-variance-authority</code>) usado por shadcn para variants; no necesitas crear tu propio sistema si shadcn ya lo hace.</li>
+<li><code>ClassValue</code> de <code>clsx</code>; no inventar tipos.</li>
+</ul>
+<p>Docs shadcn <code>cn</code>: https://ui.shadcn.com/docs/installation/manual + <code>lib/utils</code> generated.</p>
+<hr />
+<h2>7. Qué es shadcn/ui</h2>
+<p><strong>shadcn/ui no es una librería de componentes “cerrada” instalada como <code>node_modules</code> que no puedes tocar.</strong> </p>
+<ul>
+<li>Copia <strong>código fuente</strong> de componentes a tu proyecto.</li>
+<li>Componentes son tuyos; puedes editarlos.</li>
+<li>Usa Tailwind + React + TypeScript + convenciones; muchos componentes usan <strong>Radix UI</strong> primitives o otros; <strong>revisa <code>components.json</code> + package.json + source generado</strong>, no asumas todos Radix en todas versiones.</li>
+<li><strong>No cambia estándares de React/Next/TS; no sustituye accesibilidad; no elimina necesidad de tests.</strong></li>
+<li>Requisitos oficiales: React, Tailwind CSS, TypeScript, path alias <code>@/*</code>, <code>components.json</code>, <code>lib/utils</code>, <code>cn</code>, CSS variables, etc.; instala según docs actual.</li>
+<li>No uses CDN.</li>
+<li>No inventes <code>@shadcn/ui</code> package si oficial dice <code>shadcn</code>. </li>
+</ul>
+<p>Docs: https://ui.shadcn.com/docs<br />
+CLI: https://ui.shadcn.com/docs/cli<br />
+Components: https://ui.shadcn.com/docs/components</p>
+<hr />
+<h2>8. Instalar shadcn/ui oficial en Next.js App Router</h2>
+<p><strong>Usa docs actual.</strong> No inventes versión. La forma conceptual:</p>
+<ol>
+<li>Tener Next.js + TS + Tailwind + App Router + alias <code>@/*</code>.</li>
+<li>Ejecutar comando oficial de init de shadcn.</li>
+<li>Elegir estilo, base color, CSS variables, componentes, alias, etc. según prompts.</li>
+<li>Revisar <code>components.json</code>, <code>app/globals.css</code>, <code>lib/utils</code>, <code>tsconfig</code>, package changes.</li>
+<li>Añadir componentes con CLI oficial.</li>
+</ol>
+<p>Comandos oficiales actuales suelen usar <code>npx shadcn@latest ...</code>. Con pnpm, equivalente suele ser <code>pnpm dlx shadcn@latest ...</code>. <strong>Verifica <code>https://ui.shadcn.com/docs/cli</code> antes de ejecutar; no uses <code>shadcn-ui</code> inventado.</strong></p>
+<p>Ejemplo conceptual, <strong>no garantizado sin revisar doc actual</strong>:</p>
+<pre><code class="language-bash"># Oficial actual revisar; no inventar
+pnpm dlx shadcn@latest init
+pnpm dlx shadcn@latest add button
+pnpm dlx shadcn@latest add card input label
+</code></pre>
+<p>Si docs actual dice <code>npx shadcn@latest</code>, <code>yarn dlx</code>, etc., usa tu gestor sin cambiar comando semántico. <strong>No instales <code>@shadcn/ui</code>, <code>shadcn-ui</code>, CDN ni componente inventado.</strong></p>
+<h3><code>components.json</code></h3>
+<p>Generado por init. No reemplazar a mano. Contiene style, Tailwind CSS path, <code>tailwind.config</code>, CSS variables, aliases <code>components</code>, <code>utils</code>, <code>ui</code>, <code>lib</code>, <code>hooks</code>, <code>tsx</code>, iconLibrary, registries según versión. Si no existe, no inventar; ejecutar init oficial o docs manual. </p>
+<p>Docs installation: https://ui.shadcn.com/docs/installation/next</p>
+<hr />
+<h2>9. CSS global: Tailwind + shadcn + tokens</h2>
+<p>shadcn modifica CSS global; <strong>no borres <code>@import "tailwindcss"</code> / <code>@tailwind</code> ni tokens.</strong> Revisa <code>app/globals.css</code>. </p>
+<h3>Tailwind v3</h3>
+<p>Conceptual oficial:</p>
+<pre><code class="language-css">@tailwind base;
+@tailwind components;
+@tailwind utilities;
+</code></pre>
+<h3>Tailwind v4</h3>
+<p>Conceptual oficial:</p>
+<pre><code class="language-css">@import &quot;tailwindcss&quot;;
+</code></pre>
+<p>shadcn puede añadir <code>@plugin</code>, <code>@custom-variant</code>, <code>@theme</code>, <code>@layer</code>, variables <code>:root</code>, <code>.dark</code>, <code>@apply</code>, etc. <strong>No mezcles v3 y v4.</strong> Manda tu versión y archivos generados.</p>
+<h3>shadcn CSS variables</h3>
+<p>No inventar. Usa tokens generados como <code>background</code>, <code>foreground</code>, <code>card</code>, <code>card-foreground</code>, <code>popover</code>, <code>popover-foreground</code>, <code>primary</code>, <code>primary-foreground</code>, <code>secondary</code>, <code>secondary-foreground</code>, <code>muted</code>, <code>muted-foreground</code>, <code>accent</code>, <code>accent-foreground</code>, <code>destructive</code>, <code>destructive-foreground</code>, <code>border</code>, <code>input</code>, <code>ring</code>, <code>radius</code>, <code>sidebar-*</code>, <code>chart-*</code> según versión/style. </p>
+<p>Usa clases <code>bg-background text-foreground</code>, <code>bg-primary text-primary-foreground</code>, <code>bg-card text-card-foreground</code>, <code>border-border</code>, <code>ring-ring</code>, <code>rounded-md</code>, etc. <strong>No uses <code>bg-red-500</code> si proyecto shadcn espera <code>bg-destructive</code>.</strong> Puedes usar Tailwind colors si no rompes theme, pero coherencia mejor.</p>
+<p>Docs theming: https://ui.shadcn.com/docs/theming<br />
+Dark mode: https://ui.shadcn.com/docs/dark-mode</p>
+<hr />
+<h2>10. Componentes shadcn esenciales</h2>
+<p>No inventes APIs. Genera componente oficial y lee source + docs. Ejemplos comunes:</p>
+<ul>
+<li><code>button</code>: variants <code>default</code>, <code>destructive</code>, <code>outline</code>, <code>secondary</code>, <code>ghost</code>, <code>link</code>, sizes, <code>asChild</code>, <code>disabled</code>; revisa source.</li>
+<li><code>card</code>: <code>Card</code>, <code>CardHeader</code>, <code>CardTitle</code>, <code>CardDescription</code>, <code>CardContent</code>, <code>CardFooter</code>, <code>CardAction</code> según versión; no inventar.</li>
+<li><code>input</code>, <code>label</code>, <code>textarea</code>, <code>select</code>, <code>checkbox</code>, <code>radio-group</code>, <code>switch</code>, <code>slider</code>.</li>
+<li><code>form</code>: integración React Hook Form + Zod oficial; no asumir sin leer; validación runtime después.</li>
+<li><code>dialog</code>, <code>alert-dialog</code>, <code>sheet</code>, <code>drawer</code>, <code>popover</code>, <code>tooltip</code>, <code>dropdown-menu</code>, <code>command</code>, <code>combobox</code> si existe versión; revisa.</li>
+<li><code>table</code>, <code>data-table</code>, <code>pagination</code>, <code>skeleton</code>, <code>progress</code>, <code>separator</code>, <code>scroll-area</code>, <code>tabs</code>, <code>accordion</code>, <code>collapsible</code>.</li>
+<li><code>sonner</code>/<code>toast</code>, <code>alert</code>, <code>badge</code>, <code>avatar</code>, <code>calendar</code>, <code>date-picker</code>, <code>sidebar</code>.</li>
+<li><code>chart</code> si versión; no inventar.</li>
+</ul>
+<p>No necesitas instalar todos. Añade solo lo usado; <strong>menos mantenimiento.</strong></p>
+<p>Docs lista: https://ui.shadcn.com/docs/components</p>
+<hr />
+<h2>11. Ejemplo real mínimo sin inventar componentes</h2>
+<p>Genera <code>button</code>, <code>card</code>, <code>input</code>, <code>label</code>. Rutas reales después init; aquí alias <code>@/components/ui/...</code> conceptual si <code>components.json</code> lo generó. <strong>Si tu <code>components.json</code> dice otra ruta, usa esa; no inventes.</strong></p>
+<h3><code>components/ui</code> + <code>app/page.tsx</code></h3>
+<pre><code class="language-tsx">import Link from &quot;next/link&quot;;
+
+import { Button } from &quot;@/components/ui/button&quot;;
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from &quot;@/components/ui/card&quot;;
+import { Input } from &quot;@/components/ui/input&quot;;
+import { Label } from &quot;@/components/ui/label&quot;;
+
+export default function Home() {
+  return (
+    &lt;main className=&quot;mx-auto flex min-h-screen max-w-3xl flex-col gap-6 p-6&quot;&gt;
+      &lt;header className=&quot;space-y-2&quot;&gt;
+        &lt;h1 className=&quot;text-3xl font-bold tracking-tight&quot;&gt;Tailwind + shadcn/ui&lt;/h1&gt;
+        &lt;p className=&quot;text-muted-foreground&quot;&gt;Componentes oficiales, código tuyo, accesible.&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;Card&gt;
+        &lt;CardHeader&gt;
+          &lt;CardTitle&gt;Formulario base&lt;/CardTitle&gt;
+          &lt;CardDescription&gt;Labels conectados, botón semántico.&lt;/CardDescription&gt;
+        &lt;/CardHeader&gt;
+        &lt;CardContent className=&quot;space-y-4&quot;&gt;
+          &lt;div className=&quot;grid gap-2&quot;&gt;
+            &lt;Label htmlFor=&quot;name&quot;&gt;Nombre&lt;/Label&gt;
+            &lt;Input id=&quot;name&quot; name=&quot;name&quot; placeholder=&quot;Ana&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/CardContent&gt;
+        &lt;CardFooter className=&quot;flex justify-end gap-2&quot;&gt;
+          &lt;Button variant=&quot;outline&quot; type=&quot;button&quot;&gt;Cancelar&lt;/Button&gt;
+          &lt;Button type=&quot;submit&quot;&gt;Guardar&lt;/Button&gt;
+        &lt;/CardFooter&gt;
+      &lt;/Card&gt;
+
+      &lt;Button asChild&gt;
+        &lt;Link href=&quot;/about&quot;&gt;Ir a about&lt;/Link&gt;
+      &lt;/Button&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<p><strong>Caveat honesto:</strong> <code>CardAction</code>, <code>variant</code>, <code>size</code>, <code>asChild</code>, <code>CardFooter</code> etc. dependen de versión shadcn y componente generado. <strong>No inventes props; lee <code>components/ui/card.tsx</code>, <code>button.tsx</code>, docs.</strong> Este ejemplo asume componentes <code>button/card/input/label</code> generados con props comunes; si falla <code>tsc</code>, corrige según source real, no uses <code>any</code>.</p>
+<h3><code>form</code> no se finge completo</h3>
+<p>Si usas <code>@/components/ui/form</code>, sigue docs shadcn <code>form</code>, React Hook Form, Zod. <strong>No inventar <code>&lt;FormItem&gt;</code> etc. sin generar componente.</strong> Tutorial Zod/CRUD después.</p>
+<hr />
+<h2>12. Accesibilidad: Tailwind no reemplaza semántica</h2>
+<ul>
+<li>Botón <code>&lt;button type="button|submit|reset"&gt;</code>, no <code>&lt;div onClick&gt;</code>.</li>
+<li>Link <code>&lt;Link href&gt;</code> / <code>&lt;a href&gt;</code>, no <code>&lt;button&gt;</code> para navegar sin necesidad.</li>
+<li><code>label</code> + <code>id/htmlFor</code>, <code>name</code>, <code>aria-*</code>, <code>role</code>, <code>alt</code>, headings.</li>
+<li>Focus visible: no <code>outline-none</code> sin <code>focus-visible</code> alternativo.</li>
+<li>Contraste/color no único indicador.</li>
+<li><code>disabled</code>, <code>aria-disabled</code>, <code>aria-invalid</code>, <code>aria-describedby</code>, <code>aria-label</code>, <code>aria-labelledby</code>.</li>
+<li><code>motion-reduce</code>, <code>prefers-reduced-motion</code>.</li>
+<li>No romper keyboard; shadcn components ayudan, no excusan.</li>
+<li>No <code>tabIndex={0}</code> innecesario.</li>
+<li>No estilo que oculte error sin anunciar.</li>
+<li>Probar con teclado, lector screen si posible, docs WCAG.</li>
+</ul>
+<p>Docs shadcn accessibility per component + React accessibility + Tailwind.</p>
+<hr />
+<h2>13. Personalización sin romper estándares</h2>
+<ul>
+<li>Cambiar <strong>theme tokens</strong>, no clases aleatorias en cada archivo.</li>
+<li>Mantener <code>components.json</code>, <code>cn</code>, <code>cva</code>, CSS variables.</li>
+<li><code>className</code> prop en wrapper/components para composición.</li>
+<li><code>@layer base</code>, <code>@layer components</code>, <code>@layer utilities</code>; Tailwind v4 <code>@theme</code>, <code>@utility</code>, <code>@custom-variant</code>, <code>@apply</code>; v3 <code>@apply</code> + config.</li>
+<li>No usar <code>!important</code>.</li>
+<li>No editar <code>components/ui</code> si no entiendes; puedes, pero mantenibilidad. Preferir wrapper/<code>className</code>/<code>cn</code>.</li>
+<li>No duplicar componente shadcn con nombre distinto sin necesidad.</li>
+<li>No inventar breakpoints/colors si no configurado.</li>
+</ul>
+<p>Docs <code>@apply</code>, <code>@layer</code>, <code>@theme</code>, <code>@utility</code>: https://tailwindcss.com/docs</p>
+<hr />
+<h2>14. Server Components / Client Components con shadcn</h2>
+<ul>
+<li>shadcn components pueden ser Client Components (<code>"use client"</code>) si usan hooks/eventos/Radix; revisa source.</li>
+<li>No añadas <code>'use client'</code> a todo por usar componentes UI.</li>
+<li>Props desde Server Components serializables; no pasar funciones arbitrarias desde server salvo patrones permitidos.</li>
+<li><code>Button</code>/<code>Card</code> simples pueden ser server-rendered; interactividad requiere client boundary.</li>
+<li>No confundas <code>"use client"</code> con no SSR; Next.js App Router sigue reglas.</li>
+<li>No poner secretos en componentes UI cliente.</li>
+</ul>
+<hr />
+<h2>15. Proyecto práctico Tutorial 05</h2>
+<p>Construye una pantalla <strong>sin backend</strong>, con shadcn generado oficial, Tailwind, TS, Next App Router:</p>
+<ol>
+<li><code>app/page.tsx</code> con <code>main</code>, <code>Card</code>, <code>Button</code>, <code>Input</code>, <code>Label</code>.</li>
+<li>Layout responsive <code>mx-auto max-w-3xl px-4 py-8</code>, <code>grid md:grid-cols-2</code>, <code>gap-4</code>.</li>
+<li><code>Button variant="outline"</code> y <code>Button</code> default; <code>asChild</code> + <code>Link</code> si source lo soporta.</li>
+<li><code>Card</code> estructura source real; no inventar subcomponentes.</li>
+<li><code>Input</code> + <code>Label</code> accesible.</li>
+<li><code>cn</code> para clases condicionales; <code>clsx</code> + <code>tailwind-merge</code>.</li>
+<li><code>dark:</code> si tema lo permite; no romper variables.</li>
+<li>No CDN; no <code>any</code>; no <code>class</code>.</li>
+<li><code>components.json</code> y CSS generados intactos.</li>
+<li><code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>, <code>git diff</code>.</li>
+</ol>
+<p>No añadas validación Zod todavía; eso es Tutorial 08. No añadas DB; Tutorial 09. No inventes producción.</p>
+<hr />
+<h2>16. IA + Tailwind/shadcn con verificación</h2>
+<p>Añade a <code>AGENTS.md</code>:</p>
+<pre><code class="language-markdown">## Tailwind + shadcn/ui
+- No uses CDN; no inventar clases Tailwind.
+- No uses `class` en JSX; `className`.
+- No rompas `components.json`, globals.css, tailwind config, alias `@/*`, generated source.
+- Detectar versión Tailwind v3/v4; no mezclar sintaxis.
+- shadcn/ui copia código a repo; componentes son editables pero no inventar props/API.
+- Genera componentes con CLI oficial actual; no inventar `@shadcn/ui` ni `shadcn-ui`.
+- Usa `cn`, `clsx`, `tailwind-merge`, `cva` como source real.
+- No uses `any`.
+- No sacrificar accesibilidad; label/focus/keyboard/aria/semantic.
+- No `!important`; no outline-none sin reemplazo; no contrast roto.
+- Verifica `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build`, `git diff`.
+- No digas funciona sin ejecutar.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Revisa estilos Tailwind + shadcn + React + TS.
+No inventes clases ni props; lee components.json, source generated, package.json.
+No rompas accesibilidad ni convenciones.
+No uses any.
+Propón diff mínimo y comandos verificación.
+No digas que pasa tsc sin ejecutar.
+</code></pre>
+<hr />
+<h2>17. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clase no aplica</td>
+<td>clase inventada / no scanner / dynamic incompleta</td>
+<td>docs; clase completa; <code>content</code>/<code>@source</code>; build; no <code>!</code> por pereza</td>
+</tr>
+<tr>
+<td><code>class</code> no funciona</td>
+<td>JSX usa <code>className</code></td>
+<td><code>className</code></td>
+</tr>
+<tr>
+<td>Tailwind no genera CSS</td>
+<td>no import <code>@import</code>/<code>@tailwind</code>; config; no scanner; no build</td>
+<td>revisar CSS, config, docs version</td>
+</tr>
+<tr>
+<td>Mezcla v3/v4 rompe</td>
+<td>sintaxis <code>@tailwind</code> vs <code>@import tailwindcss</code>, <code>@theme</code>, config</td>
+<td>no mezclar; migration oficial</td>
+</tr>
+<tr>
+<td>shadcn no encuentra alias</td>
+<td><code>@/*</code>, <code>tsconfig</code>, <code>components.json</code></td>
+<td>init oficial; no inventar</td>
+</tr>
+<tr>
+<td><code>cn</code> import error</td>
+<td>ruta generada distinta</td>
+<td>leer <code>components.json</code>, <code>lib/utils</code>, aliases</td>
+</tr>
+<tr>
+<td><code>CardAction</code>/<code>asChild</code> error</td>
+<td>versión/source</td>
+<td>leer componente source; no <code>any</code></td>
+</tr>
+<tr>
+<td>Form no accesible</td>
+<td>label/focus/aria</td>
+<td>shadcn form + React accessible + no romper</td>
+</tr>
+<tr>
+<td><code>focus</code> invisible</td>
+<td><code>outline-none</code> sin reemplazo</td>
+<td><code>focus-visible</code>, <code>ring</code></td>
+</tr>
+<tr>
+<td>Dark no aplica</td>
+<td>darkMode/class vs media/CSS vars</td>
+<td>docs version</td>
+</tr>
+<tr>
+<td>No encuentra componente</td>
+<td>no generar</td>
+<td>CLI oficial <code>add</code>; source; no inventar</td>
+</tr>
+<tr>
+<td><code>tailwind-merge</code> conflicto</td>
+<td><code>cn</code> order</td>
+<td><code>cn(base, variant, className)</code>; no <code>!</code></td>
+</tr>
+<tr>
+<td><code>tsc</code> pasa pero estilo no</td>
+<td>CSS/scanner</td>
+<td><code>pnpm dev</code>, <code>pnpm build</code>, inspección navegador, no declarar sin ver</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. Documentación oficial obligatoria</h2>
+<p>Tailwind CSS:</p>
+<ul>
+<li>Docs: https://tailwindcss.com/docs</li>
+<li>Installation: https://tailwindcss.com/docs/installation</li>
+<li>Next.js guide: https://tailwindcss.com/docs/guides/nextjs</li>
+<li>Utility classes: https://tailwindcss.com/docs/utility-first</li>
+<li>Content detection: https://tailwindcss.com/docs/content-configuration</li>
+<li>Detecting classes in source: https://tailwindcss.com/docs/detecting-classes-in-source-files</li>
+<li>Responsive: https://tailwindcss.com/docs/responsive-design</li>
+<li>Hover/focus/other states: https://tailwindcss.com/docs/hover-focus-and-other-states</li>
+<li>Dark mode: https://tailwindcss.com/docs/dark-mode</li>
+<li><code>@apply</code>: https://tailwindcss.com/docs/functions-and-directives#apply</li>
+<li><code>@layer</code>: https://tailwindcss.com/docs/functions-and-directives#layer</li>
+<li>Tailwind v4 CSS-first config <code>@theme</code>/<code>@utility</code>: https://tailwindcss.com/docs</li>
+<li>Upgrade guide v3→v4: https://tailwindcss.com/docs/upgrade-guide</li>
+<li><code>tailwind-merge</code>: https://www.npmjs.com/package/tailwind-merge (verificar; preferir docs shadcn + source)</li>
+<li><code>clsx</code>: https://www.npmjs.com/package/clsx (verificar)</li>
+<li><code>class-variance-authority</code>: https://cva.style/docs</li>
+</ul>
+<p>shadcn/ui:</p>
+<ul>
+<li>Docs: https://ui.shadcn.com/docs</li>
+<li>Installation Next.js: https://ui.shadcn.com/docs/installation/next</li>
+<li>Manual installation: https://ui.shadcn.com/docs/installation/manual</li>
+<li>CLI: https://ui.shadcn.com/docs/cli</li>
+<li><code>components.json</code>: https://ui.shadcn.com/docs/components-json</li>
+<li>Theming: https://ui.shadcn.com/docs/theming</li>
+<li>Dark mode: https://ui.shadcn.com/docs/dark-mode</li>
+<li><code>cn</code> / <code>lib/utils</code>: https://ui.shadcn.com/docs/installation/manual</li>
+<li>Components list: https://ui.shadcn.com/docs/components</li>
+<li>Button: https://ui.shadcn.com/docs/components/button</li>
+<li>Card: https://ui.shadcn.com/docs/components/card</li>
+<li>Input: https://ui.shadcn.com/docs/components/input</li>
+<li>Label: https://ui.shadcn.com/docs/components/label</li>
+<li>Form: https://ui.shadcn.com/docs/components/form</li>
+<li>Dialog: https://ui.shadcn.com/docs/components/dialog</li>
+<li>Sidebar: https://ui.shadcn.com/docs/components/sidebar</li>
+</ul>
+<p>Next.js/React/TS:</p>
+<ul>
+<li>Next App Router + TS: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>Server/Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components</li>
+<li>React TypeScript: https://react.dev/learn/typescript</li>
+<li>TypeScript docs: https://www.typescriptlang.org/docs/</li>
+</ul>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión la versión publicada ni contenido online actual; no invento enlaces ni novedades. Tailwind v3/v4 y shadcn CLI/component APIs cambian; revisa docs oficial actual, <code>package.json</code>, <code>components.json</code>, <code>tsconfig</code>, <code>globals.css</code> y source generado. Los comandos <code>pnpm dlx shadcn@latest ...</code> son conceptuales hasta verificar CLI actual.</p>
+</blockquote>
+<hr />
+<h2>19. Checklist final</h2>
+<p>Marca solo lo ejecutado/entendido realmente:</p>
+<ul>
+<li>[ ] Versión <code>tailwindcss</code>, <code>shadcn</code>, <code>package.json</code>, <code>components.json</code>, <code>globals.css</code>, <code>tsconfig</code>.</li>
+<li>[ ] Tailwind import correcto v3/v4; no mezclar; no CDN.</li>
+<li>[ ] <code>className</code>, no <code>class</code>.</li>
+<li>[ ] Utilities básicas; no inventar clases; scanner/content/source; dynamic classes seguro.</li>
+<li>[ ] Responsive <code>md:</code>; states <code>hover/focus-visible/disabled</code>; dark <code>dark:</code>; <code>motion-reduce</code>.</li>
+<li>[ ] <code>cn</code>, <code>clsx</code>, <code>tailwind-merge</code>, <code>cva</code>, <code>ClassValue</code>; no <code>any</code>.</li>
+<li>[ ] shadcn instalado con CLI oficial; no <code>@shadcn/ui</code> inventado; no CDN.</li>
+<li>[ ] <code>components.json</code>, aliases, <code>lib/utils</code>, <code>cn</code>, CSS vars intactos.</li>
+<li>[ ] Componentes generados; source leído; props reales; <code>button/card/input/label</code>.</li>
+<li>[ ] Accesibilidad; label; focus; keyboard; aria; no <code>outline-none</code> sin reemplazo.</li>
+<li>[ ] Server/Client Components no rotos; no secretos client.</li>
+<li>[ ] <code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>, <code>git diff</code>.</li>
+<li>[ ] IA con guardrails; docs oficial; no inventar clases/componentes; no digo pasa sin ejecutar.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> UI Tailwind + shadcn + React + Next + TS limpia, accesible, responsive, mantenible, con componentes oficiales copiados, theme respetado y verificación real.</p>
+<hr />
+<h2>20. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Ya elegiste <strong>Tutorial 05 — Tailwind CSS + shadcn/ui oficial</strong>. Para el siguiente, dime <strong>cuál tutorial quieres que prepare, solo uno</strong>, por ejemplo:</p>
+<ul>
+<li><strong>Tutorial 06 — Git + GitHub seguros</strong>.</li>
+<li><strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>.</li>
+<li><strong>Tutorial 08 — Zod</strong>.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial</strong>.</li>
+<li><strong>Tutorial 10 — Testing: Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad web profunda</strong>.</li>
+</ul>
+<p>¿<strong>Por cuál seguimos</strong>?</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="04-nextjs-app-router.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="06-git-github-seguros.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

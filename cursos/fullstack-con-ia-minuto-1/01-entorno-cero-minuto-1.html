@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 1 de 17: Tutorial 01 — Conviértete en programador fullstack con IA desde el minuto 1. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 01 — Conviértete en programador fullstack con IA desde el minuto 1 · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 01-entorno-cero-minuto-1</p><h1>Tutorial 01 — Conviértete en programador fullstack con IA desde el minuto 1</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Nivel:</strong> desde cero absoluto, sin saber programar.<br />
+<strong>Objetivo del tutorial 01:</strong> tener un proyecto fullstack moderno funcionando, verificado, con IA activa <strong>desde el minuto 1</strong>, y sin inventar estándares.<br />
+<strong>Stack base:</strong> TypeScript + React + Next.js + Tailwind CSS + ESLint + pnpm + Git + IA verificada.<br />
+<strong>Fuente de verdad:</strong> documentación oficial de cada herramienta. Si un comando cambia, manda la documentación oficial actual; no cambies estándares por cuenta propia.</p>
+<hr />
+<h2>1. Qué vas a lograr al terminar</h2>
+<p>Al final de este tutorial tendrás:</p>
+<ol>
+<li>Un entorno de desarrollo funcionando desde cero.</li>
+<li>Un proyecto <strong>Next.js + React + TypeScript + Tailwind CSS + ESLint</strong> creado con el flujo oficial.</li>
+<li>Una página simple en <code>app/page.tsx</code>, sin romper convenciones.</li>
+<li>Un archivo <code>AGENTS.md</code> para que la IA trabaje con reglas claras.</li>
+<li>Verificación real ejecutada: tipos, lint, build y <code>git diff</code>.</li>
+<li>Una lista de comandos oficiales para abrir, editar, verificar y revisar el proyecto.</li>
+</ol>
+<p>No vas a aprender “todo” en un tutorial. Vas a montar el suelo firme para que los siguientes tutoriales sean prácticos.</p>
+<hr />
+<h2>2. Por qué empezamos por aquí</h2>
+<p>Antes de aprender fullstack, backend, base de datos o IA, necesitas:</p>
+<ul>
+<li>saber abrir una terminal;</li>
+<li>saber crear/entrar a carpetas;</li>
+<li>tener Git;</li>
+<li>tener Node.js LTS;</li>
+<li>tener un editor;</li>
+<li>saber ejecutar comandos oficiales;</li>
+<li>saber verificar que nada está roto;</li>
+<li>saber que la IA <strong>no es autoridad</strong>: sus salidas se prueban.</li>
+</ul>
+<p>La promesa “con IA desde el minuto 1” no significa “no entender nada”. Significa: <strong>usa IA para aprender, generar, revisar y detectar errores desde el inicio, pero verifica todo.</strong></p>
+<hr />
+<h2>3. Reglas no negociables de este tutorial</h2>
+<ul>
+<li><strong>No cambiar estándares:</strong> usa los comandos y estructuras oficiales; no inventes nombres propios si el framework ya define uno.</li>
+<li><strong>TypeScript estricto:</strong> no uses <code>any</code> por pereza.</li>
+<li><strong>No secretos:</strong> no metas claves, contraseñas, tokens ni <code>.env</code> reales en Git ni en prompts de IA.</li>
+<li><strong>No confiar en IA:</strong> pide plan, revisa diff, ejecuta comandos, mira resultados.</li>
+<li><strong>No hacer <code>commit</code>, <code>push</code>, borrar o desplegar sin permiso</strong> mientras aprendes.</li>
+<li><strong>No saltarte verificación:</strong> <code>tsc</code>, lint, build, <code>git status</code>, <code>git diff</code>.</li>
+<li><strong>No decir “funciona” si no se ejecutó.</strong> Si no se verificó, se dice “no verificado”.</li>
+</ul>
+<hr />
+<h2>4. Prerrequisitos reales</h2>
+<p>Necesitas una computadora con conexión a internet, permisos para instalar software y una terminal.</p>
+<p><strong>No necesitas saber programar todavía.</strong> Sí necesitas poder copiar comandos, pegarlos en la terminal, pulsar Enter y leer errores.</p>
+<h3>Herramientas a instalar desde fuentes oficiales</h3>
+<p>Instala siempre desde la documentación oficial; no uses enlaces pirata ni instaladores de terceros.</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Para qué sirve</th>
+<th>Documentación oficial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node.js LTS</strong></td>
+<td>Ejecutar JavaScript/TypeScript y herramientas. Usa versión <strong>LTS</strong>, no “latest experimental”.</td>
+<td>https://nodejs.org</td>
+</tr>
+<tr>
+<td><strong>npm</strong></td>
+<td>Viene con Node.js. Se usa para iniciar <code>pnpm</code> si hace falta.</td>
+<td>https://docs.npmjs.com</td>
+</tr>
+<tr>
+<td><strong>pnpm</strong></td>
+<td>Gestor de paquetes rápido y reproducible.</td>
+<td>https://pnpm.io/installation</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>Control de versiones; ver diffs; revertir cambios.</td>
+<td>https://git-scm.com/downloads</td>
+</tr>
+<tr>
+<td><strong>Visual Studio Code</strong></td>
+<td>Editor recomendado para empezar; no es obligatorio.</td>
+<td>https://code.visualstudio.com</td>
+</tr>
+<tr>
+<td><strong>Next.js</strong></td>
+<td>Framework React fullstack; lo crea <code>create-next-app</code>.</td>
+<td>https://nextjs.org/docs</td>
+</tr>
+<tr>
+<td><strong>React</strong></td>
+<td>Librería para interfaces; Next.js la incluye.</td>
+<td>https://react.dev</td>
+</tr>
+<tr>
+<td><strong>TypeScript</strong></td>
+<td>Tipado; Next.js lo incluye al elegirlo.</td>
+<td>https://www.typescriptlang.org/docs/</td>
+</tr>
+<tr>
+<td><strong>Tailwind CSS</strong></td>
+<td>Estilos; Next.js + <code>create-next-app</code> pueden incluirlo.</td>
+<td>https://tailwindcss.com/docs</td>
+</tr>
+<tr>
+<td><strong>ESLint</strong></td>
+<td>Calidad de código; Next.js puede incluirlo.</td>
+<td>https://eslint.org/docs/latest</td>
+</tr>
+<tr>
+<td><strong>pnpm Corepack</strong></td>
+<td>Forma oficial de activar <code>pnpm</code> si tu Node.js lo soporta.</td>
+<td>https://pnpm.io/installation</td>
+</tr>
+<tr>
+<td><strong>IA / agente de código</strong></td>
+<td>Tutor, revisor, generador, verificador asistido. Usa la documentación oficial de tu herramienta.</td>
+<td>La docs oficial de tu herramienta de IA</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifico aquí la versión publicada en 2026 de cada herramienta. Antes de producción, revisa la versión actual en la documentación oficial. Para aprender, usa <strong>Node.js LTS</strong> y las opciones <strong>recomendadas oficiales</strong>.</p>
+</blockquote>
+<hr />
+<h2>5. Paso 0 — Abrir la terminal correcta</h2>
+<h3>Windows</h3>
+<ul>
+<li>Usa <strong>PowerShell</strong>, <strong>Windows Terminal</strong> o la terminal integrada de VS Code.</li>
+<li>Instala Node.js LTS, Git y VS Code desde sus sitios oficiales.</li>
+<li>Reabre la terminal después de instalar.</li>
+</ul>
+<h3>macOS</h3>
+<ul>
+<li>Usa <strong>Terminal</strong>, <strong>iTerm2</strong> o la terminal integrada de VS Code.</li>
+<li>Instala Node.js LTS, Git y VS Code desde fuentes oficiales.</li>
+<li>Reabre la terminal después de instalar.</li>
+</ul>
+<h3>Linux</h3>
+<ul>
+<li>Usa tu terminal o la terminal integrada de VS Code.</li>
+<li>Instala Node.js LTS, Git y VS Code con paquetes oficiales de tu distribución o documentación oficial.</li>
+<li>Reabre la terminal después de instalar.</li>
+</ul>
+<h3>Comandos para verificar</h3>
+<p>Ejecuta uno por uno:</p>
+<pre><code class="language-bash">node --version
+npm --version
+git --version
+</code></pre>
+<p>Debe imprimir versiones, no errores. Si <code>node</code> no existe, no continúes: revisa instalación de Node.js LTS y reabre la terminal.</p>
+<hr />
+<h2>6. Paso 1 — Activar <code>pnpm</code> sin inventar estándares</h2>
+<p><code>pnpm</code> tiene varias instalaciones oficiales. Para empezar, si tu Node.js incluye Corepack, intenta:</p>
+<pre><code class="language-bash">corepack enable
+corepack prepare pnpm@latest --activate
+pnpm --version
+</code></pre>
+<p>Si <code>corepack</code> no existe o tu entorno no lo permite, <strong>no improvises</strong>: sigue la documentación oficial de <code>pnpm</code> y elige una instalación soportada. Cuando <code>pnpm --version</code> imprima una versión, continúa.</p>
+<blockquote>
+<p>No necesitas memorizar la instalación exacta de <code>pnpm</code>; necesitas que <code>pnpm --version</code> funcione. La documentación oficial manda.</p>
+</blockquote>
+<hr />
+<h2>7. Paso 2 — Crear el proyecto con el flujo oficial de Next.js</h2>
+<p>Crea una carpeta de trabajo y entra:</p>
+<pre><code class="language-bash">mkdir -p ~/aprendizaje-fullstack
+cd ~/aprendizaje-fullstack
+</code></pre>
+<blockquote>
+<p>En Windows PowerShell, usa <code>mkdir ~\aprendizaje-fullstack</code> si <code>mkdir -p</code> no funciona; manda tu shell y la documentación oficial.</p>
+</blockquote>
+<p>Crea el proyecto con el comando oficial de Next.js:</p>
+<pre><code class="language-bash">pnpm create next-app@latest conviertete-fullstack-ia
+</code></pre>
+<p>Cuando <code>create-next-app</code> pregunte, para <strong>no cambiar estándares</strong>, acepta los valores recomendados oficiales. En particular, busca elegir:</p>
+<ul>
+<li><strong>TypeScript: sí</strong></li>
+<li><strong>ESLint: sí</strong></li>
+<li><strong>Tailwind CSS: sí</strong></li>
+<li><strong>App Router: sí</strong></li>
+<li><strong><code>src/</code> directory: no</strong> si quieres la estructura <code>app/</code> raíz usada en este tutorial</li>
+<li><strong>import alias <code>@/*</code>: sí</strong></li>
+<li>cualquier opción recomendada oficial adicional: aceptar la recomendación</li>
+</ul>
+<p>Si tu versión no pregunta algo o añade otra opción, no inventes: lee la salida y consulta la documentación oficial actual de Next.js.</p>
+<p>Entra al proyecto e instala dependencias si hace falta:</p>
+<pre><code class="language-bash">cd conviertete-fullstack-ia
+pnpm install
+</code></pre>
+<h3>Referencias oficiales</h3>
+<ul>
+<li>Next.js <code>create-next-app</code>: https://nextjs.org/docs/app/api-reference/cli/create-next-app</li>
+<li>Next.js instalación: https://nextjs.org/docs/app/getting-started/installation</li>
+<li>TypeScript en Next.js: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>Tailwind CSS: https://tailwindcss.com/docs</li>
+<li>pnpm: https://pnpm.io/installation</li>
+</ul>
+<hr />
+<h2>8. Paso 3 — Inspeccionar la estructura sin modificar todavía</h2>
+<p>Abre la carpeta <code>conviertete-fullstack-ia</code> en VS Code. Puedes abrir una nueva terminal integrada.</p>
+<p>Ejecuta:</p>
+<pre><code class="language-bash">pnpm run
+</code></pre>
+<p>Esto lista los scripts disponibles en <code>package.json</code>. No inventes comandos; primero mira qué existe.</p>
+<p>Estructura típica oficial de Next.js App Router:</p>
+<pre><code class="language-text">conviertete-fullstack-ia/
+├─ app/
+│  ├─ page.tsx          # página inicial en &quot;/&quot;
+│  ├─ layout.tsx        # layout raíz compartido
+│  └─ globals.css       # estilos globales; Tailwind suele conectarse aquí
+├─ public/              # archivos estáticos
+├─ package.json         # dependencias y scripts
+├─ tsconfig.json        # configuración TypeScript
+├─ next.config.*        # configuración Next.js
+├─ .gitignore
+└─ AGENTS.md            # lo crearemos ahora para IA
+</code></pre>
+<blockquote>
+<p>La estructura exacta puede variar según versión y opciones; <strong>no la cambies a mano</strong> si el generador oficial ya la creó.</p>
+</blockquote>
+<h3>Abrir con VS Code</h3>
+<p>Si tienes <code>code</code> en PATH:</p>
+<pre><code class="language-bash">code .
+</code></pre>
+<p>Si no, abre VS Code manualmente y usa <strong>File → Open Folder</strong>.</p>
+<hr />
+<h2>9. Paso 4 — Ejecutar la app en modo desarrollo</h2>
+<pre><code class="language-bash">pnpm dev
+</code></pre>
+<p>Si <code>dev</code> existe en <code>package.json</code>, esto inicia Next.js. Abre en el navegador:</p>
+<pre><code class="language-text">http://localhost:3000
+</code></pre>
+<p>Debes ver la página inicial de Next.js. <strong>No cierres la terminal</strong> mientras desarrollas; el servidor sigue corriendo.</p>
+<p>Para detenerlo, pulsa <code>Ctrl + C</code>.</p>
+<p>Si el puerto <code>3000</code> está ocupado, Next.js puede proponer otro puerto o mostrar un error; sigue lo que diga la salida oficial. No mates procesos a ciegas.</p>
+<hr />
+<h2>10. Paso 5 — IA desde el minuto 1: <code>AGENTS.md</code></h2>
+<p>Crea <code>AGENTS.md</code> en la raíz de <code>conviertete-fullstack-ia</code>. Es una convención para dar instrucciones persistentes a agentes de código que la soportan; si tu herramienta no la lee automáticamente, pega este contenido como instrucción inicial. Confirma el comportamiento en la documentación oficial de tu herramienta de IA.</p>
+<p>Contenido recomendado:</p>
+<pre><code class="language-markdown"># Instrucciones para IA en este proyecto
+
+## Objetivo
+Ayudar a un principiante a construir un proyecto fullstack moderno sin inventar estándares.
+
+## Reglas
+- Responde en español claro, paso a paso.
+- Antes de cambiar código, explica un plan breve.
+- No inventes APIs, versiones, URLs, comandos ni resultados.
+- No cambies convenciones oficiales de Next.js, React, TypeScript, Tailwind CSS, ESLint ni pnpm.
+- No uses `any` por pereza.
+- No modifiques tests para hacerlos pasar; si un test parece incorrecto, explica por qué y pregunta.
+- No reveles ni solicites secretos reales (`.env`, tokens, contraseñas, claves).
+- No hagas `commit`, `push`, `deploy`, `reset --hard`, borrado ni migraciones destructivas sin permiso explícito.
+- No digas “funciona” si no se ejecutó y revisó.
+- Muestra el diff y qué comandos verifican el cambio.
+- Si no puedes verificar algo, di “no verificado”.
+
+## Verificación mínima
+- `pnpm lint` si el script existe.
+- `pnpm exec tsc --noEmit`.
+- `pnpm build`.
+- `pnpm test` solo si existe script y tests.
+- `git status` y `git diff` antes de aceptar cambios.
+
+## Estilo
+- Usa TypeScript estricto.
+- Usa convenciones del proyecto ya existentes.
+- Mantén cambios pequeños.
+- Usa componentes React claros.
+- Usa estilos Tailwind sin romper la configuración oficial.
+</code></pre>
+<hr />
+<h2>11. Paso 6 — Usar IA sin ceder criterio</h2>
+<p>Prompt inicial seguro para tu herramienta de IA, desde la raíz del proyecto:</p>
+<pre><code class="language-text">Lee package.json, AGENTS.md, tsconfig.json y la carpeta app/.
+No cambies nada todavía.
+Explícame en español claro qué hace cada archivo relevante y qué comandos tengo disponibles.
+No inventes versiones, APIs, comandos ni resultados.
+No ejecutes comandos destructivos ni pidas secretos.
+</code></pre>
+<p>Prompt para pedir un cambio pequeño:</p>
+<pre><code class="language-text">Quiero cambiar solo la página inicial app/page.tsx.
+No toques configuración, package.json, tests, estilos globales ni otros archivos.
+Propón primero un diff pequeño.
+No uses `any`.
+No inventes APIs.
+Después dime qué comandos ejecutar para verificar.
+</code></pre>
+<p>Cuando la IA proponga código:</p>
+<ol>
+<li>Lee el diff.</li>
+<li>Ejecuta tú la verificación.</li>
+<li>Si falla, copia el error real y pide explicación.</li>
+<li>No aceptes “funciona” sin salida verificable.</li>
+<li>Si el cambio es demasiado grande, pide reducirlo.</li>
+</ol>
+<hr />
+<h2>12. Paso 7 — Hacer un cambio mínimo sin romper estándares</h2>
+<p>Abre <code>app/page.tsx</code>.</p>
+<p>Para no romper la estructura oficial, sustituye solo el contenido del componente <code>Home</code> por una página semántica mínima. No cambies <code>layout.tsx</code>, <code>globals.css</code>, <code>tsconfig.json</code>, <code>package.json</code> ni la configuración de Next.js.</p>
+<p>Ejemplo seguro:</p>
+<pre><code class="language-tsx">export default function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Conviértete en programador fullstack con IA desde el minuto 1&lt;/h1&gt;
+      &lt;p&gt;
+        Tutorial 01: entorno funcionando. Verificamos tipos, lint, build y diff.
+      &lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<p>Guarda el archivo. Si <code>pnpm dev</code> sigue corriendo, recarga <code>http://localhost:3000</code>.</p>
+<blockquote>
+<p><strong>Nota honesta:</strong> este ejemplo quita estilos de la página inicial, no cambia configuración. Si prefieres mantener la página oficial, salta este paso; el objetivo del tutorial es verificar el entorno, no “mejorar” sin necesidad.</p>
+</blockquote>
+<hr />
+<h2>13. Paso 8 — Verificar sin depender de la IA</h2>
+<p>Con <code>pnpm dev</code> detenido o en otra terminal, ejecuta:</p>
+<pre><code class="language-bash">pnpm run
+</code></pre>
+<p>Primero mira qué scripts existen. Después ejecuta lo disponible, sin inventar scripts:</p>
+<pre><code class="language-bash">pnpm lint
+</code></pre>
+<p>Solo si <code>lint</code> existe. Luego:</p>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+</code></pre>
+<p>Y:</p>
+<pre><code class="language-bash">pnpm build
+</code></pre>
+<p>Si ya tienes tests reales:</p>
+<pre><code class="language-bash">pnpm test
+</code></pre>
+<p>Solo si existe script <code>test</code>. En un proyecto nuevo sin tests, <strong>no inventes</strong> <code>pnpm test</code>; crear tests será un tutorial posterior.</p>
+<h3>Revisión de Git</h3>
+<pre><code class="language-bash">git status
+git diff
+</code></pre>
+<p>También:</p>
+<pre><code class="language-bash">git diff -- app/page.tsx
+git diff -- AGENTS.md
+</code></pre>
+<p><strong>No hagas <code>commit</code> todavía si no quieres.</strong> Ver diff es suficiente para este tutorial. Si usas <code>git</code>, confirma que no añadiste <code>.env</code>, claves ni archivos generados por error.</p>
+<h3>Referencias oficiales</h3>
+<ul>
+<li>Next.js CLI: https://nextjs.org/docs/app/api-reference/cli</li>
+<li>Next.js build/linting: https://nextjs.org/docs/app/api-reference/cli/next</li>
+<li>TypeScript <code>tsc</code>: https://www.typescriptlang.org/docs/handbook/compiler-options.html</li>
+<li>ESLint: https://eslint.org/docs/latest/use/command-line-interface</li>
+<li>Git <code>status</code>: https://git-scm.com/docs/git-status</li>
+<li>Git <code>diff</code>: https://git-scm.com/docs/git-diff</li>
+</ul>
+<hr />
+<h2>14. Checklist final: ¿terminaste el Tutorial 01?</h2>
+<p>Marca solo lo que <strong>realmente ejecutaste y viste</strong>:</p>
+<ul>
+<li>[ ] <code>node --version</code> imprime versión LTS.</li>
+<li>[ ] <code>npm --version</code> imprime versión.</li>
+<li>[ ] <code>git --version</code> imprime versión.</li>
+<li>[ ] <code>pnpm --version</code> imprime versión.</li>
+<li>[ ] Proyecto creado con <code>pnpm create next-app@latest conviertete-fullstack-ia</code>.</li>
+<li>[ ] TypeScript, ESLint, Tailwind CSS y App Router elegidos con opciones recomendadas.</li>
+<li>[ ] <code>pnpm install</code> no dejó errores.</li>
+<li>[ ] <code>pnpm dev</code> abre <code>http://localhost:3000</code>.</li>
+<li>[ ] <code>app/page.tsx</code> entendido; cambio mínimo aplicado o paso omitido conscientemente.</li>
+<li>[ ] <code>AGENTS.md</code> creado con reglas para IA.</li>
+<li>[ ] IA usada para explicar, no para aceptar sin revisar.</li>
+<li>[ ] <code>pnpm lint</code> ejecutado si existe.</li>
+<li>[ ] <code>pnpm exec tsc --noEmit</code> ejecutado.</li>
+<li>[ ] <code>pnpm build</code> ejecutado.</li>
+<li>[ ] <code>git status</code> y <code>git diff</code> revisados.</li>
+<li>[ ] No hay secretos reales en el repo ni en prompts.</li>
+<li>[ ] No se hizo <code>commit</code>, <code>push</code>, <code>deploy</code> ni cambio destructivo sin permiso.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> proyecto Next.js + TypeScript funcionando, verificado y listo para el siguiente tutorial.</p>
+<hr />
+<h2>15. Errores comunes y cómo reaccionar</h2>
+<table>
+<thead>
+<tr>
+<th>Error / síntoma</th>
+<th>Qué hacer primero</th>
+<th>No hagas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>node: command not found</code></td>
+<td>Reinstalar Node.js LTS oficial; reabrir terminal; <code>node --version</code>.</td>
+<td>No seguir sin Node.</td>
+</tr>
+<tr>
+<td><code>pnpm: command not found</code></td>
+<td>Seguir docs oficiales pnpm; <code>pnpm --version</code>.</td>
+<td>No inventar rutas ni instaladores pirata.</td>
+</tr>
+<tr>
+<td><code>corepack</code> no existe</td>
+<td>Usar instalación oficial alternativa de pnpm.</td>
+<td>No forzar Corepack si tu Node no lo soporta.</td>
+</tr>
+<tr>
+<td><code>create-next-app</code> no pregunta lo esperado</td>
+<td>Leer versión actual y docs oficial; aceptar recomendados.</td>
+<td>No inventar flags no verificados.</td>
+</tr>
+<tr>
+<td>Puerto <code>3000</code> ocupado</td>
+<td>Leer salida; usar otro puerto sugerido; detener tu proceso con <code>Ctrl+C</code>.</td>
+<td>No matar procesos desconocidos.</td>
+</tr>
+<tr>
+<td>Error TypeScript</td>
+<td>Leer archivo/línea; corregir tipo; <code>pnpm exec tsc --noEmit</code>.</td>
+<td>No usar <code>any</code> para silenciar.</td>
+</tr>
+<tr>
+<td>Error lint</td>
+<td>Ejecutar <code>pnpm lint</code>; corregir causa.</td>
+<td>No desactivar regla sin entender.</td>
+</tr>
+<tr>
+<td>Build falla</td>
+<td>Leer error completo; verificar cambios; <code>pnpm build</code>.</td>
+<td>No decir “funciona” porque <code>dev</code> abrió.</td>
+</tr>
+<tr>
+<td>IA inventa comando/API</td>
+<td>Verificar <code>pnpm run</code>, docs oficial, <code>package.json</code>.</td>
+<td>No ejecutar ciegamente.</td>
+</tr>
+<tr>
+<td>IA pide secreto</td>
+<td>No darlo.</td>
+<td>No pegar <code>.env</code>, tokens ni contraseñas.</td>
+</tr>
+<tr>
+<td><code>pnpm test</code> no existe</td>
+<td>No inventar; tests se crean después.</td>
+<td>No marcar tests como pasados.</td>
+</tr>
+</tbody>
+</table>
+<h3>Cómo pedir ayuda a IA con un error real</h3>
+<pre><code class="language-text">Este es el comando que ejecuté y el error completo que obtuve.
+No cambies nada todavía.
+Explícame causa probable, archivo/línea y mínima corrección.
+Dime qué comando ejecutar para verificar.
+No inventes soluciones sin evidencia.
+</code></pre>
+<hr />
+<h2>16. Qué viene después</h2>
+<p>Lista provisional de siguientes tutoriales, para que elijas con conocimiento. <strong>No los preparo todos ahora; solo uno siguiente por turno.</strong></p>
+<ol>
+<li><strong>Tutorial 02 — TypeScript desde cero con estándares oficiales:</strong> tipos, interfaces, <code>unknown</code>, narrowing, <code>strict</code>, no <code>any</code>.</li>
+<li><strong>Tutorial 03 — React desde cero en Next.js:</strong> componentes, props, estado, eventos, listas, condicionales, accesibilidad básica.</li>
+<li><strong>Tutorial 04 — Next.js App Router:</strong> <code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, routing, <code>loading</code>, <code>error</code>, <code>not-found</code>, Server Components, Server Actions.</li>
+<li><strong>Tutorial 05 — Tailwind CSS + shadcn/ui oficial:</strong> estilos sin romper convenciones, componentes accesibles, no CDN inventado.</li>
+<li><strong>Tutorial 06 — Git + GitHub seguros:</strong> <code>status</code>, <code>diff</code>, <code>commit</code>, <code>push</code>, ramas, <code>.gitignore</code>, no secretos, PRs pequeños.</li>
+<li><strong>Tutorial 07 — Fullstack CRUD simple:</strong> formulario → API/tipo compartido → validación → persistencia → respuesta verificada.</li>
+<li><strong>Tutorial 08 — Zod:</strong> validar entradas/salidas en bordes; runtime no confía en TS.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial:</strong> modelar datos, migraciones, no SQL inventado, no DB destructiva.</li>
+<li><strong>Tutorial 10 — Testing:</strong> Vitest + Testing Library + Playwright; tests que fallan si hay regresión.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada:</strong> agente de código, <code>AGENTS.md</code>, plan, diff, tests, revisión humana, no secretos.</li>
+<li><strong>Tutorial 12 — CI/CD y calidad:</strong> GitHub Actions, tsc, lint, build, tests, previews, rollback, sin atajos.</li>
+<li><strong>Tutorial 13 — Despliegue y producción:</strong> variables de entorno, secretos, backups, observabilidad, seguridad, no “funciona en local”.</li>
+<li><strong>Tutorial 14 — Accesibilidad y UX básica:</strong> semántica, teclado, labels, contraste, responsive.</li>
+<li><strong>Tutorial 15 — Escalar sin sobreingeniería:</strong> modular monolith, dominios, refactors, métricas, cuándo separar servicios.</li>
+</ol>
+<hr />
+<h2>17. Pregunta para continuar</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Para el siguiente turno, dime:</p>
+<ol>
+<li><strong>¿Empezamos por el Tutorial 01 que acabo de crear, o prefieres reiniciar por otro punto cero?</strong></li>
+<li><strong>¿Cuál tutorial quieres que prepare después?</strong><br />
+   Por ejemplo: TypeScript desde cero, React desde cero, Next.js App Router, Tailwind/shadcn, Git, fullstack CRUD, Zod, PostgreSQL/Prisma, PostgreSQL/Drizzle, tests, IA verificada, CI/CD o despliegue.</li>
+</ol>
+<p>Elige <strong>uno solo</strong>; lo prepararé paso a paso, con documentación oficial, sin cambiar estándares y sin verificar como “hecho” lo que no se ha ejecutado.</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="../fullstack-con-ia-minuto-1.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="02-typescript-desde-cero.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

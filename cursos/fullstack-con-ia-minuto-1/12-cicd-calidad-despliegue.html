@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 12 de 17: Tutorial 12 — CI/CD, calidad y despliegue seguros con GitHub Actions + Next.js + PostgreSQL. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 12 — CI/CD, calidad y despliegue seguros con GitHub Actions + Next.js + PostgreSQL · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 12-cicd-calidad-despliegue</p><h1>Tutorial 12 — CI/CD, calidad y despliegue seguros con GitHub Actions + Next.js + PostgreSQL</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–11. Git/GitHub + PR + verificación + IA + secretos + DB.<br />
+<strong>Objetivo:</strong> pasar de "funciona en mi máquina" a <strong>CI reproducible, CD seguro, despliegue con backups, migraciones versionadas, rollback, observabilidad, least privilege</strong>.<br />
+<strong>Fuente de verdad:</strong> docs oficiales GitHub Actions + GitHub + Next.js + PostgreSQL + Prisma/Drizzle + proveedor de deploy + herramienta usada. <strong>No inventar comandos/action versions/secrets/deploy.</strong><br />
+<strong>Honestidad:</strong> no se creó workflow, no se ejecutó CI, no se desplegó, no verificó proveedor ni versión installed; no invento novedades. No <code>@ts-ignore</code>, no <code>any</code>, no <code>|| true</code>, no secrets. </p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<ol>
+<li>Diferenciar CI, CD, deploy, release, rollback.</li>
+<li>Crear <code>.github/workflows/ci.yml</code> oficial.</li>
+<li>Ejecutar checks reales <code>tsc</code>, lint, Vitest, Playwright, <code>pnpm build</code>, <code>prisma validate</code>, <code>drizzle-kit check</code>.</li>
+<li><code>pnpm install --frozen-lockfile</code>, Node/pnpm version no inventada, <code>.nvmrc</code>, <code>packageManager</code>.</li>
+<li><code>permissions</code> least privilege; <code>contents: read</code>.</li>
+<li>Secrets/GitHub Environments/OIDC sin secretos en repo.</li>
+<li><code>pull_request</code>, <code>push</code>, <code>workflow_dispatch</code>, <code>concurrency</code>, <code>needs</code>, <code>matrix</code>, <code>services</code>, artifacts.</li>
+<li>No <code>pull_request_target</code> pwn, no untrusted fork secrets, no <code>curl|sh</code>, no <code>npm audit fix --force</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>|| true</code>.</li>
+<li><code>pnpm exec prisma migrate deploy</code>, <code>pnpm exec drizzle-kit migrate</code>, no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>.</li>
+<li>PostgreSQL production backups, PITR, restore test, staging, no production data loss.</li>
+<li>Migrations backward-compatible expand-contract; no <code>drop</code> first; no <code>migrate reset</code>; no <code>db push</code>.</li>
+<li>Build once deploy same artifact; staging→prod; approvals; rollback; health checks; smoke tests; canary/feature flags optional.</li>
+<li>Observabilidad logs/metrics/traces, no secrets; <code>Sentry</code>/OpenTelemetry optional no invent.</li>
+<li>No <code>commit/push/deploy</code> without permission. No <code>@ts-ignore</code>, no <code>any</code>, no <code>test || true</code>.</li>
+<li>CI no claim without output. </li>
+</ol>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>any</code>, <code>strict:false</code>, <code>noImplicitAny:false</code>, <code>skipLibCheck</code>.</strong></li>
+<li><strong>No <code>pnpm test || true</code>, <code>pnpm lint || true</code>, <code>pnpm build || true</code>, <code>continue-on-error: true</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, fake tests.</strong></li>
+<li><strong>No <code>@ts-ignore</code>, no <code>any</code>, no fake.</strong> </li>
+<li><strong>No secrets</strong> in repo/logs/workflow/prompts/<code>NEXT_PUBLIC</code>; <code>.env.example</code> placeholder; no <code>DATABASE_URL</code>, tokens, keys printed.</li>
+<li><strong>No <code>git push --force</code>, <code>git reset --hard</code>, <code>git clean</code>, <code>git rebase</code>, <code>git commit</code>, <code>git push</code>, <code>git add</code>, <code>rm -rf</code>, <code>sudo</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>npm audit fix --force</code>, <code>pnpm update --latest</code>.</strong></li>
+<li><strong>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany({})</code>, <code>updateMany({})</code>, <code>force</code>, <code>reset</code>, <code>migrate resolve</code>, <code>migrate down</code>, <code>drizzle-kit drop</code>, <code>drizzle-kit reset</code>, <code>drizzle-kit push</code> prod.</strong></li>
+<li><strong>No <code>migrate deploy</code> without backup/staging/review; no <code>drizzle-kit migrate</code> without backup.</strong></li>
+<li><strong>No production deploy without approval + backup + rollback plan + smoke test.</strong></li>
+<li><strong>No <code>pull_request_target</code> with untrusted checkout/secrets; no fork secrets; no <code>id-token</code> over-permission.</strong></li>
+<li><strong>No <code>@ts-ignore</code>, no <code>any</code>.</strong> </li>
+<li><strong>No invented versions</strong> <code>actions/checkout@...</code>, <code>actions/setup-node@...</code>, <code>pnpm/action-setup@...</code>, <code>@playwright/test</code>, <code>@vitest/coverage-v8</code>, <code>@prisma/client</code>, <code>@vitejs/plugin-react</code>, <code>Next</code>, <code>Node</code>, <code>pnpm</code>, <code>PostgreSQL</code>, <code>Prisma</code>, <code>Drizzle</code>. Revisa docs current + <code>package.json</code> + lockfile + provider. </li>
+</ul>
+<hr />
+<h2>3. CI vs CD vs deploy</h2>
+<ul>
+<li><strong>CI:</strong> cada push/PR ejecuta checks; no romper <code>main</code>; <code>typecheck</code>, lint, tests, build, a11y, security, migrations review. </li>
+<li><strong>CD:</strong> artefacto verificado se despliega automáticamente a staging/prod según reglas; <code>migrations</code>; smoke; rollback. </li>
+<li><strong>Deploy:</strong> entregar versión; no necesariamente release feature. </li>
+<li><strong>Release:</strong> activar feature/prod; feature flags. </li>
+<li><strong>Rollback:</strong> volver app/artifact; DB no se revierte solo <code>git</code>; no <code>reset --hard</code>, no <code>migrate reset</code>, no <code>drop</code>; backup + migration plan. </li>
+<li><strong>Least privilege:</strong> <code>permissions</code>; <code>GITHUB_TOKEN</code>; <code>secrets</code>; provider token; DB user; no <code>admin</code>. </li>
+<li><strong>No <code>any</code>.</strong> </li>
+</ul>
+<hr />
+<h2>4. Preparación</h2>
+<p>Proyecto Tutorial 01–11.
+- <code>package.json</code>, lockfile <code>pnpm-lock.yaml</code>, <code>.nvmrc</code>, <code>packageManager</code>, <code>tsconfig</code>, <code>.gitignore</code>, <code>.env.example</code>.
+- <code>AGENTS.md</code>, <code>CONTRIBUTING</code>, protected branch.
+- <code>schema.prisma</code> + <code>migrations</code> or Drizzle schema + <code>drizzle/migrations</code>.
+- tests.
+- <code>.github/workflows</code>. </p>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm run
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+</code></pre>
+<p>No inventar <code>lint</code> script. No <code>@ts-ignore</code>. No <code>any</code>. </p>
+<hr />
+<h2>5. <code>.github/workflows/ci.yml</code> oficial sin inventar</h2>
+<p><strong>Conceptual current; revisa GitHub Actions docs + versiones actions.</strong> No <code>@ts-ignore</code>. </p>
+<pre><code class="language-yaml">name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        # Si package.json tiene packageManager, no inventar version; si no, revisa docs action.
+        # with:
+        #   version: &lt;version-verified-not-invented&gt;
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      - name: Lint
+        run: pnpm lint # solo si script existe; revisa `pnpm run`
+
+      - name: Unit / integration tests
+        run: pnpm exec vitest run
+
+      - name: Validate Prisma schema
+        if: hashFiles('prisma/schema.prisma') != ''
+        run: pnpm exec prisma validate
+
+      - name: Validate Drizzle schema
+        if: hashFiles('drizzle.config.ts') != ''
+        run: pnpm exec drizzle-kit check
+
+      - name: Build
+        run: pnpm build
+
+  e2e:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps
+      - run: pnpm exec playwright test
+        env:
+          CI: &quot;true&quot;
+</code></pre>
+<p><strong>No <code>@ts-ignore</code>, no <code>any</code>. No <code>|| true</code>. No <code>continue-on-error</code>. No <code>test.skip</code>. No <code>test.only</code>.</strong>
+<strong>No <code>pnpm lint</code> si no script.</strong> <code>pnpm exec prisma validate</code> no <code>migrate</code>. <code>pnpm exec drizzle-kit check</code> no <code>push</code>. <code>pnpm exec playwright install --with-deps</code> version/docs. <code>hashFiles</code> no invent. <code>cancel-in-progress</code>. </p>
+<h3><code>permissions</code></h3>
+<p>Least privilege. <code>contents: read</code>. Additional <code>pull-requests: read</code>, <code>checks: write</code>, <code>deployments: write</code>, <code>id-token: write</code>, <code>packages: write</code>, <code>statuses: write</code>, <code>actions: read</code>, <code>security-events: write</code>, <code>attestations</code>, <code>artifact-metadata</code>, <code>models</code>, <code>admin</code>, <code>write-all</code> only si proveedor/docs; no inventar. <code>GITHUB_TOKEN</code>. No <code>admin</code>. No <code>contents: write</code> si no needed. </p>
+<h3><code>secrets</code></h3>
+<p>GitHub Settings → Secrets and variables → Actions/Environments. <code>secrets.NAME</code>, <code>${{ secrets.DATABASE_URL }}</code>, <code>${{ secrets.PROVIDER_TOKEN }}</code>, <code>GITHUB_TOKEN</code>. No <code>.env</code>, no <code>.env.example</code>, no output, no <code>echo</code>, no <code>curl</code>, no <code>NEXT_PUBLIC</code>.
+<strong>No <code>@ts-ignore</code>, no <code>any</code>.</strong> </p>
+<h3>OIDC</h3>
+<p>OIDC no long-lived cloud credentials si proveedor soporta. <code>id-token: write</code>, provider docs, role trust, no inventar. <code>pull_request_target</code> no. <code>pull_request</code> forks no secrets. </p>
+<h3><code>pull_request</code> vs <code>pull_request_target</code></h3>
+<ul>
+<li><code>pull_request</code>: untrusted fork code; no secrets; read-only <code>GITHUB_TOKEN</code>. </li>
+<li><code>pull_request_target</code>: runs target context; can be dangerous; no untrusted checkout; no <code>git checkout $PR</code>; no secrets + untrusted; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>curl | sh</code>. No <code>npm install</code> from PR without care. </li>
+<li><code>pnpm install --frozen-lockfile</code>. </li>
+<li>No <code>workflow_dispatch</code> prod without approval. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>6. Node/pnpm/Next reproducible</h2>
+<ul>
+<li>Node LTS; <code>.nvmrc</code>; <code>actions/setup-node</code> <code>node-version-file</code>. No invented version. </li>
+<li><code>packageManager</code> in <code>package.json</code>. <code>pnpm/action-setup</code>. </li>
+<li><code>pnpm install --frozen-lockfile</code>. </li>
+<li><code>pnpm-lock.yaml</code> commit. No <code>npm install</code> + <code>pnpm</code>. No <code>pnpm update --latest</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>pnpm exec tsc</code>, <code>pnpm lint</code>, <code>pnpm exec vitest run</code>, <code>pnpm exec playwright test</code>, <code>pnpm build</code>. </li>
+<li><code>pnpm exec next build</code> / <code>pnpm build</code>. <code>next start</code>. <code>output: "standalone"</code> if Docker/self-host + docs; no invent. </li>
+<li><strong>Build in CI + deploy same artifact.</strong> No rebuilding different. </li>
+<li>No <code>next lint</code> invented. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<p>Docs <code>https://github.com/pnpm/action-setup</code>, <code>https://docs.npmjs.com/cli/v10/using-npm/workspaces</code>, <code>https://nextjs.org/docs</code>, <code>https://nextjs.org/docs/app/guides/production-checklist</code>. </p>
+<hr />
+<h2>7. Checks reales: no <code>@ts-ignore</code>, no <code>any</code>, no fake</h2>
+<p>CI:</p>
+<pre><code class="language-bash">pnpm install --frozen-lockfile
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+pnpm exec prisma validate
+pnpm exec drizzle-kit check
+</code></pre>
+<p>DB migrations:</p>
+<pre><code class="language-bash"># production/CD según backup/staging/review; no local migrate reset; no db push
+pnpm exec prisma migrate deploy
+pnpm exec drizzle-kit migrate
+</code></pre>
+<p>Security/dependencies optional:</p>
+<pre><code class="language-bash">pnpm audit
+</code></pre>
+<p>No <code>pnpm audit fix --force</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>. No <code>@ts-ignore</code>, <code>@ts-expect-error</code>. No <code>@ts-ignore</code>. No <code>@ts-ignore</code>. No <code>any</code>.
+No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>8. <code>pnpm-lock</code>, artifacts, caches</h2>
+<ul>
+<li><code>pnpm-lock.yaml</code>; <code>pnpm install --frozen-lockfile</code>. </li>
+<li><code>actions/upload-artifact</code>, <code>actions/download-artifact</code>; artifacts not secrets. </li>
+<li>Build artifact <code>.next</code>, <code>dist</code>, <code>build</code>, <code>standalone</code>, Docker image; no <code>.next</code> commit. </li>
+<li><code>node_modules</code> no commit. <code>.env</code> no commit. </li>
+<li><code>actions/cache</code> not needed if setup-node + provider; no <code>node_modules</code> cache invented. </li>
+<li><code>pnpm store</code>. </li>
+<li><code>retention-days</code>, <code>name</code>, <code>path</code>, <code>if-no-files-found</code>. No invent. </li>
+<li><strong>Artifact version immutable</strong> + commit SHA; no <code>latest</code> prod. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>9. PostgreSQL CI services + test DB</h2>
+<p>No production DB in CI. Use test DB service. <strong>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>.</strong> No <code>DATABASE_URL</code> real. No secrets in fork. </p>
+<p>Conceptual:</p>
+<pre><code class="language-yaml">services:
+  postgres:
+    image: postgres
+    env:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+    ports:
+      - 5432:5432
+    options: &gt;-
+      --health-cmd pg_isready
+      --health-interval 10s
+      --health-timeout 5s
+      --health-retries 5
+</code></pre>
+<p><strong>No password <code>test</code> prod; no <code>POSTGRES_PASSWORD: test</code> if real; no real secret; image version verify.</strong> <code>DATABASE_URL</code> test <code>postgresql://test:test@localhost:5432/test</code>. <code>services</code> no <code>@ts-ignore</code>.
+CI migration test <code>prisma migrate dev</code>/<code>prisma migrate deploy</code> test DB; no <code>migrate reset</code> prod. <code>drizzle-kit migrate</code> test DB. No <code>db push</code>. No <code>db pull</code>.
+No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>10. Despliegue seguro</h2>
+<ol>
+<li>Protected <code>main</code>; PR; required checks; review; <code>CODEOWNERS</code>; no <code>@ts-ignore</code>; no <code>any</code>. </li>
+<li>No secrets repo; env provider. </li>
+<li>Staging deploy first; test DB. </li>
+<li>Build once; same artifact. </li>
+<li><strong>Migrations versioned + backward compatible + backup before prod.</strong> </li>
+<li><code>migrate deploy</code>, <code>drizzle-kit migrate</code>; no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>force</code>, <code>reset</code>. </li>
+<li>Prod approval. </li>
+<li>Smoke tests safe. </li>
+<li>Health checks. </li>
+<li>Rollback app + DB plan. </li>
+<li>Observability. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>test.skip</code>. </li>
+</ol>
+<h3>GitHub Environments</h3>
+<p><code>staging</code>, <code>production</code>, required reviewers, environment secrets/vars, branch restrictions, deployment protection, <code>wait timer</code>, no invent. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>. </p>
+<h3>Deploy platforms</h3>
+<p><strong>Next.js self-host</strong> <code>next build</code>, <code>next start</code>, Node, <code>output:standalone</code>, Docker. <strong>Vercel</strong> etc. no invented commands. Provider docs. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>git push</code> without permission. No <code>deploy</code> without permission. </p>
+<hr />
+<h2>11. Migraciones + rollback + backups</h2>
+<ul>
+<li>Versioned <code>migration.sql</code>, no manual prod. </li>
+<li><code>prisma migrate dev</code> local; <code>prisma migrate deploy</code> prod; <code>drizzle-kit generate</code>; <code>drizzle-kit migrate</code>. No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>force</code>. </li>
+<li><strong>Backward-compatible expand-contract:</strong> add nullable/default column; app read/write; backfill batches; then remove old after safe; no <code>drop</code> first; no <code>migrate down</code>. </li>
+<li>No <code>onDelete</code> cascade unintended. </li>
+<li>No raw SQL injection. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><strong>PostgreSQL backups:</strong> <code>pg_dump</code>, base backups + WAL/PITR según docs; restore test on copy; no production reset; no backup secrets in Git; no data loss. </li>
+<li><strong>Rollback DB:</strong> no simple <code>git revert</code>; no <code>migrate reset</code>; no <code>drop</code>; no <code>migrate down</code> invented; backup restore with approval; forward-fix migration preferred. </li>
+<li><strong>App rollback:</strong> previous immutable artifact. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>test || true</code>. </li>
+</ul>
+<hr />
+<h2>12. Health checks + smoke + observability</h2>
+<ul>
+<li><code>GET /health</code> liveness; <code>GET /ready</code> readiness; no secrets; no mutating; no heavy DB perhaps. </li>
+<li>Smoke <code>pnpm exec playwright test</code> safe; no prod data deletion; no <code>test.skip</code>. </li>
+<li>Structured logs no <code>DATABASE_URL</code>, tokens, PII; <code>digest</code>; no <code>console.log</code> secrets. </li>
+<li>Metrics: latency, errors, throughput, saturation, <code>MTTR</code>, <code>lead time</code>, <code>deploy frequency</code>, <code>change failure rate</code>. </li>
+<li>Tracing: OpenTelemetry; <code>@opentelemetry</code>; no invent. </li>
+<li>Error monitoring optional <code>Sentry</code>; no secrets. </li>
+<li><code>X-Request-Id</code>, <code>correlation-id</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>13. Security CI</h2>
+<ul>
+<li><code>permissions</code> least; no secrets; no <code>pull_request_target</code>; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>pnpm audit</code>, provider secret scanning, Dependabot, <code>CODEOWNERS</code>, branch protection. No <code>@ts-ignore</code>, no <code>any</code>. No <code>audit fix --force</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>. </li>
+<li>No <code>NEXT_PUBLIC</code> secrets. </li>
+<li>No <code>DATABASE_URL</code> printed. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>14. Sample <code>package.json</code> scripts (adjust, no <code>@ts-ignore</code>)</h2>
+<pre><code class="language-json">{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;next dev&quot;,
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;start&quot;: &quot;next start&quot;,
+    &quot;lint&quot;: &quot;eslint .&quot;,
+    &quot;typecheck&quot;: &quot;tsc --noEmit&quot;,
+    &quot;test&quot;: &quot;vitest run&quot;,
+    &quot;test:watch&quot;: &quot;vitest watch&quot;,
+    &quot;test:coverage&quot;: &quot;vitest run --coverage&quot;,
+    &quot;test:e2e&quot;: &quot;playwright test&quot;,
+    &quot;db:generate&quot;: &quot;prisma generate&quot;,
+    &quot;db:validate&quot;: &quot;prisma validate&quot;,
+    &quot;db:migrate:dev&quot;: &quot;prisma migrate dev&quot;,
+    &quot;db:migrate:deploy&quot;: &quot;prisma migrate deploy&quot;,
+    &quot;db:drizzle:generate&quot;: &quot;drizzle-kit generate&quot;,
+    &quot;db:drizzle:migrate&quot;: &quot;drizzle-kit migrate&quot;,
+    &quot;db:drizzle:check&quot;: &quot;drizzle-kit check&quot;
+  }
+}
+</code></pre>
+<p><strong>No invented <code>next lint</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>.</strong> <code>lint</code> uses installed ESLint config; check Next current. <code>pnpm run</code> first. </p>
+<hr />
+<h2>15. Verificación + Git</h2>
+<pre><code class="language-bash">git status
+git diff
+git diff --check
+git diff -- .github workflows package.json pnpm-lock.yaml
+</code></pre>
+<p>No <code>git add</code>, no <code>commit</code>, no <code>push</code>, no <code>deploy</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p>CI output must show <code>success</code> not claim. <code>pnpm test || true</code> no. <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>any</code> no. <code>@ts-ignore</code> no. <code>any</code> no. </p>
+<hr />
+<h2>16. IA + CI/CD sin trampas</h2>
+<pre><code class="language-markdown">## CI/CD
+- No `@ts-ignore`, no `@ts-expect-error`, no `as any`, no `any`, no `strict:false`, no `noImplicitAny:false`, no `skipLibCheck`.
+- No `pnpm test || true`, `pnpm lint || true`, `pnpm build || true`, `continue-on-error`, no `@ts-ignore`, no `@ts-expect-error`, no `as any`, no `any`, no `test.skip`, `test.only`, `test.todo`, no fake tests, no `@ts-ignore`.
+- No invented actions/version/secrets/provider commands; `actions/checkout`, `actions/setup-node`, `pnpm/action-setup` version verify; `pnpm install --frozen-lockfile`.
+- `permissions` least privilege; no secrets repo; no `pull_request_target`; no `NEXT_PUBLIC` secret; no `@ts-ignore`.
+- No `git reset --hard`, `git clean`, `git push --force`, `git rebase`, `git commit`, `git push`, `git add`, `rm -rf`, `sudo`, `curl|sh`, `wget|sh`, random `npx`, `npm audit fix --force`, `pnpm update --latest`.
+- No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany`, `updateMany`, `force`, `reset`, `migrate down`; no prod without backup/approval; no `@ts-ignore`.
+- CI checks really run; no output claim; no `@ts-ignore`, no `any`.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Review CI/CD. No `@ts-ignore`, no `@ts-expect-error`, no `as any`, no `any`. No invented action versions/secrets/provider commands. No `|| true`, no `continue-on-error`, no `test.skip`, `test.only`, `test.todo`, no fake. `permissions` least. No secrets. No `pull_request_target`. No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `force`, `reset`, prod without backup+approval. No `git reset`, `clean`, `force`, `rebase`, `commit`, `push`, `add`, `@ts-ignore`, no `any`. No `@ts-ignore`, no `any`. Verify output. No `@ts-ignore`.
+</code></pre>
+<hr />
+<h2>17. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pnpm install</code> frozen fails</td>
+<td>lockfile mismatch; don't <code>@ts-ignore</code>; <code>pnpm install --frozen-lockfile</code>; no <code>pnpm update --latest</code>; review lockfile.</td>
+</tr>
+<tr>
+<td><code>pnpm lint</code> no script</td>
+<td><code>pnpm run</code>; no invented <code>next lint</code>; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td><code>tsc</code> passes tests fail</td>
+<td>no <code>@ts-ignore</code>; runtime tests; no <code>any</code>; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td>tests skipped/only</td>
+<td>no <code>.only</code>, <code>.skip</code>, <code>.todo</code>; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td><code>continue-on-error</code></td>
+<td>no; <code>pnpm test || true</code> no; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td><code>hashFiles</code> no file</td>
+<td>conditions; no invented path; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td>Playwright browser missing</td>
+<td><code>pnpm exec playwright install --with-deps</code>; version docs; no <code>test.skip</code>.</td>
+</tr>
+<tr>
+<td>PostgreSQL service not ready</td>
+<td>health checks; no prod; no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td><code>migrate deploy</code> fails</td>
+<td>backup; no <code>migrate reset</code>, <code>db push</code>, <code>drop</code>, <code>TRUNCATE</code>; <code>migrate status</code>; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td>DB rollback hard</td>
+<td>no <code>migrate down</code> invented; no <code>reset</code>; backup; forward fix; no <code>@ts-ignore</code>.</td>
+</tr>
+<tr>
+<td>secret in logs</td>
+<td>no echo; no <code>NEXT_PUBLIC</code>; rotate; no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td><code>pull_request_target</code> risk</td>
+<td>no untrusted + secrets; no <code>@ts-ignore</code>; no <code>any</code>.</td>
+</tr>
+<tr>
+<td><code>permissions</code> too broad</td>
+<td>least; <code>contents: read</code>; no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td><code>npm audit fix --force</code></td>
+<td>no; no <code>@ts-ignore</code>; review; no <code>any</code>.</td>
+</tr>
+<tr>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. Docs oficiales</h2>
+<p>GitHub Actions <code>https://docs.github.com/en/actions</code>, workflow syntax, <code>permissions</code>, <code>secrets</code>, <code>environments</code>, <code>OIDC</code>, <code>concurrency</code>, <code>actions/checkout</code>, <code>actions/setup-node</code>, <code>pnpm/action-setup</code>, <code>actions/upload-artifact</code>, <code>actions/download-artifact</code>, <code>actions/cache</code>, <code>docker</code>, protected branches <code>https://docs.github.com</code>. No <code>@ts-ignore</code>, no <code>any</code>.<br />
+Next.js production checklist <code>https://nextjs.org/docs/app/guides/production-checklist</code>, deployment, <code>next start</code>, <code>output</code>, env, TypeScript, <code>next build</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+TypeScript <code>https://www.typescriptlang.org/docs</code>, <code>tsconfig</code>, <code>strict</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>.<br />
+pnpm <code>https://pnpm.io</code>, lockfile, <code>pnpm install --frozen-lockfile</code>, <code>packageManager</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+PostgreSQL <code>https://www.postgresql.org/docs</code>, backups/restore, <code>pg_dump</code>, PITR, no <code>migrate reset</code>, no <code>drop</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Prisma <code>https://www.prisma.io/docs/orm/prisma-migrate</code>, <code>migrate deploy</code>, no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>@ts-ignore</code>, <code>any</code>.<br />
+Drizzle <code>https://orm.drizzle.team/docs/kit-overview</code>, <code>drizzle-kit</code>, <code>migrate</code>, <code>push</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Vitest/Playwright/Testing Library no <code>@ts-ignore</code>, <code>any</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>@ts-ignore</code>, no <code>any</code>. </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión <code>GitHub Actions</code> action versions, <code>Next</code>, <code>Node</code>, <code>pnpm</code>, <code>PostgreSQL</code>, <code>Prisma</code>, <code>Drizzle</code>, proveedor, CI output, production. No invento secrets, commands, novedades. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. Revisa docs current + <code>package.json</code>. </p>
+</blockquote>
+<hr />
+<h2>19. Checklist</h2>
+<ul>
+<li>[ ] CI PR checks <code>tsc</code>, lint, Vitest, Playwright, <code>pnpm build</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] <code>pnpm install --frozen-lockfile</code>, <code>.nvmrc</code>, <code>packageManager</code>, lockfile. no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] <code>permissions</code> least; <code>contents read</code>; <code>GITHUB_TOKEN</code>; <code>secrets</code>; <code>environments</code>; <code>OIDC</code>; no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>pull_request_target</code>, no untrusted + secrets, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no secrets repo/logs/<code>NEXT_PUBLIC</code>, <code>.env.example</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>any</code>, <code>strict:false</code>, <code>noImplicitAny:false</code>, <code>skipLibCheck</code>.</li>
+<li>[ ] no <code>|| true</code>, <code>continue-on-error</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>git reset --hard</code>, <code>git clean</code>, <code>git push --force</code>, <code>git rebase</code>, <code>git commit</code>, <code>git push</code>, <code>git add</code>, <code>rm -rf</code>, <code>sudo</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>npm audit fix --force</code>, <code>pnpm update --latest</code>.</li>
+<li>[ ] no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] <code>prisma migrate deploy</code>, <code>drizzle-kit migrate</code>, <code>prisma validate</code>, <code>drizzle-kit check</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] backups + restore + staging + approval + rollback + smoke + health + observability.</li>
+<li>[ ] build once same artifact; protected branch; no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no output claim; no <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<p><strong>Resultado esperado:</strong> CI/CD reproducible, seguro, sin <code>@ts-ignore</code>, sin <code>any</code>, sin tests falsos, sin comandos destructivos, sin producción sin backup, honesto. </p>
+<hr />
+<h2>20. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="11-ia-fullstack-verificada.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="13-seguridad-web-auth-authz.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

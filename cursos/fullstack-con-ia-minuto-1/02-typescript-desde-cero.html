@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 2 de 17: Tutorial 02 — TypeScript desde cero con estándares oficiales. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 02 — TypeScript desde cero con estándares oficiales · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 02-typescript-desde-cero</p><h1>Tutorial 02 — TypeScript desde cero con estándares oficiales</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> haber hecho <code>tutoriales/fullstack-con-ia-minuto-1/01-entorno-cero-minuto-1.md</code>, o tener Node.js LTS + <code>pnpm</code> + Git + editor funcionando.<br />
+<strong>Nivel:</strong> principiante → junior.<br />
+<strong>Objetivo:</strong> entender TypeScript sin miedo, con <code>strict</code>, sin <code>any</code>, sin inventar convenciones, usando documentación oficial y IA verificada.<br />
+<strong>Fuente de verdad:</strong> TypeScript Handbook + <code>tsconfig</code> oficial. Si una opción cambia, manda la documentación oficial actual.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar este tutorial podrás:</p>
+<ol>
+<li>Explicar qué es TypeScript y qué no hace en runtime.</li>
+<li>Leer y escribir tipos básicos, objetos, arrays, uniones y literales.</li>
+<li>Distinguir <code>interface</code>, <code>type</code>, <code>unknown</code>, <code>any</code>, <code>never</code>, <code>null</code>, <code>undefined</code>, <code>void</code>.</li>
+<li>Usar inferencia sin abandonar tipado explícito donde importa.</li>
+<li>Entender <code>strict</code> y opciones útiles de <code>tsconfig</code>.</li>
+<li>Estrechar tipos con narrowing y type guards.</li>
+<li>Tipar funciones, parámetros, retorno, opcionales y async.</li>
+<li>Usar utility types oficiales (<code>Partial</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>, <code>Required</code>, <code>NonNullable</code>, <code>ReturnType</code>, etc.).</li>
+<li>Aplicar tipos compartidos en el proyecto Next.js + React del Tutorial 01.</li>
+<li>Usar IA para explicar/refactorizar tipos <strong>sin permitir <code>any</code> ni saltarse <code>tsc</code></strong>.</li>
+</ol>
+<p>No necesitas saber programar antes. Sí necesitas leer poco a poco y ejecutar comandos reales.</p>
+<hr />
+<h2>2. Qué es TypeScript y qué no es</h2>
+<p><strong>TypeScript es JavaScript con tipos + herramientas.</strong></p>
+<ul>
+<li>El navegador y Node.js no entienden TypeScript directamente por sí solos.</li>
+<li><code>tsc</code> <strong>comprueba tipos</strong> y puede <strong>emitir JavaScript</strong>.</li>
+<li>En proyectos Next.js/React, el bundler/framework suele encargarse de compilar TS/TSX; <code>pnpm exec tsc --noEmit</code> sirve para solo verificar.</li>
+<li><strong>Los tipos se borran al emitir JS.</strong> No hay comprobación de tipos en runtime por el simple hecho de escribir TypeScript.</li>
+<li>Datos externos —formularios, <code>fetch</code>, <code>JSON.parse</code>, env, DB, API, input de usuario, storage— <strong>no son confiables</strong> porque tienen tipo TS. Deben validarse en runtime (en el Tutorial 08 usaremos Zod; aquí no inventamos validación).</li>
+<li>TypeScript no hace que el código sea correcto automáticamente; ayuda a prevenir clases de errores y documenta contratos.</li>
+</ul>
+<p>Documentación oficial:</p>
+<ul>
+<li>TypeScript docs: https://www.typescriptlang.org/docs/</li>
+<li>TypeScript in 5 minutes: https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html</li>
+<li>TypeScript Handbook: https://www.typescriptlang.org/docs/handbook/intro.html</li>
+<li>Type checking JavaScript / JS Doc? Consulta docs oficial si vienes de JS; no es necesario cambiar tu proyecto a TS a ciegas: https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html</li>
+</ul>
+<hr />
+<h2>3. Reglas no negociables</h2>
+<ul>
+<li><strong>No uses <code>any</code>.</strong> Si no sabes el tipo, usa <code>unknown</code> y estrecha.</li>
+<li><strong>No uses <code>@ts-ignore</code> por pereza.</strong> Si de veras hace falta, documenta por qué; preferir <code>@ts-expect-error</code> con explicación y no ocultar errores reales. Esto no es estándar para todo; es disciplina.</li>
+<li><strong>No desactives <code>strict</code>.</strong></li>
+<li><strong>No inventes APIs ni nombres propios si TypeScript ya define uno.</strong></li>
+<li><strong>No cambies convenciones del proyecto Next.js</strong> solo porque una IA lo sugiere.</li>
+<li><strong>No digas que typecheck pasó si no ejecutaste <code>pnpm exec tsc --noEmit</code>.</strong></li>
+<li><strong>No uses no-null assertion <code>!</code> por costumbre.</strong> Si usas <code>value!</code>, justifica invariante; mejor narrowing.</li>
+<li><strong>No conviertas a <code>any</code> con <code>as any</code>.</strong> Usa <code>unknown</code>, <code>as</code> seguro tras validar, o tipos correctos.</li>
+<li>TypeScript <strong>no reemplaza tests ni validación runtime.</strong></li>
+</ul>
+<hr />
+<h2>4. Monta un scratch desde cero (sin tocar tu proyecto Next.js)</h2>
+<p>Para aprender TypeScript puro, crea una carpeta separada. Esto evita romper el proyecto del Tutorial 01.</p>
+<pre><code class="language-bash">mkdir -p ~/aprendizaje-fullstack/ts-cero
+cd ~/aprendizaje-fullstack/ts-cero
+pnpm init
+pnpm add -D typescript
+pnpm exec tsc --init
+</code></pre>
+<p>Si no quieres usar <code>pnpm</code>, TypeScript oficial permite instalar localmente con tu gestor; pero esta serie usa <code>pnpm</code>. Consulta:</p>
+<ul>
+<li>TypeScript installing: https://www.typescriptlang.org/download</li>
+<li><code>tsc --init</code>: https://www.typescriptlang.org/docs/handbook/compiler-options.html</li>
+</ul>
+<h3>Qué crea <code>tsc --init</code></h3>
+<p>Crea <code>tsconfig.json</code> con opciones oficiales y comentarios. <strong>No lo reemplaces a ciegas.</strong> Abre y lee.</p>
+<p>Puntos clave oficiales:</p>
+<ul>
+<li><code>strict</code>: activa una familia de comprobaciones; moderno <code>tsc --init</code> suele dejarlo activo.</li>
+<li><code>noImplicitAny</code>: no inferir <code>any</code> implícito.</li>
+<li><code>strictNullChecks</code>: <code>null</code>/<code>undefined</code> no se asignan a todo por defecto.</li>
+<li><code>noEmit</code>: solo typecheck si se activa; puedes pasar <code>--noEmit</code> en CLI.</li>
+<li><code>target</code>, <code>module</code>, <code>moduleResolution</code>, <code>lib</code>, <code>jsx</code>, <code>outDir</code>, <code>rootDir</code>, <code>include</code>, <code>exclude</code>: dependen del proyecto; no los cambies sin entender.</li>
+</ul>
+<p>Docs <code>tsconfig</code>: https://www.typescriptlang.org/tsconfig/</p>
+<h3>Ver configuración efectiva</h3>
+<pre><code class="language-bash">pnpm exec tsc --showConfig
+</code></pre>
+<hr />
+<h2>5. Primer programa TypeScript</h2>
+<pre><code class="language-ts">const appName: string = &quot;Conviértete fullstack con IA&quot;;
+const year: number = 2026;
+const isLearning: boolean = true;
+
+console.log(appName, year, isLearning);
+</code></pre>
+<h3>Terminal</h3>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+</code></pre>
+<p>Si no hay errores, verifica salida JS con emisión:</p>
+<pre><code class="language-bash">pnpm exec tsc
+</code></pre>
+<hr />
+<h2>6. JavaScript primero, tipos después</h2>
+<p>TypeScript no obliga a tipar todo si <code>noImplicitAny</code> permite inferencia; pero no uses <code>any</code> explícito.</p>
+<h3>Inferencia</h3>
+<pre><code class="language-ts">const city = &quot;Madrid&quot;; // string
+const count = 1; // number
+const active = true; // boolean
+const nothing = null; // null, salvo configuración de strictNullChecks y contexto
+const missing = undefined; // undefined
+
+const scores = [1, 2, 3]; // number[]
+const names = [&quot;Ana&quot;, &quot;Luis&quot;]; // string[]
+</code></pre>
+<h3>Tipado explícito donde ayuda</h3>
+<pre><code class="language-ts">const city2: string = &quot;Madrid&quot;;
+const count2: number = 1;
+const active2: boolean = true;
+const scores2: number[] = [1, 2, 3];
+const names2: string[] = [&quot;Ana&quot;, &quot;Luis&quot;];
+</code></pre>
+<h3><code>let</code> vs <code>const</code></h3>
+<p>Igual que JavaScript. <code>const</code> evita reasignar la variable; no hace el objeto inmutable por sí sola. Usa <code>readonly</code>/<code>Readonly</code> cuando quieras expresar inmutabilidad de tipo.</p>
+<pre><code class="language-ts">const user = { name: &quot;Ana&quot; };
+user.name = &quot;Luis&quot;; // permitido por TS si la propiedad no es readonly
+
+const frozen = { name: &quot;Ana&quot; } as const;
+// frozen.name = &quot;Luis&quot;; // error TS
+</code></pre>
+<hr />
+<h2>7. Tipos básicos oficiales</h2>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Qué significa</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>string</code></td>
+<td>texto</td>
+<td><code>"hola"</code></td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>enteros, decimales, NaN/Infinity como JS</td>
+<td><code>42</code>, <code>3.14</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>verdadero/falso</td>
+<td><code>true</code>, <code>false</code></td>
+</tr>
+<tr>
+<td><code>null</code></td>
+<td>ausencia explícita</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td><code>undefined</code></td>
+<td>sin valor asignado / falta propiedad</td>
+<td><code>undefined</code></td>
+</tr>
+<tr>
+<td><code>void</code></td>
+<td>retorno sin valor útil, común en funciones</td>
+<td><code>function f(): void {}</code></td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>nunca produce valor; p.ej. lanza siempre o bucle infinito</td>
+<td><code>function fail(): never { throw new Error(); }</code></td>
+</tr>
+<tr>
+<td><code>unknown</code></td>
+<td>“no sé qué es”; debe estrecharse antes de usar</td>
+<td><code>const x: unknown = ...</code></td>
+</tr>
+<tr>
+<td><code>any</code></td>
+<td>desactiva comprobación; <strong>no usar por pereza</strong></td>
+<td>evitar</td>
+</tr>
+<tr>
+<td><code>bigint</code></td>
+<td>enteros grandes si target/runtime lo permite</td>
+<td><code>1n</code></td>
+</tr>
+<tr>
+<td><code>symbol</code></td>
+<td>símbolos JS</td>
+<td><code>Symbol("id")</code></td>
+</tr>
+<tr>
+<td><code>object</code></td>
+<td>no null y no primitivo; preferir tipos específicos</td>
+<td>evitar si se puede tipar mejor</td>
+</tr>
+</tbody>
+</table>
+<p>Docs: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html</p>
+<h3><code>null</code>, <code>undefined</code>, <code>unknown</code>, <code>any</code>, <code>never</code>, <code>void</code></h3>
+<ul>
+<li><strong><code>null</code></strong>: valor JS que representa “nada”; con <code>strictNullChecks</code>, no asignable a <code>string</code> sin unión.</li>
+<li><strong><code>undefined</code></strong>: variable sin inicializar, parámetro no pasado, propiedad ausente, retorno sin valor.</li>
+<li><strong><code>unknown</code></strong>: tipo seguro para datos desconocidos; necesita narrowing.</li>
+<li><strong><code>any</code></strong>: abandona typecheck; no recomendado; no es lo mismo que <code>unknown</code>.</li>
+<li><strong><code>never</code></strong>: no hay valor posible; útil para exhaustividad.</li>
+<li><strong><code>void</code></strong>: para callbacks/funciones que no devuelven valor útil.</li>
+</ul>
+<pre><code class="language-ts">let maybeName: string | null = null;
+let maybeAge: number | undefined = undefined;
+let notKnown: unknown = JSON.parse('{&quot;x&quot;:1}');
+// notKnown.trim(); // error: no sabes que es string
+if (typeof notKnown === &quot;string&quot;) {
+  notKnown.trim(); // ahora TS sabe que es string
+}
+</code></pre>
+<hr />
+<h2>8. Literales, uniones e intersecciones</h2>
+<h3>Unión <code>|</code></h3>
+<pre><code class="language-ts">type Theme = &quot;light&quot; | &quot;dark&quot; | &quot;system&quot;;
+type Id = string | number;
+
+const theme: Theme = &quot;dark&quot;;
+// const badTheme: Theme = &quot;blue&quot;; // error
+</code></pre>
+<h3>Intersección <code>&amp;</code></h3>
+<pre><code class="language-ts">type Timestamps = { createdAt: string; updatedAt: string };
+type Entity = { id: string };
+type RecordWithTimestamps = Entity &amp; Timestamps;
+</code></pre>
+<p>Prefiere uniones claras para estados; no modelar imposibles.</p>
+<h3>Literal types y <code>as const</code></h3>
+<pre><code class="language-ts">const mode = &quot;read&quot; as const; // tipo literal &quot;read&quot;, no string
+const roles = [&quot;admin&quot;, &quot;member&quot;, &quot;guest&quot;] as const; // readonly [&quot;admin&quot;,&quot;member&quot;,&quot;guest&quot;]
+type Role = (typeof roles)[number]; // &quot;admin&quot; | &quot;member&quot; | &quot;guest&quot;
+</code></pre>
+<p><code>as const</code> es aserción de tipo, no validación runtime. Datos externos siguen sin validarse.</p>
+<p>Docs: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html</p>
+<hr />
+<h2>9. Arrays, tuples y readonly</h2>
+<pre><code class="language-ts">const numbers: number[] = [1, 2, 3];
+const names: Array&lt;string&gt; = [&quot;Ana&quot;, &quot;Luis&quot;];
+const readonlyNumbers: readonly number[] = [1, 2, 3];
+const pair: [string, number] = [&quot;Ana&quot;, 42];
+const namedTuple: [name: string, age: number] = [&quot;Ana&quot;, 42];
+const readonlyPair: readonly [string, number] = [&quot;Ana&quot;, 42];
+</code></pre>
+<ul>
+<li><code>array[number]</code> y <code>.find</code>, <code>.map</code>, <code>.filter</code>, <code>.reduce</code> se tipan según <code>lib</code>/target.</li>
+<li>Con <code>noUncheckedIndexedAccess</code>, acceder por índice añade <code>| undefined</code>. Comprueba antes de usar.</li>
+<li><code>readonly</code> evita mutación de tipo, no clona ni congela en runtime por sí solo. Para runtime usa <code>Object.freeze</code> si hace falta.</li>
+</ul>
+<hr />
+<h2>10. Objetos: <code>interface</code>, <code>type</code>, <code>readonly</code>, opcional</h2>
+<h3><code>interface</code></h3>
+<pre><code class="language-ts">interface User {
+  id: string;
+  name: string;
+  email?: string; // opcional
+  readonly createdAt: string; // no reasignar propiedad
+}
+</code></pre>
+<h3><code>type</code></h3>
+<pre><code class="language-ts">type User2 = {
+  id: string;
+  name: string;
+  email?: string;
+  readonly createdAt: string;
+};
+</code></pre>
+<h3>Diferencia práctica oficial</h3>
+<ul>
+<li><code>interface</code> se usa a menudo para formas de objeto; puede extenderse con <code>extends</code>; en algunos casos permite declaration merging.</li>
+<li><code>type</code> puede nombrar uniones, intersecciones, primitivos, tuples y formas; no usa <code>extends</code> como interface sino <code>&amp;</code>.</li>
+<li>Ambos son typechecking; no emiten runtime.</li>
+<li><strong>No conviertas todo a <code>interface</code> ni todo a <code>type</code> por moda.</strong> Sigue convenciones del proyecto y docs oficial.</li>
+</ul>
+<p>Docs: https://www.typescriptlang.org/docs/handbook/2/objects.html</p>
+<h3><code>exactOptionalPropertyTypes</code></h3>
+<p>Con <code>exactOptionalPropertyTypes</code>, propiedad opcional <code>email?: string</code> no acepta <code>email: undefined</code> si no lo declaras. Si necesitas aceptar explícitamente <code>undefined</code>, usa <code>email?: string | undefined</code>. Consulta <code>tsconfig</code> oficial.</p>
+<h3><code>satisfies</code></h3>
+<pre><code class="language-ts">type Theme2 = &quot;light&quot; | &quot;dark&quot; | &quot;system&quot;;
+
+const config = {
+  theme: &quot;dark&quot;,
+  maxRetries: 3,
+} satisfies { theme: Theme2; maxRetries: number };
+// `theme` sigue inferido como &quot;dark&quot;; si pones &quot;blue&quot;, error.
+</code></pre>
+<p><code>satisfies</code> valida sin “ensanchar” innecesariamente como <code>: Type</code>. No valida runtime.</p>
+<p>Docs release notes oficiales: https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#satisfies-operator</p>
+<hr />
+<h2>11. Funciones tipadas</h2>
+<pre><code class="language-ts">function add(a: number, b: number): number {
+  return a + b;
+}
+
+const multiply = (a: number, b: number): number =&gt; a * b;
+
+function greet(name: string, punctuation?: string): string {
+  return `Hola ${name}${punctuation ?? &quot;!&quot;}`;
+}
+
+function logMessage(message: string): void {
+  console.log(message);
+}
+
+function fail(message: string): never {
+  throw new Error(message);
+}
+
+function sumAll(...numbers: number[]): number {
+  return numbers.reduce((acc, n) =&gt; acc + n, 0);
+}
+
+function shout(message: string, volume: number = 1): string {
+  return volume &gt; 1 ? message.toUpperCase() : message;
+}
+</code></pre>
+<h3>Puntos clave</h3>
+<ul>
+<li>Parámetros obligatorios, <code>?</code>, default, rest.</li>
+<li>Retorno explícito en funciones públicas/fronteras; inferencia simple en callbacks triviales.</li>
+<li><code>void</code> vs <code>undefined</code> vs <code>never</code>.</li>
+<li><code>this</code> tipado si hace falta en funciones no-arrow.</li>
+<li>Funciones como tipo:</li>
+</ul>
+<pre><code class="language-ts">type Predicate = (value: unknown) =&gt; boolean;
+type BinaryOp = (a: number, b: number) =&gt; number;
+</code></pre>
+<p>Docs: https://www.typescriptlang.org/docs/handbook/2/functions.html</p>
+<hr />
+<h2>12. Narrowing: cómo TypeScript sabe qué tipo tienes</h2>
+<p>Narrowing reduce <code>unknown</code>, uniones, <code>null</code>, <code>undefined</code>. Docs oficiales: https://www.typescriptlang.org/docs/handbook/2/narrowing.html</p>
+<pre><code class="language-ts">function format(value: string | number | null | undefined): string {
+  if (value === null || value === undefined) return &quot;vacío&quot;;
+  if (typeof value === &quot;string&quot;) return value.trim();
+  return value.toFixed(2);
+}
+</code></pre>
+<h3><code>typeof</code></h3>
+<pre><code class="language-ts">if (typeof input === &quot;string&quot;) { /* string */ }
+if (typeof input === &quot;number&quot;) { /* number */ }
+if (typeof input === &quot;boolean&quot;) { /* boolean */ }
+</code></pre>
+<h3><code>in</code></h3>
+<pre><code class="language-ts">type Cat = { meow: () =&gt; void };
+type Dog = { bark: () =&gt; void };
+function speak(pet: Cat | Dog) {
+  if (&quot;meow&quot; in pet) pet.meow();
+  else pet.bark();
+}
+</code></pre>
+<h3><code>instanceof</code></h3>
+<pre><code class="language-ts">if (value instanceof Date) {
+  value.toISOString();
+}
+</code></pre>
+<h3>Igualdad, truthiness, <code>null</code>, <code>undefined</code></h3>
+<pre><code class="language-ts">if (value === null) { /* null */ }
+if (value === undefined) { /* undefined */ }
+if (value != null) { /* no null ni undefined; pero no uses != sin entender */ }
+if (value) { /* no nulo; también descarta &quot;&quot;, 0, false, NaN */ }
+</code></pre>
+<h3>Optional chaining / nullish coalescing</h3>
+<pre><code class="language-ts">const email = user?.email ?? &quot;sin-email@example.com&quot;;
+const length = user?.name?.length ?? 0;
+</code></pre>
+<p><code>?.</code> no oculta error; navega seguro. <code>??</code> solo sustituye <code>null</code>/<code>undefined</code>, no <code>""</code>, <code>0</code>, <code>false</code>.</p>
+<h3>Aserciones <code>as</code>, <code>!</code>, <code>satisfies</code>, <code>unknown</code></h3>
+<ul>
+<li><code>as Type</code> <strong>no valida runtime</strong>; úsalo solo cuando sabes algo que TS no sabe.</li>
+<li><code>!</code> no-null assertion <strong>no valida runtime</strong>; prefiere narrowing.</li>
+<li><code>unknown</code> + type guard es seguro.</li>
+<li><code>satisfies</code> valida forma en typechecking sin perder inferencia.</li>
+<li>No uses <code>as any</code>.</li>
+</ul>
+<pre><code class="language-ts">const raw: unknown = JSON.parse(&quot;{}&quot;);
+// raw.id; // error
+
+if (typeof raw === &quot;object&quot; &amp;&amp; raw !== null &amp;&amp; &quot;id&quot; in raw &amp;&amp; typeof raw.id === &quot;string&quot;) {
+  raw.id; // string tras narrowing; aún no has validado que sea UUID, etc.
+}
+</code></pre>
+<hr />
+<h2>13. Type guards y discriminated unions</h2>
+<h3>Type predicate</h3>
+<pre><code class="language-ts">type UserRole = &quot;admin&quot; | &quot;member&quot; | &quot;guest&quot;;
+const roles: readonly UserRole[] = [&quot;admin&quot;, &quot;member&quot;, &quot;guest&quot;];
+
+function isUserRole(value: unknown): value is UserRole {
+  return typeof value === &quot;string&quot; &amp;&amp; (roles as readonly string[]).includes(value);
+}
+
+function parseRole(input: unknown): UserRole | null {
+  return isUserRole(input) ? input : null;
+}
+</code></pre>
+<h3>Discriminated union + exhaustividad</h3>
+<pre><code class="language-ts">type Result&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+
+function unwrap&lt;T&gt;(result: Result&lt;T&gt;): T {
+  if (result.ok) return result.data;
+  throw new Error(result.error);
+}
+</code></pre>
+<pre><code class="language-ts">type ApiState =
+  | { status: &quot;idle&quot; }
+  | { status: &quot;loading&quot; }
+  | { status: &quot;success&quot;; data: string }
+  | { status: &quot;error&quot;; message: string };
+
+function render(state: ApiState): string {
+  switch (state.status) {
+    case &quot;idle&quot;: return &quot;Listo&quot;;
+    case &quot;loading&quot;: return &quot;Cargando...&quot;;
+    case &quot;success&quot;: return state.data;
+    case &quot;error&quot;: return `Error: ${state.message}`;
+    default:
+      return assertNever(state);
+  }
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Caso no manejado: ${JSON.stringify(value)}`);
+}
+</code></pre>
+<p>Discriminated unions modelan estados mejor que muchos booleanos (<code>isLoading</code>, <code>isError</code>, <code>data</code> contradictorios). No inventes estados imposibles.</p>
+<hr />
+<h2>14. Clases e <code>implements</code> (solo lo necesario)</h2>
+<p>Next.js/React no obliga a clases para componentes; úsalas donde tengan sentido. TypeScript añade tipos a clases oficiales de JS.</p>
+<pre><code class="language-ts">interface Clock {
+  now(): number;
+}
+
+class SystemClock implements Clock {
+  now(): number {
+    return Date.now();
+  }
+}
+
+class Logger {
+  constructor(private readonly prefix: string) {}
+  log(message: string): void {
+    console.log(`${this.prefix}${message}`);
+  }
+}
+</code></pre>
+<ul>
+<li><code>implements</code> comprueba que la clase cumple interfaz; no emite código.</li>
+<li><code>extends</code>, <code>public</code>, <code>private</code>, <code>protected</code>, <code>readonly</code>, <code>abstract</code>, <code>override</code> según docs oficial.</li>
+<li>No uses clases “porque TypeScript”; prefiere funciones y tipos cuando sea más simple.</li>
+</ul>
+<p>Docs: https://www.typescriptlang.org/docs/handbook/2/classes.html</p>
+<hr />
+<h2>15. Utility types oficiales</h2>
+<p>No necesitas memorizar todo, pero conoce los principales. Docs: https://www.typescriptlang.org/docs/handbook/utility-types.html</p>
+<pre><code class="language-ts">interface User {
+  id: string;
+  name: string;
+  email?: string;
+  role: &quot;admin&quot; | &quot;member&quot;;
+}
+
+type PartialUser = Partial&lt;User&gt;; // todas opcionales
+type RequiredUser = Required&lt;User&gt;; // todas requeridas
+type ReadonlyUser = Readonly&lt;User&gt;; // readonly
+type UserNameOnly = Pick&lt;User, &quot;id&quot; | &quot;name&quot;&gt;;
+type UserWithoutRole = Omit&lt;User, &quot;role&quot;&gt;;
+type RoleMap = Record&lt;&quot;admin&quot; | &quot;member&quot;, string[]&gt;;
+type NotNullish = NonNullable&lt;string | null | undefined&gt;; // string
+type UserKeys = keyof User; // &quot;id&quot; | &quot;name&quot; | &quot;email&quot; | &quot;role&quot;
+type Lookup&lt;T, K extends keyof T&gt; = T[K];
+</code></pre>
+<p>Otros útiles: <code>Exclude</code>, <code>Extract</code>, <code>Parameters</code>, <code>ReturnType</code>, <code>Awaited</code>, <code>InstanceType</code>, <code>ThisParameterType</code>, <code>NoInfer</code>, <code>Uppercase</code>, <code>Lowercase</code>, <code>Capitalize</code>, <code>Uncapitalize</code>. Consulta docs oficial para versión actual.</p>
+<h3><code>keyof</code>, <code>typeof</code>, indexed access</h3>
+<pre><code class="language-ts">const defaults = { theme: &quot;dark&quot;, retries: 3 } as const;
+type Defaults = typeof defaults;
+type ThemeKey = keyof Defaults; // &quot;theme&quot; | &quot;retries&quot;
+type ThemeValue = Defaults[&quot;theme&quot;]; // &quot;dark&quot;
+</code></pre>
+<hr />
+<h2>16. Generics desde cero</h2>
+<p>Generics permiten reutilizar tipos sin perder seguridad. Docs: https://www.typescriptlang.org/docs/handbook/2/generics.html</p>
+<pre><code class="language-ts">function identity&lt;T&gt;(value: T): T {
+  return value;
+}
+
+function first&lt;T&gt;(items: readonly T[]): T | undefined {
+  return items[0];
+}
+
+interface Box&lt;T&gt; {
+  value: T;
+}
+
+type ApiResult&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+</code></pre>
+<pre><code class="language-ts">function pick&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key];
+}
+</code></pre>
+<p>No uses generics si una función simple basta. Un <code>any</code> disfrazado no es generic correcto.</p>
+<hr />
+<h2>17. Módulos, <code>.ts</code>, <code>.tsx</code>, <code>.d.ts</code></h2>
+<ul>
+<li><strong><code>.ts</code></strong>: TypeScript sin JSX.</li>
+<li><strong><code>.tsx</code></strong>: TypeScript + JSX/React; necesario para componentes React en Next.js.</li>
+<li><strong><code>.d.ts</code></strong>: declaraciones de tipos; no emite JS; para librerías sin tipos o extender tipos; <strong>no lo uses para “arreglar” errores inventando APIs</strong>.</li>
+<li><strong><code>import type</code></strong> para importar solo tipos cuando <code>verbatimModuleSyntax</code>/convención lo pida.</li>
+<li><strong><code>export type</code></strong> para reexportar tipos.</li>
+<li><code>tsconfig</code> <code>module</code>, <code>moduleResolution</code>, <code>paths</code>, <code>baseUrl</code>, alias <code>@/*</code>: no los inventes; usa los generados por Next.js.</li>
+</ul>
+<p>Docs oficiales:</p>
+<ul>
+<li>Modules: https://www.typescriptlang.org/docs/handbook/2/modules.html</li>
+<li><code>.d.ts</code>: https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html</li>
+<li><code>verbatimModuleSyntax</code>: https://www.typescriptlang.org/tsconfig/#verbatimModuleSyntax</li>
+</ul>
+<hr />
+<h2>18. <code>async</code> / <code>await</code> con TypeScript</h2>
+<pre><code class="language-ts">async function loadData(): Promise&lt;string&gt; {
+  return &quot;ok&quot;;
+}
+
+async function safeLoad(): Promise&lt;Result&lt;string&gt;&gt; {
+  try {
+    const data = await loadData();
+    return { ok: true, data };
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : &quot;Error desconocido&quot;;
+    return { ok: false, error: message };
+  }
+}
+
+type Result&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+</code></pre>
+<ul>
+<li><code>Promise&lt;T&gt;</code>, <code>Promise&lt;void&gt;</code>, <code>Promise&lt;Result&lt;T&gt;&gt;</code>, <code>Awaited&lt;T&gt;</code>.</li>
+<li><code>catch (error)</code> es <code>unknown</code> en TS estricto moderno; no asumas <code>error.message</code>. Narra con <code>instanceof Error</code>.</li>
+<li>No uses <code>async</code> sin <code>await</code> sin entenderlo.</li>
+<li><code>try/catch</code> no convierte errores runtime en errores TS; maneja resultados.</li>
+</ul>
+<hr />
+<h2>19. <code>tsconfig</code> sin romper estándares</h2>
+<p><strong>No reemplaces <code>tsconfig.json</code> a mano si <code>tsc --init</code> o Next.js ya lo generó.</strong> Inspecciona, y cambia solo con objetivo claro y docs oficial.</p>
+<h3>Opciones clave</h3>
+<ul>
+<li><code>strict</code>: no desactivar.</li>
+<li><code>noImplicitAny</code>.</li>
+<li><code>strictNullChecks</code>.</li>
+<li><code>strictFunctionTypes</code>.</li>
+<li><code>strictBindCallApply</code>.</li>
+<li><code>strictPropertyInitialization</code>.</li>
+<li><code>noImplicitThis</code>.</li>
+<li><code>alwaysStrict</code>.</li>
+<li><code>noUncheckedIndexedAccess</code>.</li>
+<li><code>exactOptionalPropertyTypes</code>.</li>
+<li><code>noImplicitReturns</code>.</li>
+<li><code>noFallthroughCasesInSwitch</code>.</li>
+<li><code>noUnusedLocals</code>.</li>
+<li><code>noUnusedParameters</code>.</li>
+<li><code>noEmit</code>.</li>
+<li><code>skipLibCheck</code>: decisión operativa; no confundir con “arreglar” tipos.</li>
+<li><code>target</code>, <code>lib</code>, <code>module</code>, <code>moduleResolution</code>, <code>jsx</code>, <code>paths</code>: no cambiar sin entender runtime/bundler.</li>
+</ul>
+<p>Docs <code>tsconfig</code>: https://www.typescriptlang.org/tsconfig/<br />
+Docs <code>strict</code>: https://www.typescriptlang.org/tsconfig/#strict</p>
+<h3>Proyecto Next.js</h3>
+<p>En tu app del Tutorial 01:</p>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm build
+</code></pre>
+<p><code>pnpm lint</code> solo si el script existe. <code>tsc --noEmit</code> solo verifica; <code>pnpm build</code> verifica build real. Ninguno sustituye tests reales.</p>
+<hr />
+<pre><code class="language-ts">type UserRole = &quot;admin&quot; | &quot;member&quot; | &quot;guest&quot;;
+type Theme = &quot;light&quot; | &quot;dark&quot; | &quot;system&quot;;
+
+interface User {
+  id: string;
+  name: string;
+  role: UserRole;
+  email?: string;
+  readonly createdAt: string;
+}
+
+type Result&lt;T&gt; =
+  | { ok: true; data: T }
+  | { ok: false; error: string };
+
+const roles: readonly UserRole[] = [&quot;admin&quot;, &quot;member&quot;, &quot;guest&quot;];
+
+function isUserRole(value: unknown): value is UserRole {
+  return typeof value === &quot;string&quot; &amp;&amp; (roles as readonly string[]).includes(value);
+}
+
+function parseRole(input: unknown): UserRole | null {
+  return isUserRole(input) ? input : null;
+}
+
+function findUser(users: readonly User[], id: string): User | undefined {
+  return users.find((user) =&gt; user.id === id);
+}
+
+function findUserResult(users: readonly User[], id: string): Result&lt;User&gt; {
+  const user = findUser(users, id);
+  if (!user) return { ok: false, error: `Usuario no encontrado: ${id}` };
+  return { ok: true, data: user };
+}
+
+function displayUser(user: User): string {
+  return `${user.name} (${user.role})`;
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Caso no manejado: ${JSON.stringify(value)}`);
+}
+
+function roleLabel(role: UserRole): string {
+  switch (role) {
+    case &quot;admin&quot;: return &quot;Administrador&quot;;
+    case &quot;member&quot;: return &quot;Miembro&quot;;
+    case &quot;guest&quot;: return &quot;Invitado&quot;;
+    default: return assertNever(role);
+  }
+}
+
+const users: readonly User[] = [
+  { id: &quot;u1&quot;, name: &quot;Ana&quot;, role: &quot;admin&quot;, createdAt: &quot;2026-01-01T00:00:00.000Z&quot; },
+  { id: &quot;u2&quot;, name: &quot;Luis&quot;, role: &quot;member&quot;, email: &quot;luis@example.com&quot;, createdAt: &quot;2026-01-02T00:00:00.000Z&quot; },
+];
+
+const parsed = parseRole(&quot;admin&quot;);
+const result = findUserResult(users, &quot;u1&quot;);
+
+console.log(&quot;rol parseado&quot;, parsed);
+console.log(&quot;rol etiqueta&quot;, parsed ? roleLabel(parsed) : &quot;sin rol&quot;);
+console.log(&quot;resultado&quot;, result.ok ? displayUser(result.data) : result.error);
+
+const config = {
+  theme: &quot;dark&quot;,
+  maxRetries: 3,
+} satisfies { theme: Theme; maxRetries: number };
+
+console.log(config);
+</code></pre>
+<h3>Verificar</h3>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/ts-cero
+pnpm exec tsc --noEmit
+</code></pre>
+<h3>Compilar + ejecutar en scratch</h3>
+<pre><code class="language-bash">pnpm exec tsc
+</code></pre>
+<p>Si <code>tsconfig</code> cambia <code>outDir</code>, usa la ruta JS generada real; no inventes.</p>
+<hr />
+<h2>21. TypeScript + React + Next.js: aplicación inmediata</h2>
+<p>En <code>app/page.tsx</code> y componentes <code>.tsx</code>, TypeScript no cambia reglas oficiales de React/Next.js.</p>
+<pre><code class="language-tsx">type UserCardProps = {
+  name: string;
+  role: &quot;admin&quot; | &quot;member&quot; | &quot;guest&quot;;
+  email?: string;
+};
+
+export function UserCard({ name, role, email }: UserCardProps) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;p&gt;{role}&lt;/p&gt;
+      {email ? &lt;a href={`mailto:${email}`}&gt;{email}&lt;/a&gt; : null}
+    &lt;/article&gt;
+  );
+}
+</code></pre>
+<p>Reglas:</p>
+<ul>
+<li>Props tipadas; no <code>any</code>.</li>
+<li>JSX devuelve elementos válidos; <code>null</code>/<code>false</code> se permiten para no renderizar.</li>
+<li><code>children</code> tipado si se usa (<code>ReactNode</code>) según docs oficiales React.</li>
+<li>Server Components/Client Components en Next.js tienen reglas propias; TypeScript no las sustituye. Eso lo veremos en Tutorial Next.js App Router.</li>
+<li>Tipos compartidos en <code>types/</code>, <code>lib/</code>, paquete compartido en monorepo <strong>solo cuando estructura lo pida</strong>; no inventes carpeta si no es necesaria.</li>
+<li><strong>No asumas que tipo TS = validación runtime.</strong> Datos externos se validan (Zod después).</li>
+</ul>
+<p>Docs:</p>
+<ul>
+<li>React TypeScript: https://react.dev/learn/typescript</li>
+<li>Next.js TypeScript: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>Next.js App Router: https://nextjs.org/docs/app</li>
+</ul>
+<hr />
+<h2>22. IA desde el minuto 1, pero con verificación</h2>
+<p>Añade estas reglas a <code>AGENTS.md</code> o al prompt inicial de tu herramienta de IA. Si tu herramienta no soporta <code>AGENTS.md</code>, pega el contenido manualmente.</p>
+<pre><code class="language-markdown">## TypeScript
+- No uses `any`; usa `unknown` + narrowing o tipos correctos.
+- No uses `@ts-ignore`; `@ts-expect-error` solo con explicación.
+- No uses `as any`.
+- No cambies `tsconfig`, `strict`, `target`, `module`, `moduleResolution`, aliases ni convenciones Next.js sin pedir permiso.
+- No inventes APIs ni tipos; verifica contra docs oficial y código existente.
+- Prefiere inferencia simple; tipa fronteras públicas.
+- Valida datos externos en runtime; TS no basta.
+- Después de cambios ejecuta `pnpm exec tsc --noEmit`, `pnpm lint` si existe, `pnpm build`, `pnpm test` si existe.
+- No digas que pasó si no se ejecutó.
+</code></pre>
+<h3>Prompt para aprender con IA</h3>
+<pre><code class="language-text">Actúa como tutor de TypeScript principiante.
+Explícame este concepto con un ejemplo mínimo correcto y uno con error real que `tsc` detecte.
+No uses `any`.
+No inventes APIs ni versiones.
+Primero dime qué debería entender; luego propón código; luego dime qué comando ejecutar para verificar.
+</code></pre>
+<h3>Prompt para revisar código</h3>
+<pre><code class="language-text">Revisa este archivo TypeScript.
+No cambies runtime ni convenciones del proyecto.
+Busca `any`, `as any`, `@ts-ignore`, `!` innecesario, `unknown` no estrechado, null/undefined, errores de inferencia y tipos que no corresponden a runtime.
+Propón diff mínimo.
+No digas que pasa `tsc`; dime qué ejecutar.
+</code></pre>
+<h3>Prompt para refactor seguro</h3>
+<pre><code class="language-text">Refactoriza solo tipos, no cambies comportamiento.
+No toques tests para hacer pasar.
+No uses `any`.
+Muestra diff antes/después.
+Verifica con `pnpm exec tsc --noEmit`, `pnpm lint` si existe, `pnpm build`, `pnpm test` si existe.
+Si no puedes ejecutar, di “no verificado”.
+</code></pre>
+<hr />
+<h2>23. Ejercicios paso a paso</h2>
+<ol>
+<li><strong>Inferencia:</strong> crea <code>const</code>, <code>let</code>, array, objeto; usa <code>--showConfig</code>. Explica qué infiere TS.</li>
+<li><strong>Explícito:</strong> tipa <code>name: string</code>, <code>age: number</code>, <code>active: boolean</code>; introduce error temporal y lee <code>tsc</code>.</li>
+<li><strong>Null safety:</strong> <code>string | null</code>, <code>number | undefined</code>, <code>string | null | undefined</code>; narra antes de usar.</li>
+<li><strong>Unknown:</strong> recibe <code>unknown</code>; usa <code>typeof</code>, <code>in</code>, <code>instanceof</code>; no uses <code>any</code>.</li>
+<li><strong>Uniones:</strong> <code>type Role</code>, <code>type Theme</code>, <code>type Result&lt;T&gt;</code>; haz switch exhaustivo con <code>assertNever</code>.</li>
+<li><strong>Objetos:</strong> <code>interface User</code>, <code>type User</code>, <code>readonly</code>, <code>?</code>, <code>exactOptionalPropertyTypes</code>; explica diferencia.</li>
+<li><strong>Funciones:</strong> <code>function</code>, arrow, <code>void</code>, <code>never</code>, <code>Promise&lt;T&gt;</code>, optional, default, rest.</li>
+<li><strong>Utility types:</strong> <code>Partial</code>, <code>Required</code>, <code>Readonly</code>, <code>Pick</code>, <code>Omit</code>, <code>Record</code>, <code>NonNullable</code>, <code>keyof</code>, <code>typeof</code>.</li>
+<li><strong>Generics:</strong> <code>identity</code>, <code>first</code>, <code>pick</code>, <code>Box&lt;T&gt;</code>, <code>Result&lt;T&gt;</code>.</li>
+<li><strong>React:</strong> crea <code>UserCardProps</code> y componente <code>.tsx</code> sin <code>any</code>.</li>
+<li><strong>IA:</strong> pide a IA detectar <code>any</code>, arreglar narrowing, no cambiar comportamiento; verifica <code>tsc</code>.</li>
+<li><strong>Honestidad:</strong> intenta <code>const x: string = 1</code>, <code>@ts-ignore</code>, <code>as any</code>, <code>value!</code>; explica por qué no son solución.</li>
+</ol>
+<hr />
+<h2>24. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Type 'string' is not assignable to type 'number'</code></td>
+<td>tipo incorrecto</td>
+<td>corregir valor/tipo, no silenciar</td>
+</tr>
+<tr>
+<td><code>Object is possibly 'null'</code></td>
+<td><code>strictNullChecks</code></td>
+<td>narrowing <code>if</code>, <code>?.</code>, <code>??</code>; no <code>!</code> ciego</td>
+</tr>
+<tr>
+<td><code>Object is possibly 'undefined'</code></td>
+<td>acceso sin comprobar; <code>noUncheckedIndexedAccess</code></td>
+<td>comprobar <code>undefined</code>; no <code>!</code> ciego</td>
+</tr>
+<tr>
+<td><code>Property does not exist on type</code></td>
+<td>tipo más estrecho de lo pensado</td>
+<td>revisar tipo, <code>in</code>, union, interface; no <code>any</code></td>
+</tr>
+<tr>
+<td><code>implicitly has an 'any' type</code></td>
+<td>noImplicitAny</td>
+<td>tipar parámetro; no <code>any</code></td>
+</tr>
+<tr>
+<td><code>unknown</code> no se puede usar</td>
+<td>no has estrechado</td>
+<td>typeof/in/instanceof/type guard</td>
+</tr>
+<tr>
+<td><code>exactOptionalPropertyTypes</code> error</td>
+<td><code>undefined</code> explícito vs opcional</td>
+<td><code>prop?: T</code> vs <code>prop?: T | undefined</code>; revisar docs</td>
+</tr>
+<tr>
+<td><code>Type 'string' is not assignable to type '"light" | "dark"'</code></td>
+<td>string amplio vs literal</td>
+<td><code>as const</code>, tipo union, <code>satisfies</code>, validar runtime</td>
+</tr>
+<tr>
+<td><code>A function whose declared type is neither 'undefined', 'void', nor 'any' must return a value</code></td>
+<td><code>noImplicitReturns</code>/retorno incompleto</td>
+<td>retornar en todos los caminos</td>
+</tr>
+<tr>
+<td>Build pasa pero runtime falla</td>
+<td>TS no valida datos externos</td>
+<td>validación runtime Zod; no confiar solo en tipos</td>
+</tr>
+<tr>
+<td>IA sugiere <code>any</code></td>
+<td>atajo inseguro</td>
+<td>rechazar; pedir <code>unknown</code>, type guard, tipo correcto</td>
+</tr>
+<tr>
+<td>IA sugiere <code>as any</code></td>
+<td>atajo inseguro</td>
+<td>rechazar; validar/tipar; <code>unknown</code></td>
+</tr>
+<tr>
+<td>IA inventa <code>tsconfig</code></td>
+<td>no verificar</td>
+<td>inspeccionar <code>tsconfig</code>, <code>pnpm exec tsc --showConfig</code>, docs oficial</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>25. Documentación oficial obligatoria</h2>
+<p>No reemplaces estándares por recuerdos. Consulta:</p>
+<ul>
+<li>TypeScript docs: https://www.typescriptlang.org/docs/</li>
+<li>Download/install: https://www.typescriptlang.org/download</li>
+<li>TypeScript in 5 minutes: https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html</li>
+<li>Handbook intro: https://www.typescriptlang.org/docs/handbook/intro.html</li>
+<li>Everyday types: https://www.typescriptlang.org/docs/handbook/2/everyday-types.html</li>
+<li>Narrowing: https://www.typescriptlang.org/docs/handbook/2/narrowing.html</li>
+<li>Functions: https://www.typescriptlang.org/docs/handbook/2/functions.html</li>
+<li>Objects: https://www.typescriptlang.org/docs/handbook/2/objects.html</li>
+<li>Classes: https://www.typescriptlang.org/docs/handbook/2/classes.html</li>
+<li>Modules: https://www.typescriptlang.org/docs/handbook/2/modules.html</li>
+<li>Generics: https://www.typescriptlang.org/docs/handbook/2/generics.html</li>
+<li>Utility types: https://www.typescriptlang.org/docs/handbook/utility-types.html</li>
+<li><code>tsconfig</code>: https://www.typescriptlang.org/tsconfig/</li>
+<li><code>tsc</code> CLI: https://www.typescriptlang.org/docs/handbook/compiler-options.html</li>
+<li>Declaration files: https://www.typescriptlang.org/docs/handbook/declaration-files/introduction.html</li>
+<li>TypeScript + React: https://react.dev/learn/typescript</li>
+<li>TypeScript + Next.js: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+</ul>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión la versión publicada ni el contenido online actual; no invento enlaces ni novedades. Antes de producción, revisa docs oficiales actuales y tu <code>tsconfig</code> efectivo.</p>
+</blockquote>
+<hr />
+<h2>26. Checklist final</h2>
+<p>Marca solo lo ejecutado/entendido realmente:</p>
+<ul>
+<li>[ ] <code>pnpm init</code>, <code>pnpm add -D typescript</code>, <code>pnpm exec tsc --init</code> en scratch.</li>
+<li>[ ] <code>tsconfig.json</code> inspeccionado; <code>strict</code> no desactivado.</li>
+<li>[ ] <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code> si existe, <code>pnpm build</code> en proyecto Next.js.</li>
+<li>[ ] Tipos básicos, literales, uniones, null/undefined, <code>unknown</code>, <code>any</code>, <code>never</code>, <code>void</code>.</li>
+<li>[ ] <code>interface</code>/<code>type</code>, <code>readonly</code>, opcional, <code>satisfies</code>.</li>
+<li>[ ] Funciones tipadas, optional/default/rest, <code>Promise</code>, <code>async</code>, <code>catch unknown</code>.</li>
+<li>[ ] Narrowing con <code>typeof</code>, <code>in</code>, <code>instanceof</code>, igualdad, type guards.</li>
+<li>[ ] Discriminated union + exhaustividad con <code>never</code>.</li>
+<li>[ ] Utility types oficiales + <code>keyof</code> + <code>typeof</code>.</li>
+<li>[ ] Generics básicos.</li>
+<li>[ ] <code>.ts</code>, <code>.tsx</code>, <code>.d.ts</code>, <code>import type</code> entendidos.</li>
+<li>[ ] <code>AGENTS.md</code> con reglas TypeScript para IA.</li>
+<li>[ ] No <code>any</code>, no <code>as any</code>, no <code>@ts-ignore</code> por pereza, no <code>!</code> ciego.</li>
+<li>[ ] TS no valida runtime; datos externos pendientes de validar.</li>
+<li>[ ] IA usada solo con verificación y docs oficial.</li>
+</ul>
+<hr />
+<h2>27. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Ya elegiste <strong>Tutorial 02 — TypeScript desde cero</strong>. Para el siguiente, dime <strong>cuál tutorial quieres que prepare, solo uno</strong>, por ejemplo:</p>
+<ul>
+<li><strong>Tutorial 03 — React desde cero en Next.js</strong> (componentes, props, estado, eventos, listas, accesibilidad).</li>
+<li><strong>Tutorial 04 — Next.js App Router</strong> (<code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, routing, Server Components, Server Actions).</li>
+<li><strong>Tutorial 05 — Tailwind CSS + shadcn/ui oficial</strong>.</li>
+<li><strong>Tutorial 06 — Git + GitHub seguros</strong>.</li>
+<li><strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>.</li>
+<li><strong>Tutorial 08 — Zod</strong>.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial</strong>.</li>
+<li><strong>Tutorial 10 — Testing: Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+</ul>
+<p>¿<strong>Por cuál seguimos</strong>?</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="01-entorno-cero-minuto-1.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="03-react-desde-cero-nextjs-typescript.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

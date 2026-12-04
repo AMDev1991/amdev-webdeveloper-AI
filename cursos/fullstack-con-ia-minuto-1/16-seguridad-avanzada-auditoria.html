@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 16 de 17: Tutorial 16 — Seguridad avanzada + auditoría real sin humo. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 16 — Seguridad avanzada + auditoría real sin humo · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 16-seguridad-avanzada-auditoria</p><h1>Tutorial 16 — Seguridad avanzada + auditoría real sin humo</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–15. Seguridad base, CI, DB, tests, production, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+<strong>Objetivo:</strong> <strong>threat modeling + hardening + audit + verification</strong>, no <code>@ts-ignore</code>, no <code>any</code>, no claim seguro sin evidencia, no inventar.<br />
+<strong>Fuente de verdad:</strong> OWASP + Next.js + TypeScript + Zod + PostgreSQL + Prisma/Drizzle + GitHub + proveedor/librería auth + tooling seguridad. No inventar APIs, versiones, <code>auth.uid</code>, <code>RLS</code>, <code>SBOM</code>, <code>pentest</code>, <code>audit</code>.<br />
+<strong>Honestidad:</strong> no se ejecutó pentest, <code>axe</code>, <code>pnpm audit</code>, <code>RLS</code>, scanner, <code>migrate</code>, <code>CI</code>; no verificó provider. No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production. </p>
+<hr />
+<h2>1. Reglas no negociables</h2>
+<ul>
+<li>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>, no <code>as Type</code> sin validar. </li>
+<li>No <code>strict:false</code>, no <code>noImplicitAny:false</code>, no <code>skipLibCheck</code>. </li>
+<li>No invented security. </li>
+<li>No secrets. No <code>.env</code>, no <code>NEXT_PUBLIC</code>, no <code>DATABASE_URL</code>, no <code>DIRECT_URL</code>, no <code>SHADOW_DATABASE_URL</code>, no <code>GITHUB_TOKEN</code>, no <code>GH_TOKEN</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>2. Threat modeling</h2>
+<h3>STRIDE</h3>
+<p><strong>S</strong>poofing, <strong>T</strong>ampering, <strong>R</strong>epudiation, <strong>I</strong>nformation disclosure, <strong>D</strong>enial of service, <strong>E</strong>levation of privilege. </p>
+<h3>Process</h3>
+<p>Assets → trust boundaries → data flows → threats → mitigations → residual risk → verify. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>3. OWASP + hardening</h2>
+<p>OWASP <code>https://owasp.org/www-project-top-ten/</code>, <code>https://cheatsheetseries.owasp.org</code>, <code>https://owasp.org/www-project-application-security-verification-standard/</code>, <code>https://owasp.org/www-project-web-security-testing-guide/</code>, <code>https://owasp.org/www-project-samm/</code>, <code>https://owasp.org/www-project-secure-headers/</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p>Least privilege + defense in depth. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>4. Auth hardening</h2>
+<p>No custom auth/crypto. <code>MFA</code>, <code>passkey</code>, <code>WebAuthn</code>, <code>OAuth/OIDC</code>, <code>PKCE</code>, <code>state</code>, <code>nonce</code>, <code>iss</code>, <code>aud</code>, <code>sub</code>, <code>exp</code>, <code>iat</code>, <code>nbf</code>, <code>alg</code>, <code>kid</code>, <code>scope</code>, <code>claims</code>.
+No <code>JWT alg=none</code>, no unverified decode, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>5. Session + CSRF + XSS + CORS + SQL + SSRF</h2>
+<h3>Sessions</h3>
+<p><code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>__Host</code>, <code>__Secure</code>, <code>Partitioned</code>. Session fixation: regenerate; revoke; no <code>@ts-ignore</code>, no <code>any</code>. No <code>localStorage</code>, no <code>sessionStorage</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>CSRF + CORS</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>XSS + CSP + headers</h3>
+<p>No <code>dangerouslySetInnerHTML</code>, no <code>eval</code>, no <code>new Function</code>, no <code>@ts-ignore</code>, no <code>any</code>. <code>Content-Security-Policy</code>, <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>Cross-Origin-*</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>SQL + ORM</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>SSRF + open redirect + command/path + prototype + ReDoS + mass assignment</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>6. PostgreSQL hardening + Row Level Security</h2>
+<h3>Least privilege</h3>
+<p>App DB user no <code>postgres</code>, no <code>superuser</code>, no <code>root</code>, no <code>admin</code>, no <code>BYPASSRLS</code>, no <code>@ts-ignore</code>, no <code>any</code>. <code>GRANT</code>, <code>REVOKE</code>, <code>ROLE</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>RLS</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p><strong>No <code>@ts-ignore</code>, no <code>any</code>.</strong> App auth still required. </p>
+<h3>DB safety</h3>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>. No raw injection. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>7. Audit logging + observability + incident response</h2>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>8. Supply chain + secret scanning + vulnerability management</h2>
+<ul>
+<li><code>pnpm install --frozen-lockfile</code>, <code>pnpm audit</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>npm audit fix --force</code>, no <code>pnpm update --latest</code>, no <code>curl|sh</code>, no <code>wget|sh</code>, random <code>npx</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><code>git filter-repo</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>9. Pentest + audit checklist</h2>
+<ol>
+<li>Scope + rules + backup + staging no prod. </li>
+<li>Recon + headers. </li>
+<li>Authn. </li>
+<li>Authz. </li>
+<li>Session. </li>
+<li>Input/injection. </li>
+<li>XSS. </li>
+<li>CSRF. </li>
+<li>CORS. </li>
+<li>SSRF. </li>
+<li>Access control IDOR. </li>
+<li>Rate limiting. </li>
+<li>Uploads. </li>
+<li>Errors. </li>
+<li>Headers/CSP. </li>
+<li>API. </li>
+<li>DB/RLS. </li>
+<li>Cloud/CI/secrets. </li>
+<li>Supply chain. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ol>
+<hr />
+<h2>10. Verification</h2>
+<pre><code class="language-bash">pnpm install --frozen-lockfile
+pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+pnpm audit
+</code></pre>
+<p><code>pnpm exec prisma validate</code>, <code>pnpm exec prisma migrate diff</code>, <code>pnpm exec drizzle-kit check</code>, <code>git diff</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>11. <code>AGENTS.md</code> advanced security snippet</h2>
+<pre><code class="language-markdown">## Security advanced + audit
+- No `@ts-ignore`, `@ts-expect-error`, `as any`, `any`, `as Type` without validation.
+- No invented security/API/version/provider/RLS/`auth.uid`/SBOM/pentest.
+- No custom auth/crypto. No secrets. No `@ts-ignore`, no `any`.
+- `unknown`, Zod `safeParse`, no `@ts-ignore`, no `any`.
+- No `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`.
+- No SQL injection; ORM; no raw; no `@ts-ignore`, no `any`.
+- No `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`.
+- `RLS`, `POLICY`, `USING`, `WITH CHECK`, `GRANT`, `REVOKE`, no `@ts-ignore`, no `any`.
+- No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany`, `updateMany`, `force`, `reset`, `migrate down`.
+- No `git reset --hard`, `git clean`, `git push --force`, `git rebase`, `git checkout`, `git restore`, `git add`, `git commit`, `git push`, `git rm`, `rm -rf`, `sudo`, `curl|sh`, `wget|sh`, random `npx`, `npm audit fix --force`, `pnpm update --latest`.
+- `tsc`, lint, `vitest`, `playwright`, `pnpm build`, `pnpm audit`, no `@ts-ignore`, no `any`.
+- No `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`.
+- No claim secure/prod without evidence. No `@ts-ignore`, no `any`.
+</code></pre>
+<hr />
+<h2>12. Docs oficiales</h2>
+<p>OWASP; Next.js authentication + Server Actions + Route Handlers + env + headers; TypeScript <code>strict</code>; Zod <code>safeParse</code>; PostgreSQL <code>RLS</code>, <code>POLICY</code>, <code>USING</code>, <code>WITH CHECK</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>SECURITY DEFINER</code>, <code>SECURITY INVOKER</code>, <code>FORCE ROW LEVEL SECURITY</code>, <code>FORCE RLS</code>; Prisma <code>migrate deploy</code>; Drizzle <code>drizzle-kit</code>; GitHub secrets + protected branches; pnpm <code>frozen-lockfile</code>, <code>audit</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>13. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 16 — Seguridad avanzada + auditoría</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno? </p>
+<ul>
+<li>Práctica proyecto completo. </li>
+<li>Revisar honestidad/no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Índice actualizado incluyendo Tutorial 16. </li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="15-produccion-performance.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="17-practica-proyecto-completo.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

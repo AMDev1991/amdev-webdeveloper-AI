@@ -31,6 +31,96 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "group": "Cursos"
   },
   {
+    "label": "Tutorial 01 — Conviértete en programador fullstack con IA desde el minuto 1 · amdev…",
+    "path": "cursos/fullstack-con-ia-minuto-1/01-entorno-cero-minuto-1.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 02 — TypeScript desde cero con estándares oficiales · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/02-typescript-desde-cero.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 03 — React desde cero en Next.js + TypeScript, sin cambiar estándares · am…",
+    "path": "cursos/fullstack-con-ia-minuto-1/03-react-desde-cero-nextjs-typescript.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 04 — Next.js App Router desde cero con TypeScript, sin cambiar estándares…",
+    "path": "cursos/fullstack-con-ia-minuto-1/04-nextjs-app-router.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 05 — Tailwind CSS + shadcn/ui oficial sin romper convenciones · amdev + Ve…",
+    "path": "cursos/fullstack-con-ia-minuto-1/05-tailwind-css-shadcn-ui-oficial.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 06 — Git + GitHub seguros sin cambiar estándares · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/06-git-github-seguros.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 07 — Fullstack CRUD simple con validación · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/07-fullstack-crud-simple-validacion.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 08 — Zod profundo: validación runtime, unknown, sin any · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/08-zod-profundo-runtime-validation.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 09 — PostgreSQL + ORM oficial: persistencia real, migraciones, sin SQL inv…",
+    "path": "cursos/fullstack-con-ia-minuto-1/09-postgresql-prisma-drizzle.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 10 — Testing real: Vitest + Testing Library + Playwright · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/10-testing-vitest-testing-library-playwright.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 11 — IA fullstack verificada: agente, AGENTS.md, plan, diff, tests, revisi…",
+    "path": "cursos/fullstack-con-ia-minuto-1/11-ia-fullstack-verificada.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 12 — CI/CD, calidad y despliegue seguros con GitHub Actions + Next.js + Po…",
+    "path": "cursos/fullstack-con-ia-minuto-1/12-cicd-calidad-despliegue.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 13 — Seguridad web + auth + authz sin inventar ni atajos · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/13-seguridad-web-auth-authz.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 14 — Accesibilidad profunda web fullstack · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/14-accesibilidad-profunda.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 15 — Producción + performance real sin humo · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/15-produccion-performance.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 16 — Seguridad avanzada + auditoría real sin humo · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/16-seguridad-avanzada-auditoria.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Tutorial 17 — Práctica proyecto completo: Notes fullstack con IA, tests, seguridad,…",
+    "path": "cursos/fullstack-con-ia-minuto-1/17-practica-proyecto-completo.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Fullstack con IA desde el minuto 1 · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1.html",
+    "group": "Cursos"
+  },
+  {
     "label": "Curso de HTML | amdev",
     "path": "cursos/html.html",
     "group": "Cursos"
@@ -73,6 +163,11 @@ window.AMDEV_SITE_FLOW_PAGES = [
   {
     "label": "Curso de React | amdev",
     "path": "cursos/react.html",
+    "group": "Cursos"
+  },
+  {
+    "label": "Ruta fullstack TypeScript + IA · amdev + Vertex",
+    "path": "cursos/udi-transformacion.html",
     "group": "Cursos"
   },
   {

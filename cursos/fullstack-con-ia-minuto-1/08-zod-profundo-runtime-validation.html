@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 8 de 17: Tutorial 08 — Zod profundo: validación runtime, unknown, sin any. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 08 — Zod profundo: validación runtime, unknown, sin any · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 08-zod-profundo-runtime-validation</p><h1>Tutorial 08 — Zod profundo: validación runtime, <code>unknown</code>, sin <code>any</code></h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–07. TypeScript <code>strict</code>, Next.js App Router, CRUD base, no <code>any</code>.<br />
+<strong>Nivel:</strong> principiante → junior → senior.<br />
+<strong>Objetivo:</strong> dominar <strong>Zod</strong> oficial como frontera de validación runtime, sin inventar APIs, sin <code>any</code>, distinguiendo input/output, <code>safeParse</code>, issues, <code>unknown</code>, seguridad y versiones.<br />
+<strong>Fuente de verdad:</strong> docs oficiales Zod + TypeScript + Next.js. <strong>Revisa versión instalada (<code>package.json</code>); Zod v3/v4 y nombres pueden diferir.</strong> No inventes APIs.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar podrás:</p>
+<ol>
+<li>Explicar <strong>TypeScript vs Zod</strong>.</li>
+<li>Validar <code>unknown</code>, <code>FormData</code>, JSON, <code>fetch</code>, env, DB, Server Actions, Route Handlers, searchParams, files.</li>
+<li>Usar <code>schema.parse</code>, <code>schema.safeParse</code>, <code>safeParseAsync</code>, <code>parseAsync</code>.</li>
+<li>Entender <code>z.infer</code>, <code>z.input</code>, <code>z.output</code>.</li>
+<li>Usar <code>z.unknown</code>, <code>z.any</code> no; <code>z.never</code>; <code>z.union</code>, <code>z.discriminatedUnion</code>, <code>z.literal</code>, <code>z.enum</code>.</li>
+<li>Validar <code>string</code>, <code>number</code>, <code>boolean</code>, <code>Date</code>, <code>bigint</code>, <code>symbol</code>, <code>array</code>, <code>tuple</code>, <code>object</code>, <code>record</code>, <code>map</code>, <code>set</code>, <code>null</code>, <code>undefined</code>, <code>optional</code>, <code>nullable</code>, <code>nullish</code>.</li>
+<li>Usar <code>.default</code>, <code>.optional</code>, <code>.nullable</code>, <code>.catch</code>, <code>.transform</code>, <code>.pipe</code>, <code>.refine</code>, <code>.superRefine</code>, <code>.readonly</code>, <code>.brand</code>.</li>
+<li>Elegir objetos <code>.strip</code>, <code>.strict</code>, <code>.passthrough</code>, <code>.catchall</code>, <code>z.strictObject</code>, <code>z.looseObject</code> según versión.</li>
+<li>Validar async con <code>safeParseAsync</code>; no <code>any</code>.</li>
+<li>Usar schemas compartidos TS + Next.js + React + Server Actions + Route Handlers.</li>
+<li>Evitar <code>@ts-ignore</code>, <code>as any</code>, <code>as Type</code> sin validar, <code>parse</code> sin manejar, <code>catch</code> tragando error.</li>
+<li>Usar IA verificada sin inventar Zod APIs ni romper estándares.</li>
+</ol>
+<p>No prometemos “grandemente reducir bugs” sin medir; reduce clases de errores runtime si se valida en bordes.</p>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No uses <code>any</code>.</strong></li>
+<li><strong>TypeScript no valida runtime.</strong> <code>tsc</code> no valida datos externos.</li>
+<li><code>unknown</code> + schema; no <code>as any</code>; no <code>as Type</code> sin validar.</li>
+<li><code>safeParse</code> preferido para input no confiable; <code>parse</code> solo si quieres throw + <code>try/catch</code>.</li>
+<li>No validar solo cliente; server siempre.</li>
+<li>No confiar <code>FormData</code>, JSON, hidden, <code>name</code>, <code>id</code>, <code>NEXT_PUBLIC</code>, env, <code>fetch</code>, DB, API externa, localStorage, URL.</li>
+<li>No <code>JSON.parse</code> sin <code>unknown</code> + schema.</li>
+<li>No <code>catch (e)</code> asumir <code>Error</code>; <code>unknown</code> + narrowing.</li>
+<li>No <code>@ts-ignore</code>; no <code>@ts-expect-error</code> por pereza.</li>
+<li>No inventar Zod APIs/version. <code>z.uuid</code> vs <code>z.string().uuid</code>, <code>.strict</code> vs <code>z.strictObject</code>, <code>.flatten</code> vs <code>z.flattenError</code>, <code>z.treeifyError</code>, etc. Revisa docs + <code>pnpm list zod</code>.</li>
+<li>No commitear secretos. </li>
+<li>No <code>commit/push</code> sin permiso. </li>
+<li>No digas validado sin ejecutar tests/typecheck.</li>
+</ul>
+<hr />
+<h2>3. Instalar y verificar versión</h2>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm add zod
+pnpm list zod
+pnpm exec tsc --noEmit
+</code></pre>
+<p>Docs oficiales Zod: https://zod.dev<br />
+No inventar versión. Zod v3/v4 diferencias; usar docs current. <code>zod</code> no es TypeScript; se usa en runtime. </p>
+<hr />
+<h2>4. TypeScript vs Zod</h2>
+<pre><code class="language-ts">type User = { id: string; name: string };
+const user: User = JSON.parse(raw); // TypeScript cree; runtime NO valida
+</code></pre>
+<pre><code class="language-ts">import { z } from &quot;zod&quot;;
+
+const UserSchema = z.object({ id: z.string(), name: z.string() });
+const user = UserSchema.parse(JSON.parse(raw)); // runtime validado; JSON.parse error manejar
+</code></pre>
+<ul>
+<li><strong>TS</strong> se borra; no valida runtime; no conoce datos externos.</li>
+<li><strong>Zod</strong> schema runtime; output tipado si <code>safeParse</code> success; no reemplaza TS.</li>
+<li>No <code>any</code>. <code>JSON.parse</code> returns <code>any</code>, pero pásalo inmediatamente a schema o asigna <code>unknown</code>. </li>
+<li>No <code>as User</code> sin schema. </li>
+<li><code>safeParse</code> no lanza; <code>parse</code> lanza <code>ZodError</code>; no <code>catch</code> vacío.</li>
+</ul>
+<hr />
+<h2>5. Básicos: <code>parse</code>, <code>safeParse</code>, <code>safeParseAsync</code></h2>
+<pre><code class="language-ts">import { z } from &quot;zod&quot;;
+
+const NameSchema = z.string().trim().min(1);
+
+// parse: lanza ZodError; output T
+const name = NameSchema.parse(input);
+
+// safeParse: no lanza ZodError; resultado discriminated union
+const result = NameSchema.safeParse(input);
+if (!result.success) {
+  // result.error.issues
+  throw new Error(&quot;invalid&quot;); // o responder 400; no `any`
+}
+// result.data: string
+
+// async validation: await safeParseAsync; no `any`
+const asyncResult = await NameSchema.safeParseAsync(input);
+</code></pre>
+<pre><code class="language-ts">try {
+  const parsed = NameSchema.parse(input);
+  // usar parsed
+} catch (error: unknown) {
+  // no `error.message` sin narrowing; no `any`
+  if (error instanceof z.ZodError) { /* error.issues */ }
+  throw error;
+}
+</code></pre>
+<ul>
+<li><code>safeParse</code> input <code>unknown</code>; output <code>{ success:true; data } | { success:false; error }</code>.</li>
+<li><code>safeParseAsync</code> para <code>.refine(async...)</code>/async; no <code>safeParse</code> si async checks. <code>parseAsync</code> throw. </li>
+<li><code>z.ZodError</code>, <code>error.issues</code>, no <code>error.flatten()</code> sin verificar versión. </li>
+<li><code>z.treeifyError</code>, <code>z.flattenError</code>, <code>z.prettifyError</code>, <code>z.formatError</code> nombres version-specific; no inventar. </li>
+<li><code>ZodError</code> no <code>Error</code> output leak; no exponer interno si seguridad. </li>
+</ul>
+<hr />
+<h2>6. <code>unknown</code>, <code>any</code>, <code>never</code>, no atajos</h2>
+<pre><code class="language-ts">const raw: unknown = JSON.parse(text); // JSON.parse error separate
+const parsed = Schema.safeParse(raw);
+</code></pre>
+<ul>
+<li><code>unknown</code> requiere narrowing. </li>
+<li><code>z.unknown()</code> output <code>unknown</code>; no <code>z.any()</code>, no <code>any</code>. </li>
+<li><code>z.never()</code> no valor; útil exhaustividad; no <code>as any</code>. </li>
+<li><code>z.void</code>, <code>z.undefined</code>, <code>z.null</code>, <code>z.literal</code>, <code>z.nan</code>, <code>z.number</code>, <code>z.bigint</code>, <code>z.symbol</code>, <code>z.instanceof</code>. </li>
+<li>No <code>z.custom&lt;any&gt;</code>. No <code>z.ZodType&lt;any&gt;</code>. No <code>as any</code>. </li>
+<li><code>z.any</code> no es <code>unknown</code>. </li>
+<li><code>z.catchall(z.unknown())</code> no convierte output a <code>any</code>. </li>
+<li><code>z.passthrough()</code> mantiene keys desconocidas; output <code>unknown</code>? revisa; no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>7. Tipos Zod estándar</h2>
+<h3>Primitivos</h3>
+<pre><code class="language-ts">z.string()
+z.number() // JS number; no NaN por defecto? verificar checks; use .refine(Number.isFinite)
+z.nan()
+z.boolean()
+z.bigint()
+z.symbol()
+z.date()
+z.null()
+z.undefined()
+z.void()
+z.unknown()
+// no `z.any`, no `any`
+z.never()
+z.literal(&quot;admin&quot;)
+z.literal(1)
+z.enum([&quot;admin&quot;, &quot;member&quot;, &quot;guest&quot;])
+z.nativeEnum(NativeEnum) // version; no inventar
+</code></pre>
+<h3>Strings</h3>
+<pre><code class="language-ts">z.string()
+  .trim()
+  .min(1)
+  .max(120)
+  .length(8)
+  .regex(/^[a-z0-9-]+$/)
+  .includes(&quot;@&quot;)
+  .startsWith(&quot;https://&quot;)
+  .endsWith(&quot;.com&quot;)
+  .nonempty();
+</code></pre>
+<p>Validators version-specific: <code>.email</code>, <code>.url</code>, <code>.uuid</code>, <code>.cuid</code>, <code>.cuid2</code>, <code>.ulid</code>, <code>.nanoid</code>, <code>.datetime</code>, <code>.date</code>, <code>.time</code>, <code>.duration</code>, <code>.ip</code>, <code>.cidr</code>, <code>.base64</code>, <code>.base64url</code>, <code>.jwt</code>, <code>.emoji</code>, <code>.hash</code>, <code>z.email</code>, <code>z.url</code>, <code>z.uuid</code>, <code>z.iso.datetime</code>. <strong>No inventar; docs current.</strong>
+No regex simplista para email si robusto needed. <code>.trim()</code> output transformación. <code>.toLowerCase</code>, <code>.toUpperCase</code>. </p>
+<h3>Numbers</h3>
+<pre><code class="language-ts">z.number().int().nonnegative().min(0).max(100).finite().safe();
+z.number().positive().negative().nonpositive();
+z.nan();
+z.coerce.number().int().min(0); // strings/numbers -&gt; number; NaN checked; empty string coerces 0 in JS! careful
+</code></pre>
+<p><strong><code>z.coerce.number()</code> empty string <code>""</code> -&gt; 0</strong> because JS <code>Number("")===0</code>. Validar raw string first or custom if needed. No <code>any</code>. </p>
+<h3>Boolean + <code>z.coerce.boolean</code></h3>
+<p><code>z.boolean()</code>. <code>z.coerce.boolean()</code> uses JS Boolean; <strong><code>"false"</code> -&gt; true</strong>, <code>""</code> -&gt; false. <strong>No uses <code>z.coerce.boolean</code> para strings <code>"true"/"false"</code> sin transform.</strong> Para checkbox form <code>value === "on"</code> o <code>z.enum(["true","false"]).transform</code>. </p>
+<h3>Dates</h3>
+<p><code>z.date()</code>, <code>z.coerce.date()</code>, string datetime validators según version. Invalid Date checks. <code>Date</code> runtime no TS. </p>
+<h3>Arrays/tuples</h3>
+<pre><code class="language-ts">z.array(z.string()).min(1).max(10).length(2).nonempty();
+z.tuple([z.string(), z.number()]);
+z.tuple([z.string()]).rest(z.number()); // version
+</code></pre>
+<h3>Objects</h3>
+<pre><code class="language-ts">const UserSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string().optional(),
+  role: z.enum([&quot;admin&quot;, &quot;member&quot;, &quot;guest&quot;]).default(&quot;member&quot;),
+});
+</code></pre>
+<ul>
+<li><code>z.object</code>, <code>.shape</code>, <code>.keyof</code>, <code>.extend</code>, <code>.merge</code>, <code>.pick</code>, <code>.omit</code>, <code>.partial</code>, <code>.required</code>, <code>.strip</code>, <code>.strict</code>, <code>.passthrough</code>, <code>.catchall</code>, <code>z.strictObject</code>, <code>z.looseObject</code>, <code>z.record</code>, <code>z.object</code> optional. Version check. </li>
+<li><code>.default</code>, <code>.optional</code>, <code>.nullable</code>, <code>.nullish</code>, <code>.or</code>, <code>.and</code>, <code>.refine</code>, <code>.transform</code>, <code>.pipe</code>, <code>.readonly</code>. </li>
+<li><code>.describe</code>, <code>.meta</code>, <code>.brand</code>. </li>
+</ul>
+<h3>Records/Maps/Sets</h3>
+<p><code>z.record(z.string(), z.unknown())</code>, <code>z.map</code>, <code>z.set</code>. <code>z.record</code> key schema versions. No <code>any</code>. </p>
+<h3>Unions/intersections</h3>
+<pre><code class="language-ts">z.union([z.string(), z.number()]);
+z.discriminatedUnion(&quot;type&quot;, [
+  z.object({ type: z.literal(&quot;success&quot;), data: z.string() }),
+  z.object({ type: z.literal(&quot;error&quot;), message: z.string() }),
+]);
+z.intersection(A, B);
+</code></pre>
+<p>Discriminated union better TS + runtime. </p>
+<hr />
+<h2>8. <code>z.infer</code>, <code>z.input</code>, <code>z.output</code></h2>
+<pre><code class="language-ts">const NoteInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  content: z.string().trim().max(5000).default(&quot;&quot;),
+});
+
+type NoteInput = z.infer&lt;typeof NoteInputSchema&gt;; // output
+type NoteInputRaw = z.input&lt;typeof NoteInputSchema&gt;; // before transforms/defaults
+type NoteOutput = z.output&lt;typeof NoteInputSchema&gt;; // same as infer output
+</code></pre>
+<ul>
+<li><code>.default</code> makes input optional, output required. </li>
+<li><code>.transform</code> output differs input. </li>
+<li><code>.optional</code>, <code>.nullable</code>, <code>.nullish</code> output unions. </li>
+<li><code>.catch</code> output maybe still T; no <code>any</code>. </li>
+<li><code>.readonly</code> output readonly. </li>
+<li><code>.brand</code> output branded; no runtime extra. </li>
+</ul>
+<h3><code>z.ZodType</code></h3>
+<pre><code class="language-ts">function validate&lt;T&gt;(schema: z.ZodType&lt;T&gt;, input: unknown): T {
+  return schema.parse(input);
+}
+</code></pre>
+<p>If input/output differ, use <code>z.ZodType&lt;Output, Input&gt;</code> según versión; no invent exact generic arity. <code>z.ZodTypeAny</code> no <code>any</code>. <code>z.ZodType&lt;unknown&gt;</code> no. </p>
+<hr />
+<h2>9. <code>.optional</code>, <code>.nullable</code>, <code>.nullish</code>, <code>.default</code>, <code>.catch</code>, <code>.prefault</code></h2>
+<pre><code class="language-ts">z.string().optional(); // T | undefined
+z.string().nullable(); // T | null
+z.string().nullish(); // T | null | undefined
+z.string().default(&quot;x&quot;); // input optional; output string
+z.string().catch(&quot;x&quot;); // invalid -&gt; &quot;x&quot; output; no throw for that field
+</code></pre>
+<ul>
+<li><code>.optional</code> property key may be absent. <code>.nullable</code> requires key with null if object not optional. </li>
+<li><code>exactOptionalPropertyTypes</code> TS + Zod input differences; revisar. </li>
+<li><code>.default</code> short-circuits; input <code>undefined</code> -&gt; default. <code>.prefault</code> version-specific; no invent. </li>
+<li><code>.catch</code> hides invalid input; <strong>no para seguridad, auth, IDs, money, roles, secrets</strong> sin audit. </li>
+<li>No <code>.catch</code> para “hacer pasar”. </li>
+<li>No <code>any</code>. </li>
+</ul>
+<hr />
+<h2>10. <code>.transform</code>, <code>.pipe</code>, <code>.refine</code>, <code>.superRefine</code>, <code>.readonly</code>, <code>.brand</code></h2>
+<pre><code class="language-ts">const Trimmed = z.string().trim();
+const LowerEmail = z.string().trim().toLowerCase();
+
+const AgeString = z.string().transform((value) =&gt; value.trim()).pipe(z.coerce.number().int().min(0));
+
+const Even = z.number().int().refine((n) =&gt; n % 2 === 0, { message: &quot;Debe ser par&quot; });
+
+const UniqueTags = z.array(z.string()).superRefine((tags, ctx) =&gt; {
+  const seen = new Set&lt;string&gt;();
+  for (const tag of tags) {
+    if (seen.has(tag)) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: &quot;Tag duplicado&quot;, path: [] });
+    }
+    seen.add(tag);
+  }
+});
+</code></pre>
+<ul>
+<li><code>.transform</code> no validate output unless <code>.pipe</code>. </li>
+<li><code>.refine</code> keeps type; custom message; async refine requires <code>safeParseAsync</code>. </li>
+<li><code>.superRefine</code> adds issues <code>ctx.addIssue</code>; <code>z.ZodIssueCode.custom</code> version check. </li>
+<li><code>.readonly</code>, <code>.brand</code>. </li>
+<li>No <code>transform</code> side effects. </li>
+<li>No <code>refine</code> security without server. </li>
+<li>No <code>any</code>. </li>
+</ul>
+<hr />
+<h2>11. Objetos unknown keys: <code>.strip</code>, <code>.strict</code>, <code>.passthrough</code>, <code>.catchall</code>, <code>z.strictObject</code>, <code>z.looseObject</code></h2>
+<ul>
+<li><strong>strip</strong> default in many versions: unknown keys removed output. Not security by itself; output safe. </li>
+<li><strong>strict</strong>: reject unknown keys. <code>.strict()</code> v3; <code>z.strictObject</code> v4; check. </li>
+<li><strong>passthrough/loose</strong>: keep unknown keys. Not <code>any</code>; no trust. </li>
+<li><strong>catchall(schema)</strong>: validate unknown keys. </li>
+<li>For security, <code>.strict</code> reduces smuggling but auth still needed; don't rely. </li>
+</ul>
+<hr />
+<h2>12. Async validation</h2>
+<pre><code class="language-ts">const UsernameAvailable = z.string().refine(async (name) =&gt; !(await nameTaken(name)), {
+  message: &quot;Ya existe&quot;,
+});
+const result = await UsernameAvailable.safeParseAsync(input);
+</code></pre>
+<ul>
+<li><code>nameTaken</code> your server function; no invented API; no secrets; rate limit. </li>
+<li><code>safeParseAsync</code> not <code>safeParse</code>. <code>parseAsync</code> throw. </li>
+<li><code>safeParseAsync</code> still server validate; async <code>refine</code> no output transform. </li>
+<li><code>superRefine</code> async version; no <code>any</code>. </li>
+</ul>
+<hr />
+<h2>13. Formatos de error</h2>
+<p>Zod <code>error.issues</code>. No uses <code>error.flatten()</code>/<code>z.flatten()</code> sin verificar versión. </p>
+<pre><code class="language-ts">const result = Schema.safeParse(input);
+if (!result.success) {
+  for (const issue of result.error.issues) {
+    const path = issue.path.map(String).join(&quot;.&quot;);
+    console.error(path, issue.message); // no secrets; no output to user internal details
+  }
+}
+</code></pre>
+<p>Helper Tutorial 07 <code>fieldErrors(error: z.ZodError)</code>. No <code>any</code>.
+<strong>No exponer issues sensibles al usuario/API si no deseado.</strong>
+<strong>No <code>catch {}</code>.</strong>
+<strong>No <code>error.message</code> runtime check sin <code>instanceof</code>.</strong> </p>
+<hr />
+<h2>14. JSON</h2>
+<pre><code class="language-ts">let raw: unknown;
+try {
+  raw = JSON.parse(text); // JSON.parse itself can throw
+} catch (error: unknown) {
+  throw new Error(&quot;invalid_json&quot;, { cause: error });
+}
+
+const parsed = Schema.safeParse(raw);
+</code></pre>
+<p><code>JSON.parse</code> <code>any</code>, pero no uses <code>any</code>; assign <code>unknown</code>. No <code>as</code>. <code>catch</code> unknown. <code>request.json()</code> body <code>unknown</code>. <code>fetch</code> <code>unknown</code>. <code>localStorage</code> string -&gt; schema. <code>formData</code> -&gt; construct raw. </p>
+<hr />
+<h2>15. <code>FormData</code> + Server Actions + Zod</h2>
+<p>Next.js Server Action <code>FormData</code>. No <code>any</code>. Construct explicit raw; schema validate. </p>
+<pre><code class="language-ts">function formString(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === &quot;string&quot; ? value : &quot;&quot;;
+}
+
+const raw = {
+  title: formString(formData, &quot;title&quot;),
+  content: formString(formData, &quot;content&quot;),
+};
+
+const parsed = NoteInputSchema.safeParse(raw);
+</code></pre>
+<ul>
+<li>No <code>formData.get("id")</code> trust. </li>
+<li>No <code>z.coerce</code> without caution. </li>
+<li>No hidden secret. </li>
+<li><code>name</code> exact. </li>
+<li>Server revalidate. </li>
+<li><code>useActionState</code> not Zod API; no invent. </li>
+<li>No <code>@ts-ignore</code>. </li>
+</ul>
+<p>Docs Next Server Actions + forms. </p>
+<hr />
+<h2>16. Fetch + Route Handlers + API</h2>
+<p>Client <code>fetch</code> response <code>unknown</code>, schema <code>safeParse</code>. Server request <code>unknown</code>, safeParse.
+<strong>No <code>fetch(...).then(res =&gt; res.json())</code> as <code>any</code>.</strong> <code>const body: unknown = await res.json();</code>.
+Check HTTP status separately; schema doesn't replace <code>res.ok</code>.
+Server <code>NextResponse.json</code>, error <code>status</code>.
+No <code>request.json</code> unhandled.
+No invented APIs. </p>
+<hr />
+<h2>17. Env + secrets + JSON Schema + shared TS</h2>
+<ul>
+<li>Env <code>unknown</code>; <code>EnvSchema.safeParse(process.env)</code>; no <code>NEXT_PUBLIC_*</code>. No secrets. </li>
+<li><code>server-only</code>. </li>
+<li>Shared <code>NoteSchema</code>; no duplicating inconsistent. </li>
+<li>JSON Schema conversion version-specific; no invent. </li>
+<li><code>z.toJSONSchema</code> v4 / <code>zod-to-json-schema</code> v3 separate; verify. Not necessary. </li>
+<li><code>z.infer</code>. </li>
+</ul>
+<hr />
+<h2>18. Práctica CRUD Tutorial 07 + Zod profundo</h2>
+<p>Schema output <code>Note</code>:</p>
+<pre><code class="language-ts">const NoteSchema = NoteInputSchema.extend({
+  id: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+</code></pre>
+<p>Validate input + output. No DB. No inventar. </p>
+<hr />
+<h2>19. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>any</code></td>
+<td>unknown + schema; no as any</td>
+</tr>
+<tr>
+<td>TS pasa runtime falla</td>
+<td>safeParse boundary</td>
+</tr>
+<tr>
+<td><code>parse</code> throws</td>
+<td>try/catch + safeParse</td>
+</tr>
+<tr>
+<td><code>safeParse</code> no narrowing</td>
+<td><code>if (!result.success)</code></td>
+</tr>
+<tr>
+<td><code>.default</code> confusion</td>
+<td><code>z.input</code> vs <code>z.output</code></td>
+</tr>
+<tr>
+<td><code>.optional</code> vs <code>.nullable</code></td>
+<td><code>undefined</code> vs <code>null</code></td>
+</tr>
+<tr>
+<td><code>.strict</code> error</td>
+<td>unknown keys; version <code>z.strictObject</code>; no trust</td>
+</tr>
+<tr>
+<td><code>.catch</code> hides invalid</td>
+<td>no seguridad; audit</td>
+</tr>
+<tr>
+<td>async refine fails</td>
+<td><code>safeParseAsync</code></td>
+</tr>
+<tr>
+<td><code>z.coerce.number</code> "" -&gt;0</td>
+<td>validate raw; no invent</td>
+</tr>
+<tr>
+<td><code>z.coerce.boolean</code> "false"-&gt;true</td>
+<td>transform enum; no invent</td>
+</tr>
+<tr>
+<td><code>ZodError</code> APIs</td>
+<td><code>issues</code>; version docs; no <code>.flatten()</code> invent</td>
+</tr>
+<tr>
+<td><code>JSON.parse</code></td>
+<td>try/catch + unknown + schema</td>
+</tr>
+<tr>
+<td>FormData</td>
+<td>stringField + safeParse + no hidden trust</td>
+</tr>
+<tr>
+<td><code>catch(e)</code></td>
+<td><code>unknown</code> + instanceof</td>
+</tr>
+<tr>
+<td><code>request.json</code></td>
+<td>unknown + schema + try/catch</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>schema; no <code>NEXT_PUBLIC</code> secrets</td>
+</tr>
+<tr>
+<td>Zod version</td>
+<td><code>pnpm list zod</code>; docs; no invent</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>20. Docs oficiales</h2>
+<p>Zod: https://zod.dev<br />
+Basics <code>safeParse</code>: https://zod.dev/basics#safeparse<br />
+Objects <code>.strict</code>, unknown keys: https://zod.dev/object<br />
+Errors <code>issues</code>, formatting: https://zod.dev/error-formatting<br />
+<code>z.input</code>/<code>z.output</code>, <code>z.infer</code>: https://zod.dev/basics<br />
+Refinements <code>.refine</code>, <code>.superRefine</code>, <code>.transform</code>, <code>.pipe</code>, <code>.default</code>, <code>.optional</code>, <code>.nullable</code>, <code>.nullish</code>, <code>.catch</code>, <code>.readonly</code>, <code>.brand</code>, <code>.describe</code>, <code>.meta</code>: https://zod.dev<br />
+<code>z.unknown</code>, <code>z.any</code>, <code>z.never</code>, <code>z.enum</code>, <code>z.discriminatedUnion</code>, <code>z.record</code>, <code>z.coerce</code>: https://zod.dev<br />
+Zod v3/v4 migration: https://zod.dev + <code>pnpm list zod</code>. </p>
+<p>TS <code>unknown</code>, <code>any</code>, <code>never</code>, <code>satisfies</code>, <code>tsconfig</code>: https://www.typescriptlang.org/docs/ + https://www.typescriptlang.org/tsconfig/<br />
+Next Server Actions/forms/Route Handlers/TS/env: https://nextjs.org/docs/app<br />
+React forms + no any: https://react.dev + https://react.dev/learn/typescript  </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión contenido online actual ni versión Zod instalada. No invento APIs/version. Algunas APIs de error, <code>.uuid</code>, <code>.strict</code>, <code>.flatten</code>, <code>z.strictObject</code>, <code>z.treeifyError</code>, <code>z.flattenError</code>, <code>z.prettifyError</code>, <code>z.iso</code>, <code>z.ZodIssueCode</code> pueden variar; verifica docs + <code>package.json</code>. No se ejecutó app/typecheck en este tutorial; no digo validado sin prueba.</p>
+</blockquote>
+<hr />
+<h2>21. Checklist</h2>
+<ul>
+<li>[ ] <code>pnpm list zod</code>; docs version.</li>
+<li>[ ] TS vs Zod.</li>
+<li>[ ] <code>parse</code>, <code>safeParse</code>, <code>safeParseAsync</code>, <code>parseAsync</code>, <code>ZodError</code>, <code>issues</code>.</li>
+<li>[ ] <code>unknown</code>, no <code>any</code>, no <code>as any</code>, no <code>@ts-ignore</code>.</li>
+<li>[ ] <code>z.infer</code>, <code>z.input</code>, <code>z.output</code>.</li>
+<li>[ ] primitives, string/number checks, <code>z.coerce</code> caveats, arrays, objects, union, discriminated, records.</li>
+<li>[ ] <code>.optional</code>, <code>.nullable</code>, <code>.nullish</code>, <code>.default</code>, <code>.catch</code>, <code>.transform</code>, <code>.pipe</code>, <code>.refine</code>, <code>.superRefine</code>, <code>.readonly</code>, <code>.brand</code>.</li>
+<li>[ ] strict/strip/passthrough/catchall según version.</li>
+<li>[ ] JSON + FormData + fetch + Server Actions + env.</li>
+<li>[ ] runtime + server + output + security.</li>
+<li>[ ] <code>pnpm exec tsc --noEmit</code>, <code>pnpm test</code>, <code>pnpm build</code>, <code>git diff</code>.</li>
+<li>[ ] no secrets; no commit/push sin permiso.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> fronteras runtime seguras, tipos precisos, no <code>any</code>, no validación fake.</p>
+<hr />
+<h2>22. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 08 — Zod profundo</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle</strong>, persistencia real + migraciones.</li>
+<li><strong>Tutorial 10 — Testing Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="07-fullstack-crud-simple-validacion.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="09-postgresql-prisma-drizzle.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

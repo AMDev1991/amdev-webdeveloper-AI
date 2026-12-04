@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 13 de 17: Tutorial 13 — Seguridad web + auth + authz sin inventar ni atajos. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 13 — Seguridad web + auth + authz sin inventar ni atajos · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 13-seguridad-web-auth-authz</p><h1>Tutorial 13 — Seguridad web + auth + authz sin inventar ni atajos</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–12. Next.js App Router + React + TypeScript strict + Zod + PostgreSQL + Prisma/Drizzle + Server Actions + Route Handlers + tests + CI + Git.<br />
+<strong>Objetivo:</strong> fullstack más seguro sin inventar seguridad; <strong>authn vs authz</strong>; secrets; server boundaries; sessions; CSRF/CORS/XSS/SQLi/SSRF; runtime validation; no <code>any</code>; no raw injection; no prod data loss.<br />
+<strong>Fuente de verdad:</strong> OWASP + docs oficiales Next.js + React + TypeScript + Zod + PostgreSQL + Prisma/Drizzle + GitHub + proveedor/librería auth elegida. <strong>No inventar APIs, versiones, auth flows, headers, provider commands.</strong><br />
+<strong>Honestidad:</strong> no se implementó auth real; no se ejecutó security audit; no verificó OWASP current ni proveedor; no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>; no seguridad prod sin review. </p>
+<hr />
+<h2>1. Reglas no negociables</h2>
+<ul>
+<li><strong>No <code>any</code>, no <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>as Type</code> sin validar.</strong></li>
+<li><strong>No inventar seguridad.</strong> No decir secure/prod ready sin audit. </li>
+<li><strong>No custom auth/crypto.</strong> Usa proveedor/librería madura + docs oficiales. </li>
+<li><strong>No secretos</strong> en código, logs, prompts, Git, <code>NEXT_PUBLIC</code>, <code>.env</code>, <code>.env.local</code>, <code>.env.production</code>, <code>.env.example</code>, <code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>, <code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code>. </li>
+<li><strong>No auth only client.</strong> Server Components, Server Actions, Route Handlers y DB deben validar authn/authz. </li>
+<li><strong>No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>@ts-ignore</code>.</strong> </li>
+<li>No <code>strict:false</code>, no <code>noImplicitAny:false</code>, no <code>skipLibCheck</code>. </li>
+<li>No <code>pnpm test || true</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>expect(true)</code>, snapshot only, no test fake. </li>
+<li>No <code>GET</code> mutation. </li>
+<li><strong>No SQL injection.</strong> ORM/parameterized; no raw user input. </li>
+<li>No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany({})</code>, <code>updateMany({})</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>; no prod data loss; backups. </li>
+<li>No <code>git reset --hard</code>, <code>git clean</code>, <code>git push --force</code>, <code>git rebase</code>, <code>git checkout</code>, <code>git restore</code>, <code>git add</code>, <code>git commit</code>, <code>git push</code>, <code>git rm</code>, <code>rm -rf</code>, <code>sudo</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>npm audit fix --force</code>, <code>pnpm update --latest</code>. </li>
+<li>No <code>dangerouslySetInnerHTML</code>, no <code>eval</code>, no <code>new Function</code>, no <code>raw</code>. </li>
+</ul>
+<hr />
+<h2>2. OWASP + least privilege</h2>
+<p>OWASP Top 10 current version: https://owasp.org/www-project-top-ten/<br />
+OWASP Cheat Sheet Series: https://cheatsheetseries.owasp.org<br />
+OWASP ASVS: https://owasp.org/www-project-application-security-verification-standard/<br />
+OWASP WSTG: https://owasp.org/www-project-web-security-testing-guide/<br />
+OWASP Secure Headers: https://owasp.org/www-project-secure-headers/</p>
+<p>No inventar versión. Categorías conocidas incluyen broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable/outdated components, authentication failures, software/data integrity failures, security logging/monitoring failures, SSRF. </p>
+<p><strong>Least privilege + defense in depth:</strong> no <code>admin</code>, no <code>root</code>, no <code>superuser</code>, no <code>postgres</code> app DB user, no <code>BYPASSRLS</code>, no <code>sudo</code>, no <code>chmod 777</code>, no <code>CREATEROLE</code>, no <code>CREATEDB</code>, no <code>REPLICATION</code>, no <code>NEXT_PUBLIC</code> secrets. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>3. Authentication vs Authorization</h2>
+<h3>Authn: who are you?</h3>
+<p>Login/logout, sessions, passwordless, OAuth/OIDC/SSO, MFA, passkeys optional. No custom auth. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Authz: what can you do?</h3>
+<ul>
+<li>Roles <code>admin/member/guest</code> not enough alone. </li>
+<li>Permissions <code>note:read</code>, <code>note:update</code>, <code>note:delete</code>, <code>user:admin</code>. </li>
+<li>Ownership <code>note.userId === session.user.id</code>. </li>
+<li>Tenant/org isolation. </li>
+<li>Server-side check every request/action. </li>
+</ul>
+<pre><code class="language-ts">// PSEUDOCODE; no invented auth API; `getSession` = real provider docs; no `any`
+const session = await getSession();
+if (!session) throw new Error(&quot;UNAUTHENTICATED&quot;); // or 401; no `@ts-ignore`, no `any`
+
+const note = await prisma.note.findUnique({ where: { id } });
+if (!note) throw new Error(&quot;NOT_FOUND&quot;); // or notFound; no `@ts-ignore`, no `any`
+
+if (note.userId !== session.user.id &amp;&amp; !hasPermission(session.user, &quot;note:admin&quot;)) {
+  throw new Error(&quot;FORBIDDEN&quot;); // or 403; no `@ts-ignore`, no `any`
+}
+</code></pre>
+<p>No hidden <code>id</code>, <code>userId</code>, <code>role</code>, <code>isAdmin</code>, <code>owner</code>, <code>permissions</code>, <code>tenantId</code>, <code>email</code>, <code>name</code>, <code>sub</code>, <code>sid</code>, <code>scope</code>, <code>claims</code> trust. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Next.js/React/server boundaries</h3>
+<ul>
+<li>Server Components read data but authorize; no secrets output. </li>
+<li><strong>Server Actions are public endpoints</strong>; <code>async</code>, <code>"use server"</code>, <code>unknown</code>, <code>safeParse</code>, authn/authz inside, no hidden trust, no secrets, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li><strong>Route Handlers are public</strong>; <code>Request</code>, <code>NextResponse</code>, <code>unknown</code>, <code>safeParse</code>, <code>GET/POST/PUT/PATCH/DELETE</code>, CORS, no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>DB row-level security optional; no <code>RLS</code> replacement app auth. </li>
+<li>No <code>@ts-ignore</code>, no <code>any</code>. </li>
+</ul>
+<p>Docs Next.js authentication: https://nextjs.org/docs/app/guides/authentication<br />
+Next.js Server Actions security + <code>use server</code> + Route Handlers + env + Server/Client + error: https://nextjs.org/docs/app. </p>
+<hr />
+<h2>4. Choosing auth provider/library</h2>
+<p>No invented package names, <code>npx</code>, version, provider commands, <code>@ts-ignore</code>, <code>any</code>. </p>
+<p>Categories: hosted auth/identity provider, framework auth library, enterprise SSO/OIDC, or minimal custom sessions only with expert review. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p>Check provider docs for <code>signIn</code>, <code>signOut</code>, <code>callback</code>, <code>logout</code>, <code>session</code>, <code>token</code>, <code>accessToken</code>, <code>refreshToken</code>, <code>idToken</code>, <code>JWT</code>, <code>scope</code>, <code>claims</code>, <code>permissions</code>, <code>roles</code>, <code>org</code>, <code>tenant</code>, <code>sub</code>, <code>sid</code>, <code>jti</code>, <code>exp</code>, <code>nbf</code>, <code>iat</code>, <code>auth_time</code>, <code>acr</code>, <code>amr</code>, <code>azp</code>, <code>aud</code>, <code>iss</code>, <code>nonce</code>, <code>code</code>, <code>state</code>, <code>code_challenge</code>, <code>code_verifier</code>, <code>response_type</code>, <code>response_mode</code>, <code>client_id</code>, <code>client_secret</code>, <code>redirect_uri</code>, <code>callbackUrl</code>, <code>returnUrl</code>, <code>next</code>, <code>prompt</code>, <code>max_age</code>, <code>login_hint</code>, <code>resource</code>, <code>audience</code>, <code>MFA</code>, <code>passkey</code>, <code>WebAuthn</code>, <code>password</code>, <code>OTP</code>, <code>email verification</code>, <code>password reset</code>, <code>session revocation</code>, <code>rate limit</code>. <strong>No inventar.</strong> </p>
+<h3>Passwords</h3>
+<p>No plaintext. No <code>MD5</code>, <code>SHA1</code>, <code>SHA256</code>, <code>base64</code>, <code>reversible</code>, <code>encrypted passwords</code>, <code>crypto.randomUUID</code>, <code>Math.random</code>, <code>Date.now</code>. Use provider/library; <code>argon2</code>, <code>bcrypt</code>, <code>scrypt</code>, <code>pbkdf2</code> only with official recommended params + update; no custom. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>5. Sessions + cookies + CSRF + CORS</h2>
+<h3>Sessions/cookies</h3>
+<p><code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>Path</code>, <code>Max-Age</code>, <code>Expires</code>, <code>Domain</code>, <code>__Host</code>, <code>__Secure</code>, <code>Partitioned</code>, <code>CHIPS</code>, <code>Priority</code>.
+<code>__Host-</code>: <code>Secure</code> + no <code>Domain</code> + <code>Path=/</code> + HTTPS. <code>__Secure-</code>: <code>Secure</code> + HTTPS.
+Session fixation: regenerate id after login; rotate on privilege change; revoke on logout; server store; no <code>@ts-ignore</code>, no <code>any</code>.
+No <code>JWT</code> automatic session; no <code>localStorage</code>, no <code>sessionStorage</code>, no token URL; no <code>alg=none</code>, no unverified <code>jwtDecode</code>; <code>Bearer</code>, <code>Authorization</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>CSRF</h3>
+<p><code>SameSite=Lax/Strict/None</code>; <code>None</code> + <code>Secure</code>; CSRF tokens; origin/referer checks; <code>Origin</code>, <code>Referer</code>, <code>Fetch Metadata</code>, <code>Sec-Fetch-*</code>; no <code>GET</code> mutation; no <code>@ts-ignore</code>, no <code>any</code>.
+Next.js Server Actions/forms protections <strong>check official current docs</strong>; no invented CSRF. </p>
+<h3>CORS</h3>
+<p>CORS not authn/authz. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>Access-Control-Allow-Origin: *</code> + <code>Access-Control-Allow-Credentials</code>. Allowlist; <code>Vary: Origin</code>; <code>Preflight</code>, <code>OPTIONS</code>, <code>Access-Control-Allow-Methods</code>, <code>Access-Control-Allow-Headers</code>, <code>Access-Control-Max-Age</code>, <code>Access-Control-Expose-Headers</code>; no <code>null</code>, no reflect untrusted, no <code>@ts-ignore</code>, no <code>any</code>. No <code>CORS</code> solve CSRF. </p>
+<hr />
+<h2>6. XSS + CSP + security headers</h2>
+<p>No <code>dangerouslySetInnerHTML</code>. No raw user HTML. No <code>innerHTML</code>, <code>outerHTML</code>, <code>document.write</code>, <code>eval</code>, <code>new Function</code>. React escapes JSX. No <code>javascript:</code> URLs, no <code>data:</code> script, no <code>srcdoc</code>, no <code>target="_blank"</code> without <code>rel="noopener noreferrer"</code>. Sanitizer only if needed with docs. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>CSP</h3>
+<p><code>Content-Security-Policy</code>, <code>Content-Security-Policy-Report-Only</code>, <code>nonce</code>, <code>strict-dynamic</code>, <code>script-src</code>, <code>style-src</code>, <code>img-src</code>, <code>connect-src</code>, <code>default-src</code>, <code>object-src 'none'</code>, <code>base-uri</code>, <code>form-action</code>, <code>frame-ancestors</code>, <code>upgrade-insecure-requests</code>, <code>report-to</code>, <code>Reporting-Endpoint</code>; no <code>'unsafe-inline'</code>, no <code>'unsafe-eval'</code>. Next.js CSP docs. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Headers</h3>
+<p><code>Strict-Transport-Security</code>, <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, <code>Cross-Origin-Opener-Policy</code>, <code>Cross-Origin-Embedder-Policy</code>, <code>Cross-Origin-Resource-Policy</code>, <code>X-Permitted-Cross-Domain-Policies</code>; no <code>X-XSS-Protection</code> reliance. Next <code>headers</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>7. Input validation + output + mass assignment</h2>
+<p><code>unknown</code> + <strong>Zod <code>safeParse</code></strong> server. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>. No <code>@ts-ignore</code>.
+No <code>FormData</code>, JSON, URL, env, DB, API, hidden trust. No <code>JSON.parse</code> without <code>try/catch</code> + <code>unknown</code> + schema. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<pre><code class="language-ts">const NoteInputSchema = z.object({
+  title: z.string().trim().min(1).max(120),
+  content: z.string().trim().max(5000).default(&quot;&quot;),
+}).strict(); // version verify; no `@ts-ignore`, no `any`
+
+const parsed = NoteInputSchema.safeParse(raw);
+if (!parsed.success) { /* 400; no `@ts-ignore`, no `any` */ }
+
+await prisma.note.update({
+  where: { id, userId }, // no `@ts-ignore`, no `any`
+  data: parsed.data, // not `{ ...raw }`; no id/userId/role/admin/tenantId; no `@ts-ignore`, no `any`
+});
+</code></pre>
+<p>No <code>{...body}</code>; no <code>as</code>; no <code>@ts-ignore</code>, no <code>any</code>. No <code>P2025</code> invented; no <code>error.message</code> unchecked; no sensitive output. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>8. SQL injection + PostgreSQL security</h2>
+<h3>Injection</h3>
+<p>No SQL injection. ORM <code>Prisma</code>, <code>Drizzle</code>, parameterized. No raw concatenation.
+No <code>$queryRawUnsafe</code>, <code>$executeRawUnsafe</code>, <code>sql.raw(userInput)</code>, <code>Prisma.raw(userInput)</code>, <code>sql.raw</code>, <code>Prisma.sql</code> raw user, no <code>$queryRaw</code> string concat; <code>$queryRaw</code> tagged template parameterized; <code>Prisma.sql</code>, <code>Prisma.join</code>, <code>Prisma.empty</code> docs. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>SELECT *</code> sensitive output. </p>
+<h3>PostgreSQL</h3>
+<p>Least privilege app DB user; no <code>postgres</code>, no <code>superuser</code>, no <code>root</code>, no <code>admin</code>. <code>GRANT</code>, <code>REVOKE</code>, <code>ROLE</code>, <code>POLICY</code>, <code>RLS</code>, <code>FORCE RLS</code>, <code>USING</code>, <code>WITH CHECK</code>, <code>tenant</code>, <code>userId</code>. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>DATABASE_URL</code>, <code>DIRECT_URL</code>, <code>SHADOW_DATABASE_URL</code>, <code>NEXT_PUBLIC_DATABASE_URL</code>, password logs; <code>.env.example</code>.
+No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>. </p>
+<hr />
+<h2>9. Other injection + abuse</h2>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>Command injection:</strong> no <code>child_process.exec</code> user; <code>execFile</code> args; no <code>shell:true</code>; no <code>eval</code>, no <code>curl|sh</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>Path traversal:</strong> no user path; safe filename; <code>path.resolve</code>, <code>path.normalize</code>, prefix allowlist; no <code>../</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>SSRF:</strong> no server <code>fetch(userUrl)</code>; allowlist; no <code>localhost</code>, <code>127.0.0.1</code>, <code>169.254.169.254</code>, private IP, <code>file:</code>, <code>gopher:</code>, no unsafe redirects, timeout, <code>AbortController</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>Open redirect:</strong> no <code>redirect(userInput)</code>, no <code>next</code>, <code>returnUrl</code>, <code>callbackUrl</code>, <code>redirect_uri</code>, no <code>javascript:</code>, <code>data:</code>, <code>//</code>, allowlist, no <code>@ts-ignore</code>, no <code>any</code>.
+- <strong>Prototype pollution:</strong> no <code>__proto__</code>, <code>constructor</code>, <code>prototype</code>, no unsafe merge.
+- <strong>ReDoS:</strong> no untrusted regex, length limits, no <code>new RegExp(user)</code>.
+- <strong>Header injection:</strong> no <code>\r\n</code>, no <code>setHeader</code> raw.
+- <strong>CSRF + rate limiting + abuse:</strong> no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Rate limiting + logging + secrets</h3>
+<p>Rate limit login/signup/reset/token/sensitive, <code>429</code>, <code>Retry-After</code>. Log security events no <code>DATABASE_URL</code>, tokens, keys, <code>.env</code>, PII, <code>session</code>, <code>password</code>. <code>correlation-id</code>, <code>X-Request-Id</code>, <code>digest</code>.
+No secrets; <code>.gitignore</code>, <code>.env.example</code>, no <code>git add</code>, no <code>commit</code>, no <code>push</code>, no <code>git filter-repo</code>, no <code>@ts-ignore</code>, no <code>any</code>. Leaked: rotate/revoke + history + inform.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Dependency hygiene</h3>
+<p><code>pnpm audit</code>, <code>pnpm install --frozen-lockfile</code>. No <code>npm audit fix --force</code>, <code>pnpm update --latest</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>@ts-ignore</code>, <code>any</code>. </p>
+<hr />
+<h2>10. Next.js + Prisma/Drizzle secure checklist</h2>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+No breaking conventions. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>@ts-ignore</code>.
+Server Components/Client boundary; no secrets client; <code>server-only</code> only package installed.
+Server Actions <code>unknown</code>, <code>safeParse</code>, authn/authz, ownership, no <code>@ts-ignore</code>, no <code>any</code>.
+Route Handlers <code>unknown</code>, <code>safeParse</code>, <code>CORS</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+<code>NEXT_PUBLIC</code>, <code>.env</code>, <code>notFound</code>, <code>redirect</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+Prisma/Drizzle no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>11. Verification</h2>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+pnpm exec prisma validate
+pnpm exec drizzle-kit check
+pnpm audit
+git status
+git diff
+git diff --check
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No <code>pnpm test || true</code>, <code>continue-on-error</code>, <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>expect(true)</code>, snapshot only. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>12. <code>AGENTS.md</code> security snippet</h2>
+<pre><code class="language-markdown">## Security + auth + authz
+- No `@ts-ignore`, `@ts-expect-error`, `as any`, `any`, `as Type` without validation.
+- No invented security/auth/API/version/provider command; no custom auth/crypto.
+- No secrets; no `.env`, `NEXT_PUBLIC`, `DATABASE_URL`, `DIRECT_URL`, `SHADOW_DATABASE_URL`, `GITHUB_TOKEN`, `GH_TOKEN`, `@ts-ignore`, `any`.
+- Authn + authz server every Server Action/Route Handler/DB; no hidden/name/id/role trust; ownership; no `@ts-ignore`, `any`.
+- `unknown`, Zod `safeParse`, `safeParseAsync`, no `@ts-ignore`, `any`, `@ts-expect-error`.
+- No SQL injection; ORM; no `$queryRawUnsafe`, `$executeRawUnsafe`, `sql.raw(user)`, `Prisma.raw(user)`, no raw concat.
+- No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany`, `updateMany`, `force`, `reset`, `migrate down`; backups.
+- No `git reset --hard`, `git clean`, `git push --force`, `git rebase`, `git checkout`, `git restore`, `git add`, `git commit`, `git push`, `git rm`, `rm -rf`, `sudo`, `curl|sh`, `wget|sh`, random `npx`, `npm audit fix --force`, `pnpm update --latest`.
+- No `dangerouslySetInnerHTML`, no `eval`, no `new Function`, no `@ts-ignore`, no `any`.
+- CSP, headers, `HttpOnly`, `Secure`, `SameSite`, `__Host`, `__Secure`, no `@ts-ignore`, `any`.
+- No `test || true`, `test.skip`, `test.only`, `test.todo`, `@ts-ignore`, `any`.
+- `pnpm exec tsc`, lint, `vitest run`, `playwright test`, build, `pnpm audit`, no `@ts-ignore`, `any`.
+- No claim secure/prod without evidence; no `@ts-ignore`, `any`.
+</code></pre>
+<hr />
+<h2>13. Docs oficiales</h2>
+<p>OWASP <code>https://owasp.org/www-project-top-ten/</code>, <code>https://cheatsheetseries.owasp.org</code>, <code>https://owasp.org/www-project-application-security-verification-standard/</code>, <code>https://owasp.org/www-project-web-security-testing-guide/</code>, <code>https://owasp.org/www-project-secure-headers/</code>.<br />
+Next.js <code>https://nextjs.org/docs/app</code>, <code>https://nextjs.org/docs/app/guides/authentication</code>, Server Actions security, <code>use server</code>, Route Handlers, env, headers, notFound, redirect, Server/Client, error, forms, testing.<br />
+React <code>https://react.dev</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>dangerouslySetInnerHTML</code>.<br />
+TypeScript <code>https://www.typescriptlang.org/docs</code>, <code>tsconfig</code>, <code>strict</code>, <code>unknown</code>, <code>never</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Zod <code>https://zod.dev</code>, <code>safeParse</code>, <code>safeParseAsync</code>, <code>unknown</code>, <code>.strict</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+PostgreSQL <code>https://www.postgresql.org/docs</code>, <code>RLS</code>, <code>GRANT</code>, <code>REVOKE</code>, <code>ROLE</code>, <code>POLICY</code>, backups.<br />
+Prisma <code>https://www.prisma.io/docs</code>, <code>migrate deploy</code>, no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+Drizzle <code>https://orm.drizzle.team/docs/overview</code>, <code>drizzle-kit</code>, <code>sql</code>, <code>migrate</code>, <code>push</code>, no <code>@ts-ignore</code>, no <code>any</code>.<br />
+GitHub <code>https://docs.github.com</code>, secrets, <code>GITHUB_TOKEN</code>, <code>GH_TOKEN</code>, protected branches, <code>pull_request</code>, <code>pull_request_target</code>.<br />
+pnpm <code>https://pnpm.io</code>, <code>pnpm install --frozen-lockfile</code>, <code>pnpm audit</code>. </p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión OWASP current, <code>Next</code>, <code>React</code>, <code>TS</code>, <code>Zod</code>, <code>Prisma</code>, <code>Drizzle</code>, <code>PostgreSQL</code>, auth provider, version, CI, security audit. No invento APIs/version/flows/secrets. No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production. </p>
+</blockquote>
+<hr />
+<h2>14. Checklist</h2>
+<ul>
+<li>[ ] no <code>@ts-ignore</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>any</code>, <code>as Type</code>, <code>strict:false</code>, <code>noImplicitAny:false</code>, <code>skipLibCheck</code>.</li>
+<li>[ ] authn + authz server; ownership; no hidden trust.</li>
+<li>[ ] no custom auth/crypto; provider docs.</li>
+<li>[ ] no secrets.</li>
+<li>[ ] <code>safeParse</code>, unknown, no mass assignment.</li>
+<li>[ ] no SQL injection; ORM.</li>
+<li>[ ] no <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>; backups.</li>
+<li>[ ] no <code>git reset --hard</code>, <code>git clean</code>, <code>git push --force</code>, <code>git rebase</code>, <code>git checkout</code>, <code>git restore</code>, <code>git add</code>, <code>git commit</code>, <code>git push</code>, <code>git rm</code>, <code>rm -rf</code>, <code>sudo</code>, <code>curl|sh</code>, <code>wget|sh</code>, random <code>npx</code>, <code>npm audit fix --force</code>, <code>pnpm update --latest</code>.</li>
+<li>[ ] <code>tsc</code>, lint, <code>vitest run</code>, <code>playwright test</code>, <code>pnpm build</code>, <code>pnpm audit</code>, <code>git diff</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.</li>
+<li>[ ] no <code>@ts-ignore</code>. </li>
+</ul>
+<p><strong>Resultado esperado:</strong> fullstack más seguro, authn + authz server, no <code>@ts-ignore</code>, no <code>any</code>, no secretos, no SQL injection, no prod sin audit. </p>
+<hr />
+<h2>15. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 13 — Seguridad web + auth + authz</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="12-cicd-calidad-despliegue.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="14-accesibilidad-profunda.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

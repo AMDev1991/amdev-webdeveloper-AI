@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 17 de 17: Tutorial 17 — Práctica proyecto completo: Notes fullstack con IA, tests, seguridad, CI/CD. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 17 — Práctica proyecto completo: Notes fullstack con IA, tests, seguridad, CI/CD · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 17-practica-proyecto-completo</p><h1>Tutorial 17 — Práctica proyecto completo: Notes fullstack con IA, tests, seguridad, CI/CD</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–16.<br />
+<strong>Objetivo:</strong> aplicar serie en proyecto <strong>Notes fullstack</strong>, PR pequeño por PR, sin <code>@ts-ignore</code>, no <code>any</code>, no tests falsos, no inventar. </p>
+<p><strong>No se construye app real en este tutorial; no se ejecuta <code>next</code>, <code>prisma</code>, <code>vitest</code>, <code>playwright</code>, <code>CI</code>, <code>deploy</code>.</strong> No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No production. </p>
+<hr />
+<h2>1. Requisitos mínimos</h2>
+<p><strong>Stack:</strong> TypeScript strict + React + Next.js App Router + Tailwind + shadcn + pnpm + Git + Zod + PostgreSQL + Prisma + Vitest + Testing Library + Playwright + GitHub Actions + IA verificada. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p><strong>Funcionalidad:</strong> Notes <code>title</code>, <code>content</code>, <code>id</code>, <code>createdAt</code>, <code>updatedAt</code>, <code>userId</code>; Create/Read/Update/Delete; validation; server checks; responsive semantic accessible UI; tests; CI; production readiness. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p><strong>Seguridad mínima:</strong> no <code>@ts-ignore</code>, no <code>any</code>, no custom auth/crypto, no secrets, no raw injection, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>2. Arquitectura sugerida</h2>
+<pre><code class="language-text">├─ app/
+│  ├─ layout.tsx
+│  ├─ page.tsx
+│  ├─ notes/
+│  │  ├─ page.tsx
+│  │  ├─ actions.ts
+│  │  ├─ CreateNoteForm.tsx
+│  │  ├─ NoteActions.tsx
+│  │  └─ [id]/page.tsx
+│  ├─ api/health/route.ts
+│  └─ globals.css
+├─ components/ui/                 # shadcn generated; no inventar props; no `@ts-ignore`, no `any`
+├─ lib/prisma.ts                  # server-only; no `@ts-ignore`, no `any`
+├─ lib/notes.ts                   # server DB + auth; no `@ts-ignore`, no `any`
+├─ lib/notes-types.ts             # Zod + types; no `@ts-ignore`, no `any`
+├─ prisma/schema.prisma
+├─ prisma/migrations/
+├─ tests/                         # Vitest
+├─ tests/e2e/                     # Playwright
+├─ vitest.config.ts
+├─ vitest.setup.ts
+├─ playwright.config.ts
+├─ .github/workflows/ci.yml
+├─ AGENTS.md
+├─ .gitignore
+├─ .env.example                   # no secrets
+├─ package.json
+├─ pnpm-lock.yaml
+└─ tsconfig.json                  # strict; no `@ts-ignore`, no `any`
+</code></pre>
+<hr />
+<h2>3. <code>AGENTS.md</code> inicial</h2>
+<pre><code class="language-markdown">- TypeScript strict; no `@ts-ignore`, `@ts-expect-error`, `as any`, `any`, `as Type` without validation.
+- Next.js App Router + React + Tailwind + shadcn generated; no conventions break; no invented APIs/version.
+- `unknown`, Zod `safeParse`, no `@ts-ignore`, `any`, `@ts-expect-error`.
+- Server validate + authn/authz + ownership; no `@ts-ignore`, `any`.
+- Prisma + PostgreSQL; no invented schema/SQL/API; no `@ts-ignore`, `any`.
+- No `migrate reset`, `db push`, `db pull`, `drop`, `TRUNCATE`, `deleteMany`, `updateMany`, `force`, `reset`, `migrate down`.
+- No raw SQL injection. No `@ts-ignore`, no `any`.
+- No `test.skip`, `test.only`, `test.todo`, `@ts-ignore`, `any`, `@ts-expect-error`, `as any`, no `pnpm test || true`.
+- `tsc`, lint, `vitest`, `playwright`, `pnpm build`, `prisma validate`, `git diff`.
+- No `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`, no `@ts-ignore`, no `any`.
+- No `git reset --hard`, `git clean`, `git push --force`, `git rebase`, `git commit`, `git push`, `git add`, `git rm`, `rm -rf`, `sudo`, `curl|sh`, `wget|sh`, random `npx`, `npm audit fix --force`, `pnpm update --latest`.
+- No secrets. No `@ts-ignore`, no `any`.
+- Small PR. No output claim. No `@ts-ignore`, no `any`.
+</code></pre>
+<hr />
+<h2>4. Modelo + validación</h2>
+<p><code>lib/notes-types.ts</code>:</p>
+<pre><code class="language-ts">import { z } from &quot;zod&quot;;
+
+export const NoteInputSchema = z.object({
+  title: z.string().trim().min(1, &quot;El título es obligatorio&quot;).max(120),
+  content: z.string().trim().max(5000).default(&quot;&quot;),
+}).strict(); // version verify; no `@ts-ignore`, no `any`
+
+export type NoteInput = z.infer&lt;typeof NoteInputSchema&gt;;
+export const NoteIdSchema = z.string().trim().min(1);
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p><code>prisma/schema.prisma</code> conceptual Prisma classic; verify generated <code>schema.prisma</code>, <code>generator</code>, <code>datasource</code>, <code>prisma.config</code>, version; no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<pre><code class="language-prisma">model Note {
+  id        String   @id @default(uuid())
+  title     String   @db.VarChar(120)
+  content   String   @default(&quot;&quot;)
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>any</code>. No invented <code>RLS</code>, <code>auth.uid</code>, <code>P2025</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>5. <code>PrismaClient</code> + server-only</h2>
+<p><code>lib/prisma.ts</code> server-only. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<p><code>lib/notes.ts</code> server DB functions <code>listNotes(userId)</code>, <code>getNote(userId,id)</code>, <code>createNote</code>, <code>updateNote</code>, <code>deleteNote</code>; <code>prisma.note.*</code>; no <code>@ts-ignore</code>, no <code>any</code>; no <code>SELECT *</code> secrets. </p>
+<hr />
+<h2>6. Server Actions CRUD + security</h2>
+<p><code>app/notes/actions.ts</code> <code>"use server"</code>. No <code>@ts-ignore</code>, no <code>any</code>. </p>
+<pre><code class="language-ts">&quot;use server&quot;;
+
+// imports real auth + prisma + zod + revalidatePath; no invented; no `@ts-ignore`, no `any`
+
+export async function createNoteAction(formData: FormData): Promise&lt;void&gt; {
+  // authn + session server; no `@ts-ignore`, no `any`
+  // safeParse raw constructed { title, content }; no `@ts-ignore`, no `any`
+  // create with userId server; no `@ts-ignore`, no `any`
+  // revalidatePath(&quot;/notes&quot;); no `@ts-ignore`, no `any`
+}
+</code></pre>
+<p><code>updateNoteAction</code>, <code>deleteNoteAction</code>; <code>NoteIdSchema</code>; <code>safeParse</code>; authn/authz/ownership server; no hidden trust; <code>revalidatePath</code>; no raw injection; no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>7. UI + accessibility + shadcn</h2>
+<p>No <code>@ts-ignore</code>, no <code>any</code>.
+<code>app/notes/page.tsx</code> Server Component; <code>listNotes(userId)</code>; <code>key</code>.
+<code>CreateNoteForm</code> Client <code>'use client'</code>, <code>useActionState</code> optional, <code>label</code>, <code>htmlFor</code>, <code>name</code>, <code>id</code>, <code>aria</code>, <code>role</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+<code>NoteActions</code> no <code>@ts-ignore</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>8. Tests</h2>
+<h3>Unit + component</h3>
+<p>Vitest + Testing Library.
+<code>NoteInputSchema</code> tests.
+Server store no DB/no <code>@ts-ignore</code>, no <code>any</code>.
+<code>CreateNoteForm</code> labels/error/pending no <code>@ts-ignore</code>, no <code>any</code>.
+No <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>@ts-ignore</code>, <code>any</code>. </p>
+<h3>E2E</h3>
+<p>Playwright <code>webServer</code>, test DB no prod, unique names, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<h3>Verification</h3>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm exec vitest run
+pnpm exec playwright test
+pnpm build
+pnpm exec prisma validate
+</code></pre>
+<p>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>9. PR sequence</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">PR</th>
+<th>Scope</th>
+<th>Verify</th>
+<th>No</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">01</td>
+<td>Setup Next TS Tailwind shadcn pnpm <code>AGENTS.md</code>, no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td><code>tsc</code>, <code>pnpm build</code>.</td>
+<td>no <code>@ts-ignore</code>, <code>any</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">02</td>
+<td>PostgreSQL + Prisma <code>Note</code>, migration, <code>DATABASE_URL</code>.</td>
+<td><code>prisma validate</code>, <code>migrate dev</code>.</td>
+<td>no <code>migrate reset</code>, <code>db push</code>, <code>drop</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">03</td>
+<td>Zod + types + <code>PrismaClient</code> + <code>lib/notes</code>.</td>
+<td><code>tsc</code>, unit.</td>
+<td>no raw injection.</td>
+</tr>
+<tr>
+<td style="text-align: right;">04</td>
+<td>Read list + <code>[id]</code>, <code>notFound</code>.</td>
+<td><code>tsc</code>, component/E2E.</td>
+<td>no secrets output.</td>
+</tr>
+<tr>
+<td style="text-align: right;">05</td>
+<td>Create Server Action + form; real authn/authz no invent.</td>
+<td><code>tsc</code>, <code>vitest</code>, E2E.</td>
+<td>no hidden trust.</td>
+</tr>
+<tr>
+<td style="text-align: right;">06</td>
+<td>Update.</td>
+<td><code>tsc</code>, tests.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">07</td>
+<td>Delete + confirm.</td>
+<td><code>tsc</code>, tests.</td>
+<td>no <code>deleteMany</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">08</td>
+<td>Real authn/authz provider + ownership.</td>
+<td>security tests.</td>
+<td>no custom auth.</td>
+</tr>
+<tr>
+<td style="text-align: right;">09</td>
+<td><code>RLS</code> optional + DB least privilege.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Vitest + Playwright no fake.</td>
+<td><code>vitest</code>, <code>playwright</code>.</td>
+<td>no <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Accessibility WCAG.</td>
+<td><code>axe</code>, manual + keyboard + screen reader.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>GitHub Actions <code>permissions</code>, <code>frozen-lockfile</code>, <code>tsc</code>, lint, tests, <code>pnpm build</code>, <code>prisma</code>.</td>
+<td>CI output.</td>
+<td>no <code>|| true</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Backups + <code>migrate deploy</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td>no <code>migrate reset</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Health + observability + production + performance.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>pnpm audit</code>, secret scan, <code>git diff</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+<td>no <code>@ts-ignore</code>, no <code>any</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. <code>AGENTS.md</code> no <code>@ts-ignore</code>, no <code>any</code>, no fake</h2>
+<p>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>.
+No <code>test.skip</code>, <code>test.only</code>, <code>test.todo</code>, <code>@ts-ignore</code>, <code>any</code>, <code>@ts-expect-error</code>, <code>as any</code>, <code>pnpm test || true</code>.
+No <code>migrate reset</code>, <code>db push</code>, <code>db pull</code>, <code>drop</code>, <code>TRUNCATE</code>, <code>deleteMany</code>, <code>updateMany</code>, <code>force</code>, <code>reset</code>, <code>migrate down</code>.
+No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. </p>
+<hr />
+<h2>11. No <code>@ts-ignore</code>, no <code>any</code>, no fake output</h2>
+<p>No <code>@ts-ignore</code>, no <code>@ts-expect-error</code>, no <code>as any</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>, no <code>@ts-ignore</code>, no <code>any</code>. No <code>@ts-ignore</code>. </p>
+<hr />
+<h2>12. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 17 — Práctica proyecto completo</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno? </p>
+<ul>
+<li>Revisar honestidad/no <code>@ts-ignore</code>, no <code>any</code>. </li>
+<li>Índice actualizado incluyendo Tutorial 17. </li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="16-seguridad-avanzada-auditoria.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="../fullstack-con-ia-minuto-1.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

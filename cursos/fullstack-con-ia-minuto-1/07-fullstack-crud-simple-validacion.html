@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 7 de 17: Tutorial 07 — Fullstack CRUD simple con validación. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 07 — Fullstack CRUD simple con validación · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 07-fullstack-crud-simple-validacion</p><h1>Tutorial 07 — Fullstack CRUD simple con validación</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01–06. Proyecto Next.js App Router + React + TypeScript + Tailwind/shadcn + Git.<br />
+<strong>Objetivo:</strong> construir CRUD fullstack <strong>Create / Read / Update / Delete</strong>, tipado, validado runtime, accesible, verificado.<br />
+<strong>Fuente de verdad:</strong> docs oficiales Next.js + React + TypeScript + Zod. No inventar APIs.<br />
+<strong>Alcance honesto:</strong> <strong>sin base de datos todavía.</strong> Store <code>in-memory</code> server-side para aprender. No persiste reinicios, no multi-instancia, no concurrencia, no producción. PostgreSQL + ORM va en Tutorial 09; Zod profundo en Tutorial 08.</p>
+<hr />
+<h2>1. Reglas no negociables</h2>
+<ul>
+<li>No <code>any</code>.</li>
+<li><strong>TypeScript no valida runtime.</strong> <code>FormData</code>, JSON, URL, env, DB, API externa no son confiables.</li>
+<li>Validación <strong>server-side</strong>; validación cliente solo UX.</li>
+<li>No confiar <code>name</code>, <code>id</code>, hidden, <code>required</code>, <code>maxLength</code>.</li>
+<li>Server genera <code>id</code>, <code>createdAt</code>, <code>updatedAt</code>.</li>
+<li><code>Note</code> output vs <code>NoteInput</code>; no aceptar <code>id</code>/timestamps de cliente.</li>
+<li>No inventar DB, persistencia, auth, CI, APIs, props, Zod version.</li>
+<li>No secretos. No <code>commit/push</code> sin permiso.</li>
+<li>No decir funciona sin <code>tsc</code>, lint, build, verificación real.</li>
+</ul>
+<hr />
+<h2>2. Instalar Zod oficial</h2>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm add zod
+pnpm exec tsc --noEmit
+</code></pre>
+<p>Docs: https://zod.dev<br />
+No inventar versión. Zod v3/v4 pueden diferir; revisar <code>package.json</code> + docs current. Usaremos <code>safeParse</code>, schemas, <code>issues</code>, que deben verificarse contra tu versión.</p>
+<hr />
+<h2>3. Tipos + schemas compartidos</h2>
+<p><code>app/notes/types.ts</code>:</p>
+<pre><code class="language-ts">import { z } from &quot;zod&quot;;
+
+export const NoteInputSchema = z
+  .object({
+    title: z.string().trim().min(1, &quot;El título es obligatorio&quot;).max(120, &quot;Máximo 120 caracteres&quot;),
+    content: z.string().trim().max(5000, &quot;Máximo 5000 caracteres&quot;).default(&quot;&quot;),
+  })
+  .strict();
+
+export type NoteInput = z.infer&lt;typeof NoteInputSchema&gt;;
+
+export type Note = {
+  id: string;
+  title: string;
+  content: string;
+  createdAt: string; // ISO; serializable
+  updatedAt: string;
+};
+
+export type NoteActionState = {
+  ok: boolean;
+  message: string;
+  fieldErrors: Record&lt;string, string[]&gt;;
+};
+
+export const NOTE_ACTION_INITIAL_STATE: NoteActionState = {
+  ok: true,
+  message: &quot;&quot;,
+  fieldErrors: {},
+};
+
+export const NoteIdSchema = z.string().trim().min(1, &quot;ID requerido&quot;);
+</code></pre>
+<p><code>NoteInputSchema.safeParse(...)</code>; <code>if (!result.success)</code>; <code>result.data</code>. No <code>parse</code> sin <code>try/catch</code>. No <code>any</code>. No <code>as any</code>.</p>
+<hr />
+<h2>4. Helpers sin <code>any</code></h2>
+<p><code>app/notes/form-utils.ts</code>:</p>
+<pre><code class="language-ts">import type { z } from &quot;zod&quot;;
+
+export function formString(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === &quot;string&quot; ? value : &quot;&quot;;
+}
+
+export function fieldErrors(error: z.ZodError): Record&lt;string, string[]&gt; {
+  const fieldErrors: Record&lt;string, string[]&gt; = {};
+  for (const issue of error.issues) {
+    const key = issue.path.map(String).join(&quot;.&quot;) || &quot;_&quot;;
+    fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
+  }
+  return fieldErrors;
+}
+</code></pre>
+<p>No <code>any</code>; no <code>formData.get</code> directo sin <code>stringField</code>. <code>id</code> validar <code>NoteIdSchema</code>.</p>
+<hr />
+<h2>5. Store in-memory explícito (NO producción)</h2>
+<p><code>app/notes/store.ts</code>, server-only. No importar desde Client Component. Opcional <code>import "server-only";</code> solo si package <code>server-only</code> está instalado.</p>
+<pre><code class="language-ts">import type { Note, NoteInput } from &quot;./types&quot;;
+
+// Aprendizaje: no DB. Se reinicia con servidor; no persiste; no multi-instance; no transactions.
+let notes: Note[] = [];
+
+function nowIso(): string {
+  return new Date().toISOString();
+}
+
+export function listNotes(): readonly Note[] {
+  return [...notes];
+}
+
+export function getNote(id: string): Note | undefined {
+  return notes.find((note) =&gt; note.id === id);
+}
+
+export function createNote(input: NoteInput): Note {
+  const now = nowIso();
+  const note: Note = {
+    id: crypto.randomUUID(),
+    title: input.title,
+    content: input.content,
+    createdAt: now,
+    updatedAt: now,
+  };
+  notes = [note, ...notes];
+  return note;
+}
+
+export function updateNote(id: string, input: NoteInput): Note | undefined {
+  const current = notes.find((note) =&gt; note.id === id);
+  if (!current) return undefined;
+  const updated: Note = { ...current, title: input.title, content: input.content, updatedAt: nowIso() };
+  notes = notes.map((note) =&gt; (note.id === id ? updated : note));
+  return updated;
+}
+
+export function deleteNote(id: string): boolean {
+  const before = notes.length;
+  notes = notes.filter((note) =&gt; note.id !== id);
+  return notes.length !== before;
+}
+</code></pre>
+<p>No <code>fs</code> JSON como DB. No <code>globalThis</code> hacks. No auth. No concurrencia. </p>
+<hr />
+<h2>6. Server Actions CRUD</h2>
+<p><code>app/notes/actions.ts</code>. En Next.js, archivo <code>"use server"</code> exporta <strong>solo funciones async</strong>. Constantes/tipos no exportar desde aquí; poner en <code>types.ts</code>.</p>
+<pre><code class="language-ts">&quot;use server&quot;;
+
+import { revalidatePath } from &quot;next/server&quot;;
+
+import { fieldErrors, formString } from &quot;./form-utils&quot;;
+import { createNote, deleteNote, updateNote } from &quot;./store&quot;;
+import { NoteIdSchema, NoteInputSchema, type NoteActionState } from &quot;./types&quot;;
+
+export async function createNoteAction(
+  _previousState: NoteActionState,
+  formData: FormData,
+): Promise&lt;NoteActionState&gt; {
+  const parsed = NoteInputSchema.safeParse({
+    title: formString(formData, &quot;title&quot;),
+    content: formString(formData, &quot;content&quot;),
+  });
+
+  if (!parsed.success) {
+    return { ok: false, message: &quot;Revisa los campos.&quot;, fieldErrors: fieldErrors(parsed.error) };
+  }
+
+  createNote(parsed.data);
+  revalidatePath(&quot;/notes&quot;);
+  return { ok: true, message: &quot;Nota creada.&quot;, fieldErrors: {} };
+}
+
+export async function updateNoteAction(formData: FormData): Promise&lt;void&gt; {
+  const idParsed = NoteIdSchema.safeParse(formString(formData, &quot;id&quot;));
+  if (!idParsed.success) throw new Error(&quot;ID inválido.&quot;);
+
+  const parsed = NoteInputSchema.safeParse({
+    title: formString(formData, &quot;title&quot;),
+    content: formString(formData, &quot;content&quot;),
+  });
+  if (!parsed.success) throw new Error(&quot;Datos inválidos.&quot;);
+
+  const updated = updateNote(idParsed.data, parsed.data);
+  if (!updated) throw new Error(&quot;Nota no encontrada.&quot;);
+
+  revalidatePath(&quot;/notes&quot;);
+}
+
+export async function deleteNoteAction(formData: FormData): Promise&lt;void&gt; {
+  const idParsed = NoteIdSchema.safeParse(formString(formData, &quot;id&quot;));
+  if (!idParsed.success) throw new Error(&quot;ID inválido.&quot;);
+  if (!deleteNote(idParsed.data)) throw new Error(&quot;Nota no encontrada.&quot;);
+  revalidatePath(&quot;/notes&quot;);
+}
+</code></pre>
+<ul>
+<li><code>createNoteAction</code> signature <code>(previousState, formData)</code> para <code>useActionState</code>.</li>
+<li><code>update/delete</code> simplificadas <code>(formData)</code>.</li>
+<li>No <code>throw</code> sin error boundary en app real; no exponer error sensible. <code>update</code> no inline error aquí; producción mejor <code>useActionState</code>.</li>
+<li><code>revalidatePath("/notes")</code>; revisar docs current. No inventar <code>revalidate</code>.</li>
+<li><code>updateNoteAction</code>/<code>deleteNoteAction</code> servidor re-validan; hidden no es auth.</li>
+</ul>
+<p>Docs: https://nextjs.org/docs/app/api-reference/directives/use-server<br />
+Forms: https://nextjs.org/docs/app/guides/forms<br />
+<code>revalidatePath</code>: https://nextjs.org/docs/app/api-reference/functions/revalidatePath<br />
+React <code>useActionState</code>: https://react.dev/reference/react/useActionState</p>
+<hr />
+<h2>7. Read + UI Server/Client</h2>
+<h3><code>app/notes/page.tsx</code> Server Component</h3>
+<pre><code class="language-tsx">import { CreateNoteForm } from &quot;./CreateNoteForm&quot;;
+import { NoteActions } from &quot;./NoteActions&quot;;
+import { listNotes } from &quot;./store&quot;;
+import { NOTE_ACTION_INITIAL_STATE } from &quot;./types&quot;;
+
+export default async function NotesPage() {
+  const notes = listNotes();
+
+  return (
+    &lt;main className=&quot;mx-auto max-w-3xl space-y-6 p-6&quot;&gt;
+      &lt;header className=&quot;space-y-2&quot;&gt;
+        &lt;h1 className=&quot;text-3xl font-bold tracking-tight&quot;&gt;Notas&lt;/h1&gt;
+        &lt;p className=&quot;text-muted-foreground&quot;&gt;CRUD + validación. Store in-memory, no producción.&lt;/p&gt;
+      &lt;/header&gt;
+
+      &lt;CreateNoteForm initialState={NOTE_ACTION_INITIAL_STATE} /&gt;
+
+      &lt;section aria-labelledby=&quot;notes-list&quot;&gt;
+        &lt;h2 id=&quot;notes-list&quot; className=&quot;text-xl font-semibold&quot;&gt;Lista&lt;/h2&gt;
+        {notes.length === 0 ? (
+          &lt;p className=&quot;text-muted-foreground&quot;&gt;No hay notas. Crea una.&lt;/p&gt;
+        ) : (
+          &lt;ul className=&quot;space-y-3&quot;&gt;
+            {notes.map((note) =&gt; (
+              &lt;li key={note.id} className=&quot;rounded-md border p-4&quot;&gt;
+                &lt;h3 className=&quot;font-semibold&quot;&gt;{note.title}&lt;/h3&gt;
+                &lt;p className=&quot;whitespace-pre-wrap text-muted-foreground&quot;&gt;{note.content}&lt;/p&gt;
+                &lt;p className=&quot;mt-2 text-xs text-muted-foreground&quot;&gt;Actualizado: {note.updatedAt}&lt;/p&gt;
+                &lt;NoteActions note={note} /&gt;
+              &lt;/li&gt;
+            ))}
+          &lt;/ul&gt;
+        )}
+      &lt;/section&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<p>Server Component async; <code>listNotes</code> server; <code>key</code>; <code>note</code> serializable. </p>
+<h3><code>app/notes/CreateNoteForm.tsx</code> Client Component</h3>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useActionState } from &quot;react&quot;;
+import { createNoteAction } from &quot;./actions&quot;;
+import type { NoteActionState } from &quot;./types&quot;;
+
+export function CreateNoteForm({ initialState }: { initialState: NoteActionState }) {
+  const [state, formAction, isPending] = useActionState(createNoteAction, initialState);
+
+  return (
+    &lt;form action={formAction} className=&quot;space-y-4 rounded-md border p-4&quot; noValidate&gt;
+      &lt;h2 className=&quot;text-xl font-semibold&quot;&gt;Crear nota&lt;/h2&gt;
+
+      &lt;div className=&quot;grid gap-2&quot;&gt;
+        &lt;label htmlFor=&quot;title&quot;&gt;Título&lt;/label&gt;
+        &lt;input
+          id=&quot;title&quot;
+          name=&quot;title&quot;
+          required
+          maxLength={120}
+          className=&quot;rounded-md border px-3 py-2&quot;
+          aria-invalid={state.fieldErrors.title ? true : undefined}
+          aria-describedby={state.fieldErrors.title ? &quot;title-error&quot; : undefined}
+        /&gt;
+        {state.fieldErrors.title ? &lt;p id=&quot;title-error&quot; className=&quot;text-sm text-destructive&quot;&gt;{state.fieldErrors.title.join(&quot; &quot;)}&lt;/p&gt; : null}
+      &lt;/div&gt;
+
+      &lt;div className=&quot;grid gap-2&quot;&gt;
+        &lt;label htmlFor=&quot;content&quot;&gt;Contenido&lt;/label&gt;
+        &lt;textarea id=&quot;content&quot; name=&quot;content&quot; maxLength={5000} className=&quot;min-h-24 rounded-md border px-3 py-2&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;button type=&quot;submit&quot; disabled={isPending} className=&quot;rounded-md bg-primary px-4 py-2 text-primary-foreground&quot;&gt;
+        {isPending ? &quot;Creando…&quot; : &quot;Crear&quot;}
+      &lt;/button&gt;
+
+      {state.ok &amp;&amp; state.message ? &lt;p role=&quot;status&quot;&gt;{state.message}&lt;/p&gt; : null}
+      {!state.ok &amp;&amp; state.message ? &lt;p role=&quot;alert&quot;&gt;{state.message}&lt;/p&gt; : null}
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<p>No validación solo cliente; <code>noValidate</code> + <code>required/maxLength</code> UX + server <code>safeParse</code>. Revisa <code>useActionState</code> version. No <code>any</code>. No inventar shadcn props; aquí HTML nativo + Tailwind. </p>
+<h3><code>app/notes/NoteActions.tsx</code> Client Component</h3>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { deleteNoteAction, updateNoteAction } from &quot;./actions&quot;;
+import type { Note } from &quot;./types&quot;;
+
+export function NoteActions({ note }: { note: Note }) {
+  return (
+    &lt;div className=&quot;mt-4 space-y-4&quot;&gt;
+      &lt;form action={updateNoteAction} className=&quot;space-y-2&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value={note.id} /&gt;
+        &lt;label htmlFor={`title-${note.id}`}&gt;Título&lt;/label&gt;
+        &lt;input id={`title-${note.id}`} name=&quot;title&quot; defaultValue={note.title} required maxLength={120} className=&quot;rounded-md border px-3 py-2&quot; /&gt;
+        &lt;label htmlFor={`content-${note.id}`}&gt;Contenido&lt;/label&gt;
+        &lt;textarea id={`content-${note.id}`} name=&quot;content&quot; defaultValue={note.content} maxLength={5000} className=&quot;min-h-20 rounded-md border px-3 py-2&quot; /&gt;
+        &lt;button type=&quot;submit&quot; className=&quot;rounded-md border px-3 py-2&quot;&gt;Actualizar&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;form action={deleteNoteAction} onSubmit={(event) =&gt; { if (!window.confirm(&quot;¿Borrar nota?&quot;)) event.preventDefault(); }}&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value={note.id} /&gt;
+        &lt;button type=&quot;submit&quot; className=&quot;rounded-md border px-3 py-2 text-destructive&quot;&gt;Borrar&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><code>window.confirm</code> no reemplaza server; <code>defaultValue</code> no controlled. </p>
+<h3>Read <code>app/notes/[id]/page.tsx</code></h3>
+<pre><code class="language-tsx">import { notFound } from &quot;next/navigation&quot;;
+import { getNote } from &quot;../store&quot;;
+
+export default async function NotePage({ params }: { params: Promise&lt;{ id: string }&gt; }) {
+  const { id } = await params;
+  const note = getNote(id);
+  if (!note) notFound();
+  return &lt;main&gt;&lt;h1&gt;{note.title}&lt;/h1&gt;&lt;p&gt;{note.content}&lt;/p&gt;&lt;/main&gt;;
+}
+</code></pre>
+<p><code>params</code> Promise en App Router current; revisa versión. <code>notFound()</code>. </p>
+<hr />
+<h2>8. Alternativa Route Handlers API</h2>
+<p>Si prefieres API HTTP <code>app/api/notes/route.ts</code> + <code>fetch</code>, no mezcles sin necesidad. <strong>No <code>page.tsx</code> + <code>route.ts</code> mismo segmento.</strong></p>
+<pre><code class="language-ts">import { NextResponse } from &quot;next/server&quot;;
+import { createNote, listNotes } from &quot;@/app/notes/store&quot;;
+import { NoteInputSchema } from &quot;@/app/notes/types&quot;;
+
+export async function GET() {
+  return NextResponse.json(listNotes());
+}
+
+export async function POST(request: Request) {
+  const body: unknown = await request.json().catch(() =&gt; null);
+  const parsed = NoteInputSchema.safeParse(body);
+
+  if (!parsed.success) {
+    return NextResponse.json({ ok: false, error: &quot;invalid_input&quot;, issues: parsed.error.issues }, { status: 400 });
+  }
+
+  const note = createNote(parsed.data);
+  return NextResponse.json({ ok: true, data: note }, { status: 201 });
+}
+</code></pre>
+<p><code>request.json</code> assigned <code>unknown</code>; no <code>any</code>; <code>safeParse</code>. <code>PATCH</code>/<code>DELETE</code> + id validation + auth server. Route Handlers para APIs públicas/externas/webhooks; Server Actions para forms app. <code>NextResponse</code>. <code>app/api/notes/[id]/route.ts</code> params Promise según versión. No inventar. </p>
+<p>Docs: https://nextjs.org/docs/app/api-reference/file-conventions/route</p>
+<hr />
+<h2>9. Seguridad + producción (no completo aquí)</h2>
+<ul>
+<li>Input validation server. </li>
+<li>Output validation si DB/API no confiable. </li>
+<li>Auth/authz server; ownership; hidden id no prueba permiso. </li>
+<li>Rate limit. </li>
+<li>No secrets; no <code>NEXT_PUBLIC_*</code>. </li>
+<li>Server Actions security docs; no inventar CSRF; framework + no confiar. </li>
+<li>ORM/parameterized SQL; no raw SQL inseguro. Tutorial DB. </li>
+<li>Error no leak. </li>
+<li><code>GET</code> no mutación. </li>
+<li><code>JSON.parse</code> unknown + schema. </li>
+<li>No <code>any</code>. </li>
+</ul>
+<p>No <code>auth</code> aquí. No <code>real DB</code>. No producción. </p>
+<hr />
+<h2>10. Verificación + Git</h2>
+<pre><code class="language-bash">pnpm exec tsc --noEmit
+pnpm lint
+pnpm test        # si existe; Tutorial 10
+pnpm build
+</code></pre>
+<pre><code class="language-bash">git status
+git diff
+git diff --check
+git diff -- app/notes
+</code></pre>
+<p>No <code>git add .</code> ciego; no secretos; no artifacts; PR pequeño; no claimar CI. No <code>commit/push</code> sin permiso. </p>
+<hr />
+<h2>11. IA + guardrails CRUD</h2>
+<pre><code class="language-markdown">## Fullstack CRUD + validation
+- No `any`.
+- TS no runtime; validar server.
+- Zod `safeParse`; no confiar FormData/JSON/hidden/name/id; objetos explícitos.
+- CRUD completo; Note vs NoteInput; server id/timestamps.
+- Server Actions seguras; no secrets; no inventar DB/auth/APIs/props/version.
+- No inventar persistencia; in-memory no producción.
+- Verifica `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm test`, `pnpm build`, `git diff`.
+- No funciona sin ejecutar.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Revisa CRUD Next.js App Router + React + TS + Zod.
+No inventes DB/auth/APIs/props/Zod version. No `any`.
+No confíes FormData/JSON/hidden/id; valida server.
+Busca CRUD incompleto, no revalidation, no errors, no accessibility, secretos.
+Diff mínimo + verificación. No digas funciona sin ejecutar.
+</code></pre>
+<hr />
+<h2>12. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>any</code></td>
+<td>unknown/schema/types; no <code>as any</code></td>
+</tr>
+<tr>
+<td><code>safeParse</code> no narrowing</td>
+<td><code>if (!result.success) ... else result.data</code></td>
+</tr>
+<tr>
+<td><code>formData.get</code></td>
+<td><code>stringField</code> + typeof + safeParse</td>
+</tr>
+<tr>
+<td>hidden id confiado</td>
+<td><code>NoteIdSchema</code> + server auth; no hidden secret</td>
+</tr>
+<tr>
+<td>name mismatch</td>
+<td><code>title</code>, <code>content</code>, <code>id</code> exactos</td>
+</tr>
+<tr>
+<td><code>useActionState</code> error</td>
+<td>React/Next docs + version; no any</td>
+</tr>
+<tr>
+<td>no revalidate</td>
+<td><code>/notes</code>, server action, <code>revalidatePath</code>, docs</td>
+</tr>
+<tr>
+<td>update/delete no</td>
+<td>id + result + error; server validate</td>
+</tr>
+<tr>
+<td><code>notFound</code></td>
+<td><code>next/navigation</code>; <code>notFound()</code></td>
+</tr>
+<tr>
+<td><code>params</code> error</td>
+<td><code>await params</code>; <code>Promise</code>; version</td>
+</tr>
+<tr>
+<td>no persiste</td>
+<td>in-memory; no producción; Tutorial 09</td>
+</tr>
+<tr>
+<td>no accessible</td>
+<td>label/id/name/aria/role/button; no div onClick</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC</code> secret</td>
+<td>no; server-only</td>
+</tr>
+<tr>
+<td><code>JSON.parse</code></td>
+<td>unknown + Zod</td>
+</tr>
+<tr>
+<td><code>tsc</code> pasa runtime falla</td>
+<td>runtime validation + tests</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. Docs oficiales</h2>
+<p>Next.js App Router; Server/Client Components; Server Actions <code>'use server'</code>; forms; <code>revalidatePath</code>; <code>not-found</code>; <code>notFound</code>; <code>redirect</code>; dynamic routes; error handling; Route Handlers; TypeScript; env/secrets; caching:<br />
+https://nextjs.org/docs/app</p>
+<p>React <code>useActionState</code>, <code>useTransition</code>, <code>useState</code>, forms, TS:<br />
+https://react.dev/reference/react/useActionState<br />
+https://react.dev/reference/react/useTransition<br />
+https://react.dev/reference/react/useState<br />
+https://react.dev/reference/react-dom/components/form<br />
+https://react.dev/learn/typescript</p>
+<p>Zod <code>safeParse</code>, object <code>.strict</code>, errors:<br />
+https://zod.dev<br />
+https://zod.dev/basics#safeparse<br />
+https://zod.dev/object<br />
+https://zod.dev/error-formatting</p>
+<p>TypeScript <code>tsconfig</code>: https://www.typescriptlang.org/docs/ + https://www.typescriptlang.org/tsconfig/<br />
+shadcn docs if components generated: https://ui.shadcn.com/docs + https://ui.shadcn.com/docs/components/form<br />
+Tailwind docs: https://tailwindcss.com/docs</p>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión versiones instaladas ni contenido online actual; no invento persistencia/auth/CI/APIs/props/novedades. Store in-memory no es producción. Revisa docs current antes de producción.</p>
+</blockquote>
+<hr />
+<h2>14. Checklist final</h2>
+<ul>
+<li>[ ] <code>pnpm add zod</code>; version.</li>
+<li>[ ] <code>Note</code>, <code>NoteInput</code>, <code>NoteActionState</code>, <code>NoteInputSchema</code>, <code>NoteIdSchema</code>.</li>
+<li>[ ] <code>safeParse</code>, no <code>any</code>, no <code>parse</code> sin manejar.</li>
+<li>[ ] CRUD server completo; in-memory explícito no producción.</li>
+<li>[ ] Server Actions <code>"use server"</code> solo async exports; <code>revalidatePath</code>.</li>
+<li>[ ] <code>useActionState</code>; accessible form; pending; errors.</li>
+<li>[ ] update/delete server validation; hidden id no auth.</li>
+<li>[ ] <code>notFound</code>; <code>params</code> await; route handler optional.</li>
+<li>[ ] <code>tsc</code>, lint, test, build, git diff.</li>
+<li>[ ] no secrets; no commit/push sin permiso.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> CRUD fullstack simple, tipado, runtime-validated, accesible, honesto; base para Zod + DB + tests + seguridad. <strong>No producción.</strong></p>
+<hr />
+<h2>15. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong> Ya elegiste <strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>. ¿<strong>Por cuál seguimos</strong>, solo uno?</p>
+<ul>
+<li><strong>Tutorial 08 — Zod</strong> profundo.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle</strong>, persistencia real.</li>
+<li><strong>Tutorial 10 — Testing Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+<li><strong>Tutorial 14 — Accesibilidad profunda</strong>.</li>
+</ul><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="06-git-github-seguros.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="08-zod-profundo-runtime-validation.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>

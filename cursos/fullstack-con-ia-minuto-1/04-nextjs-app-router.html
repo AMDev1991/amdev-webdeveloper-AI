@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tutorial 4 de 17: Tutorial 04 — Next.js App Router desde cero con TypeScript, sin cambiar estándares. amdev + Vertex.">
+<meta name="theme-color" content="#050505">
+<title>Tutorial 04 — Next.js App Router desde cero con TypeScript, sin cambiar estándares · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../../assets/ico.webp">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  body{min-height:100vh}
+  .course-doc{max-width:960px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .course-doc .lead{color:#c9c9cf}
+  .course-doc table{display:block;overflow-x:auto}
+  .course-doc pre{max-width:100%;overflow:auto}
+  .course-doc code{word-break:break-word}
+  .doc-nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+  .doc-nav a{color:#ff4d6d}
+  .vertex-note{border:1px solid rgba(227,24,55,.35);border-radius:12px;padding:14px;background:rgba(227,24,55,.08);color:#c9c9cf;margin:18px 0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../../" aria-label="amdev · Inicio">
+      <picture><source srcset="../../assets/ico.webp" type="image/webp"><img src="../../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../../#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../../index.html#courses" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="../../recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../../#contact" data-en="Contact" data-es="Contacto">Contacto</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="course-doc"><p class="breadcrumb"><a href="../fullstack-con-ia-minuto-1.html">Fullstack con IA</a> / 04-nextjs-app-router</p><h1>Tutorial 04 — Next.js App Router desde cero con TypeScript, sin cambiar estándares</h1>
+<p><strong>Serie:</strong> <em>Conviértete en un programador fullstack con IA desde el minuto 1</em><br />
+<strong>Requisito previo:</strong> Tutorial 01 + 02 + 03. Proyecto Next.js + React + TypeScript funcionando, <code>pnpm</code>, <code>strict</code>, no <code>any</code>.<br />
+<strong>Nivel:</strong> principiante → junior.<br />
+<strong>Objetivo:</strong> dominar Next.js App Router con convenciones oficiales: <code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, routing, links, dynamic routes, <code>loading</code>, <code>error</code>, <code>not-found</code>, Server Components, Client Components, Server Actions, route handlers, metadata, caching básico y verificación.<br />
+<strong>Fuente de verdad:</strong> documentación oficial Next.js + React + TypeScript. Si una opción cambia, manda la doc oficial actual y tu versión instalada.</p>
+<hr />
+<h2>1. Qué vas a lograr</h2>
+<p>Al terminar podrás:</p>
+<ol>
+<li>Explicar qué es App Router y por qué <code>app/</code> manda.</li>
+<li>Usar <code>app/page.tsx</code>, <code>app/layout.tsx</code>, <code>app/globals.css</code>.</li>
+<li>Crear rutas por carpetas sin romper convenciones.</li>
+<li>Usar <code>next/link</code>, <code>next/navigation</code>, <code>redirect</code>, <code>notFound</code>.</li>
+<li>Crear rutas dinámicas <code>[slug]</code>, <code>[id]</code>, catch-all según docs.</li>
+<li>Usar <code>params</code> y <code>searchParams</code> correctamente (con <code>await</code>, según versión).</li>
+<li>Entender route groups <code>(group)</code>, sin cambiar URL.</li>
+<li>Añadir <code>loading.tsx</code>, <code>error.tsx</code>, <code>not-found.tsx</code>, <code>global-error.tsx</code>, <code>template.tsx</code>.</li>
+<li>Distinguir Server Components vs Client Components sin confundirlo con SSR/CSR.</li>
+<li>Pasar props serializables de server a client.</li>
+<li>Usar <code>'use client'</code> y <code>'use server'</code> con criterio.</li>
+<li>Crear <strong>Server Actions</strong> seguras al nivel introductorio.</li>
+<li>Crear <strong>Route Handlers</strong> <code>app/.../route.ts</code>.</li>
+<li>Añadir metadata oficial.</li>
+<li>Entender caching/rendering sin inventar garantías.</li>
+<li>Usar IA verificada sin romper App Router ni estándares.</li>
+<li>Verificar <code>tsc</code>, lint, build, <code>pnpm dev</code>, <code>git diff</code>.</li>
+</ol>
+<p>No hace falta saber backend todavía; pero App Router es fullstack. No inventaremos DB, APIs externas ni persistencia. Eso va en tutoriales posteriores.</p>
+<hr />
+<h2>2. Reglas no negociables</h2>
+<ul>
+<li><strong>No cambiar convenciones oficiales</strong> por nombres inventados.</li>
+<li><strong>No romper <code>app/</code>, <code>page.tsx</code>, <code>layout.tsx</code>, <code>route.ts</code>, <code>loading.tsx</code>, <code>error.tsx</code>, <code>not-found.tsx</code>.</strong></li>
+<li><strong>No usar <code>pages/</code> y <code>app/</code> mezclados sin entender migración;</strong> esta serie usa App Router <code>app/</code>.</li>
+<li><strong>No usar <code>any</code>.</strong></li>
+<li><strong>No convertir todo en Client Component.</strong> <code>'use client'</code> solo donde se necesita.</li>
+<li><strong>No poner secretos en Client Components ni en <code>NEXT_PUBLIC_*</code>.</strong></li>
+<li><strong>No inventar caching.</strong> <code>fetch</code>, <code>revalidate</code>, <code>dynamic</code>, Server Components, Client Components no son lo mismo; docs oficial + versión instalada.</li>
+<li><strong>No asumir <code>params</code> sync.</strong> Revisa versión; App Router actual usa <code>Promise</code> y <code>await</code>, pero proyectos viejos pueden diferir. No inventes.</li>
+<li><strong>No usar Server Actions sin validar input, auth/authz cuando aplique, manejo de errores.</strong> Este tutorial es intro; no producción.</li>
+<li><strong>No decir “funciona” sin <code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code> si existe, <code>pnpm build</code>.</strong></li>
+</ul>
+<hr />
+<h2>3. Preparación</h2>
+<p>Desde proyecto Tutorial 01:</p>
+<pre><code class="language-bash">cd ~/aprendizaje-fullstack/conviertete-fullstack-ia
+pnpm run
+pnpm exec tsc --noEmit
+pnpm dev
+</code></pre>
+<p>Abre <code>http://localhost:3000</code>.</p>
+<p><strong>No crees otro proyecto si ya tienes App Router.</strong> Si tu proyecto usa <code>pages/</code>, no lo mezcles; sigue docs oficial migración <code>app</code> + <code>pages</code> o recrea con <code>create-next-app</code>. Este tutorial asume <code>app/</code>.</p>
+<hr />
+<h2>4. Estructura oficial <code>app/</code></h2>
+<p>Next.js App Router usa <strong>carpetas para definir rutas</strong> y archivos reservados. No reemplaces nombres.</p>
+<pre><code class="language-text">app/
+├─ layout.tsx          # layout raíz requerido; no tiene page encima
+├─ page.tsx            # página &quot;/&quot;
+├─ globals.css         # CSS global importado en layout raíz
+├─ not-found.tsx       # not-found raíz
+├─ loading.tsx         # loading UI opcional
+├─ error.tsx           # error boundary opcional; Client Component
+├─ global-error.tsx    # error root; Client Component; reemplaza root layout si aplica
+├─ template.tsx        # opcional; re-mount semantics; no confundir con layout
+├─ route.ts            # Route Handler si es ruta API; no combinar page.tsx + route.ts en mismo segmento
+├─ blog/
+│  ├─ page.tsx         # &quot;/blog&quot;
+│  ├─ layout.tsx       # layout anidado opcional
+│  ├─ loading.tsx
+│  ├─ error.tsx
+│  ├─ not-found.tsx
+│  └─ [slug]/
+│     └─ page.tsx      # &quot;/blog/:slug&quot;
+├─ (marketing)/        # route group; no afecta URL; no dos page.tsx iguales
+│  └─ about/page.tsx
+└─ api/
+   └─ health/route.ts  # &quot;/api/health&quot;
+</code></pre>
+<h3><code>app/page.tsx</code></h3>
+<pre><code class="language-tsx">export default function Home() {
+  return &lt;main&gt;&lt;h1&gt;Next.js App Router&lt;/h1&gt;&lt;/main&gt;;
+}
+</code></pre>
+<h3><code>app/layout.tsx</code></h3>
+<p>Root layout requerido; debe incluir <code>&lt;html&gt;</code> y <code>&lt;body&gt;</code>; importa <code>globals.css</code>; no pongas <code>&lt;html&gt;/&lt;body&gt;</code> en cada page.</p>
+<pre><code class="language-tsx">import type { Metadata } from &quot;next&quot;;
+import &quot;./globals.css&quot;;
+
+export const metadata: Metadata = {
+  title: &quot;Conviértete fullstack con IA&quot;,
+  description: &quot;Tutorial Next.js App Router + TypeScript&quot;,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang=&quot;es&quot;&gt;
+      &lt;body&gt;{children}&lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+</code></pre>
+<blockquote>
+<p><code>React.ReactNode</code> requiere import <code>React</code> en versiones sin global types; con TS + Next moderno suele funcionar; más limpio <code>import type { ReactNode } from "react";</code>. No uses <code>any</code>.</p>
+</blockquote>
+<h3><code>app/globals.css</code></h3>
+<p>CSS global importado una vez en root layout; Tailwind se conecta aquí según configuración generada; no rompas config.</p>
+<p>Docs file conventions: https://nextjs.org/docs/app/api-reference/file-conventions</p>
+<hr />
+<h2>5. Routing básico</h2>
+<h3>Por carpetas</h3>
+<ul>
+<li><code>app/about/page.tsx</code> → <code>/about</code></li>
+<li><code>app/blog/page.tsx</code> → <code>/blog</code></li>
+<li><code>app/blog/[slug]/page.tsx</code> → <code>/blog/hello</code></li>
+<li><code>app/docs/[...slug]/page.tsx</code> → catch-all</li>
+<li><code>app/docs/[[...slug]]/page.tsx</code> → optional catch-all</li>
+<li><code>app/(marketing)/about/page.tsx</code> → <code>/about</code> (route group no URL)</li>
+<li><code>app/@modal/...</code> parallel routes → slots <code>@name</code> no URL; docs si usas.</li>
+<li><code>app/(.)photo</code> intercepting routes → docs si usas.</li>
+</ul>
+<h3><code>page.tsx</code></h3>
+<p>Página UI accesible en segmento; no necesita exports especiales si solo renderiza. Puede ser async Server Component.</p>
+<h3><code>layout.tsx</code></h3>
+<p>UI compartida entre children; persiste entre navegaciones según React; no recibe <code>searchParams</code>; <code>children</code> requerido; puede ser async server; <code>params</code> en layouts dinámicos tipado/await según versión. <strong>No uses layout si necesitas re-mount por ruta; considera <code>template</code>.</strong></p>
+<h3><code>template.tsx</code></h3>
+<p>Similar a layout pero crea nueva instancia por navegación; no reemplaza layout por defecto.</p>
+<h3><code>route.ts</code></h3>
+<p>Route Handler HTTP; no <code>page.tsx</code> en mismo segmento; <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>, <code>HEAD</code>, <code>OPTIONS</code>; no UI.</p>
+<h3><code>loading.tsx</code></h3>
+<p>Suspense fallback; no reemplaza error.</p>
+<h3><code>error.tsx</code></h3>
+<p>Error boundary; <strong>Client Component <code>"use client"</code></strong>; <code>error</code>, <code>reset</code>; no captura todo server global si <code>global-error</code> etc.; no ocultar errores.</p>
+<h3><code>not-found.tsx</code></h3>
+<p>UI <code>notFound()</code>; raíz y segmentos.</p>
+<h3><code>global-error.tsx</code></h3>
+<p>Root error; <strong>Client Component</strong>; reemplaza root layout; consulta docs.</p>
+<p>Docs routing: https://nextjs.org/docs/app/building-your-application/routing</p>
+<hr />
+<h2>6. Links y navegación</h2>
+<h3><code>next/link</code></h3>
+<pre><code class="language-tsx">import Link from &quot;next/link&quot;;
+
+export function Nav() {
+  return (
+    &lt;nav&gt;
+      &lt;Link href=&quot;/&quot;&gt;Inicio&lt;/Link&gt;
+      &lt;Link href=&quot;/blog&quot;&gt;Blog&lt;/Link&gt;
+      &lt;Link href=&quot;/blog/hello-world&quot;&gt;Post&lt;/Link&gt;
+      &lt;Link href={{ pathname: &quot;/blog&quot;, query: { page: &quot;1&quot; } }}&gt;Blog page&lt;/Link&gt;
+    &lt;/nav&gt;
+  );
+}
+</code></pre>
+<ul>
+<li>No uses <code>&lt;a href&gt;</code> interno si <code>Link</code> aplica; <code>&lt;a&gt;</code> externo con <code>rel</code> si necesitas.</li>
+<li><code>prefetch</code>, <code>scroll</code>, <code>replace</code>, <code>target</code>, etc. según docs; no inventar.</li>
+<li><code>usePathname</code>, <code>useSearchParams</code>, <code>useRouter</code>, <code>useParams</code>, <code>useSelectedLayoutSegment</code> en <strong>Client Components</strong> para navegación client-side.</li>
+<li><code>redirect</code>, <code>permanentRedirect</code>, <code>notFound</code>, <code>revalidatePath</code>, <code>revalidateTag</code> server-side según contexto/docs.</li>
+<li><code>router.refresh</code>, <code>router.push</code>, <code>router.replace</code>, <code>router.back</code>, <code>router.forward</code>, <code>router.prefetch</code> client-side según docs; no asumir que <code>refresh</code> reset client state.</li>
+</ul>
+<p>Docs <code>next/link</code>: https://nextjs.org/docs/app/api-reference/components/link<br />
+Docs <code>next/navigation</code>: https://nextjs.org/docs/app/api-reference/functions</p>
+<hr />
+<h2>7. Rutas dinámicas: <code>params</code>, <code>searchParams</code>, <code>await</code></h2>
+<p><strong>Revisa tu versión instalada.</strong> En App Router actual (Next.js 15/16 style), <code>params</code> y <code>searchParams</code> son <strong>Promises</strong> y deben <code>await</code>. Proyectos viejos pueden tener sync; docs oficial manda. <strong>No uses <code>any</code>.</strong></p>
+<p>Ejemplo <code>app/blog/[slug]/page.tsx</code>:</p>
+<pre><code class="language-tsx">import { notFound } from &quot;next/navigation&quot;;
+
+type Post = { slug: string; title: string; body: string };
+
+const posts: readonly Post[] = [
+  { slug: &quot;hello-world&quot;, title: &quot;Hola mundo&quot;, body: &quot;Primer post&quot; },
+  { slug: &quot;app-router&quot;, title: &quot;App Router&quot;, body: &quot;Rutas con Next.js&quot; },
+];
+
+type PageProps = {
+  params: Promise&lt;{ slug: string }&gt;;
+  searchParams: Promise&lt;{ preview?: string }&gt;;
+};
+
+export default async function BlogPostPage({ params, searchParams }: PageProps) {
+  const { slug } = await params;
+  const { preview } = await searchParams;
+
+  const post = posts.find((p) =&gt; p.slug === slug);
+  if (!post) notFound();
+
+  const showPreview = preview === &quot;1&quot;;
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;{post.title}&lt;/h1&gt;
+      &lt;p&gt;{post.body}&lt;/p&gt;
+      {showPreview ? &lt;p role=&quot;note&quot;&gt;Modo preview&lt;/p&gt; : null}
+      &lt;p&gt;Slug: {slug}&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>params</code> valores string; <code>searchParams</code> <code>string | string[] | undefined</code>; parsear/validar; no confiar.</li>
+<li><code>notFound()</code> no devuelve; TS sabe <code>never</code>, pero revisa <code>post</code>.</li>
+<li>En <strong>Route Handlers</strong> dinámicos, <code>context.params</code> también puede ser Promise según versión; <code>await</code>.</li>
+<li>En <strong><code>generateMetadata</code>/<code>generateStaticParams</code></strong>, revisa firma actual; no inventar.</li>
+</ul>
+<p>Docs dynamic routes: https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes</p>
+<hr />
+<h2>8. <code>redirect</code>, <code>notFound</code>, <code>revalidatePath</code>, <code>revalidateTag</code></h2>
+<pre><code class="language-tsx">import { notFound, redirect } from &quot;next/navigation&quot;;
+
+export default async function Page() {
+  const ok = true;
+  if (!ok) notFound();
+  redirect(&quot;/blog&quot;);
+}
+</code></pre>
+<ul>
+<li><code>redirect</code> server-side no usar en try/catch que lo trague.</li>
+<li><code>notFound()</code> renderiza <code>not-found</code>.</li>
+<li><code>revalidatePath("/blog")</code>, <code>revalidateTag("posts")</code>, <code>router.refresh</code> según caching; no asumir siempre necesario.</li>
+<li>No inventar <code>revalidate</code> si no conoces semántica versión.</li>
+</ul>
+<p>Docs: https://nextjs.org/docs/app/api-reference/functions/not-found + https://nextjs.org/docs/app/api-reference/functions/redirect</p>
+<hr />
+<h2>9. Server Components vs Client Components en App Router</h2>
+<h3>Server Components (por defecto)</h3>
+<pre><code class="language-tsx">export default async function Page() {
+  const data = await getDataSomehow(); // tu fuente; no inventar API
+  return &lt;p&gt;{JSON.stringify(data)}&lt;/p&gt;;
+}
+</code></pre>
+<ul>
+<li>Por defecto en <code>app/</code>.</li>
+<li>Render en servidor; pueden <code>async</code>.</li>
+<li>Pueden acceder a datos server-side según Next; <strong>no exponer secretos al cliente</strong>.</li>
+<li>No usar <code>useState</code>, <code>useEffect</code>, <code>useRef</code>, event handlers navegador, <code>window</code>, <code>document</code>, <code>localStorage</code>, <code>useRouter</code> client.</li>
+<li>Pueden renderizar Client Components.</li>
+<li>No pueden importar directamente Client Components dentro de Client Components si rompes boundary; patrones <code>children</code> según docs.</li>
+<li>No pasar props no serializables de server a client salvo patrones permitidos (Server Actions, <code>children</code>, etc.).</li>
+</ul>
+<h3>Client Components</h3>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+import { useState } from &quot;react&quot;;
+
+export function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button type=&quot;button&quot; onClick={() =&gt; setN((v) =&gt; v + 1)}&gt;{n}&lt;/button&gt;;
+}
+</code></pre>
+<ul>
+<li><code>'use client'</code> al inicio antes de imports.</li>
+<li>Interactividad, hooks, eventos, <code>window</code>, <code>document</code>, <code>localStorage</code>, <code>useRouter</code>, etc.</li>
+<li>Bundle cliente incluye componente y dependencias importadas; no <code>use client</code> en todo.</li>
+<li>También puede renderizar inicialmente en servidor; no es “no SSR”. Para desactivar SSR usar <code>next/dynamic</code> <code>ssr:false</code> según docs; no por defecto.</li>
+<li>No poner <code>'use client'</code> en layout raíz si no hace falta.</li>
+<li>No usar <code>server-only</code> dentro client.</li>
+</ul>
+<h3>Boundary pequeño</h3>
+<pre><code class="language-tsx">// app/page.tsx Server Component
+import { Counter } from &quot;./components/Counter&quot;;
+
+export default async function Home() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Server + Client&lt;/h1&gt;
+      &lt;Counter /&gt;
+    &lt;/main&gt;
+  );
+}
+</code></pre>
+<h3>Server Component como children</h3>
+<pre><code class="language-tsx">// Client Component
+&quot;use client&quot;;
+export function Shell({ children }: { children: React.ReactNode }) {
+  return &lt;section&gt;{children}&lt;/section&gt;;
+}
+</code></pre>
+<pre><code class="language-tsx">// Server usage
+&lt;Shell&gt;
+  &lt;ServerOnlyComponent /&gt;
+&lt;/Shell&gt;
+</code></pre>
+<p>Docs oficiales: https://nextjs.org/docs/app/getting-started/server-and-client-components<br />
+<code>use client</code>: https://nextjs.org/docs/app/api-reference/directives/use-client</p>
+<hr />
+<h2>10. Server-only vs client-only</h2>
+<ul>
+<li><code>import "server-only"</code> package en módulo server-only para error si se importa cliente. Instalar/usar según docs; no inventar si no está.</li>
+<li>No uses <code>server-only</code> si no lo tienes; pero no metas secretos client.</li>
+<li>Variables env: solo <code>NEXT_PUBLIC_*</code> se incluyen cliente; <strong>nunca secretos</strong> en <code>NEXT_PUBLIC_*</code>. En Next.js, variables no <code>NEXT_PUBLIC_*</code> no se exponen automáticamente al browser; no confíes sin leer docs.</li>
+<li><code>.env</code>, <code>.env.local</code>, <code>.env.production</code> no commit; <code>.env.example</code> sin secretos.</li>
+<li>Secrets solo server. </li>
+</ul>
+<p>Docs env: https://nextjs.org/docs/app/guides/environment-variables</p>
+<hr />
+<h2>11. Data fetching + caching: sin inventar garantías</h2>
+<p>App Router no es “SPA siempre”. Hay rendering/caching. <strong>La semántica cambia por versión Next.js.</strong> Consulta docs oficial y <code>package.json</code>.</p>
+<p>Conceptos:</p>
+<ul>
+<li><strong>Server Components</strong> pueden obtener datos; evita <code>useEffect</code> para data fetching inicial si server rendering aplica.</li>
+<li><code>fetch</code> en Server Components; <code>fetch(url, { cache: "no-store" })</code>, <code>next.revalidate</code>, <code>next.tags</code>, headers, <code>POST</code> no cache por defecto según versión; no asumir.</li>
+<li><strong>Request memoization</strong> vs <strong>Data Cache</strong> vs <strong>Full Route Cache</strong> vs <strong>Router Cache</strong> son distintos; no confundir.</li>
+<li><strong>Static rendering</strong> vs <strong>dynamic rendering</strong> vs <strong>streaming</strong>; <code>loading.tsx</code>, Suspense.</li>
+<li><code>dynamic</code>, <code>revalidate</code>, <code>fetchCache</code>, <code>dynamicParams</code>, <code>generateStaticParams</code>, <code>unstable_noStore</code>, <code>unstable_cache</code>, <code>cacheTag</code>, etc. son opciones avanzadas/version-specific; no las uses sin docs. Prefiere estándar actual.</li>
+<li><code>revalidatePath</code>, <code>revalidateTag</code> tras mutaciones.</li>
+<li>Client state no se guarda automáticamente por full route cache.</li>
+<li>No prometas “grandemente reducir costos” por cache sin medir.</li>
+</ul>
+<p>Docs data fetching: https://nextjs.org/docs/app/getting-started/fetching-data<br />
+Caching: https://nextjs.org/docs/app/guides/caching<br />
+<code>generateStaticParams</code>: https://nextjs.org/docs/app/api-reference/functions/generate-static-params</p>
+<hr />
+<h2>12. Loading, streaming, Suspense</h2>
+<p><code>app/blog/loading.tsx</code>:</p>
+<pre><code class="language-tsx">export default function Loading() {
+  return &lt;p&gt;Cargando…&lt;/p&gt;;
+}
+</code></pre>
+<ul>
+<li><code>loading.tsx</code> crea Suspense boundary; streaming fallback.</li>
+<li><code>&lt;Suspense fallback={...}&gt;</code> React para componentes async; no reemplaza error boundary.</li>
+<li><code>notFound</code>, <code>error</code>, <code>not-found</code> separados.</li>
+<li>No hacer <code>loading</code> accesible roto; texto/aria.</li>
+</ul>
+<p>Docs <code>loading</code>: https://nextjs.org/docs/app/api-reference/file-conventions/loading</p>
+<hr />
+<h2>13. Error boundaries oficiales</h2>
+<p><code>app/blog/error.tsx</code>:</p>
+<pre><code class="language-tsx">&quot;use client&quot;;
+
+export default function ErrorBoundary({
+  error,
+  reset,
+}: {
+  error: Error &amp; { digest?: string };
+  reset: () =&gt; void;
+}) {
+  return (
+    &lt;section role=&quot;alert&quot;&gt;
+      &lt;h2&gt;Algo salió mal&lt;/h2&gt;
+      &lt;p&gt;{error.message}&lt;/p&gt;
+      &lt;button type=&quot;button&quot; onClick={() =&gt; reset()}&gt;Reintentar&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+</code></pre>
+<ul>
+<li><code>"use client"</code> obligatorio para <code>error.tsx</code>.</li>
+<li>No exponer información sensible en UI; <code>digest</code> para correlación.</li>
+<li>No usar para ocultar error; log server según docs; reset no arregla causa.</li>
+<li><code>notFound</code> no pasa por <code>error.tsx</code>.</li>
+<li><code>global-error.tsx</code> root separado.</li>
+</ul>
+<p>Docs error: https://nextjs.org/docs/app/api-reference/file-conventions/error</p>
+<hr />
+<h2>14. <code>notFound()</code> + <code>not-found.tsx</code></h2>
+<pre><code class="language-tsx">// app/blog/not-found.tsx
+export default function BlogNotFound() {
+  return &lt;main&gt;&lt;h1&gt;Post no encontrado&lt;/h1&gt;&lt;/main&gt;;
+}
+</code></pre>
+<p><code>notFound()</code> from <code>next/navigation</code>. No inventar <code>app/404.tsx</code>; App Router usa <code>not-found.tsx</code>. </p>
+<p>Docs: https://nextjs.org/docs/app/api-reference/file-conventions/not-found</p>
+<hr />
+<h2>15. Server Actions introductorio</h2>
+<p><strong>Server Actions</strong> son funciones async <code>"use server"</code> que se invocan desde client/forms. No son <code>fetch</code> API pública; no asumir que pueden ser llamadas por cualquiera. <strong>Seguridad obligatoria.</strong></p>
+<h3><code>app/actions.ts</code></h3>
+<pre><code class="language-ts">&quot;use server&quot;;
+
+export async function createPost(formData: FormData): Promise&lt;void&gt; {
+  const title = String(formData.get(&quot;title&quot;) ?? &quot;&quot;).trim();
+
+  // Intro: no inventar DB.
+  // Producción después: validar con Zod, auth/authz, rate limit, no confiar, manejar errores, revalidar.
+  if (!title) return;
+
+  // await db.post.create(...); // pendiente Tutorial 07/09; no inventar DB
+  // revalidatePath(&quot;/blog&quot;); // pendiente; revisar versión
+}
+</code></pre>
+<h3>Formulario</h3>
+<pre><code class="language-tsx">import { createPost } from &quot;../actions&quot;;
+
+export default function NewPostPage() {
+  return (
+    &lt;form action={createPost}&gt;
+      &lt;label htmlFor=&quot;title&quot;&gt;Título&lt;/label&gt;
+      &lt;input id=&quot;title&quot; name=&quot;title&quot; required /&gt;
+      &lt;button type=&quot;submit&quot;&gt;Crear&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+</code></pre>
+<h3>Reglas Server Actions</h3>
+<ul>
+<li><code>"use server"</code> al inicio de archivo o inline según docs; <code>async</code>.</li>
+<li>No confíes en <code>FormData</code>, strings, IDs, hidden fields, headers.</li>
+<li>Valida runtime; no solo TypeScript. Tutorial Zod después.</li>
+<li><strong>Auth/authz</strong>: no asumir que página protegida protege action; comprobar sesión/permisos dentro.</li>
+<li>No revelar errores sensibles; manejar errores.</li>
+<li>No pasar funciones server arbitrarias como props sin patrón permitido.</li>
+<li>Revalidar <code>revalidatePath</code>/<code>revalidateTag</code> después mutación según docs.</li>
+<li>Redirect <code>redirect</code>, <code>notFound</code>, <code>revalidate</code> según versión.</li>
+<li>No usar Server Action como route handler GET arbitrario.</li>
+<li>Producción no completa aquí; seguimos CRUD + seguridad después.</li>
+</ul>
+<p>Docs Server Actions: https://nextjs.org/docs/app/api-reference/directives/use-server<br />
+Forms: https://nextjs.org/docs/app/guides/forms<br />
+<code>use server</code>: https://nextjs.org/docs/app/api-reference/directives/use-server</p>
+<hr />
+<h2>16. Route Handlers <code>app/.../route.ts</code></h2>
+<p>Para APIs HTTP cuando necesitas endpoint, no UI.</p>
+<pre><code class="language-ts">// app/api/health/route.ts
+import { NextResponse } from &quot;next/server&quot;;
+
+export async function GET() {
+  return NextResponse.json({ ok: true });
+}
+</code></pre>
+<pre><code class="language-ts">// app/api/echo/route.ts
+import { NextResponse } from &quot;next/server&quot;;
+
+export async function POST(request: Request) {
+  const body: unknown = await request.json();
+  // validar body runtime; no `any`
+  return NextResponse.json({ received: body });
+}
+</code></pre>
+<ul>
+<li><code>GET</code>, <code>POST</code>, etc.; <code>Response</code>, <code>NextResponse</code>.</li>
+<li><code>Request</code>, <code>NextRequest</code>, <code>Response</code>, <code>NextResponse</code>; <code>request.json</code>, <code>request.formData</code>, <code>request.text</code>, <code>request.headers</code>, <code>request.nextUrl</code> según docs.</li>
+<li><code>context.params</code> Promise según versión.</li>
+<li><strong>No combinar <code>page.tsx</code> y <code>route.ts</code> en mismo segmento.</strong></li>
+<li>No exponer secretos; auth/authz; validar inputs; no <code>any</code>.</li>
+<li>Server Actions vs Route Handlers: Server Actions para mutaciones desde app React/forms; Route Handlers para APIs públicas/externas/webhooks; no duplicar sin necesidad.</li>
+<li>Webhooks requieren verificar firma; no inventar.</li>
+</ul>
+<p>Docs Route Handlers: https://nextjs.org/docs/app/api-reference/file-conventions/route</p>
+<hr />
+<h2>17. Metadata oficial</h2>
+<pre><code class="language-tsx">import type { Metadata } from &quot;next&quot;;
+
+export const metadata: Metadata = {
+  title: &quot;Blog&quot;,
+  description: &quot;Posts&quot;,
+};
+</code></pre>
+<p>Dynamic:</p>
+<pre><code class="language-tsx">import type { Metadata } from &quot;next&quot;;
+
+export async function generateMetadata(): Promise&lt;Metadata&gt; {
+  return { title: &quot;Post&quot; };
+}
+</code></pre>
+<ul>
+<li><code>title</code>, <code>description</code>, <code>openGraph</code>, <code>twitter</code>, <code>robots</code>, <code>canonical</code>, <code>alternates</code>, <code>icons</code>, <code>viewport</code>, <code>themeColor</code>, etc. según docs.</li>
+<li><code>metadataBase</code>, root layout, <code>generateMetadata</code>, <code>metadata</code> merge/override según docs.</li>
+<li><code>export const viewport</code> separado en versiones actuales; no mezclar si docs cambió.</li>
+<li>No inventar Open Graph images ni URLs; <code>metadataBase</code>, <code>NEXT_PUBLIC_SITE_URL</code>, <code>VERCEL_URL</code> según docs; no inventar dominio.</li>
+</ul>
+<p>Docs metadata: https://nextjs.org/docs/app/api-reference/file-conventions/metadata</p>
+<hr />
+<h2>18. Rendering/caching estático vs dinámico</h2>
+<p>No memorices tabla inventada. Conceptos oficiales:</p>
+<ul>
+<li><strong>Static rendering</strong>: rutas pre-renderizadas en build cuando sea posible; <code>generateStaticParams</code>.</li>
+<li><strong>Dynamic rendering</strong>: se renderiza on-demand porque usa dynamic APIs, no cacheable fetch, etc.; no significa client-side.</li>
+<li><strong>Streaming</strong>: <code>loading</code>, Suspense, async server.</li>
+<li><strong>Server Components</strong> no siempre static; <strong>Client Component</strong> no siempre dynamic.</li>
+<li><code>export const dynamic</code>, <code>revalidate</code>, <code>fetchCache</code>, <code>dynamicParams</code>, <code>runtime</code>, <code>preferredRegion</code>, <code>maxDuration</code>, <code>generateStaticParams</code>, <code>connection</code>, <code>noStore</code> según versión/docs; no cambiar por pereza.</li>
+<li>Medir antes de optimizar.</li>
+</ul>
+<p>Docs: https://nextjs.org/docs/app/guides/rendering + https://nextjs.org/docs/app/guides/caching</p>
+<hr />
+<h2>19. Proyecto práctico Tutorial 04</h2>
+<p>Crea una mini app <strong>sin backend todavía</strong>:</p>
+<pre><code class="language-text">app/
+├─ layout.tsx
+├─ page.tsx
+├─ not-found.tsx
+├─ loading.tsx
+├─ error.tsx
+├─ globals.css
+├─ about/page.tsx
+├─ blog/page.tsx
+├─ blog/loading.tsx
+├─ blog/not-found.tsx
+├─ blog/[slug]/page.tsx
+├─ (marketing)/contact/page.tsx     # si no conflicta con /contact
+└─ api/health/route.ts
+</code></pre>
+<h3>Requisitos</h3>
+<ol>
+<li>Root layout + <code>html lang="es"</code> + <code>body</code> + globals.</li>
+<li><code>app/page.tsx</code> con <code>Link</code> a <code>/blog</code>, <code>/about</code>, <code>/contact</code>.</li>
+<li><code>app/about/page.tsx</code> Server Component.</li>
+<li><code>app/blog/page.tsx</code> lista con <code>key={slug}</code>, <code>Link</code>.</li>
+<li><code>app/blog/[slug]/page.tsx</code> async, <code>params</code> await, <code>notFound</code>.</li>
+<li><code>app/blog/loading.tsx</code>, <code>app/blog/not-found.tsx</code>, <code>app/blog/error.tsx</code>.</li>
+<li><code>app/not-found.tsx</code>, <code>app/error.tsx</code>.</li>
+<li><code>app/api/health/route.ts</code> <code>GET</code>.</li>
+<li>Metadata <code>Metadata</code>.</li>
+<li><code>'use client'</code> solo en un <code>Counter</code> o formulario interactivo.</li>
+<li>Si pruebas Server Action, no inventar DB; valida y deja TODO seguro claro.</li>
+<li>Verifica <code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code>, <code>pnpm build</code>, <code>git diff</code>.</li>
+</ol>
+<hr />
+<h2>20. IA + App Router sin romper estándares</h2>
+<p>Añade a <code>AGENTS.md</code>:</p>
+<pre><code class="language-markdown">## Next.js App Router
+- No uses `any`.
+- No cambies convenciones App Router: app/, page.tsx, layout.tsx, route.ts, loading.tsx, error.tsx, not-found.tsx.
+- No mezcles pages/ y app/ sin docs.
+- Server Components por defecto; 'use client' solo interactividad.
+- No uses hooks/eventos/server APIs en Server Components.
+- No pongas secretos en Client Components ni NEXT_PUBLIC_*.
+- No inventes params sync/async, caching, revalidate, Server Actions, Route Handler signatures; revisa docs oficial + versión instalada.
+- `params`/`searchParams` await en versiones actuales; `notFound`, `redirect`.
+- Server Actions: async, 'use server', validar input, auth/authz, no confiar, no secretos, revalidar según docs.
+- No combines page.tsx + route.ts en mismo segmento.
+- No digas funciona sin pnpm dev + tsc + lint + build.
+</code></pre>
+<h3>Prompt</h3>
+<pre><code class="language-text">Revisa este código Next.js App Router + TypeScript.
+No cambies convenciones ni comportamiento.
+Busca rutas incorrectas, page/layout rompido, 'use client' innecesario, hooks en Server Components, props no serializables, params/searchParams sin await según versión, notFound/redirect mal usado, error/loading/not-found faltante, Server Action insegura, route handler mal tipada, secretos expuestos, any.
+No inventes APIs ni versiones.
+Propón diff mínimo + comandos verificación.
+</code></pre>
+<hr />
+<h2>21. Errores comunes</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page.tsx</code> no aparece</td>
+<td>carpeta mal nombrada / no <code>page.tsx</code> / mezcla pages</td>
+<td><code>app/.../page.tsx</code>; no <code>pages</code>; ver estructura</td>
+</tr>
+<tr>
+<td>Layout no aplica</td>
+<td>layout ubicado mal / no <code>children</code> / route group</td>
+<td>root <code>app/layout.tsx</code>; <code>children</code>; docs</td>
+</tr>
+<tr>
+<td><code>&lt;html&gt;</code>/<code>&lt;body&gt;</code> duplicado</td>
+<td>page incluye root layout manual</td>
+<td>solo root layout</td>
+</tr>
+<tr>
+<td><code>params</code> error</td>
+<td>sync vs Promise</td>
+<td><code>await params</code>; tipo <code>Promise&lt;...&gt;</code>; versión</td>
+</tr>
+<tr>
+<td><code>searchParams</code> error</td>
+<td>tipo incorrecto / no await</td>
+<td><code>Promise&lt;...&gt;</code>; <code>string | string[] | undefined</code>; await</td>
+</tr>
+<tr>
+<td><code>useState</code> in Server Component</td>
+<td>no <code>'use client'</code></td>
+<td>Client Component</td>
+</tr>
+<tr>
+<td><code>'use client'</code> error</td>
+<td>no primero / imports antes</td>
+<td>directive primero</td>
+</tr>
+<tr>
+<td><code>notFound</code> no</td>
+<td>no llamar / <code>not-found</code> mal ubicado</td>
+<td><code>notFound()</code> + <code>not-found.tsx</code></td>
+</tr>
+<tr>
+<td><code>error.tsx</code> no</td>
+<td>no <code>"use client"</code></td>
+<td>añadir; <code>reset</code>; no global</td>
+</tr>
+<tr>
+<td>loading no aparece</td>
+<td>no suspense / no async / cache</td>
+<td><code>loading.tsx</code>, Suspense, streaming; no inventar</td>
+</tr>
+<tr>
+<td>route conflict</td>
+<td><code>page.tsx</code> + <code>route.ts</code> mismo segmento</td>
+<td>separar</td>
+</tr>
+<tr>
+<td><code>POST</code> no funciona</td>
+<td>firma <code>Request</code> / <code>NextResponse</code></td>
+<td><code>await request.json()</code>; validar; <code>Response</code>/<code>NextResponse</code></td>
+</tr>
+<tr>
+<td>Server Action insegura</td>
+<td>sin validación/auth</td>
+<td><code>unknown</code>, Zod, auth, no confiar</td>
+</tr>
+<tr>
+<td><code>NEXT_PUBLIC</code> secreto</td>
+<td>expone cliente</td>
+<td>no; <code>.env</code>, server-only</td>
+</tr>
+<tr>
+<td><code>revalidate</code> no funciona</td>
+<td>versión/caching mal entendido</td>
+<td>docs caching + versión; <code>revalidatePath</code>/<code>revalidateTag</code>; no inventar</td>
+</tr>
+<tr>
+<td>IA inventa API</td>
+<td>no verificar</td>
+<td>package.json, docs oficial, <code>pnpm exec tsc</code>, build</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>22. Documentación oficial obligatoria</h2>
+<p>Next.js App Router:</p>
+<ul>
+<li>Docs: https://nextjs.org/docs</li>
+<li>App Router: https://nextjs.org/docs/app</li>
+<li>Getting started installation: https://nextjs.org/docs/app/getting-started/installation</li>
+<li>Project structure: https://nextjs.org/docs/app/getting-started/project-structure</li>
+<li>Routing: https://nextjs.org/docs/app/building-your-application/routing</li>
+<li>File conventions: https://nextjs.org/docs/app/api-reference/file-conventions</li>
+<li><code>app</code>: https://nextjs.org/docs/app/api-reference/file-conventions/app</li>
+<li><code>page.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/page</li>
+<li><code>layout.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/layout</li>
+<li><code>template.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/template</li>
+<li><code>loading.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/loading</li>
+<li><code>error.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/error</li>
+<li><code>not-found.tsx</code>: https://nextjs.org/docs/app/api-reference/file-conventions/not-found</li>
+<li><code>route.ts</code>: https://nextjs.org/docs/app/api-reference/file-conventions/route</li>
+<li>Dynamic routes: https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes</li>
+<li>Route groups: https://nextjs.org/docs/app/api-reference/file-conventions/route-groups</li>
+<li><code>next/link</code>: https://nextjs.org/docs/app/api-reference/components/link</li>
+<li><code>next/navigation</code>: https://nextjs.org/docs/app/api-reference/functions</li>
+<li><code>notFound</code>: https://nextjs.org/docs/app/api-reference/functions/not-found</li>
+<li><code>redirect</code>: https://nextjs.org/docs/app/api-reference/functions/redirect</li>
+<li><code>generateStaticParams</code>: https://nextjs.org/docs/app/api-reference/functions/generate-static-params</li>
+<li><code>generateMetadata</code>: https://nextjs.org/docs/app/api-reference/functions/generate-metadata</li>
+<li><code>metadata</code>: https://nextjs.org/docs/app/api-reference/file-conventions/metadata</li>
+<li>Server and Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components</li>
+<li><code>'use client'</code>: https://nextjs.org/docs/app/api-reference/directives/use-client</li>
+<li><code>'use server'</code>: https://nextjs.org/docs/app/api-reference/directives/use-server</li>
+<li>Server Actions/forms: https://nextjs.org/docs/app/guides/forms</li>
+<li>Route Handlers: https://nextjs.org/docs/app/api-reference/file-conventions/route</li>
+<li>Data fetching: https://nextjs.org/docs/app/getting-started/fetching-data</li>
+<li>Caching: https://nextjs.org/docs/app/guides/caching</li>
+<li><code>revalidatePath</code>: https://nextjs.org/docs/app/api-reference/functions/revalidatePath</li>
+<li><code>revalidateTag</code>: https://nextjs.org/docs/app/api-reference/functions/revalidateTag</li>
+<li>Environment variables: https://nextjs.org/docs/app/guides/environment-variables</li>
+<li>TypeScript: https://nextjs.org/docs/app/api-reference/config/typescript</li>
+<li>Migration pages→app: https://nextjs.org/docs/app/guides/migrating/app-router-migration</li>
+</ul>
+<p>React:</p>
+<ul>
+<li>Server Components: https://react.dev/reference/rsc/server-components</li>
+<li><code>use client</code>: https://react.dev/reference/rsc/use-client</li>
+<li><code>use server</code>: https://react.dev/reference/rsc/use-server</li>
+<li>Suspense: https://react.dev/reference/react/Suspense</li>
+</ul>
+<p>TypeScript:</p>
+<ul>
+<li>Docs: https://www.typescriptlang.org/docs/</li>
+<li><code>tsconfig</code>: https://www.typescriptlang.org/tsconfig/</li>
+</ul>
+<blockquote>
+<p><strong>Honestidad:</strong> no verifiqué en esta sesión la versión publicada ni contenido online actual; no invento novedades. Next.js evoluciona, especialmente <code>params</code>, caching, Server Actions y directives. Revisa docs oficial actual + <code>package.json</code> + <code>pnpm exec next info</code>. Algunas APIs avanzadas pueden tener nombres/estados distintos; no uses prefijo <code>unstable_</code> sin verificar.</p>
+</blockquote>
+<hr />
+<h2>23. Checklist final</h2>
+<p>Marca solo lo ejecutado/entendido realmente:</p>
+<ul>
+<li>[ ] <code>app/</code>, <code>app/page.tsx</code>, <code>app/layout.tsx</code>, <code>app/globals.css</code>.</li>
+<li>[ ] Root layout con <code>html</code>, <code>body</code>, <code>children</code>, metadata.</li>
+<li>[ ] Rutas por carpeta; no romper nombres reservados.</li>
+<li>[ ] <code>next/link</code>; <code>usePathname</code>/<code>useRouter</code> cliente si aplica.</li>
+<li>[ ] Dynamic <code>[slug]</code>/<code>[id]</code>; <code>params</code>/<code>searchParams</code> await según versión; <code>notFound</code>.</li>
+<li>[ ] Route groups <code>(group)</code>; no URL; no conflictos.</li>
+<li>[ ] <code>loading</code>, <code>error</code>, <code>not-found</code>, <code>global-error</code>, <code>template</code>.</li>
+<li>[ ] Server Components por defecto; async server.</li>
+<li>[ ] Client <code>'use client'</code>; boundary pequeño; props serializables.</li>
+<li>[ ] Server-only/secrets/env no expuestos.</li>
+<li>[ ] Caching conceptos; no inventar <code>revalidate</code>; medir.</li>
+<li>[ ] Server Actions intro; no inventar DB; validar/auth pendiente claro.</li>
+<li>[ ] Route Handlers <code>route.ts</code>; <code>Request</code>/<code>NextResponse</code>; no page+route mismo segmento.</li>
+<li>[ ] Metadata <code>Metadata</code>; no inventar URLs.</li>
+<li>[ ] <code>pnpm dev</code>, <code>pnpm exec tsc --noEmit</code>, <code>pnpm lint</code> si existe, <code>pnpm build</code>, <code>git diff</code>.</li>
+<li>[ ] IA con guardrails App Router; docs oficial; no <code>any</code>.</li>
+<li>[ ] No digo producción/seguro/funciona sin verificar.</li>
+</ul>
+<p><strong>Resultado esperado:</strong> app Next.js App Router + TS con rutas limpias, server/client correcto, loading/error/not-found, intro fullstack segura, verificación real.</p>
+<hr />
+<h2>24. Pregunta para seguir</h2>
+<p><strong>No preparo otro tutorial todavía.</strong></p>
+<p>Ya elegiste <strong>Tutorial 04 — Next.js App Router</strong>. Para el siguiente, dime <strong>cuál tutorial quieres que prepare, solo uno</strong>, por ejemplo:</p>
+<ul>
+<li><strong>Tutorial 05 — Tailwind CSS + shadcn/ui oficial</strong>.</li>
+<li><strong>Tutorial 06 — Git + GitHub seguros</strong>.</li>
+<li><strong>Tutorial 07 — Fullstack CRUD simple con validación</strong>.</li>
+<li><strong>Tutorial 08 — Zod</strong>.</li>
+<li><strong>Tutorial 09 — PostgreSQL + Prisma o Drizzle oficial</strong>.</li>
+<li><strong>Tutorial 10 — Testing: Vitest + Testing Library + Playwright</strong>.</li>
+<li><strong>Tutorial 11 — IA fullstack verificada</strong>.</li>
+<li><strong>Tutorial 12 — CI/CD, calidad y despliegue</strong>.</li>
+<li><strong>Tutorial 13 — Seguridad web + auth + authz</strong>.</li>
+</ul>
+<p>¿<strong>Por cuál seguimos</strong>?</p><p class="vertex-note"><strong>amdev + Vertex:</strong> código claro, verificación real, sin secretos y con revisión humana. No se inventan APIs, versiones ni resultados.</p><nav class="doc-nav" aria-label="Navegación de tutorial"><a href="03-react-desde-cero-nextjs-typescript.html">← Anterior</a><a href="../fullstack-con-ia-minuto-1.html">Índice del curso</a><a href="05-tailwind-css-shadcn-ui-oficial.html">Siguiente →</a></nav></article></main>
+<footer class="footer"><div class="container"><p>amdev + Vertex · documentación adaptada. <a href="../../">Inicio</a> · <a href="../../vertex/index.html">Vertex</a></p></div></footer>
+<script src="../../assets/site.js" defer></script>
+<script src="../../assets/site-flow-data.js" defer></script>
+<script src="../../assets/site-flow.js" defer></script>
+</body></html>
