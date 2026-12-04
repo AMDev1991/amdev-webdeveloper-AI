@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="entorno fs-dev: guía completa para instalar un entorno fullstack con IA en Linux Mint, con TypeScript, Next.js, PostgreSQL, Docker, Playwright, pnpm y verificación.">
+<meta name="theme-color" content="#050505">
+<title>entorno fs-dev · guía AMUI + amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="../assets/ico.webp">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .guide-page{max-width:980px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 90px}
+  .guide-page h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.04em;margin-bottom:14px}
+  .guide-page h2{margin:38px 0 12px;padding-left:12px;border-left:6px solid var(--red);font-size:1.45rem}
+  .guide-page h3{margin:24px 0 8px;color:var(--red-2);font-size:1.1rem}
+  .guide-page p,.guide-page li{color:var(--muted)}
+  .guide-page pre{max-width:100%;overflow:auto;margin:12px 0;padding:14px 16px;border:1px solid var(--border);border-radius:10px;background:#050505;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5}
+  .guide-page code,.guide-page kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e9eef8}
+  .guide-page kbd{display:inline-block;padding:2px 7px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--surface-2);font-size:.92em}
+  .guide-page table{display:block;overflow-x:auto;border-collapse:collapse;margin:12px 0}
+  .guide-page th,.guide-page td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  .guide-page th{background:#0b1220;color:var(--red-2)}
+  .guide-page .card,.guide-page .note,.guide-page .warnbox,.guide-page .step{border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:16px 18px;margin:14px 0}
+  .guide-page .warnbox{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.06)}
+  .guide-page .note{border-color:rgba(227,24,55,.35);background:rgba(227,24,55,.07)}
+  .guide-page .step{border-left:6px solid var(--red)}
+  .guide-page .n{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;border-radius:999px;background:var(--red);color:#fff;font-weight:900;margin-right:10px}
+  .guide-page .ok{color:var(--green);font-weight:800}
+  .guide-page .warn{color:#f59e0b;font-weight:800}
+  .guide-page .bad{color:var(--red-2);font-weight:800}
+  .guide-page .muted,.guide-page .sub{color:var(--muted)}
+  .guide-page .lead{color:#c9c9cf}
+  .guide-page .hero{border-color:rgba(227,24,55,.4);background:linear-gradient(160deg,rgba(227,24,55,.1),var(--surface))}
+  .guide-page .toc{line-height:1.8}
+  .guide-page .toc a{color:var(--red-2);text-decoration:none}
+  .guide-page .toc a:hover{text-decoration:underline}
+  .guide-page details{border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--surface)}
+  .guide-page summary{cursor:pointer;font-weight:800;color:var(--red-2)}
+  .guide-page .checklist{list-style:none;padding-left:0}
+  .guide-page .checklist li{position:relative;padding-left:30px;margin:8px 0}
+  .guide-page .checklist input{position:absolute;left:0;top:6px;width:20px;height:20px;accent-color:var(--green)}
+  .guide-page .badge{display:inline-block;padding:3px 8px;border:1px solid var(--border);border-radius:8px;background:#0b1220;font-size:.85rem;margin:2px}
+  .guide-page .cmd{position:relative;margin:12px 0}
+  .guide-page .copy{position:absolute;top:8px;right:8px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);color:#fff;padding:5px 10px;cursor:pointer;font-size:.8rem}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="../" aria-label="amdev · Inicio">
+      <picture><source srcset="../assets/ico.webp" type="image/webp"><img src="../assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="../index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="../cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="index.html" aria-current="page" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="../vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="../suit/index.html" data-en="Suite" data-es="Suite">Suite</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="guide-page">
+  <p class="breadcrumb"><a href="../index.html" data-en="Home" data-es="Inicio">Inicio</a> / <a href="index.html" data-en="Resources" data-es="Recursos">Recursos</a> / <span>entorno fs-dev</span></p>
+  <p class="kicker">AMUI · amdev · Vertex</p>
+  <h1>entorno <span>fs-dev</span></h1>
+  <p class="lead">Guía completa estilo AMUI/amdev/Vertex para preparar un ordenador limpio: Linux Mint, base del sistema, Node.js LTS, pnpm, Git, PostgreSQL, Docker, Playwright, VS Code, Next.js/shadcn, fullstack + IA verificada, checklist y verificación real.</p>
+  <div class="note"><strong>Fuente adaptada:</strong> contenido reconstruido desde <code>guia-instalacion-entorno-isde.html</code>, sin estilo ISDE, sin `index`, sin material de formación/capacitación ni facturación. nombre de IA anterior retirado; `Node.js` es tecnología y `vertex devAI` es nombre de proyecto.</div>
+
+<div class="card hero">
+<b>¿Qué es esto?</b> Aquí te enseñamos <b>todo lo que hay que instalar desde cero</b> en un ordenador limpio,
+  y <b>cómo comprobar que quedó bien instalado</b>. Cada paso tiene: <span class="ok">qué hace</span>,
+  <span class="ok">el comando</span>, y <span class="ok">qué debes ver para saber que funcionó</span>. 🎉
+</div>
+<h2>📚 Índice</h2>
+<ol class="toc">
+<li><a href="#reglas">Reglas de oro (léelas primero)</a></li>
+<li><a href="#terminal">Paso 0: abrir la terminal</a></li>
+<li><a href="#base">Paso 1: herramientas base del sistema</a></li>
+<li><a href="#node">Paso 2: Node.js (LTS)</a></li>
+<li><a href="#pnpm">Paso 3: pnpm</a></li>
+<li><a href="#git">Paso 4: Git + Git LFS</a></li>
+<li><a href="#postgres">Paso 5: PostgreSQL (base de datos)</a></li>
+<li><a href="#docker">Paso 6: Docker + Docker Compose</a></li>
+<li><a href="#playwright">Paso 7: Playwright (pruebas con navegador)</a></li>
+<li><a href="#vscode">Paso 8: Visual Studio Code + extensiones</a></li>
+<li><a href="#shadcn">Paso 9: Next.js + shadcn/ui (prueba final)</a></li>
+<li><a href="#locale">Paso 10: idioma español del sistema</a></li>
+<li><a href="#stack">Paso 11: tu pila fullstack de producción (TypeScript + React + Next.js + Tailwind + shadcn/ui + PostgreSQL + Drizzle/Prisma + Zod + Vitest + Playwright + CI/CD + IA verificada)</a></li>
+<li><a href="#check">Checklist final: ¿todo listo?</a></li>
+<li><a href="#script">Un solo comando para revisarlo todo</a></li>
+<li><a href="#errores">Si algo sale mal</a></li>
+<li><a href="#honesto">Nota honesta</a></li>
+</ol>
+<!-- ============ REGLAS ============ -->
+<h2 id="reglas">🌟 Reglas de oro (léelas primero)</h2>
+<div class="card">
+<ul>
+<li><span class="emoji">🔐</span> <b>sudo = "pide permiso de administrador".</b> Cuando un comando empieza con <kbd>sudo</kbd>,
+      el ordenador te pide la <b>contraseña de tu usuario</b>. Escríbela y pulsa <kbd>Enter</kbd>.
+      <b>No verás letras ni puntitos</b> mientras escribes: es normal, no es un error. Pregúntale a un adulto.</li>
+<li><span class="emoji">✍️</span> <b>Copia y pega con cuidado.</b> Los comandos son muy exactos: mayúsculas, espacios y símbolos importan.
+      Usa <kbd>Ctrl</kbd>+<kbd>C</kbd> para copiar y <kbd>Ctrl</kbd>+<kbd>V</kbd> para pegar en la terminal.</li>
+<li><span class="emoji">🟥</span> En la terminal, <kbd>Ctrl</kbd>+<kbd>C</kbd> <b>también</b> sirve para <b>cancelar</b> lo que esté corriendo.
+      Si dudas, pulsa <kbd>Ctrl</kbd>+<kbd>C</kbd> y vuelve a empezar el paso.</li>
+<li><span class="emoji">🚫</span> <b>Nunca</b> pegues contraseñas, claves ni tokens en ningún sitio. No hace falta ninguna clave para instalar esto.</li>
+<li><span class="emoji">🧪</span> Si algo sale mal, <b>no pasa nada</b>. Lee el mensaje, vuelve a leer el paso y prueba otra vez. Estás aprendiendo.</li>
+<li><span class="emoji">🧹</span> No uses programas pirata. Todo lo de aquí es <b>gratis y oficial</b>.</li>
+</ul>
+</div>
+<!-- ============ PASO 0 ============ -->
+<h2 id="terminal">Paso 0: abrir la terminal <span class="emoji">⌨️</span></h2>
+<div class="step"><span class="n">0</span>
+<p>La <b>terminal</b> es una ventana donde escribes órdenes. En Linux Mint:</p>
+<ul>
+<li>Pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, o</li>
+<li>Busca <b>"Terminal"</b> en el menú de inicio.</li>
+</ul>
+<p><b>Comprobar:</b> verás algo como <code>tu-nombre@ordenador:~$</code>. Prueba este comando y pulsa <kbd>Enter</kbd>:</p>
+<div class="cmd"><pre>echo "¡Hola! la terminal funciona"</pre></div>
+<p><b>Deberías ver:</b> <code class="o">¡Hola! la terminal funciona</code></p>
+</div>
+<!-- ============ PASO 1 ============ -->
+<h2 id="base">Paso 1: herramientas base del sistema <span class="emoji">🧱</span></h2>
+<p>Primero actualizamos el ordenador y ponemos las herramientas básicas. Pega este bloque entero y pulsa <kbd>Enter</kbd>.
+   (Si pide contraseña, escribe la de tu usuario.)</p>
+<div class="cmd"><pre><span class="c"># 1) actualizar listas de programas</span>
+sudo apt-get update
+
+<span class="c"># 2) instalar herramientas base (construir, git, python, utilidades)</span>
+sudo apt-get install -y git curl wget unzip xz-utils ca-certificates gnupg \
+  lsb-release build-essential pkg-config python3 python3-pip python3-venv \
+  jq ripgrep shellcheck sqlite3 openssl locales git-lfs</pre></div>
+<details><summary>¿Qué hace cada herramienta? (para curiosos)</summary>
+<table>
+<tr><th>Herramienta</th><th>Para qué sirve</th></tr>
+<tr><td><code>git</code></td><td>Guardar versiones de tu código y colaborar.</td></tr>
+<tr><td><code>git-lfs</code></td><td>Guardar archivos grandes (imágenes, vídeos) con Git.</td></tr>
+<tr><td><code>curl</code> / <code>wget</code></td><td>Descargar cosas de internet.</td></tr>
+<tr><td><code>unzip</code> / <code>xz-utils</code></td><td>Descomprimir archivos.</td></tr>
+<tr><td><code>ca-certificates</code> / <code>openssl</code></td><td>Conexiones seguras y certificados.</td></tr>
+<tr><td><code>gnupg</code></td><td>Firmas y verificación de seguridad.</td></tr>
+<tr><td><code>build-essential</code> + <code>pkg-config</code></td><td>Compilar código (incluye <code>gcc</code>, <code>g++</code>, <code>make</code>).</td></tr>
+<tr><td><code>python3</code> + <code>python3-pip</code> + <code>python3-venv</code></td><td>Lenguaje Python, instalador <code>pip</code> y entornos virtuales.</td></tr>
+<tr><td><code>jq</code></td><td>Ver y filtrar archivos JSON.</td></tr>
+<tr><td><code>ripgrep</code></td><td>Buscar texto rápido (comando <code>rg</code>).</td></tr>
+<tr><td><code>shellcheck</code></td><td>Revisar que tus scripts de terminal no tengan errores.</td></tr>
+<tr><td><code>sqlite3</code></td><td>Base de datos pequeña sin instalar nada.</td></tr>
+<tr><td><code>locales</code></td><td>Idiomas del sistema (español, etc.).</td></tr>
+</table>
+</details>
+<p><b>Comprobar que quedó bien</b> (puedes pegar todo este bloque):</p>
+<div class="cmd"><pre>git --version        <span class="c"># git version ...</span>
+curl --version       <span class="c"># curl ...</span>
+make --version       <span class="c"># GNU Make ...</span>
+gcc --version        <span class="c"># gcc ...</span>
+python3 --version    <span class="c"># Python 3...</span>
+jq --version         <span class="c"># jq-1...</span>
+rg --version         <span class="c"># ripgrep ...</span>
+sqlite3 --version    <span class="c"># 3...</span>
+git lfs version      <span class="c"># git-lfs/...</span></pre></div>
+<p><b>Deberías ver:</b> una versión en cada línea, ningún error de <span class="bad">"command not found"</span>.</p>
+<!-- ============ PASO 2 ============ -->
+<h2 id="node">Paso 2: Node.js (versión LTS) <span class="emoji">🟢</span></h2>
+<p>Node.js ejecuta JavaScript. Usamos la versión <b>LTS</b> (la estable, no la "más nueva experimental").
+   En este ordenador instalamos <b>Node 24 LTS</b> con el paquete oficial de <a href="https://nodejs.org" target="_blank">nodejs.org</a>
+   y <b>verificamos la firma</b> (SHA-256) antes de instalar. Copia y pega:</p>
+<div class="cmd"><pre><span class="c"># Elegimos la versión LTS (aquí: v24.23.0)</span>
+VER=v24.23.0
+BASE=https://nodejs.org/dist/$VER
+TMP=$(mktemp -d)
+cd "$TMP"
+
+<span class="c"># Descargamos el paquete oficial y el archivo de firmas oficial</span>
+curl -fsSLO $BASE/node-$VER-linux-x64.tar.xz
+curl -fsSLO $BASE/SHASUMS256.txt
+
+<span class="c"># Comprobamos que el paquete no está dañado ni trucado</span>
+grep "node-$VER-linux-x64.tar.xz" SHASUMS256.txt &gt; SHASUMS256.node.txt
+sha256sum -c SHASUMS256.node.txt        <span class="c"># debe decir: La suma coincide</span>
+
+<span class="c"># Lo instalamos en /usr/local (necesita permiso de administrador)</span>
+sudo tar -xJf node-$VER-linux-x64.tar.xz -C /usr/local --strip-components=1</pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>hash -r
+node --version     <span class="c"># v24.23.0 (o LTS superior)</span>
+npm --version      <span class="c"># número de versión</span>
+npx --version      <span class="c"># número de versión</span></pre></div>
+<p><b>Deberías ver:</b> <code class="o">v24.23.0</code> (o una LTS más nueva) y versiones de <code>npm</code>/<code>npx</code>. Nada de <span class="bad">"command not found"</span>.</p>
+<details><summary>¿Hay una forma más fácil para un niño?</summary>
+<p>Sí. Existen gestores de versiones como <b>nvm</b> (Node Version Manager). Con un solo comando instalan Node LTS sin permisos de administrador:</p>
+<pre>curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+<span class="c"># cierra y abre la terminal, luego:</span>
+nvm install --lts
+nvm use --lts
+node --version</pre>
+<p>Pero en este ordenador usamos el paquete oficial de nodejs.org, que también es válido.
+   Si prefieres lo fácil, usa <b>nvm</b>. En ambos casos, <code>node --version</code> tiene que funcionar.</p>
+</details>
+<!-- ============ PASO 3 ============ -->
+<h2 id="pnpm">Paso 3: pnpm <span class="emoji">📦</span></h2>
+<p><b>pnpm</b> instala las librerías de tus proyectos: es rápido y ahorra espacio. Se activa con <b>corepack</b> (viene con Node).
+   <b>No necesitas instalar nada más.</b></p>
+<div class="cmd"><pre>sudo corepack enable
+corepack prepare pnpm@latest --activate
+pnpm --version</pre></div>
+<p><b>Deberías ver:</b> un número de versión, por ejemplo <code class="o">12.26.0</code>. (Si <code>corepack</code> no existiera, instala pnpm oficial con <code>npm install -g pnpm</code>.)</p>
+<!-- ============ PASO 4 ============ -->
+<h2 id="git">Paso 4: Git + Git LFS <span class="emoji">🐙</span></h2>
+<p><b>Git</b> guarda tu código y te deja ver cambios y volver atrás. Ya lo instalamos en el Paso 1.
+   Ahora ponemos tu nombre y correo, y activamos Git LFS. (No pongas claves ni contraseñas.)</p>
+<div class="cmd"><pre>git config --global user.name "Tu Nombre"          <span class="c"># cambia por tu nombre</span>
+git config --global user.email "tu@email.com"     <span class="c"># cambia por tu correo</span>
+git config --global init.defaultBranch main       <span class="c"># rama principal se llama 'main'</span>
+git lfs install                                    <span class="c"># activa Git LFS</span></pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>git --version
+git config --global user.name
+git config --global user.email
+git lfs version</pre></div>
+<p><b>Deberías ver:</b> versión de Git, tu nombre, tu correo y <code class="o">git-lfs/...</code>.</p>
+<!-- ============ PASO 5 ============ -->
+<h2 id="postgres">Paso 5: PostgreSQL (base de datos) <span class="emoji">🐘</span></h2>
+<p>PostgreSQL guarda los datos de tu app. Instalamos servidor + herramientas, lo arrancamos, y creamos un usuario y una base de datos con tu nombre.</p>
+<div class="cmd"><pre><span class="c"># 1) instalar</span>
+sudo apt-get install -y postgresql postgresql-contrib
+
+<span class="c"># 2) arrancar y dejar que arranque al encender el ordenador</span>
+sudo systemctl enable --now postgresql
+
+<span class="c"># 3) crear usuario y base de datos (reemplaza alexmmesa por TU usuario)</span>
+sudo -u postgres psql -c "CREATE ROLE alexmmesa LOGIN SUPERUSER;"
+sudo -u postgres createdb -O alexmmesa alexmmesa</pre></div>
+<p><b>Comprobar que está encendida:</b></p>
+<div class="cmd"><pre>pg_lsclusters                                  <span class="c"># Status: online</span>
+psql -d alexmmesa -c "SELECT current_user, current_database();"</pre></div>
+<p><b>Deberías ver:</b> <code class="o">online</code> y una fila con tu usuario y base de datos. Si ya existe el usuario, el mensaje <code>already exists</code> también está bien.</p>
+<div class="note">💡 Conectar tu app después: normalmente <code>postgresql://alexmmesa@localhost:5432/alexmmesa</code>.
+   PostgreSQL usa puerto <b>5432</b>. No pongas contraseñas reales en el código; usa variables de entorno.</div>
+<!-- ============ PASO 6 ============ -->
+<h2 id="docker">Paso 6: Docker + Docker Compose <span class="emoji">🐳</span></h2>
+<p>Docker crea "cajas" (contenedores) con tu app y todo lo que necesita, para que funcione igual en cualquier sitio (great para producción/CI/CD).
+   <b>Docker necesita permiso de administrador.</b></p>
+<div class="cmd"><pre><span class="c"># 1) instalar Docker y Compose (paquetes oficiales de Ubuntu)</span>
+sudo apt-get install -y docker.io docker-compose-v2
+
+<span class="c"># 2) arrancar y activar al encender</span>
+sudo systemctl enable --now docker
+
+<span class="c"># 3) dejar que tu usuario use docker sin escribir sudo cada vez</span>
+sudo usermod -aG docker $USER
+<span class="c"># IMPORTANTE: cierra sesión y vuelve a entrar (o reinicia) para que funcione.</span></pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>docker --version            <span class="c"># Docker version ...</span>
+docker compose version      <span class="c"># Docker Compose version ...</span>
+docker run --rm hello-world <span class="c"># si hay internet: "Hello from Docker!"</span></pre></div>
+<p><b>Deberías ver:</b> versiones y, con internet, el mensaje <code class="o">Hello from Docker!</code>.</p>
+<div class="warnbox">⚠️ <b>Nota honesta:</b> si no encuentras internet para descargar imágenes, puedes construir tus propias imágenes
+   (<code>docker build</code>), que no necesita descargar nada. En este ordenador, <code>docker build</code> funcionó;
+   la descarga de imágenes desde internet dependía de la red. Después de añadir tu usuario al grupo <code>docker</code>,
+   <b>cierra sesión y vuelve a entrar</b>.</div>
+<!-- ============ PASO 7 ============ -->
+<h2 id="playwright">Paso 7: Playwright (pruebas con navegador) <span class="emoji">🎭</span></h2>
+<p>Playwright abre un navegador de verdad para probar tu app (pruebas end-to-end). Se instala <b>dentro de cada proyecto</b>;
+   luego descarga los navegadores y las dependencias del sistema.</p>
+<div class="cmd"><pre><span class="c"># dentro de tu proyecto:</span>
+pnpm add -D @playwright/test
+
+<span class="c"># descargar navegadores + dependencias del sistema (necesita internet + permisos)</span>
+pnpm exec playwright install --with-deps        <span class="c"># o: npx playwright install --with-deps</span></pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>pnpm exec playwright --version   <span class="c"># Version ...</span>
+ls ~/.cache/ms-playwright        <span class="c"># ver carpetas de navegadores</span></pre></div>
+<p><b>Deberías ver:</b> una versión y carpetas como <code>chromium-...</code>, <code>firefox-...</code>, <code>webkit-...</code>.</p>
+<div class="note">💡 Necesita <b>internet</b> para bajar los navegadores. Si un día falla la descarga, vuelve a ejecutar
+   <code>pnpm exec playwright install --with-deps</code>.</div>
+<!-- ============ PASO 8 ============ -->
+<h2 id="vscode">Paso 8: Visual Studio Code + extensiones <span class="emoji">📝</span></h2>
+<p>El editor recomendado. Si ya está instalado (aquí <code>code</code> existe), solo añadimos extensiones útiles.
+   Puedes pegar todo el bloque.</p>
+<div class="cmd"><pre><span class="c"># si no tienes VS Code: sudo apt-get install -y code   (o descárgalo de code.visualstudio.com)</span>
+code --install-extension dbaeumer.vscode-eslint
+code --install-extension esbenp.prettier-vscode
+code --install-extension bradlc.vscode-tailwindcss
+code --install-extension ms-playwright.playwright
+code --install-extension ms-azuretools.vscode-docker
+code --install-extension mtxr.sqltools
+code --install-extension Prisma.prisma
+code --install-extension editorconfig.editorconfig</pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>code --version          <span class="c"># versión de VS Code</span>
+code --list-extensions  <span class="c"># lista de extensiones instaladas</span></pre></div>
+<p><b>Deberías ver:</b> tu versión y los nombres de las extensiones que añadiste.</p>
+<!-- ============ PASO 9 ============ -->
+<h2 id="shadcn">Paso 9: Next.js + shadcn/ui (prueba final de verdad) <span class="emoji">🏗️</span></h2>
+<p>Comprobamos que <b>todo funciona junto</b> creando una app real. Esta prueba sí la hicimos aquí y funcionó.</p>
+<div class="cmd"><pre>cd ~
+pnpm create next-app@latest mi-prueba --yes   <span class="c"># TypeScript + Tailwind + ESLint + App Router</span>
+cd mi-prueba
+pnpm install
+
+<span class="c"># verificación real (no se dice "funciona" sin ejecutar):</span>
+pnpm lint                  <span class="c"># ESLint sin errores</span>
+pnpm exec tsc --noEmit     <span class="c"># TypeScript sin errores</span>
+pnpm build                 <span class="c"># construye la app</span></pre></div>
+<p><b>Deberías ver:</b> lint sin errores, <code class="o">tsc</code> sin salida, y al final del build <code class="o">✓ Generating static pages</code>.</p>
+<h3>shadcn/ui (componentes bonitos y accesibles)</h3>
+<p>shadcn/ui no se instala a nivel de sistema; se usa <b>dentro</b> de tu proyecto Next.js:</p>
+<div class="cmd"><pre>cd ~/mi-prueba
+pnpm dlx shadcn@latest init     <span class="c"># crea components.json (elige valores por defecto)</span>
+pnpm dlx shadcn@latest add button</pre></div>
+<p><b>Comprobar:</b> aparece <code>components.json</code> y un archivo como <code>components/ui/button.tsx</code>. Necesita internet.</p>
+<div class="note">💡 También puedes ver tu app funcionando: <code>pnpm dev</code> y abre <code>http://localhost:3000</code>. Para pararla, <kbd>Ctrl</kbd>+<kbd>C</kbd>.</div>
+<!-- ============ PASO 10 ============ -->
+<h2 id="locale">Paso 10: idioma español del sistema <span class="emoji">🇪🇸</span></h2>
+<p>Para que los mensajes salgan en español (opcional). Paquete instalado en el Paso 1.</p>
+<div class="cmd"><pre>sudo locale-gen es_ES.UTF-8
+sudo update-locale LANG=es_ES.UTF-8</pre></div>
+<p><b>Comprobar:</b></p>
+<div class="cmd"><pre>locale -a | grep es_ES   <span class="c"># debe aparecer es_ES.utf8</span></pre></div>
+<p>Cierra sesión y vuelve a entrar para aplicar el idioma.</p>
+<!-- ============ PILA FULLSTACK ============ -->
+<h2 id="stack">Paso 11: tu pila fullstack de producción <span class="emoji">🏗️</span></h2>
+<p>Los pasos anteriores instalan <b>el sistema</b>. Aquí tienes los comandos para armar tu pila recomendada <b>dentro de cada proyecto</b>.
+   Pila objetivo (la de tus documentos): <b>TypeScript estricto + React + Next.js + Tailwind CSS + shadcn/ui + PostgreSQL +
+   Drizzle o Prisma + Zod + Vitest + Playwright + CI/CD + IA verificada</b>. Esto <b>no se instala a nivel de sistema</b>: va dentro de tu app.</p>
+<div class="warnbox">🎯 <b>Reglas de oro de la pila:</b> TypeScript <b>strict</b>; <b>nunca</b> uses <code>any</code>;
+   valida <b>todo</b> lo que entra con <b>Zod</b>; no uses <code>any</code> por pereza; <b>no subas secretos</b>
+   (claves, contraseñas, tokens, <code>.env</code>) a Git; nada se mergea sin tipos + lint + tests + <b>revisión humana</b>.</div>
+<h3>11.0 Crear el proyecto (ya visto en el Paso 9)</h3>
+<div class="cmd"><pre>pnpm create next-app@latest mi-app --yes   <span class="c"># TypeScript + Tailwind + ESLint + App Router + alias @/*</span>
+cd mi-app
+pnpm install</pre></div>
+<h3>11.1 TypeScript estricto <span class="emoji">🔷</span></h3>
+<p><code>create-next-app</code> ya pone TypeScript. Asegúrate de que en <code>tsconfig.json</code> pone <code>"strict": true</code>.</p>
+<div class="cmd"><pre><span class="c">// tsconfig.json (fragmento)</span>
+{ "compilerOptions": { "strict": true } }</pre></div>
+<p><b>Comprobar:</b> <code>pnpm exec tsc --noEmit</code> no da errores. No silencies errores con <code>any</code>.</p>
+<h3>11.2 Tailwind CSS + shadcn/ui <span class="emoji">🎨</span></h3>
+<p>Tailwind ya viene con <code>create-next-app</code>. shadcn/ui se añade dentro del proyecto (necesita internet):</p>
+<div class="cmd"><pre>pnpm dlx shadcn@latest init          <span class="c"># crea components.json</span>
+pnpm dlx shadcn@latest add button    <span class="c"># añade componentes accesibles</span>
+pnpm dlx shadcn@latest add card input label form</pre></div>
+<p><b>Comprobar:</b> aparecen <code>components.json</code> y <code>components/ui/*.tsx</code>. Revisa lo que añade: son archivos <b>tuyos</b> (no una caja negra).</p>
+<h3>11.3 PostgreSQL + conexión <span class="emoji">🐘</span></h3>
+<p>Base de datos del Paso 5. Guarda la conexión en una <b>variable de entorno</b>, <b>no</b> en el código.</p>
+<div class="cmd"><pre><span class="c"># archivo .env  (¡NO se sube a Git! .env ya suele estar en .gitignore)</span>
+DATABASE_URL="postgresql://alexmmesa@localhost:5432/alexmmesa"
+
+<span class="c"># y sube un .env.example SIN valores reales para compañeros:</span>
+<span class="c"># DATABASE_URL="postgresql://usuario:clave@localhost:5432/tudb"</span></pre></div>
+<p><b>Comprobar:</b> <code>psql "$DATABASE_URL" -c 'SELECT 1'</code> (si defines la variable) o <code>psql -d alexmmesa -c 'SELECT 1'</code>.</p>
+<h3>11.4 Base de datos: Drizzle <b>o</b> Prisma <span class="emoji">🗄️</span></h3>
+<p>Elige <b>uno</b>. Ambos son ORM con migraciones versionadas. (Aquí instalamos de verdad <b>Drizzle</b>; <b>Prisma</b> se deja con sus comandos oficiales.)</p>
+<details open=""><summary><b>Opción A: Drizzle</b> (ligero) — verificado aquí</summary>
+<div class="cmd"><pre>pnpm add drizzle-orm postgres      <span class="c"># ORM + driver de PostgreSQL</span>
+pnpm add -D drizzle-kit            <span class="c"># herramienta de migraciones</span></pre></div>
+<pre><span class="c">// drizzle.config.ts (ejemplo mínimo)</span>
+import { defineConfig } from 'drizzle-kit';
+export default defineConfig({
+  dialect: 'postgresql',
+  schema: './src/db/schema.ts',
+  out: './drizzle',
+  dbCredentials: { url: process.env.DATABASE_URL! },
+});</pre>
+<div class="cmd"><pre>pnpm exec drizzle-kit generate     <span class="c"># crea migración SQL a partir de tu schema</span>
+pnpm exec drizzle-kit migrate      <span class="c"># aplica migraciones a la base de datos</span>
+pnpm exec drizzle-kit studio       <span class="c"># ver datos en el navegador</span></pre></div>
+<p><b>Comprobar:</b> <code>node -e "console.log(!!require('drizzle-orm'))"</code> → <code class="o">true</code>, existe el comando <code>drizzle-kit</code>,
+   y se crean archivos en <code>drizzle/</code>. <b>Migraciones versionadas:</b> guarda esas migraciones en Git.</p>
+</details>
+<details><summary><b>Opción B: Prisma</b> (muy buena DX)</summary>
+<div class="cmd"><pre>pnpm add @prisma/client
+pnpm add -D prisma
+pnpm exec prisma init                 <span class="c"># crea prisma/schema.prisma + .env</span>
+pnpm exec prisma migrate dev --name init
+pnpm exec prisma generate             <span class="c"># genera el cliente tipado</span>
+pnpm exec prisma studio               <span class="c"># ver datos</span></pre></div>
+<pre><span class="c">// prisma/schema.prisma (ejemplo mínimo)</span>
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+model User { id Int @id @default(autoincrement()) email String @unique }</pre>
+<p><b>Comprobar:</b> existe <code>prisma/schema.prisma</code>, <code>pnpm exec prisma validate</code> no da errores, y se genera el cliente.
+   <span class="warn">No verificado en este sandbox:</span> Prisma descarga "engines" de internet; en una máquina normal con red funciona.</p>
+</details>
+<div class="note">💡 <b>pnpm 12:</b> por seguridad, pnpm puede bloquear scripts de instalación de dependencias. Si una herramienta lo pide,
+   revísalo y ejecuta <code>pnpm approve-builds</code>. No lo saltes sin entenderlo.</div>
+<h3>11.5 Zod: validar todo <span class="emoji">✅</span></h3>
+<p>TypeScript no protege en <b>tiempo de ejecución</b>. Con <b>Zod</b> compruebas los datos que llegan (formularios, API, variables de entorno).
+   Instalado y verificado aquí.</p>
+<div class="cmd"><pre>pnpm add zod</pre></div>
+<pre><span class="c">// ejemplo</span>
+import { z } from 'zod';
+const User = z.object({ name: z.string().min(1), email: z.string().email() });
+type User = z.infer&lt;typeof User&gt;;          <span class="c">// tipo TypeScript desde el schema</span>
+const result = User.safeParse(datosQueLlegan); <span class="c">// no lanza; result.success true/false</span></pre>
+<p><b>Comprobar:</b> <code>node -e "const {z}=require('zod'); console.log(z.string().parse('ok'))"</code> → <code class="o">ok</code>.</p>
+<h3>11.6 Vitest + Testing Library (pruebas rápidas) <span class="emoji">🧪</span></h3>
+<p><b>Vitest</b> para pruebas unitarias/integración; <b>Testing Library</b> para componentes React; <b>jsdom</b> para simular el navegador.
+   <b>Vitest + un test real verificado aquí.</b></p>
+<div class="cmd"><pre>pnpm add -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
+pnpm add -D msw            <span class="c"># opcional: simular APIs en pruebas</span></pre></div>
+<pre><span class="c">// package.json (añade scripts)</span>
+"scripts": { "test": "vitest run", "test:watch": "vitest" }</pre>
+<pre><span class="c">// src/lib/sum.test.ts</span>
+import { describe, it, expect } from 'vitest';
+import { sum } from './sum';
+describe('sum', () =&gt; { it('2+3=5', () =&gt; { expect(sum(2,3)).toBe(5); }); });</pre>
+<p><b>Comprobar:</b> <code>pnpm test</code> (o <code>pnpm exec vitest run</code>) → <code class="o">Tests 1 passed</code>.
+   <span class="warn">Nota:</span> en Next.js, React suele necesitar <code>vitest.config.ts</code> con <code>environment: 'jsdom'</code> y un setup de Testing Library.</p>
+<h3>11.7 Playwright (pruebas end-to-end) <span class="emoji">🎭</span></h3>
+<p>Pruebas con navegador real. Ya vimos el Paso 7. Dentro del proyecto:</p>
+<div class="cmd"><pre>pnpm add -D @playwright/test
+pnpm exec playwright install --with-deps   <span class="c"># baja navegadores (necesita internet)</span>
+pnpm exec playwright test                  <span class="c"># ejecuta pruebas E2E</span></pre></div>
+<p><b>Comprobar:</b> <code>pnpm exec playwright --version</code>, carpeta <code>~/.cache/ms-playwright</code> con navegadores,
+   y <code>pnpm exec playwright test</code>. <span class="warn">En este sandbox la descarga del navegador estaba bloqueada (403);</span>
+   con internet normal funciona.</p>
+<h3>11.8 CI/CD: que nada se mergee sin verificar <span class="emoji">🤖</span></h3>
+<p><b>CI</b> (integración continua) ejecuta tipos + lint + tests + build en cada cambio. <b>CD</b> (despliegue) sale solo si CI pasa.
+   Esto es lo que hacen tus documentos: <b>nada se mergea sin tipos, lint, tests y revisión humana</b>. Usa <b>GitHub Actions</b> (gratis) y el CLI <code>gh</code>.</p>
+<div class="cmd"><pre><span class="c"># crear archivo .github/workflows/ci.yml</span>
+mkdir -p .github/workflows</pre></div>
+<pre><span class="c"># .github/workflows/ci.yml</span>
+name: CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: 'pnpm' }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm test
+      - run: pnpm build
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: 'pnpm' }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps
+      - run: pnpm exec playwright test</pre>
+<div class="note">💡 Si tu app usa PostgreSQL, en CI añade un <b>servicio</b> <code>postgres</code> o una base de datos de pruebas.
+   <b>Secretos:</b> guárdalos en GitHub Secrets / variables, <b>nunca</b> en el repo. <b>Revisión humana</b> antes de mergear. <b>Docker</b> sirve para entornos reproducibles y self-hosting.</div>
+<h3>GitHub CLI (<code>gh</code>) <span class="emoji">🐙</span></h3>
+<p><code>gh</code> ya está instalado en este ordenador. Sirve para crear repos, PRs, ver CI. Necesita internet + login (una vez):</p>
+<div class="cmd"><pre>gh auth login        <span class="c"># te guía; NO pegues tu contraseña en el código</span>
+gh repo create mi-app --private --source=. --push
+gh pr create         <span class="c"># abrir un pull request</span>
+gh run watch         <span class="c"># ver CI en vivo</span></pre></div>
+<p><b>Comprobar:</b> <code>gh --version</code> y <code>gh auth status</code>. <span class="warn">No verificado aquí:</span> el login real necesita tu cuenta de GitHub.</p>
+<h3>11.9 IA verificada (no confiar, verificar) <span class="emoji">🤖✅</span></h3>
+<p>La IA acelera, pero <b>tú verificas</b>. Tus documentos lo llaman "IA verificada": tipos + tests + lint + revisión humana + sin secretos.
+   Pon un archivo <code>AGENTS.md</code> en la raíz con reglas claras. Ejemplo (copia y pega):</p>
+<pre># AGENTS.md — Instrucciones para IA en este proyecto
+
+## Objetivo
+Ayudar a construir una app fullstack moderna sin inventar estándares.
+
+## Reglas
+- Responde en español claro, paso a paso.
+- Antes de cambiar código, explica un plan breve.
+- No inventes APIs, versiones, URLs, comandos ni resultados.
+- No cambies convenciones oficiales de Next.js, React, TypeScript, Tailwind, ESLint ni pnpm.
+- No uses `any`. TypeScript estricto.
+- Valida entradas con Zod.
+- No modifiques tests para hacerlos pasar; si un test parece incorrecto, explica por qué y pregunta.
+- No reveles ni pidas secretos reales (.env, tokens, contraseñas, claves). No los pongas en el código.
+- No hagas commit, push, deploy, reset --hard, borrado ni migraciones destructivas sin permiso explícito.
+- No digas "funciona" si no se ejecutó y revisó. Si no puedes verificar, di "no verificado".
+- Muestra el diff y qué comandos verifican el cambio. Cambios pequeños.
+
+## Verificación mínima
+- pnpm lint (si existe)
+- pnpm exec tsc --noEmit
+- pnpm test (si existe)
+- pnpm exec playwright test (si hay E2E)
+- pnpm build
+- git status y git diff antes de aceptar cambios
+
+## Flujo con IA
+plan → código → test → revisión humana. Tú aceptas; tú respondes.</pre>
+<p><b>Comprobar:</b> existe <code>AGENTS.md</code>; tu herramienta de IA lo lee; siempre ejecutas tú la verificación y revisas el <code>git diff</code>.</p>
+<h3>11.10 Extra (solo cuando un problema real lo pida) <span class="emoji">➕</span></h3>
+<ul>
+<li><b>Lint/formato:</b> ESLint (incluido) o <code>pnpm add -D @biomejs/biome</code>. </li>
+<li><b>Monorepo</b> (solo si crece): <code>pnpm</code> workspaces + <code>pnpm add -Dw turbo</code> (Turborepo). Empieza con <b>modular monolith</b>, no microservicios.</li>
+<li><b>API tipada:</b> tRPC (<code>pnpm add @trpc/server @trpc/client</code>) o OpenAPI; o <b>Server Actions / Route Handlers</b> de Next.js.</li>
+<li><b>Calidad Git:</b> <code>pnpm add -D husky lint-staged</code> + commit hooks; PRs pequeños.</li>
+</ul>
+<div class="note">💡 <b>Lo que NO hace falta empezar:</b> microservicios, Kubernetes, GraphQL, Rust, monorepo complejo, 10 librerías. KISS/YAGNI. Añade complejidad solo cuando un problema real la justifique.</div>
+<!-- ============ CHECKLIST ============ -->
+<h2 id="check">✅ Checklist final: ¿todo listo?</h2>
+<p>Marca solo lo que <b>realmente viste funcionar</b>. No marques nada solo porque "debería".</p>
+<ul class="checklist">
+<li><input type="checkbox"/> Terminal abierta y <code>echo</code> funciona.</li>
+<li><input type="checkbox"/> <code>sudo apt-get update</code> sin errores.</li>
+<li><input type="checkbox"/> Herramientas base: <code>git</code>, <code>curl</code>, <code>make</code>, <code>gcc</code>, <code>python3</code>, <code>jq</code>, <code>rg</code>, <code>sqlite3</code>, <code>git-lfs</code>.</li>
+<li><input type="checkbox"/> <code>node --version</code> muestra Node LTS (aquí v24.23.0).</li>
+<li><input type="checkbox"/> <code>npm --version</code> y <code>npx --version</code> funcionan.</li>
+<li><input type="checkbox"/> La firma del paquete Node dijo <b>"La suma coincide"</b>.</li>
+<li><input type="checkbox"/> <code>pnpm --version</code> funciona.</li>
+<li><input type="checkbox"/> <code>git --version</code>, <code>user.name</code>, <code>user.email</code>, <code>git lfs version</code>.</li>
+<li><input type="checkbox"/> PostgreSQL <code>online</code> y <code>psql -d alexmmesa</code> conecta.</li>
+<li><input type="checkbox"/> <code>docker --version</code>, <code>docker compose version</code>, <code>docker build</code> (y sesión reiniciada para el grupo <code>docker</code>).</li>
+<li><input type="checkbox"/> Playwright: <code>playwright --version</code> y navegadores en <code>~/.cache/ms-playwright</code>.</li>
+<li><input type="checkbox"/> VS Code <code>code --version</code> y extensiones instaladas.</li>
+<li><input type="checkbox"/> Proyecto Next.js de prueba: <code>pnpm lint</code> + <code>tsc --noEmit</code> + <code>pnpm build</code> OK.</li>
+<li><input type="checkbox"/> shadcn/ui: <code>components.json</code> + <code>components/ui/button.tsx</code>.</li>
+<li><input type="checkbox"/> Idioma español <code>es_ES.UTF-8</code> (si lo querías).</li>
+<li><input type="checkbox"/> <b>Pila fullstack</b>: TypeScript <code>strict</code>, React + Next.js + Tailwind + shadcn/ui.</li>
+<li><input type="checkbox"/> PostgreSQL + <code>DATABASE_URL</code> en <code>.env</code> (no en Git).</li>
+<li><input type="checkbox"/> ORM: <b>Drizzle</b> (<code>drizzle-orm</code> + <code>drizzle-kit</code>) <b>o</b> <b>Prisma</b> (<code>prisma</code> + <code>@prisma/client</code>), con migraciones versionadas.</li>
+<li><input type="checkbox"/> <b>Zod</b> validando entradas (<code>pnpm add zod</code>).</li>
+<li><input type="checkbox"/> <b>Vitest</b> + Testing Library + un test que pasa (<code>pnpm test</code>).</li>
+<li><input type="checkbox"/> <b>Playwright</b> + navegadores + una prueba E2E (<code>pnpm exec playwright test</code>).</li>
+<li><input type="checkbox"/> Verificación completa: <code>pnpm lint</code> + <code>pnpm exec tsc --noEmit</code> + <code>pnpm test</code> + <code>pnpm build</code>.</li>
+<li><input type="checkbox"/> <b>CI/CD</b>: <code>.github/workflows/ci.yml</code> que bloquea el merge si algo falla; <code>gh</code> autenticado.</li>
+<li><input type="checkbox"/> <b>IA verificada</b>: <code>AGENTS.md</code>, sin secretos, plan → código → test → revisión humana + <code>git diff</code>.</li>
+<li><input type="checkbox"/> Ninguna clave, contraseña ni token puesto en el código ni en Git.</li>
+</ul>
+<!-- ============ SCRIPT ============ -->
+<h2 id="script">🤖 Un solo comando para revisarlo todo</h2>
+<p>Copia este bloque y pégalo en la terminal. Te dice, línea a línea, qué está <span class="ok">OK</span> y qué falta.
+   No necesita internet. (Cambia <code>alexmmesa</code> por tu usuario.)</p>
+<div class="cmd"><pre>echo "=== Revisión rápida del entorno ==="
+chk(){ if eval "$2" &gt;/dev/null 2&gt;&amp;1; then echo "OK   $1"; else echo "FALTA $1"; fi; }
+chk "node LTS"            "node --version"
+chk "npm"                 "npm --version"
+chk "pnpm"                "pnpm --version"
+chk "git"                 "git --version"
+chk "git user.name"       "test -n \"\$(git config --global user.name)\""
+chk "git user.email"      "test -n \"\$(git config --global user.email)\""
+chk "git-lfs"             "git lfs version"
+chk "build-essential"     "command -v gcc &amp;&amp; command -v make"
+chk "python3"             "python3 --version"
+chk "pip"                 "python3 -m pip --version"
+chk "jq"                  "command -v jq"
+chk "ripgrep"             "command -v rg"
+chk "shellcheck"          "command -v shellcheck"
+chk "sqlite3"             "command -v sqlite3"
+chk "PostgreSQL psql"     "command -v psql"
+chk "PostgreSQL activo"   "pg_lsclusters | grep -q online"
+chk "PostgreSQL conecta"  "psql -d alexmmesa -c 'SELECT 1'"
+chk "Docker"              "docker --version"
+chk "Docker Compose"      "docker compose version"
+chk "Docker daemon"       "docker info"
+chk "VS Code"             "code --version"
+echo "=== Fin ==="</pre></div>
+<!-- ============ ERRORES ============ -->
+<h2 id="errores">🛟 Si algo sale mal</h2>
+<table>
+<tr><th>Mensaje / problema</th><th>Qué hacer</th></tr>
+<tr><td><code>command not found</code></td><td>Ese programa no está instalado. Vuelve a su paso. Después de instalar, cierra y abre la terminal.</td></tr>
+<tr><td>Pide contraseña con <kbd>sudo</kbd></td><td>Escribe la contraseña de tu usuario y pulsa Enter. No verás letras; es normal.</td></tr>
+<tr><td><code>Permission denied</code></td><td>Falta <kbd>sudo</kbd> o permisos. Prueba de nuevo con <kbd>sudo</kbd>. No uses <code>sudo</code> para todo.</td></tr>
+<tr><td><code>Unable to lock</code> en apt</td><td>Otro programa está actualizando. Espera un poco y reintenta <code>sudo apt-get update</code>.</td></tr>
+<tr><td>Docker: <code>permission denied</code></td><td>No estás en el grupo <code>docker</code>. Repite <code>sudo usermod -aG docker $USER</code> y <b>cierra sesión</b> / reinicia.</td></tr>
+<tr><td>Docker no descarga imágenes</td><td>Puede ser internet. Prueba <code>docker build</code> con tus propios archivos.</td></tr>
+<tr><td>Playwright no baja el navegador</td><td>Puede ser internet. Reintenta <code>pnpm exec playwright install --with-deps</code>.</td></tr>
+<tr><td><code>tsc</code> / <code>lint</code> con errores</td><td>Lee la línea y el archivo. No borres el error; arréglalo. Pide a la IA que explique, pero <b>tú</b> verificas.</td></tr>
+<tr><td>Puerto 3000 / 5432 ocupado</td><td>Algo ya usa ese puerto. Cierra la otra ventana, o usa otro puerto. No mates procesos a ciegas.</td></tr>
+</table>
+<!-- ============ HONESTO ============ -->
+<h2 id="honesto">📌 Nota honesta</h2>
+<div class="card">
+<ul>
+<li>Los comandos y versiones que marcamos como <span class="ok">OK / verificado</span> se <b>ejecutaron de verdad</b> en este ordenador
+      (Linux Mint 22.3): Node 24.23.0, pnpm 12.26.0, Git 2.43 + LFS, PostgreSQL 16.15, Docker 29.1.3 + Compose 2.40.3,
+      y una app Next.js de prueba con <code>pnpm lint</code> + <code>tsc --noEmit</code> + <code>pnpm build</code> funcionando.</li>
+<li><b>Pila fullstack (Paso 11), verificado en un proyecto de prueba:</b> <code>pnpm create next-app</code> (TypeScript + Tailwind + ESLint),
+      <b>Zod</b> instalado y usado, <b>Drizzle</b> (<code>drizzle-orm</code> + driver <code>postgres</code> + <code>drizzle-kit</code>) instalado,
+      y <b>Vitest</b> ejecutando un test real (1 passed). <code>tsc --noEmit</code>, <code>pnpm lint</code> y <code>pnpm build</code> OK.</li>
+<li><span class="warn">No verificado aquí:</span> <b>Prisma</b> (se atascó al bajar "engines" por red; comandos oficiales incluidos),
+      <b>shadcn/ui</b> en un proyecto (comandos oficiales; requiere internet), <b>Playwright</b> con navegador real
+      (la descarga del navegador estaba bloqueada, 403), <b>CI/CD en GitHub Actions</b> (plantilla incluida; no ejecutada en un repo real)
+      y <b><code>gh auth login</code></b> (necesita tu cuenta de GitHub).</li>
+<li><b>pnpm 12</b> puede bloquear scripts de instalación; si una herramienta lo pide, revisa y ejecuta <code>pnpm approve-builds</code>.</li>
+<li>En <b>este ordenador de pruebas</b>, la <b>descarga de imágenes de Docker Hub</b> y la <b>descarga del navegador de Playwright</b>
+      estaban bloqueadas por la red (error 403). En un ordenador normal con internet funcionan. Marcamos eso como
+      <span class="warn">no verificado aquí</span>, no como error de instalación.</li>
+<li>Las versiones pueden cambiar con el tiempo. <b>Manda la documentación oficial actual</b>: nodejs.org, pnpm.io, git-scm.com,
+      postgresql.org, docs.docker.com, playwright.dev, code.visualstudio.com, ui.shadcn.com.</li>
+<li><b>No hay que instalar nada con piratería.</b> Todo lo de aquí es gratis y oficial.</li>
+<li>Si no puedes comprobar algo, di <b>"no verificado"</b>, no digas que funciona.</li>
+</ul>
+</div>
+
+</main>
+<script src="../assets/site.js" defer></script>
+<script>
+(function(){
+  function cp(btn){
+    var pre=btn.parentElement.querySelector('pre'); if(!pre) return;
+    var text=pre.textContent||'';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar';},1200);}).catch(function(){fallback(text,btn);});
+    } else fallback(text,btn);
+  }
+  function fallback(text,btn){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar';},1200);}catch(e){} document.body.removeChild(ta);
+  }
+  // Reactivar botones copiar de la fuente.
+  document.querySelectorAll('.cmd').forEach(function(cmd){
+    if(cmd.querySelector('.copy')) return;
+    var btn=document.createElement('button'); btn.type='button'; btn.className='copy'; btn.textContent='Copiar';
+    btn.addEventListener('click',function(){cp(btn);}); cmd.insertBefore(btn,cmd.firstChild);
+  });
+  window.cp=cp;
+})();
+</script>
+<script src="../assets/site-flow-data.js" defer></script>
+<script src="../assets/site-flow.js" defer></script>
+</body></html>

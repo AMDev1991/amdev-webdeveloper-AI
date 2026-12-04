@@ -251,6 +251,11 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "group": "Recursos"
   },
   {
+    "label": "entorno fs-dev · guía AMUI + amdev + Vertex",
+    "path": "recursos/entorno-fs-dev.html",
+    "group": "Recursos"
+  },
+  {
     "label": "PROPS // FRAMEWORKS — Cheatsheet Hacker",
     "path": "recursos/frameworks_props_tech.html",
     "group": "Recursos"
