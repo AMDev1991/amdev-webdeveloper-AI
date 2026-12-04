@@ -117,6 +117,11 @@ window.AMDEV_SITE_FLOW_PAGES = [
   },
   {
     "label": "Fullstack con IA desde el minuto 1 · amdev + Vertex",
+    "path": "cursos/fullstack-con-ia-minuto-1/index.html",
+    "group": "Cursos · Fullstack IA"
+  },
+  {
+    "label": "Fullstack con IA desde el minuto 1 · amdev + Vertex",
     "path": "cursos/fullstack-con-ia-minuto-1.html",
     "group": "Cursos"
   },
@@ -294,6 +299,11 @@ window.AMDEV_SITE_FLOW_PAGES = [
     "label": "BACKEND // ROADMAP & CURSO COMPLETO — HACKER MODE",
     "path": "recursos/roadmap_backend_curso.html",
     "group": "Recursos"
+  },
+  {
+    "label": "Mapa visual del sitio · amdev + Vertex",
+    "path": "site-map.html",
+    "group": "Mapa visual"
   },
   {
     "label": "amdev · Suite de producto",

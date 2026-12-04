@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Mapa visual del sitio amdev + Vertex: holding, desarrollador, cursos, recursos, suite, portales y proyectos con enlaces verificados.">
+<meta name="theme-color" content="#050505">
+<title>Mapa visual del sitio · amdev + Vertex</title>
+<link rel="icon" type="image/webp" href="assets/ico.webp">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .map-page{max-width:1200px;margin:0 auto;padding:34px clamp(18px,4vw,32px) 80px}
+  .map-root{border:1px solid rgba(227,24,55,.45);border-radius:16px;padding:20px;background:linear-gradient(160deg,rgba(227,24,55,.14),#121212);margin:22px 0}
+  .map-root h2,.map-group h3{margin:0;color:#fff}
+  .map-root p,.map-group p{color:#a0a0a0;margin:8px 0 0}
+  .map-two{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-top:16px}
+  .map-card{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;background:#121212}
+  .map-arrow{color:#e31837;font-weight:900;font-size:1.5rem}
+  .map-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .map-group{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;background:#121212}
+  .map-group header{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+  .map-count{color:#ff4d6d;font-weight:900;font-size:.8rem}
+  .map-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .map-list li{border-top:1px solid rgba(255,255,255,.07);padding-top:7px}
+  .map-list a{color:#c9c9cf;text-decoration:none;font-size:.84rem;line-height:1.4}
+  .map-list a:hover{color:#fff}
+  .map-list span{display:block;color:#6e6e75;font-size:.68rem;word-break:break-word;margin-top:2px}
+  .map-current{outline:1px solid rgba(227,24,55,.35);border-radius:5px;background:rgba(227,24,55,.08)}
+  .map-current a{color:#ff4d6d;font-weight:800}
+  .map-search{width:100%;max-width:480px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#0d0d0f;color:#fff;margin:14px 0}
+  .map-empty{color:#6e6e75}
+  @media (max-width:760px){.map-two{grid-template-columns:1fr}.map-arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main" data-en="Skip to content" data-es="Saltar al contenido">Saltar al contenido</a>
+<header>
+  <div class="container nav-container">
+    <a class="logo-container" href="./" aria-label="amdev · Inicio">
+      <picture><source srcset="assets/ico.webp" type="image/webp"><img src="assets/ico.jpg" alt="Logo de amdev" class="avatar-header" width="45" height="45"></picture>
+      <div class="logo-text">amde<span>v</span></div>
+    </a>
+    <nav id="nav-menu" aria-label="Navegación principal"><ul>
+      <li><a href="index.html#home" data-en="Home" data-es="Inicio">Inicio</a></li>
+      <li><a href="cursos/index.html" data-en="Courses" data-es="Cursos">Cursos</a></li>
+      <li><a href="recursos/index.html" data-en="Resources" data-es="Recursos">Recursos</a></li>
+      <li><a href="vertex/index.html" data-en="Vertex" data-es="Vertex">Vertex</a></li>
+      <li><a href="suit/index.html" data-en="Suite" data-es="Suite">Suite</a></li>
+    </ul></nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" onclick="setLang('en')" id="btn-en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es" class="active" aria-label="Español" aria-pressed="true">ES</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="map-page">
+  <p class="breadcrumb"><a href="index.html" data-en="Home" data-es="Inicio">Inicio</a> / <span data-en="Site map" data-es="Mapa del sitio">Mapa del sitio</span></p>
+  <h1 data-en="Visual <span>site map</span>" data-es="Mapa visual <span>del sitio</span>">Mapa visual <span>del sitio</span></h1>
+  <p class="lead" data-en="Every published HTML page, grouped, with two-way navigation between Vertex holding and amdev development." data-es="Todas las páginas HTML publicadas, agrupadas, con navegación doble vía entre holding Vertex y desarrollo amdev.">Todas las páginas HTML publicadas, agrupadas, con navegación doble vía entre holding Vertex y desarrollo amdev.</p>
+
+  <section class="map-root" aria-labelledby="root-title">
+    <h2 id="root-title">Vertex ↔ amdev</h2>
+    <p data-en="Vertex holding + amdev developer. No personal image. The letter v remains the mark." data-es="Holding Vertex + amdev desarrollador. Sin imagen personal. La letra v se mantiene como marca.">Holding Vertex + amdev desarrollador. Sin imagen personal. La letra v se mantiene como marca.</p>
+    <div class="map-two">
+      <div class="map-card"><strong><a href="vertex/index.html">Vertex</a></strong><p>Holding · empresa propia · <code>v</code> · vertex devAI</p></div>
+      <div class="map-arrow" aria-hidden="true">↔</div>
+      <div class="map-card"><strong><a href="index.html">amdev</a></strong><p>Web Developer + AI · productos · cursos · recursos</p></div>
+    </div>
+  </section>
+
+  <input id="map-search" class="map-search" type="search" placeholder="Buscar página o proyecto…" aria-label="Buscar página o proyecto">
+  <p id="map-count" class="small" aria-live="polite"></p>
+  <div id="map-groups" class="map-groups"></div>
+  <p id="map-empty" class="map-empty" hidden>Sin resultados</p>
+</main>
+<script src="assets/site.js" defer></script>
+<script src="assets/site-flow-data.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c];});}
+  function render(q){
+    q=(q||'').toLowerCase();
+    var pages=window.AMDEV_SITE_FLOW_PAGES||[];
+    var groups={};
+    pages.filter(function(p){
+      return !q || (p.label||'').toLowerCase().indexOf(q)>=0 || (p.path||'').toLowerCase().indexOf(q)>=0 || (p.group||'').toLowerCase().indexOf(q)>=0;
+    }).forEach(function(p){
+      var g=p.group||'Otras páginas'; (groups[g]=groups[g]||[]).push(p);
+    });
+    var names=Object.keys(groups).sort(function(a,b){return a.localeCompare(b);});
+    document.getElementById('map-count').textContent=pages.filter(function(p){return !q || (p.label||'').toLowerCase().indexOf(q)>=0 || (p.path||'').toLowerCase().indexOf(q)>=0 || (p.group||'').toLowerCase().indexOf(q)>=0;}).length+' páginas';
+    document.getElementById('map-empty').hidden=names.length!==0;
+    document.getElementById('map-groups').innerHTML=names.map(function(g){
+      return '<section class="map-group"><header><h3>'+esc(g)+'</h3><span class="map-count">'+groups[g].length+'</span></header><ul class="map-list">'+groups[g].map(function(p){
+        return '<li class="'+(p.path==='site-map.html'?'map-current':'')+'"><a href="'+esc(p.path)+'">'+esc(p.label||p.path)+'<span>'+esc(p.path)+'</span></a></li>';
+      }).join('')+'</ul></section>';
+    }).join('');
+  }
+  function init(){ render(''); document.getElementById('map-search').addEventListener('input',function(e){render(e.target.value);}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+</body>
+</html>
